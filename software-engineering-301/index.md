@@ -6,9 +6,19 @@ Start with a job you could use on the computer you already have. For example, a 
 
 This is the playbook for our February 2027 build. The hardware is ordered. Model choices are candidates. We will add measured throughput, power, usable context and accepted patches per hour after the machine arrives.
 
+Labs 1–10 stay the numbered playbook. Lab 10 stays reserved for the first real build on the ordered machine. One further lab is planned and not live: how assistant bots reach that Studio. Its sample house walkthrough fixture includes a CPU-only baseline measured on 2026-11-28. Apple Silicon figures in that fixture are estimates to measure in February 2027.
+
+## Use this page with your AI
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-301/index.md (plus https://clarkhuang.github.io/software-engineering-301/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
 ## Lesson 1
 
 [Size the model, then run the first endpoint](https://clarkhuang.github.io/software-engineering-301/01-size-the-model-run-the-first-endpoint/index.md) is the first video lesson. It covers the weight floor, the first local endpoint, and a copy-paste install prompt for a Mac with Apple silicon or a Windows or Linux PC.
+
+Jump to a lab: [1](#1-size-the-model-before-downloading-it) · [2](#2-build-the-first-endpoint) · [3](#3-put-a-router-in-front-of-the-models) · [4](#4-choose-how-the-minis-cooperate) · [Planned: assistant bots](#planned-lab-orchestrate-assistant-bots-on-the-studio) · [5](#5-give-the-coding-worker-a-finish-line) · [6](#6-produce-one-lesson-people-can-use) · [7](#7-interview-the-author) · [8](#8-meter-a-company-pilot) · [9](#9-rehearse-the-build-and-test-the-update-loop) · [10](#10-build-the-actual-studio--february-2027-field-report). Lab 10 stays reserved for the Studio’s arrival.
 
 ## Already running local AI?
 
@@ -25,8 +35,9 @@ Start on the laptop with the editor, site checkout, job queue and model gateway 
 | Site worker | Keep a single queued job. Build a staging preview, interrupt it, resume it, and verify one change. | Move the durable queue and worker to the wired Studio. Rehearse reboot recovery before enabling unattended jobs. |
 | Media and interviews | Render one short scene with captions. Record one consented interview sample and check its timestamps. Keep recordings private. | Restore the approved assets, render the full lesson, and test concurrent editing while the render runs. |
 | Serving capacity | Meter a local test key and reconcile a cancelled stream. Save the fixtures and a sample invoice. | Load the reviewer alongside the coder. Measure personal latency under a pilot company workload before offering a capacity commitment. |
+| Assistant bots | Give two local test keys to two separate clients. Each submits one request. Reconcile usage per key. Keep each key out of chat. | Planned, not live. Each assistant bot would reach the gateway on a private path. Inference stays on loopback. The sample house walkthrough is the media job. Record contention on the Studio only after it arrives. |
 
-**Laptop finish line:** one testable patch, one resumable job, one captioned scene, and a private configuration repository containing aliases, pinned versions and replay fixtures. Keep credentials in Keychain and copy private media using encrypted storage. On the Studio’s first login, restore those assets, reproduce the laptop baseline, then run Lab 10. This gives both machines a common starting point for measuring the benefit of the upgrade.
+**Laptop finish line:** one testable patch, one resumable job, one captioned scene, and a private configuration repository containing aliases, pinned versions and replay fixtures. Keep credentials in Keychain and copy private media using encrypted storage. On the Studio’s first login, restore those assets, reproduce the laptop baseline, then run Lab 10. The assistant-bot lab stays planned until that build records evidence on the delivered machine. This gives both machines a common starting point for measuring the benefit of the upgrade.
 
 ## Choose your lab
 
@@ -41,7 +52,7 @@ US hardware prices checked November 26, 2026. The featured price is from our ord
 | Two minis | 2 × the 64 GB configuration; 128 GB aggregate | $6,598 | Keep one coder responsive while the other reviews, transcribes or builds. |
 | Single 256 GB Studio | M5 Ultra, 36-core CPU, 80-core GPU, 256 GB, 2 TB | $11,299 | Trial a 320B-class four-bit reviewer alone. Measure context headroom before adding a second resident model. |
 | Four minis | 4 × the 64 GB configuration; 256 GB aggregate | $13,196 | Split independent jobs across four workers. Then measure whether sharding one supported model is worthwhile. |
-| **Our February build** | **M5 Ultra Studio, 36-core CPU, 80-core GPU, 32-core Neural Engine, 512 GB unified memory, 8 TB SSD, 10GbE, six Thunderbolt 5 ports** | **$25,799** | Keep an interactive coder and a reviewer resident, then add a media job and measure contention. |
+| **Our February build** | **M5 Ultra Studio, 36-core CPU, 80-core GPU, 32-core Neural Engine, 512 GB unified memory, 8 TB SSD, 10GbE, six Thunderbolt 5 ports** | **$25,799** | Keep an interactive coder and a reviewer resident, then add a media job and measure contention. The sample house walkthrough is that media job. Its Studio run is still planned. |
 
 For a new purchase aimed at one large model, the quoted 256 GB Studio saves $1,897 over four configured minis before networking. For a lab that grows one machine at a time, the minis let you buy the next worker when there is a queue for it. Four idle minis earn the same revenue as one idle Studio.
 
@@ -65,6 +76,8 @@ On first login, record the machine inventory and free space. Set up a service ac
 
 Connect OpenCode to LiteLLM through an OpenAI-compatible base URL. Give clients stable aliases such as code-fast and review. Map each alias to a pinned runtime and exact model. Use PostgreSQL for usage and job state. Give each app its own key. Start with one interactive slot and one background job. Run the same coding task while a batch is active. Keep the settings that meet your measured response-time target.
 
+The planned assistant-bot lab extends these aliases, per-app keys, PostgreSQL records, and the single background job. It is a design to evaluate. [Orchestrate assistant bots on the Studio](#planned-lab-orchestrate-assistant-bots-on-the-studio).
+
 [Serving daemon](https://lmstudio.ai/docs/developer/core/headless) · [Gateway keys](https://docs.litellm.ai/docs/proxy/virtual_keys) · [Coding client](https://opencode.ai/docs/providers/)
 
 ## 4. Choose how the minis cooperate
@@ -76,6 +89,111 @@ For one model spread across machines, start with two minis, direct Thunderbolt 5
 **Decision:** choose sharding to fit a specific model. Choose independent workers when the queue already contains independent jobs. Measure completed tasks per hour for both.
 
 [EXO setup and supported transports](https://github.com/exo-explore/exo)
+
+## Planned lab: Orchestrate assistant bots on the Studio
+
+**Status: planned / not live.** The ordered machine is the February 2027 M5 Ultra Mac Studio in the table above: 36-core CPU, 80-core GPU, 512 GB unified memory, 8 TB SSD, 10GbE. This lab has not been run on that machine. It publishes no Studio latency, throughput, or power. Model, gateway, and remote-access choices are candidates to evaluate. Lab 10 stays reserved for the first real build.
+
+Assistant bots are Clark’s AI assistants, such as a property bot or a site bot. Each bot runs in its own cloud environment. Keep private properties, addresses, financial records, family details, and therapy notes off this page. Describe the bots as AI assistant bots.
+
+The sample fixture is a sample house walkthrough: [render-job-spec.md](orchestrate-assistant-bots/render-job-spec.md). Its CPU-only baseline was measured on 2026-11-28. Its Apple Silicon figures are estimates to measure in February 2027.
+
+### How a bot reaches the Studio
+
+Labs 1 and 2 still apply. Size the model to the machine, then bind inference to loopback behind the gateway. The public address stays closed by default. A bot in another environment cannot open `127.0.0.1` on the Studio. Two candidates to evaluate:
+
+- A private mesh VPN, such as Tailscale. Each bot joins the private network and calls only the gateway’s address on that network.
+- An authenticated tunnel from the bot’s environment to the gateway. The tunnel is the only path the bot uses.
+
+The Studio’s 10GbE port is for the wired local network. Remote bots do not receive a public address on it. Write down which candidate you would try first, what it would reach, and what would stay closed. The choice waits for a trial on the delivered machine.
+
+### One key per bot
+
+Lab 3 gives each app its own LiteLLM virtual key and stable aliases such as code-fast and review. Extend that pattern. Each bot gets its own virtual key, scoped to the aliases it may call, with its own budget and rate limit. Usage logs are per key. Revoking one bot’s key leaves the others in place. Rotation means issuing the replacement, confirming that bot uses it, and then revoking the old key. A key stays out of chat, prompts, commits, and any log you would publish.
+
+### Shared state and a bot’s own memory
+
+PostgreSQL holds job state and usage, as in Lab 3. A bot’s own memory holds its working notes and any fact the owner has not approved for the shared database. A fact goes into PostgreSQL when another bot, or the queue, needs it to finish or resume a job. Private data stays in the bot’s own memory unless the owner approves that specific fact for shared state.
+
+### The sample job spec
+
+Use the sample house walkthrough fields as the job spec example. The full inputs, command templates, acceptance checks, and resume rules are in [render-job-spec.md](orchestrate-assistant-bots/render-job-spec.md).
+
+```
+job_id            uuid
+name              sample-house-walkthrough
+priority          0-9 (interactive preview > full cut)
+resource_class    gpu | cpu          # render prefers gpu; encode prefers vt then cpu
+gpu_slot          exclusive | shared # contention lab: shared vs exclusive
+workers           2                  # reserve ~5 GB RAM per Chrome worker
+chunking          {unit: source_frames, size: 300, every: 2, lock: "even-{start}"}
+checkpoint_path   $WORK/frames       # plus $Q locks and finish markers
+resume            true
+timeout_s         86400              # CPU 15 fps stall-inclusive is ~13 h
+retry             on_crash, sleep_s=10, same_chunk
+inputs            scene_bundle, tour_path, segments, mix_pub, mix_brand, rooms_ass, finale_clip
+outputs           tour-public, tour-hq, tour-branded
+acceptance        duration 404-408 s; a+v; fps≈15; public <50.5 MB
+notes             safe_kill_restart; do not start odd-frame pass when every=2
+```
+
+The queue keeps one interactive slot protected for the person who is coding. A background or media worker takes the walkthrough. An interrupt writes the resume marker and stops. Resume reads that marker and skips finished frames. After a reboot the worker does the same. The owner approves a job before it runs unattended.
+
+### CPU-only baseline, measured 2026-11-28
+
+These figures are from the fixture’s CPU-only run. The host was an 8-core Intel Xeon with 16 GB of RAM, no GPU, and no swap, on Linux, with Chrome 156, ffmpeg 7.1.5, and ANGLE SwiftShader. Two Puppeteer workers ran together. This host is not the Studio.
+
+- RAM: 3.9–4.1 GB Chrome RSS per worker. Two workers together were about 8.0 GB.
+- Scene load at each process start: 76–256 s, typical 125–150 s.
+- Steady interior rate, stalls excluded: 13–17 s/frame (3.5–4.6 frames/min). Faster stretches: 6.8 s/frame (8.8 frames/min). Combined, when both workers were healthy: 15.9 frames/min.
+- Including crashes, over 3.00 h and 1,330 even frames: 7.4 frames/min combined.
+- Projected wall time with 2 workers: 15 fps and 5,631 frames, about 5.9 h steady or about 12.7 h including stalls. 30 fps and 11,261 frames, about 11.8 h steady or about 25.4 h including stalls.
+- Encode, measured: a prior ~304 s / 30 fps 1080p cut finished in 3 min 53 s. A 66.6 s / 15 fps preview encoded in about 86 s while two render workers ran. The full 15 fps pipeline, estimated 15–25 min idle on this box, is an estimate. Measure it.
+
+### Apple Silicon estimates, to measure in February 2027
+
+Section 7 of the fixture is not a measurement. These are estimates to measure in February 2027 on the ordered Studio. A prior class of three.js 1080p scene on M-series, with Chrome Metal, has run from real time to a few times real time. If the GPU holds about 30 fps, 11,261 frames would finish in about 6–15 minutes plus scene loads. A 15 fps cut of 5,631 frames would land in a similar band, or shorter with two workers if memory and preemption allow. That is roughly 10–30× the healthy SwiftShader rate, and it is not a commitment. A VideoToolbox encode of the full 15 fps pipeline is estimated at 3–8 minutes. VideoToolbox has no x264 two-pass mode, so a size cap that must be exact still uses libx264 two-pass, or a measured VideoToolbox bitrate. Record encode frames per second and GPU duty cycle while a render job and a local model share the machine.
+
+### Exercise
+
+Run the sample house walkthrough twice. Once the GPU slot is exclusive. Once it is shared with a LiteLLM or MLX generation and a second media encode. Record frames per minute, encode speed against realtime, RSS, and thermal or GPU duty cycle.
+
+On the shared run, two bots with separate keys submit the render job and the coding request together. Also record coder latency, whether the job completed, the resume marker after an interrupt and after a reboot, and usage per key reconciled to the two requests, including a cancelled or retried call.
+
+The CPU-only baseline above is the evidence already in hand. Leave the Studio columns blank until the February 2027 run. The owner approves the job before it runs unattended.
+
+### Copy-paste prompt
+
+Paste this into an agent when you want a written design for the lab. It stops before any install, firewall change, or live gateway call.
+
+```
+# Copy-paste prompt: planned Studio orchestrator lab
+
+Playbook: https://clarkhuang.github.io/software-engineering-301/index.md#planned-lab-orchestrate-assistant-bots-on-the-studio
+Fixture: https://clarkhuang.github.io/software-engineering-301/orchestrate-assistant-bots/render-job-spec.md
+
+You are helping with Software Engineering 301's planned lab, Orchestrate assistant bots on the Studio. The February 2027 M5 Ultra Mac Studio is ordered and has not arrived. The lab is planned and not live. The sample house walkthrough is a generic fixture. The CPU-only baseline in the fixture was measured on 2026-11-28 on an 8-core Intel Xeon with 16 GB of RAM and no GPU. Apple Silicon and Studio figures in that file are estimates to measure in February 2027. Report them as estimates. The full 15 fps encode pipeline time of 15-25 minutes on that Xeon host is also an estimate. Do not invent a street, house number, property name, owner, price, or product brand.
+
+## Hard limits
+
+- Keep keys, tokens, and passwords out of chat, prompts, commits, and public logs.
+- Keep inference on loopback behind the gateway. The public address stays closed by default.
+- Wait for a yes that names the action before an install, a firewall change, a VPN join, or a live gateway call.
+- Keep private data in the bot's own memory unless the owner has approved that fact for shared state.
+- Wait for owner approval before an unattended job runs.
+
+## What to write
+
+Using Labs 1-4 (weight floor, loopback endpoint, LiteLLM aliases and per-app keys, PostgreSQL for usage and job state, one protected interactive slot and one background job), draft a design to evaluate. Candidates only.
+
+1. Two ways an assistant bot in its own cloud environment could reach the Studio gateway: a private mesh VPN such as Tailscale, or an authenticated tunnel. Inference stays on loopback.
+2. One LiteLLM virtual key per bot: scoped aliases, budget, rate limit, revocation, rotation, and per-key logs.
+3. What belongs in PostgreSQL (job and usage state) and what stays in that bot's own memory.
+4. Use the sample house walkthrough job-queue fields as the job spec example. Link the fixture. Summarize the measured CPU-only baseline. Label every Apple Silicon number as an estimate to measure in February 2027.
+5. The exercise: run the walkthrough once with an exclusive GPU slot, and once shared with a LiteLLM or MLX generation and a second encode. Two bots, two keys. The evidence sheet has Studio columns for frames per minute, encode speed against realtime, RSS, thermal or GPU duty cycle, coder latency, job completion, resume after interrupt, and per-key usage. Fill the CPU-only baseline from the fixture. Leave the Studio columns blank.
+
+Stop after the written design. Do not contact a live Studio gateway.
+```
 
 ## 5. Give the coding worker a finish line
 
@@ -118,7 +236,7 @@ Now change one thing. Try a second model or runtime on the same fixtures. Compar
 1. **Take a fresh inventory.** Record the delivered configuration, actual cost, macOS version and setup from first login. Date the report. Recheck model releases, runtime support, licensing and hardware prices against primary sources. Preserve the November figures as the historical comparison.
 2. **Challenge the original picks.** Run the Lab 9 fixtures against the original candidates and the strongest February alternatives that fit. Log exact revisions, quality, cold and warm latency, throughput, memory pressure and measured power. Repeat with company traffic and a video render running. Mark any untested budget tier explicitly.
 3. **Run the site for real.** Take one open issue through coding, independent review, staging and a verified release. Produce a playable lesson with captions. Turn a consented interview into a private chapter draft with timestamped evidence. Reconcile a company pilot request to its shadow invoice. Interrupt one job and demonstrate recovery without duplicate work.
-4. **Reconcile all ten labs.** Publish a table with one row per decision, showing the November recommendation, February result, evidence and the resulting lesson or video revision. Include the cases where the original choice won. Link the public commit, benchmark fixtures, captioned build video and recovery record. Keep the interview and customer records private.
+4. **Reconcile all ten labs.** Publish a table with one row per decision, showing the November recommendation, February result, evidence and the resulting lesson or video revision. Include the cases where the original choice won. Link the public commit, benchmark fixtures, captioned build video and recovery record. Keep the interview and customer records private. Include the planned assistant-bot lab. Keep the 2026-11-28 CPU-only baseline for the sample house walkthrough as a result from that host, and leave Studio and Apple Silicon cells blank until the February 2027 measurement.
 
 ### How the course will stay current
 

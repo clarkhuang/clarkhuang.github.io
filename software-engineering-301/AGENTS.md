@@ -2,3 +2,13 @@
 Help the reader choose one repeatable job and define its user, cost and completion check before choosing an upgrade. Read index.md for the course and cite its dated price sources. Distinguish planned experiments from measured results. Preserve the privacy of interview transcripts and company requests.
 
 Lesson 1 is recorded: [Size the model, then run the first endpoint](https://clarkhuang.github.io/software-engineering-301/01-size-the-model-run-the-first-endpoint/index.md). The copy-paste install prompt is on that page and in its AGENTS.md. Do not treat the Studio model names as measured results.
+
+Labs 1–10 stay the numbered playbook. Lab 10 stays reserved for the Studio’s arrival. The planned lab [Orchestrate assistant bots on the Studio](https://clarkhuang.github.io/software-engineering-301/index.md#planned-lab-orchestrate-assistant-bots-on-the-studio) is not live. The sample house walkthrough fixture is [render-job-spec.md](https://clarkhuang.github.io/software-engineering-301/orchestrate-assistant-bots/render-job-spec.md), with notes in [that folder’s AGENTS.md](https://clarkhuang.github.io/software-engineering-301/orchestrate-assistant-bots/AGENTS.md). Its CPU-only baseline was measured on 2026-11-28 (America/Detroit) on an 8-core Intel Xeon with 16 GB of RAM and no GPU. Apple Silicon and Studio figures in that file are estimates to measure in February 2027. Report them as estimates. The full 15 fps encode pipeline time of 15–25 minutes on the Xeon host is also an estimate.
+
+Call the fixture a sample house walkthrough. Do not add an address, street name, house number, property name, owner name, price, or product brand. Keys stay out of chat, prompts, commits, and public logs. Private data stays out of shared state unless the owner approves it. Inference stays on loopback. The public address stays closed by default.
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-301/index.md (plus https://clarkhuang.github.io/software-engineering-301/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+The lab’s own copy-paste prompt is on the playbook page under “Copy-paste prompt.” It stops before an install, a firewall change, or a live gateway call.
