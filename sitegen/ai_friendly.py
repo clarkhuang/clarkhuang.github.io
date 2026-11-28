@@ -417,7 +417,7 @@ def write_home_twin(site, series, bio_html, extra_md=""):
             "",
         ]
     bits += [
-        '### [Software Engineering 301: Run Your Own AI Studio](https://clarkhuang.github.io/software-engineering-301/index.md)\n\nThe ten-lab playbook is available now. Videos and R&D field reports are coming, starting with a February 2027 build that puts a laptop and a 512 GB Mac Studio through the same real work. Lesson 1 is available: [Size the model, then run the first endpoint](https://clarkhuang.github.io/software-engineering-301/01-size-the-model-run-the-first-endpoint/index.md). Already running models on your own hardware? Tell us what you tried, what broke, and what you would do differently. [Share your field notes](https://github.com/clarkhuang/clarkhuang.github.io/issues/148).', "",
+        '### [Software Engineering 301: Run Your Own AI Studio](https://clarkhuang.github.io/software-engineering-301/index.md)\n\nThe ten-lab playbook is available now. Lab 10 stays reserved for the ordered Studio. A planned assistant-bot lab is not live; it links a sample house walkthrough whose CPU-only baseline was measured on 2026-11-28, with Apple Silicon figures left as estimates for February 2027. Videos and R&D field reports are coming, starting with a February 2027 build that puts a laptop and a 512 GB Mac Studio through the same real work. Lesson 1 is available: [Size the model, then run the first endpoint](https://clarkhuang.github.io/software-engineering-301/01-size-the-model-run-the-first-endpoint/index.md). Already running models on your own hardware? Tell us what you tried, what broke, and what you would do differently. [Share your field notes](https://github.com/clarkhuang/clarkhuang.github.io/issues/148).', "",
         "### [Software Engineering 401: Build it, run it, hand it off](https://clarkhuang.github.io/software-engineering-401/index.md)", "",
         "Explore the proposed member platform, course goals and build labs.", "",
         f"### [Silicon Valley C Players]({BASE}/book/index.md)",
@@ -765,7 +765,9 @@ def write_llms_txt(site, series, extras=None, book_extra_lines=None):
             lines.append(f"- Lesson {k}: {t} (coming soon)")
         lines.append("")
     lines += [
-        '- [SE 301 local AI playbook](https://clarkhuang.github.io/software-engineering-301/index.md): Ten local AI labs. Try a real job on your current machine and measure its cost and usefulness before upgrading.',
+        '- [SE 301 local AI playbook](https://clarkhuang.github.io/software-engineering-301/index.md): Ten numbered local AI labs. Lab 10 stays reserved for the Studio’s arrival. A planned assistant-bot lab is not live. Try a real job on your current machine and measure its cost and usefulness before upgrading.',
+        '- [SE 301 planned lab: Orchestrate assistant bots on the Studio](https://clarkhuang.github.io/software-engineering-301/index.md#planned-lab-orchestrate-assistant-bots-on-the-studio): Planned, not live. Candidate ways for assistant bots to reach the ordered M5 Ultra Mac Studio, with one gateway key per bot, shared job state in PostgreSQL, and a queue that protects one interactive slot. The sample house walkthrough has a CPU-only baseline measured on 2026-11-28. Apple Silicon figures are estimates to measure in February 2027.',
+        '- [SE 301 sample house walkthrough](https://clarkhuang.github.io/software-engineering-301/orchestrate-assistant-bots/render-job-spec.md): Generic GPU and media job spec for the planned Studio lab. CPU-only baseline measured 2026-11-28 on a separate host. Apple Silicon numbers are estimates for February 2027.',
         '- [SE 301 Lesson 1: Size the model, then run the first endpoint](https://clarkhuang.github.io/software-engineering-301/01-size-the-model-run-the-first-endpoint/index.md): Weight floor, one local loopback endpoint, and a copy-paste install prompt for Apple silicon and for Windows or Linux.',
         "",
         '- [SE 401 goals and lab outline](https://clarkhuang.github.io/software-engineering-401/index.md): Proposed course in building, running and handing off applications.', "",
@@ -865,9 +867,14 @@ def write_llms_full(site, series, intro, back):
             if l.get("rule"):
                 lines.append(f"  - Rule: {l['rule']}")
         lines.append("")
-    for section in ("software-engineering-401", "about"):
+    for section in ("software-engineering-301", "software-engineering-401", "about"):
         with open(os.path.join(site, section, "index.md"), encoding="utf-8") as page:
             lines += [f"Source: {BASE}/{section}/index.md", "", page.read().strip(), ""]
+    spec_rel = "software-engineering-301/orchestrate-assistant-bots/render-job-spec.md"
+    spec_path = os.path.join(site, spec_rel)
+    if os.path.isfile(spec_path):
+        with open(spec_path, encoding="utf-8") as page:
+            lines += [f"Source: {BASE}/{spec_rel}", "", page.read().strip(), ""]
     lines += [
         "## Also on this site",
         "",
