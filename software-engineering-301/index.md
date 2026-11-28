@@ -94,7 +94,7 @@ For one model spread across machines, start with two minis, direct Thunderbolt 5
 
 **Status: planned / not live.** The ordered machine is the February 2027 M5 Ultra Mac Studio in the table above: 36-core CPU, 80-core GPU, 512 GB unified memory, 8 TB SSD, 10GbE. This lab has not been run on that machine. It publishes no Studio latency, throughput, or power. Model, gateway, and remote-access choices are candidates to evaluate. Lab 10 stays reserved for the first real build.
 
-Assistant bots are Clark’s AI assistants, such as a property bot or a site bot. Each bot runs in its own cloud environment. Keep private properties, addresses, financial records, family details, and therapy notes off this page. Describe the bots as AI assistant bots.
+Assistant bots are AI assistants, such as a render bot or a site bot. Each bot runs in its own cloud environment. Keep private details off this page. Describe the bots as AI assistant bots.
 
 The sample fixture is a sample house walkthrough: [render-job-spec.md](orchestrate-assistant-bots/render-job-spec.md). Its CPU-only baseline was measured on 2026-11-28. Its Apple Silicon figures are estimates to measure in February 2027.
 

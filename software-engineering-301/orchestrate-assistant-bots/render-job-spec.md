@@ -1,7 +1,7 @@
 # Sample house walkthrough — GPU / media job spec
 
 SE 301 Studio lab (media-contention). Reproducible three.js frame render + ffmpeg encode,
-from a real 1080p narrated tour but fully generic — no address, names, prices, or product
+from a generic 1080p narrated tour — no address, names, prices, or product
 brands. Measure Chrome GPU render and VideoToolbox encode against other Studio work (local LLM, a second media job).
 
 ## 1. Purpose
