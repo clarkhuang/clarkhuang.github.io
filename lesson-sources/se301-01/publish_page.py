@@ -80,7 +80,10 @@ def transcript(spec, readable):
 SERIES_SUMMARY = (
     "Learn to run a local AI studio on hardware you own. "
     "Size the model to the machine you have, run one local endpoint, "
-    "and measure a real job before you upgrade."
+    "and measure a real job before you upgrade. "
+    "A planned lab describes how assistant bots would reach the ordered February 2027 Studio. "
+    "That lab is not live. Its sample house walkthrough has a CPU-only baseline measured on 2026-11-28; "
+    "Apple Silicon figures are estimates to measure in February 2027."
 )
 
 

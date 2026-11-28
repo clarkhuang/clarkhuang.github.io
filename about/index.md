@@ -21,7 +21,7 @@ The [Change Log](/change-log/) records what reached production. Its [full archiv
 
 ## Hands-on training in SE 301
 
-[SE 301](/software-engineering-301/) is the playbook for running this workflow on local compute. [Lesson 1](/software-engineering-301/01-size-the-model-run-the-first-endpoint/) is available now: size a model from its weight floor, start a local endpoint and save the smoke test as a baseline on a Mac, Windows PC or Linux machine. The planned February 2027 Studio build will replay that work and add measured results; the larger machine and shared local inference remain future work.
+[SE 301](/software-engineering-301/) is the playbook for running this workflow on local compute. [Lesson 1](/software-engineering-301/01-size-the-model-run-the-first-endpoint/) is available now: size a model from its weight floor, start a local endpoint and save the smoke test as a baseline on a Mac, Windows PC or Linux machine. The planned February 2027 Studio build will replay that work and add measured results; the larger machine and shared local inference remain future work. A planned lab on that page, not a running service, describes how assistant bots would reach the Studio over a private path, with one gateway key per bot and a queue that protects an interactive slot. Its [sample house walkthrough](/software-engineering-301/orchestrate-assistant-bots/render-job-spec.md) records a CPU-only baseline measured on 2026-11-28 on a separate host. Apple Silicon and Studio figures in that fixture are estimates to measure in February 2027.
 
 ## A possible first cohort with a nonprofit
 
