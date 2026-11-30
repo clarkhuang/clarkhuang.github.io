@@ -50,6 +50,10 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [17. Don't Paste Secrets](/ai-tips/17-dont-paste-secrets/)
 
+- [18. Save the Case That Failed](/ai-tips/18-save-the-case-that-failed/)
+
+- [19. One Batch First](/ai-tips/19-one-batch-first/)
+
 ### Software Engineering 101
 
 - [1. Plan, Build, Verify (and When to Skip It)](/software-engineering-101/01-plan-build-verify/)
@@ -93,6 +97,10 @@ Public lesson playback saves progress on this device. Use the account player for
 - [9. Agents That Operate Enterprise Systems](/software-engineering-201/09-agents-that-operate-enterprise-systems/)
 
 - [10. Capstone: One Feature, End to End](/software-engineering-201/10-capstone-one-feature-end-to-end/)
+
+### Software Engineering 301
+
+- [1. Size the model, then run the first endpoint](/software-engineering-301/01-size-the-model-run-the-first-endpoint/)
 
 ### Silicon Valley C Players
 

@@ -659,6 +659,92 @@
           ],
           "captions_url": "https://clarkhuang.github.io/videos/ai-tips-17-dont-paste-secrets.vtt",
           "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/ai-tips-17"
+        },
+        {
+          "id": "ai-tips/18",
+          "number": 18,
+          "title": "Save the Case That Failed",
+          "status": "available",
+          "summary": "An invitation loses its time zone. Follow the original message through a mistake, a correction, and a check you can repeat.",
+          "rule": "When an AI misses a detail, save the original request and the fact a good answer must keep. Try the same request again and check that detail.",
+          "page_url": "https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/",
+          "video_url": "https://clarkhuang.github.io/videos/ai-tips-18-save-the-case-that-failed.mp4",
+          "video_version": "55e89eab",
+          "watched_key": "ai-tips/18@55e89eab",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/ai-tips-18-save-the-case-that-failed.jpg",
+          "markdown_url": "https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/index.md",
+          "agents_url": "https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/AGENTS.md",
+          "duration_seconds": 76.9,
+          "published": "2026-11-27",
+          "published_at": "2026-11-27T13:47:24-05:00",
+          "chapters": [
+            {
+              "start_seconds": 0.0,
+              "title": "The invitation"
+            },
+            {
+              "start_seconds": 12.1,
+              "title": "The shorter reply"
+            },
+            {
+              "start_seconds": 25.2,
+              "title": "Save the case"
+            },
+            {
+              "start_seconds": 40.0,
+              "title": "Try again"
+            },
+            {
+              "start_seconds": 55.2,
+              "title": "Your turn"
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/ai-tips-18-save-the-case-that-failed.vtt"
+        },
+        {
+          "id": "ai-tips/19",
+          "number": 19,
+          "title": "One Batch First",
+          "status": "available",
+          "summary": "A list of reminders is easier to check one line at a time. Ask for the first rewrite and stop, correct the missing detail, then continue with the rest.",
+          "rule": "Ask the AI for one example and tell it to stop. Check the example, give one correction if needed, then tell it when to continue.",
+          "page_url": "https://clarkhuang.github.io/ai-tips/19-one-batch-first/",
+          "video_url": "https://clarkhuang.github.io/videos/ai-tips-19-one-batch-first.mp4",
+          "video_version": "207dfc74",
+          "watched_key": "ai-tips/19@207dfc74",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/ai-tips-19-one-batch-first.jpg",
+          "markdown_url": "https://clarkhuang.github.io/ai-tips/19-one-batch-first/index.md",
+          "agents_url": "https://clarkhuang.github.io/ai-tips/19-one-batch-first/AGENTS.md",
+          "duration_seconds": 79.6,
+          "published": "2026-11-27",
+          "published_at": "2026-11-27T13:37:53-05:00",
+          "chapters": [
+            {
+              "start_seconds": 0.0,
+              "title": "The list"
+            },
+            {
+              "start_seconds": 12.4,
+              "title": "One example, then stop"
+            },
+            {
+              "start_seconds": 25.2,
+              "title": "The missing detail"
+            },
+            {
+              "start_seconds": 37.7,
+              "title": "Correct that one"
+            },
+            {
+              "start_seconds": 51.2,
+              "title": "Then the rest"
+            },
+            {
+              "start_seconds": 65.0,
+              "title": "The habit"
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/ai-tips-19-one-batch-first.vtt"
         }
       ]
     },

@@ -618,6 +618,10 @@ Index: https://clarkhuang.github.io/ai-tips/index.md
   - Rule: Set the stop before you start: say what done looks like, limit what it can touch, require approval before delete, reset, push or send, and watch the first few steps.
 - Lesson 17: [Don't Paste Secrets](https://clarkhuang.github.io/ai-tips/17-dont-paste-secrets/index.md) (published Nov 25, 2026) — A chat is not a locked room. Scan a paste for keys, tokens, passwords, and other secrets, replace them with placeholders, and if one slipped through, change that credential — asking the chat to forget it is not a fix.
   - Rule: Scan before you paste. Replace secrets with placeholders. If one slipped through, change that credential. The chat cannot unsay it.
+- Lesson 18: [Save the Case That Failed](https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/index.md) (published Nov 27, 2026) — An invitation loses its time zone. Follow the original message through a mistake, a correction, and a check you can repeat.
+  - Rule: When an AI misses a detail, save the original request and the fact a good answer must keep. Try the same request again and check that detail.
+- Lesson 19: [One Batch First](https://clarkhuang.github.io/ai-tips/19-one-batch-first/index.md) (published Nov 27, 2026) — A list of reminders is easier to check one line at a time. Ask for the first rewrite and stop, correct the missing detail, then continue with the rest.
+  - Rule: Ask the AI for one example and tell it to stop. Check the example, give one correction if needed, then tell it when to continue.
 
 ### Software Engineering 101
 

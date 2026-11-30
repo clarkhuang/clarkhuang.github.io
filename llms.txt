@@ -40,6 +40,8 @@ Optional: start with [https://clarkhuang.github.io/AGENTS.md](https://clarkhuang
 - [Lesson 15: Treat Memory Like Notes](https://clarkhuang.github.io/ai-tips/15-treat-memory-like-notes/index.md) (published Nov 21, 2026): AI memory is a small set of saved notes, not a mind. Notes can be never saved, saved wrong, off-topic or stale, and they won't keep up unless you update them.
 - [Lesson 16: Don't Fire and Forget](https://clarkhuang.github.io/ai-tips/16-dont-fire-and-forget/index.md) (published Nov 21, 2026): Agents act on real systems, and a rule typed into a prompt is not a lock. Put the lock in access and approval settings, and keep the judgment for steps you can't undo.
 - [Lesson 17: Don't Paste Secrets](https://clarkhuang.github.io/ai-tips/17-dont-paste-secrets/index.md) (published Nov 25, 2026): A chat is not a locked room. Scan a paste for keys, tokens, passwords, and other secrets, replace them with placeholders, and if one slipped through, change that credential — asking the chat to forget it is not a fix.
+- [Lesson 18: Save the Case That Failed](https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/index.md) (published Nov 27, 2026): An invitation loses its time zone. Follow the original message through a mistake, a correction, and a check you can repeat.
+- [Lesson 19: One Batch First](https://clarkhuang.github.io/ai-tips/19-one-batch-first/index.md) (published Nov 27, 2026): A list of reminders is easier to check one line at a time. Ask for the first rewrite and stop, correct the missing detail, then continue with the rest.
 
 ## Software Engineering 101
 
