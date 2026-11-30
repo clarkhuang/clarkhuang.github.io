@@ -13,7 +13,7 @@ Pick one case to work through. If a customer submits the same order twice, what 
 <!-- BEGIN generated project state -->
 ## What you can use today
 
-Study the public courses in the format that works for you. Watch a video, follow the captions in SE 201, read a lesson transcript, or give the Markdown page to your assistant. The published courses are [AI Tips](/ai-tips/) (17 available), [Software Engineering 101](/software-engineering-101/) (10 available), [Software Engineering 201](/software-engineering-201/) (10 available), [Software Engineering 301](/software-engineering-301/) (1 available).
+Study the public courses in the format that works for you. Watch a video, follow the captions in SE 201, read a lesson transcript, or give the Markdown page to your assistant. The published courses are [AI Tips](/ai-tips/) (19 available), [Software Engineering 101](/software-engineering-101/) (10 available), [Software Engineering 201](/software-engineering-201/) (10 available), [Software Engineering 301](/software-engineering-301/) (1 available). [Build the Baseline](/software-engineering-401/01-build-the-baseline/), the first Software Engineering 401 video, is available. The rest of that course is still a design.
 
 The [OpenBook](/book/) is listed as a preview. Its first complete edition is targeted for 2027. The chapter catalog links to [Building Blocks](/book/chapters/17b-building-blocks/), [Sick, Well, Fit](/book/chapters/36-sick-well-fit/). The [story arc](/book/story-arc/) follows the career stories into the engineering lessons and the making of this site.
 
@@ -25,7 +25,7 @@ The [Change Log](/change-log/) records what reached production. Its [full archiv
 
 ## A possible first cohort with a nonprofit
 
-The [SE 401 proposal](/software-engineering-401/) now defines a seven-step field build plan that starts with hosted AI and later replays the same measured work on the project’s ordered Studio. It also describes a GitHub-only member dashboard, project-scoped data and credentials, usage limits, and optional email, payment and phone adapters. That build plan, the shared hosting service and provider adapters are designs, not operating services. The site’s signed-in Reader is the current working example.
+[Lesson 1, Build the Baseline](/software-engineering-401/01-build-the-baseline/) is available now. Write a handoff you would trust from fictional shift notes, score it against those notes, then apply the same checks to a model’s draft. The [SE 401 proposal](/software-engineering-401/) now defines a seven-step field build plan that starts with hosted AI and later replays the same measured work on the project’s ordered Studio. It also describes a GitHub-only member dashboard, project-scoped data and credentials, usage limits, and optional email, payment and phone adapters. That build plan, the shared hosting service and provider adapters are designs, not operating services. The site’s signed-in Reader is the current working example.
 
 The [nonprofit programs guide](/about/nonprofit-programs.md) records possible software and infrastructure benefits and the provider terms that must be confirmed before sponsoring an independently run member app. One candidate cohort is work a nonprofit and its advisor could explore with eCIO. Staff would trace a gift from receipt to allocation, count follow-ups on real cases and see whether a second nonprofit can repeat the process with a standard file import.
 

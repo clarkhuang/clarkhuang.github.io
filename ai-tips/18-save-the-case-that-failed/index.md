@@ -1,10 +1,41 @@
-# AI Tip 18 — Save the Case That Failed
+# Save the Case That Failed
 
-[Watch the captioned lesson](https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/)
+_AI Tips · Lesson 18_
+
+HTML page: https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/index.md (plus https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [AI Tips](https://clarkhuang.github.io/ai-tips/index.md)
+- Series agents file: [https://clarkhuang.github.io/ai-tips/AGENTS.md](https://clarkhuang.github.io/ai-tips/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/AGENTS.md](https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/ai-tips-18-save-the-case-that-failed.mp4
+- Duration: 1:16 (76.9 seconds)
+- Published: Nov 27, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/ai-tips-18-save-the-case-that-failed.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/ai-tips-18-save-the-case-that-failed.vtt
+
+## Chapters
+
+- [0:00] The invitation
+- [0:12] The shorter reply
+- [0:25] Save the case
+- [0:40] Try again
+- [0:55] Your turn
+
+## The lesson
+
+An invitation loses its time zone. Follow the original message through a mistake, a correction, and a check you can repeat.
 
 ## The rule
 
 When an AI misses a detail, save the original request and the fact a good answer must keep. Try the same request again and check that detail.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
 
 ## Transcript
 
@@ -19,3 +50,28 @@ Try again with the original invitation. This time say, shorten it and keep the t
 Your turn. Think of one AI reply you had to correct. What single detail was missing? Put the request and that detail together in a note. That's the whole tip.
 
 Keep that note for the next time you try a different way of asking. You'll already know what a good answer needs to keep. See you in the next tip.
+
+## Related lessons
+
+- Lesson 1: [Paste First, Ask Second](https://clarkhuang.github.io/ai-tips/01-paste-first-ask-second/index.md) (available)
+- Lesson 2: [Ask for Proof, Not “Done”](https://clarkhuang.github.io/ai-tips/02-ask-for-proof/index.md) (available)
+- Lesson 3: [Define the Number Before You Ask for It](https://clarkhuang.github.io/ai-tips/03-define-the-number-before-you-ask-for-it/index.md) (available)
+- Lesson 4: [Know What the Bot Can Actually Reach](https://clarkhuang.github.io/ai-tips/04-know-what-the-bot-can-actually-reach/index.md) (available)
+- Lesson 5: [Don't Trust "I Can't"](https://clarkhuang.github.io/ai-tips/05-dont-trust-i-cant/index.md) (available)
+- Lesson 6: [Teach It Once](https://clarkhuang.github.io/ai-tips/06-teach-it-once/index.md) (available)
+- Lesson 7: [The Second Message](https://clarkhuang.github.io/ai-tips/07-the-second-message/index.md) (available)
+- Lesson 8: [Stop Re-Explaining Yourself](https://clarkhuang.github.io/ai-tips/08-stop-re-explaining-yourself/index.md) (available)
+- Lesson 9: [Claude Code Isn't Just for Developers](https://clarkhuang.github.io/ai-tips/09-claude-code-isnt-just-for-developers/index.md) (available)
+- Lesson 10: [The Label Is Not the Definition](https://clarkhuang.github.io/ai-tips/10-the-label-is-not-the-definition/index.md) (available)
+- Lesson 11: [Your Bot in the Meeting](https://clarkhuang.github.io/ai-tips/11-your-bot-in-the-meeting/index.md) (available)
+- Lesson 12: [Brief the Next Chat](https://clarkhuang.github.io/ai-tips/12-brief-the-next-chat/index.md) (available)
+- Lesson 13: [Open the Source](https://clarkhuang.github.io/ai-tips/13-open-the-source/index.md) (available)
+- Lesson 14: [Ask It to Disagree](https://clarkhuang.github.io/ai-tips/14-ask-it-to-disagree/index.md) (available)
+- Lesson 15: [Treat Memory Like Notes](https://clarkhuang.github.io/ai-tips/15-treat-memory-like-notes/index.md) (available)
+- Lesson 16: [Don't Fire and Forget](https://clarkhuang.github.io/ai-tips/16-dont-fire-and-forget/index.md) (available)
+- Lesson 17: [Don't Paste Secrets](https://clarkhuang.github.io/ai-tips/17-dont-paste-secrets/index.md) (available)
+- Lesson 19: [One Batch First](https://clarkhuang.github.io/ai-tips/19-one-batch-first/index.md) (available)
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/AGENTS.md) in this folder, [https://clarkhuang.github.io/ai-tips/AGENTS.md](https://clarkhuang.github.io/ai-tips/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.

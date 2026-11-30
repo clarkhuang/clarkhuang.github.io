@@ -195,6 +195,30 @@
     "log": "lesson-sources/ai-tips-17/render-timeline.log",
     "script": "lesson-sources/ai-tips-17/ai-tip-17.json",
     "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/ai-tips-17"
+   },
+   {
+    "n": 18,
+    "slug": "18-save-the-case-that-failed",
+    "id": "ai-tips/18",
+    "title": "Save the Case That Failed",
+    "video": "ai-tips-18-save-the-case-that-failed.mp4",
+    "captions": "ai-tips-18-save-the-case-that-failed.vtt",
+    "summary": "An invitation loses its time zone. Follow the original message through a mistake, a correction, and a check you can repeat.",
+    "rule": "When an AI misses a detail, save the original request and the fact a good answer must keep. Try the same request again and check that detail.",
+    "chapters": [[0.0, "The invitation"], [12.1, "The shorter reply"], [25.2, "Save the case"], [40.0, "Try again"], [55.2, "Your turn"]],
+    "duration": 76.9
+   },
+   {
+    "n": 19,
+    "slug": "19-one-batch-first",
+    "id": "ai-tips/19",
+    "title": "One Batch First",
+    "video": "ai-tips-19-one-batch-first.mp4",
+    "captions": "ai-tips-19-one-batch-first.vtt",
+    "summary": "A list of reminders is easier to check one line at a time. Ask for the first rewrite and stop, correct the missing detail, then continue with the rest.",
+    "rule": "Ask the AI for one example and tell it to stop. Check the example, give one correction if needed, then tell it when to continue.",
+    "chapters": [[0.0, "The list"], [12.4, "One example, then stop"], [25.2, "The missing detail"], [37.7, "Correct that one"], [51.2, "Then the rest"], [65.0, "The habit"]],
+    "duration": 79.6
    }
   ],
   "soon": []

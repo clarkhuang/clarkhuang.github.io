@@ -1,0 +1,49 @@
+# Weekly RSI playbook
+
+This folder is the method for the weekly recursive self-improvement pass on https://clarkhuang.github.io. It is not a public lesson. `main` is production. `next-revision` is staging at https://clarkhuang.github.io/staging/. Do not open a pull request to `main`. Only Clark merges `next-revision` into `main`.
+
+## Each run
+
+1. Start from a fresh `next-revision`. Read `AGENTS.md`, `REBUILD.md`, this file, and `rsi/LOG.md`.
+2. Look at the site three ways:
+   - As a reader: Impeccable audit of one or two pages the log has not covered yet. Rotate through the home page, a series page, a lesson page, and the book.
+   - As an agent: `llms.txt`, `lessons.json`, `AGENTS.md`, the `index.md` twins, the search index, and the site MCP. An agent should be able to find everything a person can find from the home page.
+   - As the content owner: stale counts, durations, the Change Log, the roadmap, open GitHub issues, and unfinished items in `rsi/LOG.md`.
+3. Ship exactly three improvements, ranked by impact against the size of the patch. At least one is a reader-facing UX fix. At least one is content or agent discovery. Use an existing open issue when it already describes the fix. Otherwise file a short issue the way an outside contributor would.
+4. Each fix gets its own branch and a pull request into `next-revision`. Put `Fixes #N` in the body, as the weekly pass asks. GitHub only closes that issue when the commit reaches `main`, so the issue stays open while the change is on staging. That matches the issue lifecycle in `REBUILD.md`.
+5. After the Pages deploy, check the staging URL at about 390px and about 1440px.
+6. Append one dated entry to `rsi/LOG.md`, then add one lesson to the section below if this run learned something the next run should do differently.
+
+## Scoring
+
+Score the page you audited, before and after, with the Impeccable audit total out of 20:
+
+| Dimension | 0–4 |
+|---|---|
+| Accessibility | |
+| Performance | |
+| Theming | |
+| Responsive design | |
+| Implementation integrity | |
+
+Also record `python3 sitegen/check_site.py .` (error count) and broken internal links (the reference errors from that same check). Run `python3 sitegen/test_watched_versions.py` after any change to a lesson page, progress meter, or `assets/site.js`. It has to pass every case.
+
+## Limits
+
+- Scoped patches only. Do not run `python3 sitegen/gen.py` in the checkout.
+- Keep `index.md`, `AGENTS.md`, `llms.txt`, and `lessons.json` in sync with any public page you change.
+- Do not invent stories or unconfirmed claims. Do not add other people’s names, or family, therapy, or relationship details.
+- Leave lesson 9 as an outline. Do not re-record narration unless this playbook says Clark approved it. He has not.
+- Do not read or write `ANTHROPIC_API_KEY`, and do not put any API key in a file, a log, or a command line.
+- Commits are authored as `Clark Huang <clark75@gmail.com>` and signed off (`git commit -s`).
+- If `claude -p --model fable` is unavailable, do the work without it and say so in the log.
+
+## Lesson for the next run
+
+Do not treat a clean `gen.py` or `scripts/build_ai_index.py` run as a safe way to refresh catalogs.
+
+On 2026-11-30 a full `gen.py` into a temp copy, with no content change, rewrote many lesson `index.md` files and dropped the transcripts. The scene scripts for the older lessons point at `/workspace/legacy/build/...`, which is not in this checkout. `scripts/build_ai_index.py` also rewrites `llms-full.txt` from raw Markdown, which would replace the curated catalog.
+
+Before regenerating, run the tool against a temp copy and diff it. If a no-change run is not a no-op, patch the catalog by hand: `sitegen/content.json`, the series index, `lessons.json`, `llms.txt`, `llms-full.txt`, `search-index.json`, `sitemap.xml`, and My learning. Keep the transcript that is already in each `index.md`. `python3 sitegen/stamp_versions.py` and `python3 sitegen/my_learning.py` are safe; they do not rebuild lesson essays.
+
+Also check open issues before filing a new one. This run’s catalog and About work were already `#215` and `#214`.
