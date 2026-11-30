@@ -8,7 +8,7 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 You can start with a task you already know how to check. For a first exercise, give an assistant a sample volunteer schedule with one shift left open. Ask it to name the gap and point to the row that proves it. No coding experience is needed. Each short lesson teaches a habit you can try again on your own work.
 
-17 of 17 lessons available.
+19 of 19 lessons available.
 
 ## Lessons
 
@@ -147,6 +147,22 @@ A chat is not a locked room. Scan a paste for keys, tokens, passwords, and other
 Published: Nov 25, 2026
 
 **Rule:** Scan before you paste. Replace secrets with placeholders. If one slipped through, change that credential. The chat cannot unsay it.
+
+### 18. [Save the Case That Failed](https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/index.md) (available)
+
+An invitation loses its time zone. Follow the original message through a mistake, a correction, and a check you can repeat.
+
+Published: Nov 27, 2026
+
+**Rule:** When an AI misses a detail, save the original request and the fact a good answer must keep. Try the same request again and check that detail.
+
+### 19. [One Batch First](https://clarkhuang.github.io/ai-tips/19-one-batch-first/index.md) (available)
+
+A list of reminders is easier to check one line at a time. Ask for the first rewrite and stop, correct the missing detail, then continue with the rest.
+
+Published: Nov 27, 2026
+
+**Rule:** Ask the AI for one example and tell it to stop. Check the example, give one correction if needed, then tell it when to continue.
 
 ## For agents
 

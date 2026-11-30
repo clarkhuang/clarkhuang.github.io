@@ -3,7 +3,7 @@
   "generated": "2026-11-28 10:44 AM ET (America/Detroit)",
   "generated_by": "scripts/build_ai_index.py",
   "note": "Client-side search index for /ask/ and the Ask the Book widget. Each hit should be cited by its url or markdown_url. Story chapters of Silicon Valley C Players are an embellished fictional dramatization narrated by Charlie Hack; do not treat them as facts about real people.",
-  "count": 406,
+  "count": 421,
   "entries": [
     {
       "id": "ai-tips/01",
@@ -1136,6 +1136,160 @@
       "series": "AI Tips",
       "url": "https://clarkhuang.github.io/ai-tips/17-dont-paste-secrets/#t=51",
       "markdown_url": "https://clarkhuang.github.io/ai-tips/17-dont-paste-secrets/index.md",
+      "summary": "The habit",
+      "text": "The habit"
+    },
+    {
+      "id": "ai-tips/18",
+      "type": "lesson",
+      "title": "Save the Case That Failed",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/index.md",
+      "summary": "An invitation loses its time zone. Follow the original message through a mistake, a correction, and a check you can repeat.",
+      "rule": "When an AI misses a detail, save the original request and the fact a good answer must keep. Try the same request again and check that detail.",
+      "status": "available",
+      "text": "Save the Case That Failed An invitation loses its time zone. Follow the original message through a mistake, a correction, and a check you can repeat. When an AI misses a detail, save the original request and the fact a good answer must keep. Try the same request again and check that detail. Imagine you're inviting a friend in Denver to your online book club. You wrote, Thursday at seven p.m. Eastern. The word Eastern matters. Your friend lives in a different time zone.\n\nYou paste the invitation into your AI chat and ask, make this shorter. It replies, Book club, Thursday at seven! Would your friend know when to join? Read it once more. The time zone disappeared.\n\nBefore fixing the invite, save a little note. Copy what you asked and the original invitation. Underneath, write what you needed: the shorter invite must still say Eastern. Now you have an example you can use again.\n\nTry again with the original invitation. This time say, shorten it and keep the time zone. Suppose the reply says, Book club, Thursday at seven p.m. Eastern. Look for the word you wrote down. There it is.\n\nYour turn. Think of one AI reply you had to correct. What single detail was missing? Put the request and that detail together in a note. That's the whole tip.\n\nKeep that note for the next time you try a different way of asking. You'll already know what a good answer needs to keep. See you in the next tip."
+    },
+    {
+      "id": "ai-tips/18/transcript",
+      "type": "transcript",
+      "title": "Save the Case That Failed (transcript)",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/index.md",
+      "summary": "Full lesson transcript.",
+      "text": "Imagine you're inviting a friend in Denver to your online book club. You wrote, Thursday at seven p.m. Eastern. The word Eastern matters. Your friend lives in a different time zone.\n\nYou paste the invitation into your AI chat and ask, make this shorter. It replies, Book club, Thursday at seven! Would your friend know when to join? Read it once more. The time zone disappeared.\n\nBefore fixing the invite, save a little note. Copy what you asked and the original invitation. Underneath, write what you needed: the shorter invite must still say Eastern. Now you have an example you can use again.\n\nTry again with the original invitation. This time say, shorten it and keep the time zone. Suppose the reply says, Book club, Thursday at seven p.m. Eastern. Look for the word you wrote down. There it is.\n\nYour turn. Think of one AI reply you had to correct. What single detail was missing? Put the request and that detail together in a note. That's the whole tip.\n\nKeep that note for the next time you try a different way of asking. You'll already know what a good answer needs to keep. See you in the next tip."
+    },
+    {
+      "id": "ai-tips/18/scene-1",
+      "type": "scene",
+      "title": "Save the Case That Failed: The invitation",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/#t=0",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/index.md",
+      "summary": "The invitation",
+      "text": "The invitation"
+    },
+    {
+      "id": "ai-tips/18/scene-2",
+      "type": "scene",
+      "title": "Save the Case That Failed: The shorter reply",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/#t=12",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/index.md",
+      "summary": "The shorter reply",
+      "text": "The shorter reply"
+    },
+    {
+      "id": "ai-tips/18/scene-3",
+      "type": "scene",
+      "title": "Save the Case That Failed: Save the case",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/#t=25",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/index.md",
+      "summary": "Save the case",
+      "text": "Save the case"
+    },
+    {
+      "id": "ai-tips/18/scene-4",
+      "type": "scene",
+      "title": "Save the Case That Failed: Try again",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/#t=40",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/index.md",
+      "summary": "Try again",
+      "text": "Try again"
+    },
+    {
+      "id": "ai-tips/18/scene-5",
+      "type": "scene",
+      "title": "Save the Case That Failed: Your turn",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/#t=55",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/index.md",
+      "summary": "Your turn",
+      "text": "Your turn"
+    },
+    {
+      "id": "ai-tips/19",
+      "type": "lesson",
+      "title": "One Batch First",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/19-one-batch-first/",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/19-one-batch-first/index.md",
+      "summary": "A list of reminders is easier to check one line at a time. Ask for the first rewrite and stop, correct the missing detail, then continue with the rest.",
+      "rule": "Ask the AI for one example and tell it to stop. Check the example, give one correction if needed, then tell it when to continue.",
+      "status": "available",
+      "text": "One Batch First A list of reminders is easier to check one line at a time. Ask for the first rewrite and stop, correct the missing detail, then continue with the rest. Ask the AI for one example and tell it to stop. Check the example, give one correction if needed, then tell it when to continue. Imagine you're organizing a picnic. Your team left you a list of reminders to tidy up. The first says, setup at nine, bring folding chairs. You want the reminders to sound friendly.\n\nIn your team chat, ask the AI to rewrite the first reminder only. Say, make it friendly, keep the details, and stop there so I can read it. Now you can see what it thinks friendly means.\n\nHere's a possible reply: Come help us set up at nine! Sounds friendly. But imagine you're the volunteer walking out the door. What were you supposed to take with you? The folding chairs.\n\nReply in the same chat: keep the chairs, and try that one again. Now it says, Join us at nine for setup. Please bring folding chairs! Read it back. Time, task, and chairs are all there.\n\nNow tell the AI to use that style for the rest and keep what to bring in every reminder. Give the finished list a read before sending it. One quick check up front saved you from fixing the same mistake in every line.\n\nNext time a job comes with a whole list, try saying these words: show me the first one, then wait. You can bring that habit to whatever you ask AI to help with next. See you in the next tip."
+    },
+    {
+      "id": "ai-tips/19/transcript",
+      "type": "transcript",
+      "title": "One Batch First (transcript)",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/19-one-batch-first/",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/19-one-batch-first/index.md",
+      "summary": "Full lesson transcript.",
+      "text": "Imagine you're organizing a picnic. Your team left you a list of reminders to tidy up. The first says, setup at nine, bring folding chairs. You want the reminders to sound friendly.\n\nIn your team chat, ask the AI to rewrite the first reminder only. Say, make it friendly, keep the details, and stop there so I can read it. Now you can see what it thinks friendly means.\n\nHere's a possible reply: Come help us set up at nine! Sounds friendly. But imagine you're the volunteer walking out the door. What were you supposed to take with you? The folding chairs.\n\nReply in the same chat: keep the chairs, and try that one again. Now it says, Join us at nine for setup. Please bring folding chairs! Read it back. Time, task, and chairs are all there.\n\nNow tell the AI to use that style for the rest and keep what to bring in every reminder. Give the finished list a read before sending it. One quick check up front saved you from fixing the same mistake in every line.\n\nNext time a job comes with a whole list, try saying these words: show me the first one, then wait. You can bring that habit to whatever you ask AI to help with next. See you in the next tip."
+    },
+    {
+      "id": "ai-tips/19/scene-1",
+      "type": "scene",
+      "title": "One Batch First: The list",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/19-one-batch-first/#t=0",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/19-one-batch-first/index.md",
+      "summary": "The list",
+      "text": "The list"
+    },
+    {
+      "id": "ai-tips/19/scene-2",
+      "type": "scene",
+      "title": "One Batch First: One example, then stop",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/19-one-batch-first/#t=12",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/19-one-batch-first/index.md",
+      "summary": "One example, then stop",
+      "text": "One example, then stop"
+    },
+    {
+      "id": "ai-tips/19/scene-3",
+      "type": "scene",
+      "title": "One Batch First: The missing detail",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/19-one-batch-first/#t=25",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/19-one-batch-first/index.md",
+      "summary": "The missing detail",
+      "text": "The missing detail"
+    },
+    {
+      "id": "ai-tips/19/scene-4",
+      "type": "scene",
+      "title": "One Batch First: Correct that one",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/19-one-batch-first/#t=37",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/19-one-batch-first/index.md",
+      "summary": "Correct that one",
+      "text": "Correct that one"
+    },
+    {
+      "id": "ai-tips/19/scene-5",
+      "type": "scene",
+      "title": "One Batch First: Then the rest",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/19-one-batch-first/#t=51",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/19-one-batch-first/index.md",
+      "summary": "Then the rest",
+      "text": "Then the rest"
+    },
+    {
+      "id": "ai-tips/19/scene-6",
+      "type": "scene",
+      "title": "One Batch First: The habit",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/19-one-batch-first/#t=65",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/19-one-batch-first/index.md",
       "summary": "The habit",
       "text": "The habit"
     },
