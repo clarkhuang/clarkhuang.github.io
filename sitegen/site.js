@@ -24,7 +24,19 @@
   var script = doc.currentScript;
   if (script && script.src && window.fetch) {
     var nav = doc.querySelector('nav[aria-label="Primary"]');
+    // On a phone the course links sit in one sideways row. Sign-in stays a sibling, outside that row.
+    function courseLinks(bar) {
+      var scroller = bar.querySelector(":scope > .nav-scroll");
+      if (!scroller) {
+        scroller = doc.createElement("div");
+        scroller.className = "nav-scroll";
+        while (bar.firstChild) scroller.appendChild(bar.firstChild);
+        bar.appendChild(scroller);
+      }
+      return scroller;
+    }
     if (nav) {
+      var links = courseLinks(nav);
       [["About", "about/"]].forEach(function (entry) {
         var url = new URL("../" + entry[1], script.src);
         if (Array.from(nav.links || nav.querySelectorAll("a")).some(function (a) { return a.href === url.href; })) return;
@@ -32,7 +44,7 @@
         link.href = url.href;
         link.textContent = entry[0];
         if (location.pathname === url.pathname) link.setAttribute("aria-current", "page");
-        nav.appendChild(link);
+        links.appendChild(link);
       });
     }
     var endpoints = new URL("reader-endpoints.json", script.src);

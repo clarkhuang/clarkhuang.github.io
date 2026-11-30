@@ -2,6 +2,51 @@
 
 One entry per weekly pass. Newest first.
 
+## 2026-11-30 — design pass after Impeccable 4.12
+
+Clark asked to update Impeccable, then audit the home page, the AI Tips index and a recent lesson, the SE 101–401 indexes, About, and the OpenBook landing.
+
+Impeccable was 4.5.1 in the session plugin cache. `npx impeccable update` first reported that no skill folder existed in the project or at the user level. A user-level Cursor install, then `npx impeccable update --user --no-hooks`, reported skills up to date at v4.12.0 (`~/.cursor/skills/impeccable/SKILL.md`). That update did not change any file in this repository, so there is no pull request for the update. `claude` is not installed.
+
+### What the audit found
+
+The 4.12 detector flagged the cream page background on every page, and low contrast plus cramped padding on the lesson and book players. Those are the paper color and the full-bleed video, not body text. Token contrast still clears 4.5:1. They were left alone.
+
+The real gaps, measured in Chrome at 390px:
+
+- The header was 194px tall because the course links wrapped and Sign in took another row.
+- Footer column links were about 35px tall.
+- SE 301 and SE 401 tables were about 576px inside a 354px scroller, with words broken into letters and no hint.
+
+### Scores
+
+Audited surface: the home page, which shares the header and footer with the other pages in this pass.
+
+| | Before | After |
+|---|---:|---:|
+| Accessibility | 3 | 4 |
+| Performance | 3 | 3 |
+| Theming | 4 | 4 |
+| Responsive design | 3 | 4 |
+| Implementation integrity | 3 | 3 |
+| **Impeccable audit** | **16/20** | **18/20** |
+| `check_site.py` errors | 0 | 0 |
+| Broken internal links | 0 | 0 |
+
+`python3 sitegen/test_watched_versions.py` passed 29 cases after the navigation change.
+
+### What changed
+
+1. Phone course links scroll on one row. Sign in stays visible. [Issue #225](https://github.com/clarkhuang/clarkhuang.github.io/issues/225). [PR #228](https://github.com/clarkhuang/clarkhuang.github.io/pull/228), merged.
+2. Footer column links are at least 44px tall on a narrow screen. [Issue #226](https://github.com/clarkhuang/clarkhuang.github.io/issues/226). [PR #229](https://github.com/clarkhuang/clarkhuang.github.io/pull/229), merged.
+3. Phone course tables say to swipe sideways, and ordinary words stay whole. [Issue #227](https://github.com/clarkhuang/clarkhuang.github.io/issues/227). [PR #230](https://github.com/clarkhuang/clarkhuang.github.io/pull/230), merged.
+
+Staging deploy [46443333511](https://github.com/clarkhuang/clarkhuang.github.io/actions/runs/46443333511) published all three. Checked https://clarkhuang.github.io/staging/ at about 390px and 1440px, and the SE 301 table hint in the staging stylesheet. The header is one scrolling row on a phone and one row on a desktop. The staging banner is visible.
+
+### Look at next time
+
+The home page still stacks three buttons (Start with AI Tips, Book preview, Chapter 36) before the bio on a phone. SE 401’s available video is still a sentence in the first paragraph, not a lesson row.
+
 ## 2026-11-30 — pass 1
 
 First run. `rsi/PLAYBOOK.md` and this log did not exist yet.

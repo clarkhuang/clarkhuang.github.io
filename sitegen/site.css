@@ -59,6 +59,7 @@ img{max-width:100%;display:block}
 .brand-name{font-family:var(--display);font-weight:600;font-size:1.15rem;letter-spacing:-.02em}
 .brand-tag{color:var(--dimmer);font-size:12px;letter-spacing:.04em;margin-top:2px}
 .site-header nav{display:flex;gap:2px;flex-wrap:wrap;min-width:0}
+.nav-scroll{display:contents}
 @media (min-width:861px){
   .site-header nav{flex:1 1 38rem;justify-content:flex-end;align-items:center}
 }
@@ -402,9 +403,11 @@ main pre code{overflow-wrap:normal}
   a.card{padding:20px 18px 18px}
   .site-header .wrap{gap:4px 20px;padding-top:10px;padding-bottom:6px}
   .site-header nav{flex-wrap:wrap;justify-content:flex-start;margin:0;max-width:100%;width:100%}
+  .nav-scroll{display:flex;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;max-width:100%;gap:2px;scrollbar-width:thin;padding-bottom:2px}
+  .nav-scroll a{flex:0 0 auto}
   .site-header nav a{padding:10px 8px;justify-content:center;white-space:nowrap}
   .footer-cols{grid-template-columns:1fr 1fr;gap:24px 20px}
-  .footer-col a{padding:6px 0}
+  .footer-col a{min-height:44px;padding:8px 0;display:inline-flex;align-items:center}
   .footer-links{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:0 20px}
   .footer-links .footer-h{width:100%}
 }
@@ -485,7 +488,7 @@ main > article.container :is(th, td) {
   text-align: start;
   vertical-align: top;
   padding: .8rem 1rem;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 main > article.container th { background: var(--panel-hi); }
 main > article.container td { border-top: 1px solid var(--line); }
@@ -502,7 +505,18 @@ main [id] { scroll-margin-top: 7rem; }
 @media (max-width:640px) { main [id] { scroll-margin-top: 1rem; } }
 .course-table { max-width: 100%; overflow-x: auto; margin-block: 1rem 2rem; }
 .course-table:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-@media (max-width: 640px) { .course-table table { min-width: 36rem; } }
+@media (max-width: 640px) {
+  .course-table table { min-width: 36rem; }
+  .course-table::before {
+    content: "Swipe sideways for the rest of this table.";
+    display: block;
+    margin: 0 0 8px;
+    color: var(--dim);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .course-table { box-shadow: inset -18px 0 14px -16px var(--shadow); }
+}
 .reader-changes{border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0;background:var(--panel)}
 .reader-changes h2{font-size:1.2rem;margin:0 0 .5rem}
 .reader-changes ul{padding-inline-start:1.25rem;margin:.5rem 0}
