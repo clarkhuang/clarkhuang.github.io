@@ -705,7 +705,7 @@
   /* Ask the Book compact widget on lesson pages (book page includes the script itself). */
   (function loadAskBook() {
     var path = location.pathname || "";
-    var lesson = /\/(ai-tips|software-engineering-101|software-engineering-201)\/[0-9]/.test(path);
+    var lesson = /\/(ai-tips|software-engineering-\d+)\/[0-9]/.test(path);
     if (!lesson) return;
     if (doc.querySelector("script[src$='ask-book.js']")) return;
     var link = doc.createElement("link");
