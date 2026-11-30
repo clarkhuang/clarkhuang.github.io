@@ -407,7 +407,7 @@ main pre code{overflow-wrap:normal}
   .nav-scroll a{flex:0 0 auto}
   .site-header nav a{padding:10px 8px;justify-content:center;white-space:nowrap}
   .footer-cols{grid-template-columns:1fr 1fr;gap:24px 20px}
-  .footer-col a{padding:6px 0}
+  .footer-col a{min-height:44px;padding:8px 0;display:inline-flex;align-items:center}
   .footer-links{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:0 20px}
   .footer-links .footer-h{width:100%}
 }
