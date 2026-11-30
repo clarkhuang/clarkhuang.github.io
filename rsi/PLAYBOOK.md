@@ -47,3 +47,5 @@ On 2026-11-30 a full `gen.py` into a temp copy, with no content change, rewrote 
 Before regenerating, run the tool against a temp copy and diff it. If a no-change run is not a no-op, patch the catalog by hand: `sitegen/content.json`, the series index, `lessons.json`, `llms.txt`, `llms-full.txt`, `search-index.json`, `sitemap.xml`, and My learning. Keep the transcript that is already in each `index.md`. `python3 sitegen/stamp_versions.py` and `python3 sitegen/my_learning.py` are safe; they do not rebuild lesson essays.
 
 Also check open issues before filing a new one. This run’s catalog and About work were already `#215` and `#214`.
+
+On the same day, Impeccable 4.12’s detector marked the cream page background and the full-bleed video player as contrast and padding problems. Those match the site’s palette and the player. Do not recolor the paper or pad the video to clear them. Measure the header, footer targets, and sideways tables in a 390px Chrome window instead.
