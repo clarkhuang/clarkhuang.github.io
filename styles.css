@@ -488,7 +488,7 @@ main > article.container :is(th, td) {
   text-align: start;
   vertical-align: top;
   padding: .8rem 1rem;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 main > article.container th { background: var(--panel-hi); }
 main > article.container td { border-top: 1px solid var(--line); }
@@ -505,7 +505,18 @@ main [id] { scroll-margin-top: 7rem; }
 @media (max-width:640px) { main [id] { scroll-margin-top: 1rem; } }
 .course-table { max-width: 100%; overflow-x: auto; margin-block: 1rem 2rem; }
 .course-table:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-@media (max-width: 640px) { .course-table table { min-width: 36rem; } }
+@media (max-width: 640px) {
+  .course-table table { min-width: 36rem; }
+  .course-table::before {
+    content: "Swipe sideways for the rest of this table.";
+    display: block;
+    margin: 0 0 8px;
+    color: var(--dim);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .course-table { box-shadow: inset -18px 0 14px -16px var(--shadow); }
+}
 .reader-changes{border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0;background:var(--panel)}
 .reader-changes h2{font-size:1.2rem;margin:0 0 .5rem}
 .reader-changes ul{padding-inline-start:1.25rem;margin:.5rem 0}
