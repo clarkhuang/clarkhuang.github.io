@@ -71,6 +71,7 @@ Keep that note for the next time you try a different way of asking. You'll alrea
 - Lesson 16: [Don't Fire and Forget](https://clarkhuang.github.io/ai-tips/16-dont-fire-and-forget/index.md) (available)
 - Lesson 17: [Don't Paste Secrets](https://clarkhuang.github.io/ai-tips/17-dont-paste-secrets/index.md) (available)
 - Lesson 19: [One Batch First](https://clarkhuang.github.io/ai-tips/19-one-batch-first/index.md) (available)
+- Lesson 20: [Don't Let It Grade Itself](https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/index.md) (available)
 
 ## For agents
 

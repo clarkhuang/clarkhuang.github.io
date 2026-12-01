@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.869
+Imagine you're making pancakes for a brunch. Your
+
+00:00:02.869 --> 00:00:05.739
+recipe card serves four: one cup of flour,
+
+00:00:05.739 --> 00:00:08.608
+two eggs, and one cup of milk. Twelve
+
+00:00:08.608 --> 00:00:11.477
+people are coming, so you ask an AI
+
+00:00:11.477 --> 00:00:12.912
+to scale it up.
+
+00:00:13.480 --> 00:00:16.692
+You type, scale this recipe from four servings
+
+00:00:16.692 --> 00:00:19.903
+to twelve, and list every amount. Say it
+
+00:00:19.903 --> 00:00:23.115
+answers: three cups of flour, four eggs, three
+
+00:00:23.115 --> 00:00:26.327
+cups of milk. It looks tidy. It looks
+
+00:00:26.327 --> 00:00:26.728
+finished.
+
+00:00:27.280 --> 00:00:30.439
+So you ask, are you sure? Check your
+
+00:00:30.439 --> 00:00:33.597
+work. It replies, yes, I tripled every amount.
+
+00:00:33.597 --> 00:00:36.756
+It sounds even more certain. But the list
+
+00:00:36.756 --> 00:00:39.520
+hasn't changed. It still says four eggs.
+
+00:00:40.080 --> 00:00:43.355
+Now check it against something outside the chat:
+
+00:00:43.355 --> 00:00:46.631
+the recipe card. Multiply each line by three
+
+00:00:46.631 --> 00:00:49.906
+yourself. Flour, one times three, three cups. Milk,
+
+00:00:49.906 --> 00:00:53.181
+three cups. Eggs, two times three is six,
+
+00:00:53.181 --> 00:00:54.000
+not four.
+
+00:00:54.560 --> 00:00:57.211
+Reply in the same chat: eggs should be
+
+00:00:57.211 --> 00:00:59.861
+six, fix that line, and give me the
+
+00:00:59.861 --> 00:01:02.512
+full list again. Then read the new list
+
+00:01:02.512 --> 00:01:05.162
+against the card one more time. Asking the
+
+00:01:05.162 --> 00:01:07.813
+chat found nothing. Checking the card found the
+
+00:01:07.813 --> 00:01:08.144
+mistake.
+
+00:01:08.694 --> 00:01:11.348
+Asking the same chat if it's sure is
+
+00:01:11.348 --> 00:01:14.002
+like asking someone to grade their own test.
+
+00:01:14.002 --> 00:01:16.656
+Next time, check the answer against something outside
+
+00:01:16.656 --> 00:01:19.309
+the chat: the original, a calculator, the page
+
+00:01:19.309 --> 00:01:21.963
+it cites, or a person who knows. See
+
+00:01:21.963 --> 00:01:23.622
+you in the next tip.

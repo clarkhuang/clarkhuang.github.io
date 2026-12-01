@@ -1,0 +1,50 @@
+[
+  [
+    "Brunch for twelve",
+    "A RECIPE CARD",
+    "Pancakes for 4",
+    "1 cup flour  •  2 eggs  •  1 cup milk",
+    "Twelve people are coming.",
+    "Imagine you're making pancakes for a brunch. Your recipe card serves four: one cup of flour, two eggs, and one cup of milk. Twelve people are coming, so you ask an AI to scale it up."
+  ],
+  [
+    "Ask for the new amounts",
+    "YOU TYPE",
+    "Scale this recipe from 4 to 12.",
+    "List every amount.",
+    "AI: 3 cups flour, 4 eggs, 3 cups milk.",
+    "You type, scale this recipe from four servings to twelve, and list every amount. Say it answers: three cups of flour, four eggs, three cups of milk. It looks tidy. It looks finished."
+  ],
+  [
+    "Are you sure?",
+    "YOU ASK THE SAME CHAT",
+    "Are you sure? Check your work.",
+    "AI: Yes. I tripled every amount.",
+    "It still says four eggs.",
+    "So you ask, are you sure? Check your work. It replies, yes, I tripled every amount. It sounds even more certain. But the list hasn't changed. It still says four eggs."
+  ],
+  [
+    "Check against the card",
+    "YOU CHECK",
+    "Flour: 1 x 3 = 3 cups.  Matches.",
+    "Milk:  1 x 3 = 3 cups.  Matches.",
+    "Eggs:  2 x 3 = 6.  Not 4.",
+    "Now check it against something outside the chat: the recipe card. Multiply each line by three yourself. Flour, one times three, three cups. Milk, three cups. Eggs, two times three is six, not four."
+  ],
+  [
+    "Send the fix",
+    "YOU REPLY",
+    "Eggs should be 6. Fix that line.",
+    "Give me the full list again.",
+    "Then check it against the card.",
+    "Reply in the same chat: eggs should be six, fix that line, and give me the full list again. Then read the new list against the card one more time. Asking the chat found nothing. Checking the card found the mistake."
+  ],
+  [
+    "Check outside the chat",
+    "THE HABIT",
+    "Asking if it's sure isn't a check.",
+    "Use the original, the math, a person.",
+    "See you in the next tip.",
+    "Asking the same chat if it's sure is like asking someone to grade their own test. Next time, check the answer against something outside the chat: the original, a calculator, the page it cites, or a person who knows. See you in the next tip."
+  ]
+]
