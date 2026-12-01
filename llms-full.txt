@@ -622,6 +622,8 @@ Index: https://clarkhuang.github.io/ai-tips/index.md
   - Rule: When an AI misses a detail, save the original request and the fact a good answer must keep. Try the same request again and check that detail.
 - Lesson 19: [One Batch First](https://clarkhuang.github.io/ai-tips/19-one-batch-first/index.md) (published Nov 27, 2026) — A list of reminders is easier to check one line at a time. Ask for the first rewrite and stop, correct the missing detail, then continue with the rest.
   - Rule: Ask the AI for one example and tell it to stop. Check the example, give one correction if needed, then tell it when to continue.
+- Lesson 20: [Don't Let It Grade Itself](https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/index.md) (published Dec 1, 2026) — A pancake recipe scaled from 4 to 12 servings comes back with four eggs, and asking “are you sure?” only gets a more certain yes. Check the answer against something outside the chat, like the original card and your own math, then send the fix.
+  - Rule: Don't ask the same chat to confirm its own answer. Check it against something outside the chat: the original, a calculator, the page it cites, or a person who knows. Then send the correction.
 
 ### Software Engineering 101
 

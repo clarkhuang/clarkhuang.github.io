@@ -8,7 +8,7 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 You can start with a task you already know how to check. For a first exercise, give an assistant a sample volunteer schedule with one shift left open. Ask it to name the gap and point to the row that proves it. No coding experience is needed. Each short lesson teaches a habit you can try again on your own work.
 
-19 of 19 lessons available.
+20 of 20 lessons available.
 
 ## Lessons
 
@@ -163,6 +163,14 @@ A list of reminders is easier to check one line at a time. Ask for the first rew
 Published: Nov 27, 2026
 
 **Rule:** Ask the AI for one example and tell it to stop. Check the example, give one correction if needed, then tell it when to continue.
+
+### 20. [Don't Let It Grade Itself](https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/index.md) (available)
+
+A pancake recipe scaled from 4 to 12 servings comes back with four eggs, and asking “are you sure?” only gets a more certain yes. Check the answer against something outside the chat, like the original card and your own math, then send the fix.
+
+Published: Dec 1, 2026
+
+**Rule:** Don't ask the same chat to confirm its own answer. Check it against something outside the chat: the original, a calculator, the page it cites, or a person who knows. Then send the correction.
 
 ## For agents
 

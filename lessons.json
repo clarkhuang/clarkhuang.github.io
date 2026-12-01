@@ -745,6 +745,51 @@
             }
           ],
           "captions_url": "https://clarkhuang.github.io/videos/ai-tips-19-one-batch-first.vtt"
+        },
+        {
+          "id": "ai-tips/20",
+          "number": 20,
+          "title": "Don't Let It Grade Itself",
+          "status": "available",
+          "summary": "A pancake recipe scaled from 4 to 12 servings comes back with four eggs, and asking “are you sure?” only gets a more certain yes. Check the answer against something outside the chat, like the original card and your own math, then send the fix.",
+          "rule": "Don't ask the same chat to confirm its own answer. Check it against something outside the chat: the original, a calculator, the page it cites, or a person who knows. Then send the correction.",
+          "page_url": "https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/",
+          "video_url": "https://clarkhuang.github.io/videos/ai-tips-20-dont-let-it-grade-itself.mp4",
+          "video_version": "5645daae",
+          "watched_key": "ai-tips/20@5645daae",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/ai-tips-20-dont-let-it-grade-itself.jpg",
+          "markdown_url": "https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/index.md",
+          "agents_url": "https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/AGENTS.md",
+          "duration_seconds": 86.0,
+          "published": "2026-12-01",
+          "published_at": "2026-12-01T10:01:24-05:00",
+          "chapters": [
+            {
+              "start_seconds": 0.0,
+              "title": "The recipe"
+            },
+            {
+              "start_seconds": 13.5,
+              "title": "The first answer"
+            },
+            {
+              "start_seconds": 27.3,
+              "title": "Are you sure?"
+            },
+            {
+              "start_seconds": 40.1,
+              "title": "Check against the card"
+            },
+            {
+              "start_seconds": 54.6,
+              "title": "Send the fix"
+            },
+            {
+              "start_seconds": 68.7,
+              "title": "The habit"
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/ai-tips-20-dont-let-it-grade-itself.vtt"
         }
       ]
     },

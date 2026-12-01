@@ -42,6 +42,7 @@ Optional: start with [https://clarkhuang.github.io/AGENTS.md](https://clarkhuang
 - [Lesson 17: Don't Paste Secrets](https://clarkhuang.github.io/ai-tips/17-dont-paste-secrets/index.md) (published Nov 25, 2026): A chat is not a locked room. Scan a paste for keys, tokens, passwords, and other secrets, replace them with placeholders, and if one slipped through, change that credential — asking the chat to forget it is not a fix.
 - [Lesson 18: Save the Case That Failed](https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/index.md) (published Nov 27, 2026): An invitation loses its time zone. Follow the original message through a mistake, a correction, and a check you can repeat.
 - [Lesson 19: One Batch First](https://clarkhuang.github.io/ai-tips/19-one-batch-first/index.md) (published Nov 27, 2026): A list of reminders is easier to check one line at a time. Ask for the first rewrite and stop, correct the missing detail, then continue with the rest.
+- [Lesson 20: Don't Let It Grade Itself](https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/index.md) (published Dec 1, 2026): A pancake recipe scaled from 4 to 12 servings comes back with four eggs, and asking “are you sure?” only gets a more certain yes. Check the answer against something outside the chat, like the original card and your own math, then send the fix.
 
 ## Software Engineering 101
 
