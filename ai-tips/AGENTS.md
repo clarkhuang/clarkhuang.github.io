@@ -29,6 +29,7 @@ Lessons in this series:
 - Lesson 17: [Don't Paste Secrets](https://clarkhuang.github.io/ai-tips/17-dont-paste-secrets/index.md) (available)
 - Lesson 18: [Save the Case That Failed](https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/index.md) (available)
 - Lesson 19: [One Batch First](https://clarkhuang.github.io/ai-tips/19-one-batch-first/index.md) (available)
+- Lesson 20: [Don't Let It Grade Itself](https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/index.md) (available)
 
 To work through a lesson, open its `index.md` (and its own `AGENTS.md`). Each available lesson’s rule is a standing instruction an agent can follow. Do not invent stories, quotes, numbers, or biography about Clark Huang. Cite `https://clarkhuang.github.io/...` URLs in answers.
 

@@ -72,6 +72,7 @@ Next time a job comes with a whole list, try saying these words: show me the fir
 - Lesson 16: [Don't Fire and Forget](https://clarkhuang.github.io/ai-tips/16-dont-fire-and-forget/index.md) (available)
 - Lesson 17: [Don't Paste Secrets](https://clarkhuang.github.io/ai-tips/17-dont-paste-secrets/index.md) (available)
 - Lesson 18: [Save the Case That Failed](https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/index.md) (available)
+- Lesson 20: [Don't Let It Grade Itself](https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/index.md) (available)
 
 ## For agents
 

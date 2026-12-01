@@ -54,6 +54,8 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [19. One Batch First](/ai-tips/19-one-batch-first/)
 
+- [20. Don't Let It Grade Itself](/ai-tips/20-dont-let-it-grade-itself/)
+
 ### Software Engineering 101
 
 - [1. Plan, Build, Verify (and When to Skip It)](/software-engineering-101/01-plan-build-verify/)

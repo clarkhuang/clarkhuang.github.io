@@ -1,0 +1,79 @@
+# Don't Let It Grade Itself
+
+_AI Tips · Lesson 20_
+
+HTML page: https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/index.md (plus https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [AI Tips](https://clarkhuang.github.io/ai-tips/index.md)
+- Series agents file: [https://clarkhuang.github.io/ai-tips/AGENTS.md](https://clarkhuang.github.io/ai-tips/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/AGENTS.md](https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/ai-tips-20-dont-let-it-grade-itself.mp4
+- Duration: 1:26 (86.0 seconds)
+- Published: Dec 1, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/ai-tips-20-dont-let-it-grade-itself.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/ai-tips-20-dont-let-it-grade-itself.vtt
+
+## Chapters
+
+- [0:00] The recipe
+- [0:13] The first answer
+- [0:27] Are you sure?
+- [0:40] Check against the card
+- [0:54] Send the fix
+- [1:08] The habit
+
+## The lesson
+
+A pancake recipe scaled from 4 to 12 servings comes back with four eggs, and asking “are you sure?” only gets a more certain yes. Check the answer against something outside the chat, like the original card and your own math, then send the fix.
+
+## The rule
+
+Don't ask the same chat to confirm its own answer. Check it against something outside the chat: the original, a calculator, the page it cites, or a person who knows. Then send the correction.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+Imagine you're making pancakes for a brunch. Your recipe card serves four: one cup of flour, two eggs, and one cup of milk. Twelve people are coming, so you ask an AI to scale it up.
+
+You type, scale this recipe from four servings to twelve, and list every amount. Say it answers: three cups of flour, four eggs, three cups of milk. It looks tidy. It looks finished.
+
+So you ask, are you sure? Check your work. It replies, yes, I tripled every amount. It sounds even more certain. But the list hasn't changed. It still says four eggs.
+
+Now check it against something outside the chat: the recipe card. Multiply each line by three yourself. Flour, one times three, three cups. Milk, three cups. Eggs, two times three is six, not four.
+
+Reply in the same chat: eggs should be six, fix that line, and give me the full list again. Then read the new list against the card one more time. Asking the chat found nothing. Checking the card found the mistake.
+
+Asking the same chat if it's sure is like asking someone to grade their own test. Next time, check the answer against something outside the chat: the original, a calculator, the page it cites, or a person who knows. See you in the next tip.
+
+## Related lessons
+
+- Lesson 1: [Paste First, Ask Second](https://clarkhuang.github.io/ai-tips/01-paste-first-ask-second/index.md) (available)
+- Lesson 2: [Ask for Proof, Not “Done”](https://clarkhuang.github.io/ai-tips/02-ask-for-proof/index.md) (available)
+- Lesson 3: [Define the Number Before You Ask for It](https://clarkhuang.github.io/ai-tips/03-define-the-number-before-you-ask-for-it/index.md) (available)
+- Lesson 4: [Know What the Bot Can Actually Reach](https://clarkhuang.github.io/ai-tips/04-know-what-the-bot-can-actually-reach/index.md) (available)
+- Lesson 5: [Don't Trust "I Can't"](https://clarkhuang.github.io/ai-tips/05-dont-trust-i-cant/index.md) (available)
+- Lesson 6: [Teach It Once](https://clarkhuang.github.io/ai-tips/06-teach-it-once/index.md) (available)
+- Lesson 7: [The Second Message](https://clarkhuang.github.io/ai-tips/07-the-second-message/index.md) (available)
+- Lesson 8: [Stop Re-Explaining Yourself](https://clarkhuang.github.io/ai-tips/08-stop-re-explaining-yourself/index.md) (available)
+- Lesson 9: [Claude Code Isn't Just for Developers](https://clarkhuang.github.io/ai-tips/09-claude-code-isnt-just-for-developers/index.md) (available)
+- Lesson 10: [The Label Is Not the Definition](https://clarkhuang.github.io/ai-tips/10-the-label-is-not-the-definition/index.md) (available)
+- Lesson 11: [Your Bot in the Meeting](https://clarkhuang.github.io/ai-tips/11-your-bot-in-the-meeting/index.md) (available)
+- Lesson 12: [Brief the Next Chat](https://clarkhuang.github.io/ai-tips/12-brief-the-next-chat/index.md) (available)
+- Lesson 13: [Open the Source](https://clarkhuang.github.io/ai-tips/13-open-the-source/index.md) (available)
+- Lesson 14: [Ask It to Disagree](https://clarkhuang.github.io/ai-tips/14-ask-it-to-disagree/index.md) (available)
+- Lesson 15: [Treat Memory Like Notes](https://clarkhuang.github.io/ai-tips/15-treat-memory-like-notes/index.md) (available)
+- Lesson 16: [Don't Fire and Forget](https://clarkhuang.github.io/ai-tips/16-dont-fire-and-forget/index.md) (available)
+- Lesson 17: [Don't Paste Secrets](https://clarkhuang.github.io/ai-tips/17-dont-paste-secrets/index.md) (available)
+- Lesson 18: [Save the Case That Failed](https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/index.md) (available)
+- Lesson 19: [One Batch First](https://clarkhuang.github.io/ai-tips/19-one-batch-first/index.md) (available)
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/AGENTS.md) in this folder, [https://clarkhuang.github.io/ai-tips/AGENTS.md](https://clarkhuang.github.io/ai-tips/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.

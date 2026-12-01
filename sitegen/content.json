@@ -219,6 +219,18 @@
     "rule": "Ask the AI for one example and tell it to stop. Check the example, give one correction if needed, then tell it when to continue.",
     "chapters": [[0.0, "The list"], [12.4, "One example, then stop"], [25.2, "The missing detail"], [37.7, "Correct that one"], [51.2, "Then the rest"], [65.0, "The habit"]],
     "duration": 79.6
+   },
+   {
+    "n": 20,
+    "slug": "20-dont-let-it-grade-itself",
+    "id": "ai-tips/20",
+    "title": "Don't Let It Grade Itself",
+    "video": "ai-tips-20-dont-let-it-grade-itself.mp4",
+    "captions": "ai-tips-20-dont-let-it-grade-itself.vtt",
+    "summary": "A pancake recipe scaled from 4 to 12 servings comes back with four eggs, and asking “are you sure?” only gets a more certain yes. Check the answer against something outside the chat, like the original card and your own math, then send the fix.",
+    "rule": "Don't ask the same chat to confirm its own answer. Check it against something outside the chat: the original, a calculator, the page it cites, or a person who knows. Then send the correction.",
+    "chapters": [[0.0, "The recipe"], [13.5, "The first answer"], [27.3, "Are you sure?"], [40.1, "Check against the card"], [54.6, "Send the fix"], [68.7, "The habit"]],
+    "duration": 86.0
    }
   ],
   "soon": []
