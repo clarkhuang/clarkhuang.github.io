@@ -624,6 +624,8 @@ Index: https://clarkhuang.github.io/ai-tips/index.md
   - Rule: Ask the AI for one example and tell it to stop. Check the example, give one correction if needed, then tell it when to continue.
 - Lesson 20: [Don't Let It Grade Itself](https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/index.md) (published Dec 1, 2026) — A pancake recipe scaled from 4 to 12 servings comes back with four eggs, and asking “are you sure?” only gets a more certain yes. Check the answer against something outside the chat, like the original card and your own math, then send the fix.
   - Rule: Don't ask the same chat to confirm its own answer. Check it against something outside the chat: the original, a calculator, the page it cites, or a person who knows. Then send the correction.
+- Lesson 21: [Don't Write a Novel](https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/index.md) (published Dec 4, 2026) — A dinner note has to keep Friday at 7 and a question about fish. Pasting eight pages of old notes and a long style list buries both facts. Send only what the job needs, then read the short note back.
+  - Rule: Give the AI only what the job needs: the goal, the facts that must stay, and what good looks like. Don't paste the whole archive or a long style list.
 
 ### Software Engineering 101
 

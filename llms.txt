@@ -43,6 +43,7 @@ Optional: start with [https://clarkhuang.github.io/AGENTS.md](https://clarkhuang
 - [Lesson 18: Save the Case That Failed](https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/index.md) (published Nov 27, 2026): An invitation loses its time zone. Follow the original message through a mistake, a correction, and a check you can repeat.
 - [Lesson 19: One Batch First](https://clarkhuang.github.io/ai-tips/19-one-batch-first/index.md) (published Nov 27, 2026): A list of reminders is easier to check one line at a time. Ask for the first rewrite and stop, correct the missing detail, then continue with the rest.
 - [Lesson 20: Don't Let It Grade Itself](https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/index.md) (published Dec 1, 2026): A pancake recipe scaled from 4 to 12 servings comes back with four eggs, and asking “are you sure?” only gets a more certain yes. Check the answer against something outside the chat, like the original card and your own math, then send the fix.
+- [Lesson 21: Don't Write a Novel](https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/index.md) (published Dec 4, 2026): A dinner note has to keep Friday at 7 and a question about fish. Pasting eight pages of old notes and a long style list buries both facts. Send only what the job needs, then read the short note back.
 
 ## Software Engineering 101
 

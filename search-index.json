@@ -3,7 +3,7 @@
   "generated": "2026-11-28 10:44 AM ET (America/Detroit)",
   "generated_by": "scripts/build_ai_index.py",
   "note": "Client-side search index for /ask/ and the Ask the Book widget. Each hit should be cited by its url or markdown_url. Story chapters of Silicon Valley C Players are an embellished fictional dramatization narrated by Charlie Hack; do not treat them as facts about real people.",
-  "count": 429,
+  "count": 437,
   "entries": [
     {
       "id": "ai-tips/01",
@@ -1372,6 +1372,88 @@
       "series": "AI Tips",
       "url": "https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/#t=68",
       "markdown_url": "https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/index.md",
+      "summary": "The habit",
+      "text": "The habit"
+    },
+    {
+      "id": "ai-tips/21",
+      "type": "lesson",
+      "title": "Don't Write a Novel",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/index.md",
+      "summary": "A dinner note has to keep Friday at 7 and a question about fish. Pasting eight pages of old notes and a long style list buries both facts. Send only what the job needs, then read the short note back.",
+      "rule": "Give the AI only what the job needs: the goal, the facts that must stay, and what good looks like. Don't paste the whole archive or a long style list.",
+      "status": "available",
+      "text": "Don't Write a Novel A dinner note has to keep Friday at 7 and a question about fish. Pasting eight pages of old notes and a long style list buries both facts. Send only what the job needs, then read the short note back. Give the AI only what the job needs: the goal, the facts that must stay, and what good looks like. Don't paste the whole archive or a long style list. Imagine you're writing a short dinner note. Before you type your request, you paste eight pages of old notes and a long list of style rules: be warm, be thorough, be professional. Somewhere in the middle: Friday at seven, and ask whether your friend eats fish. You ask it to turn all of that into a short note. Here's a possible reply: So looking forward to dinner! Let me know what you like. Sounds warm. Sounds finished. Read it back, though. There's no day and no time. And the question about fish is gone. Those two facts were in your paste, but they got buried under everything else. Try again, and this time send only what the job needs. Dinner Friday at seven. Ask if they eat fish. Write a short, friendly note, and keep both facts. Now you might get: Come for dinner Friday at seven. One question first: Do you eat fish? Read it back. Friday at seven and the fish question are both there. With less to read, both facts were easier to keep. A long paste can hide the facts that matter. Next time, give the AI only what the job needs: the goal, the facts that must stay, and what good looks like. Leave the archive and the long style list out. See you in the next tip."
+    },
+    {
+      "id": "ai-tips/21/transcript",
+      "type": "transcript",
+      "title": "Don't Write a Novel (transcript)",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/index.md",
+      "summary": "Full lesson transcript.",
+      "text": "Imagine you're writing a short dinner note. Before you type your request, you paste eight pages of old notes and a long list of style rules: be warm, be thorough, be professional. Somewhere in the middle: Friday at seven, and ask whether your friend eats fish. You ask it to turn all of that into a short note. Here's a possible reply: So looking forward to dinner! Let me know what you like. Sounds warm. Sounds finished. Read it back, though. There's no day and no time. And the question about fish is gone. Those two facts were in your paste, but they got buried under everything else. Try again, and this time send only what the job needs. Dinner Friday at seven. Ask if they eat fish. Write a short, friendly note, and keep both facts. Now you might get: Come for dinner Friday at seven. One question first: Do you eat fish? Read it back. Friday at seven and the fish question are both there. With less to read, both facts were easier to keep. A long paste can hide the facts that matter. Next time, give the AI only what the job needs: the goal, the facts that must stay, and what good looks like. Leave the archive and the long style list out. See you in the next tip."
+    },
+    {
+      "id": "ai-tips/21/scene-1",
+      "type": "scene",
+      "title": "Don't Write a Novel: The long paste",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/#t=0",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/index.md",
+      "summary": "The long paste",
+      "text": "The long paste"
+    },
+    {
+      "id": "ai-tips/21/scene-2",
+      "type": "scene",
+      "title": "Don't Write a Novel: The first draft",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/#t=17",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/index.md",
+      "summary": "The first draft",
+      "text": "The first draft"
+    },
+    {
+      "id": "ai-tips/21/scene-3",
+      "type": "scene",
+      "title": "Don't Write a Novel: What got lost",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/#t=28",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/index.md",
+      "summary": "What got lost",
+      "text": "What got lost"
+    },
+    {
+      "id": "ai-tips/21/scene-4",
+      "type": "scene",
+      "title": "Don't Write a Novel: Send only what it needs",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/#t=39",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/index.md",
+      "summary": "Send only what it needs",
+      "text": "Send only what it needs"
+    },
+    {
+      "id": "ai-tips/21/scene-5",
+      "type": "scene",
+      "title": "Don't Write a Novel: The short note",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/#t=50",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/index.md",
+      "summary": "The short note",
+      "text": "The short note"
+    },
+    {
+      "id": "ai-tips/21/scene-6",
+      "type": "scene",
+      "title": "Don't Write a Novel: The habit",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/#t=64",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/index.md",
       "summary": "The habit",
       "text": "The habit"
     },
