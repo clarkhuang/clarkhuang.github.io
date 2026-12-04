@@ -8,7 +8,7 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 You can start with a task you already know how to check. For a first exercise, give an assistant a sample volunteer schedule with one shift left open. Ask it to name the gap and point to the row that proves it. No coding experience is needed. Each short lesson teaches a habit you can try again on your own work.
 
-20 of 20 lessons available.
+21 of 21 lessons available.
 
 ## Lessons
 
@@ -171,6 +171,14 @@ A pancake recipe scaled from 4 to 12 servings comes back with four eggs, and ask
 Published: Dec 1, 2026
 
 **Rule:** Don't ask the same chat to confirm its own answer. Check it against something outside the chat: the original, a calculator, the page it cites, or a person who knows. Then send the correction.
+
+### 21. [Don't Write a Novel](https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/index.md) (available)
+
+A dinner note has to keep Friday at 7 and a question about fish. Pasting eight pages of old notes and a long style list buries both facts. Send only what the job needs, then read the short note back.
+
+Published: Dec 4, 2026
+
+**Rule:** Give the AI only what the job needs: the goal, the facts that must stay, and what good looks like. Don't paste the whole archive or a long style list.
 
 ## For agents
 
