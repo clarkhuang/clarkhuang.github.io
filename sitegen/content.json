@@ -231,6 +231,18 @@
     "rule": "Don't ask the same chat to confirm its own answer. Check it against something outside the chat: the original, a calculator, the page it cites, or a person who knows. Then send the correction.",
     "chapters": [[0.0, "The recipe"], [13.5, "The first answer"], [27.3, "Are you sure?"], [40.1, "Check against the card"], [54.6, "Send the fix"], [68.7, "The habit"]],
     "duration": 86.0
+   },
+   {
+    "n": 21,
+    "slug": "21-dont-write-a-novel",
+    "id": "ai-tips/21",
+    "title": "Don't Write a Novel",
+    "video": "ai-tips-21-dont-write-a-novel.mp4",
+    "captions": "ai-tips-21-dont-write-a-novel.vtt",
+    "summary": "A dinner note has to keep Friday at 7 and a question about fish. Pasting eight pages of old notes and a long style list buries both facts. Send only what the job needs, then read the short note back.",
+    "rule": "Give the AI only what the job needs: the goal, the facts that must stay, and what good looks like. Don't paste the whole archive or a long style list.",
+    "chapters": [[0.0, "The long paste"], [17.5, "The first draft"], [28.6, "What got lost"], [39.0, "Send only what it needs"], [50.1, "The short note"], [64.9, "The habit"]],
+    "duration": 81.9
    }
   ],
   "soon": []

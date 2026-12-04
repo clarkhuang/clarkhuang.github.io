@@ -56,6 +56,8 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [20. Don't Let It Grade Itself](/ai-tips/20-dont-let-it-grade-itself/)
 
+- [21. Don't Write a Novel](/ai-tips/21-dont-write-a-novel/)
+
 ### Software Engineering 101
 
 - [1. Plan, Build, Verify (and When to Skip It)](/software-engineering-101/01-plan-build-verify/)
