@@ -7,7 +7,7 @@
     "https://clarkhuang.github.io/credits/",
     "https://clarkhuang.github.io/credits.json"
   ],
-  "generated": "2026-11-25 8:08 AM ET (America/New_York)",
+  "generated": "2026-12-04 10:06 AM ET (America/New_York)",
   "generated_by": "scripts/build_credits.py",
   "note": "Credits list outside contributions that actually landed on the site. People are listed by public GitHub display name when the profile has one, otherwise by GitHub handle, or by the name they consented to publish on a guest story. A name is never invented. A 'don't credit me' answer in the issue form removes a person. Bots are excluded. Only Clark Huang approves and merges. Filing an issue does not, by itself, add a credit.",
   "author": {
@@ -22,6 +22,77 @@
         "author"
       ],
       "contributions": {}
+    },
+    {
+      "login": "app/cursor",
+      "url": "https://github.com/app/cursor",
+      "roles": [
+        "feedback"
+      ],
+      "contributions": {
+        "feedback": [
+          {
+            "number": 225,
+            "title": "Phone header wraps the course links into three rows",
+            "url": "https://github.com/clarkhuang/clarkhuang.github.io/issues/225",
+            "role": "author"
+          },
+          {
+            "number": 232,
+            "title": "Design pass: phone nav, footer tap targets, course tables (Nov 30)",
+            "url": "https://github.com/clarkhuang/clarkhuang.github.io/pull/232",
+            "role": "landed-in"
+          },
+          {
+            "number": 227,
+            "title": "Wide course tables hide columns with no hint",
+            "url": "https://github.com/clarkhuang/clarkhuang.github.io/issues/227",
+            "role": "author"
+          },
+          {
+            "number": 230,
+            "title": "Show that phone course tables continue sideways",
+            "url": "https://github.com/clarkhuang/clarkhuang.github.io/pull/230",
+            "role": "landed-in"
+          },
+          {
+            "number": 226,
+            "title": "Footer links are short tap targets on a phone",
+            "url": "https://github.com/clarkhuang/clarkhuang.github.io/issues/226",
+            "role": "author"
+          },
+          {
+            "number": 229,
+            "title": "Make footer links 44px tall on a phone",
+            "url": "https://github.com/clarkhuang/clarkhuang.github.io/pull/229",
+            "role": "landed-in"
+          },
+          {
+            "number": 228,
+            "title": "Keep phone course links on one sideways row",
+            "url": "https://github.com/clarkhuang/clarkhuang.github.io/pull/228",
+            "role": "landed-in"
+          },
+          {
+            "number": 219,
+            "title": "Staged lesson pages skip the usual player",
+            "url": "https://github.com/clarkhuang/clarkhuang.github.io/issues/219",
+            "role": "author"
+          },
+          {
+            "number": 224,
+            "title": "Weekly RSI pass: lesson player, catalog, About (Nov 30)",
+            "url": "https://github.com/clarkhuang/clarkhuang.github.io/pull/224",
+            "role": "landed-in"
+          },
+          {
+            "number": 220,
+            "title": "Give three published videos the standard lesson player",
+            "url": "https://github.com/clarkhuang/clarkhuang.github.io/pull/220",
+            "role": "landed-in"
+          }
+        ]
+      }
     },
     {
       "login": "himanshu112-wq",
