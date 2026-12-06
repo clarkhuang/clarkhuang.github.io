@@ -37,11 +37,18 @@
     s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
     document.head.appendChild(s);
     gtag("js", new Date());
-    gtag("config", "G-F50XBTM25X", {
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
       anonymize_ip: true,
       allow_google_signals: false,
       allow_ad_personalization_signals: false
-    });
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
   })();
   </script>
 </head>
@@ -71,9 +78,9 @@
 <form hidden class="history-filter" data-history-filter="weekly" data-initial-window="recent"><div class="history-filter-controls"><label for="periods">Show the last</label><span class="history-quantity"><input id="periods" name="periods" aria-label="Number of weeks" type="number" inputmode="numeric" value="4" min="1" max="9999" required><span>weeks</span></span><button class="btn" type="submit">Apply</button><button class="btn ghost" type="button" data-show-all>Show all</button></div><p role="status" class="small muted"></p></form><script defer src="/assets/change-log.js"></script>
 <section class="history-period" data-period-number="2970">
 <p class="history-date">Week of November 30, 2026</p>
-<h2>A complete lesson catalog and two practical review habits</h2>
-<p>AI Tips 18 and 19 and the first SE 401 lab joined the standard captioned, progress-aware player. AI Tips 20 teaches learners to verify an answer against evidence outside the chat, and AI Tips 21 shows how to remove context that obscures required facts. Generated catalogs now expose all twenty-one tips, and About records what is published while the shared platform and Studio inference remain proposed work. The phone design pass also improved course navigation, footer tap targets and wide-table guidance.</p>
-<details class="history-details"><summary>Sources and release details</summary><p><a href="https://github.com/clarkhuang/clarkhuang.github.io/commit/392417e3390c4d0fa6756c64d1cb4aa7f44b4566">Commit 392417e</a> · <a href="https://github.com/clarkhuang/clarkhuang.github.io/commit/eb42ec4b2ee310a1f728ca9bb4335a72a36c157a">Commit eb42ec4</a> · <a href="https://github.com/clarkhuang/clarkhuang.github.io/commit/648c3018deeca146353bb8f97acdcd5d088c2bf6">Commit 648c301</a> · <a href="https://github.com/clarkhuang/clarkhuang.github.io/commit/3f5846ab30057a1d1b989fa0d512bc3067780973">Commit 3f5846a</a></p></details></section>
+<h2>A complete lesson catalog, practical review habits and measurable learning</h2>
+<p>AI Tips 18 and 19 and the first SE 401 lab joined the standard captioned, progress-aware player. AI Tips 20 teaches learners to verify an answer against evidence outside the chat, and AI Tips 21 shows how to remove context that obscures required facts. Generated catalogs expose all twenty-one tips, while privacy-disclosed sign-in analytics and an owner-only reader view make learning activity measurable. About records what is published while the shared platform and Studio inference remain proposed work. The phone design pass also improved course navigation, footer tap targets and wide-table guidance.</p>
+<details class="history-details"><summary>Sources and release details</summary><p><a href="https://github.com/clarkhuang/clarkhuang.github.io/commit/392417e3390c4d0fa6756c64d1cb4aa7f44b4566">Commit 392417e</a> · <a href="https://github.com/clarkhuang/clarkhuang.github.io/commit/eb42ec4b2ee310a1f728ca9bb4335a72a36c157a">Commit eb42ec4</a> · <a href="https://github.com/clarkhuang/clarkhuang.github.io/commit/648c3018deeca146353bb8f97acdcd5d088c2bf6">Commit 648c301</a> · <a href="https://github.com/clarkhuang/clarkhuang.github.io/commit/3f5846ab30057a1d1b989fa0d512bc3067780973">Commit 3f5846a</a> · <a href="https://github.com/clarkhuang/clarkhuang.github.io/commit/aa2d4e97637e49713e1a6b78bcac67a80b5f4acc">Commit aa2d4e9</a></p></details></section>
 <section class="history-period" data-period-number="2969">
 <p class="history-date">Week of November 23, 2026</p>
 <h2>From everyday AI practice to measured model work</h2>

@@ -196,6 +196,28 @@
     function hex(bytes) {
       return Array.from(bytes, function (n) { return n.toString(16).padStart(2, "0"); }).join("");
     }
+    // Google Analytics 4 sees only an opaque hash of the stable GitHub account ID, never the handle,
+    // name or email. The head snippet reads the cached hash so user_id is set before page_view.
+    var GA_UID_KEY = "reader.ga.uid";
+    function trackSignedIn(data, fresh) {
+      var stable = Number.isInteger(data.id) && data.id > 0 ? String(data.id) : String(data.login).toLowerCase();
+      window.crypto.subtle.digest("SHA-256", new TextEncoder().encode("clarkhuang.github.io:" + stable)).then(function (buffer) {
+        var uid = hex(new Uint8Array(buffer));
+        try { confirmed.setItem(GA_UID_KEY, uid); } catch (_) {}
+        if (typeof window.gtag !== "function") return;
+        window.gtag("set", {user_id: uid});
+        window.gtag("set", "user_properties", {signed_in: "yes"});
+        if (fresh) window.gtag("event", "login", {method: "GitHub"});
+      }).catch(function () { /* Analytics never blocks sign-in. */ });
+    }
+    function trackSignedOut() {
+      var had = false;
+      try { had = Boolean(confirmed.getItem(GA_UID_KEY)); confirmed.removeItem(GA_UID_KEY); } catch (_) {}
+      if (had && typeof window.gtag === "function") {
+        window.gtag("set", {user_id: null});
+        window.gtag("set", "user_properties", {signed_in: "no"});
+      }
+    }
     var noticeBox = null;
     var activeNoticeToken = null;
     var noticeRevision = 0;
@@ -310,7 +332,7 @@
       var revision = ++generation;
       var candidate = pending.getItem(key + ".pending");
       var verifier = candidate || confirmed.getItem(key);
-      if (!verifier) { show(null); return; }
+      if (!verifier) { trackSignedOut(); show(null); return; }
       fetch(new URL("/api/pages/identity", service), {
         headers: {Authorization: "Bearer " + verifier},
         credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer"
@@ -328,6 +350,7 @@
               confirmed.removeItem(key);
               confirmed.removeItem(key + ".notices");
             }
+            trackSignedOut();
             show(null);
           }
         } else if (response.ok) {
@@ -342,6 +365,7 @@
               confirmed.setItem(key, verifier);
               pending.removeItem(key + ".pending");
             }
+            if (typeof data.login === "string" && data.login) trackSignedIn(data, Boolean(candidate));
             show(typeof data.login === "string" && data.login, verifier);
           });
         } else show(null);

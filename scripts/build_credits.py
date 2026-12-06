@@ -45,11 +45,18 @@ ANALYTICS_HEAD = """  <script>
     s.src = "https://www.googletagmanager.com/gtag/js?id=%s";
     document.head.appendChild(s);
     gtag("js", new Date());
-    gtag("config", "%s", {
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
       anonymize_ip: true,
       allow_google_signals: false,
       allow_ad_personalization_signals: false
-    });
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "%s", cfg);
   })();
   </script>""" % (GA_MEASUREMENT_ID, GA_MEASUREMENT_ID)
 

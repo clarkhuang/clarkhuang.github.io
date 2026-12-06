@@ -10,6 +10,14 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+Sunday, December 6, 2026
+
+## Privacy-disclosed insight into signed-in learning
+
+The site can now distinguish a signed-in reader across visits with a pseudonymous analytics identifier and record GitHub sign-ins and saved progress in the reader service. An owner-only page reports that activity. GitHub handles, names and email addresses are not sent to Google Analytics, and the public privacy note documents the data flow.
+
+[Commit aa2d4e9](https://github.com/clarkhuang/clarkhuang.github.io/commit/aa2d4e97637e49713e1a6b78bcac67a80b5f4acc)
+
 Friday, December 4, 2026
 
 ## A shorter path from context to answer

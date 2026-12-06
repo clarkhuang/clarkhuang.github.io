@@ -37,11 +37,18 @@
     s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
     document.head.appendChild(s);
     gtag("js", new Date());
-    gtag("config", "G-F50XBTM25X", {
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
       anonymize_ip: true,
       allow_google_signals: false,
       allow_ad_personalization_signals: false
-    });
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
   })();
   </script>
 </head>
@@ -70,6 +77,7 @@
 <p>Browse updates to the courses, book and learning tools. Dates use Detroit time.</p>
 <form hidden class="history-filter" data-history-filter="daily" data-initial-window="all"><div class="history-filter-controls"><label for="periods">Show the last</label><span class="history-quantity"><input id="periods" name="periods" aria-label="Number of days" type="number" inputmode="numeric" value="7" min="1" max="9999" required><span>days</span></span><button class="btn" type="submit">Apply</button><button class="btn ghost" type="button" data-show-all>Show all</button></div><p role="status" class="small muted"></p></form><script defer src="/assets/change-log.js"></script>
 <ol class="history-releases">
+<li class="history-release" data-period-number="20793" id="release-aa2d4e97637e49713e1a6b78bcac67a80b5f4acc"><p class="history-date"><time datetime="2026-12-06T02:41:31-06:00">Dec 06, 2026 · 03:41 EST</time></p><p>Signed-in readers can now be counted across visits with a pseudonymous analytics identifier, while the reader service gives the site owner an access-controlled view of GitHub sign-ins and saved progress. The privacy note explains the data flow, and GitHub handles, names and email addresses are not sent to Google Analytics.</p><details class="history-details"><summary>Sources and release details</summary><p><a href="https://github.com/clarkhuang/clarkhuang.github.io/commit/aa2d4e97637e49713e1a6b78bcac67a80b5f4acc">Commit aa2d4e9</a> · <a href="https://github.com/clarkhuang/clarkhuang.github.io/pull/238">Pull request #238</a></p></details></li>
 <li class="history-release" data-period-number="20791" id="release-3f5846ab30057a1d1b989fa0d512bc3067780973"><p class="history-date"><time datetime="2026-12-04T09:05:30-06:00">Dec 04, 2026 · 10:05 EST</time></p><p>AI Tips 21 shows learners how excess context can bury the facts a response must preserve. The lesson includes video, captions, transcript, rule and catalog links, and About now lists twenty-one AI Tips.</p><details class="history-details"><summary>Sources and release details</summary><p><a href="https://github.com/clarkhuang/clarkhuang.github.io/commit/3f5846ab30057a1d1b989fa0d512bc3067780973">Commit 3f5846a</a> · <a href="https://github.com/clarkhuang/clarkhuang.github.io/pull/236">Pull request #236</a></p></details></li>
 <li class="history-release" data-period-number="20788" id="release-648c3018deeca146353bb8f97acdcd5d088c2bf6"><p class="history-date"><time datetime="2026-12-01T09:36:57-06:00">Dec 01, 2026 · 10:36 EST</time></p><p>AI Tips 20 teaches learners to verify an answer against an outside source instead of asking the same chat to grade itself. About and the generated catalogs now list twenty tips.</p><details class="history-details"><summary>Sources and release details</summary><p><a href="https://github.com/clarkhuang/clarkhuang.github.io/commit/648c3018deeca146353bb8f97acdcd5d088c2bf6">Commit 648c301</a> · <a href="https://github.com/clarkhuang/clarkhuang.github.io/pull/234">Pull request #234</a></p></details></li>
 <li class="history-release" data-period-number="20787" id="release-eb42ec4b2ee310a1f728ca9bb4335a72a36c157a"><p class="history-date"><time datetime="2026-11-30T09:06:59-06:00">Nov 30, 2026 · 10:06 EST</time></p><p>The phone design pass keeps course links on one scrollable row, enlarges footer tap targets and makes wide SE 301 and SE 401 tables visibly scrollable.</p><details class="history-details"><summary>Sources and release details</summary><p><a href="https://github.com/clarkhuang/clarkhuang.github.io/commit/eb42ec4b2ee310a1f728ca9bb4335a72a36c157a">Commit eb42ec4</a> · <a href="https://github.com/clarkhuang/clarkhuang.github.io/pull/232">Pull request #232</a></p></details></li>

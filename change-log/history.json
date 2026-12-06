@@ -2,6 +2,16 @@
   "schema_version": 1,
   "releases": [
     {
+      "sha": "aa2d4e97637e49713e1a6b78bcac67a80b5f4acc",
+      "sequence": 62,
+      "published_at": "2026-12-06T02:41:31-06:00",
+      "url": "https://github.com/clarkhuang/clarkhuang.github.io/commit/aa2d4e97637e49713e1a6b78bcac67a80b5f4acc",
+      "summary": "Signed-in readers can now be counted across visits with a pseudonymous analytics identifier, while the reader service gives the site owner an access-controlled view of GitHub sign-ins and saved progress. The privacy note explains the data flow, and GitHub handles, names and email addresses are not sent to Google Analytics.",
+      "editorial": true,
+      "technical_summary": "",
+      "pull_request": 238
+    },
+    {
       "sha": "3f5846ab30057a1d1b989fa0d512bc3067780973",
       "sequence": 61,
       "published_at": "2026-12-04T09:05:30-06:00",
@@ -615,6 +625,17 @@
   "periods": {
     "daily": [
       {
+        "period": "2026-12-06",
+        "title": "Privacy-disclosed insight into signed-in learning",
+        "summary": "The site can now distinguish a signed-in reader across visits with a pseudonymous analytics identifier and record GitHub sign-ins and saved progress in the reader service. An owner-only page reports that activity. GitHub handles, names and email addresses are not sent to Google Analytics, and the public privacy note documents the data flow.",
+        "sources": [
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/aa2d4e97637e49713e1a6b78bcac67a80b5f4acc"
+        ],
+        "release_count": 1,
+        "editorial": true,
+        "unreviewed_count": 0
+      },
+      {
         "period": "2026-12-04",
         "title": "A shorter path from context to answer",
         "summary": "AI Tips 21 uses a dinner note to show how unnecessary history and instructions can hide the few facts a response must preserve. The published lesson includes video, captions, transcript, rule and catalog links. About and the public catalogs now list twenty-one AI Tips.",
@@ -763,15 +784,16 @@
     "weekly": [
       {
         "period": "2026-W49",
-        "title": "A complete lesson catalog and two practical review habits",
-        "summary": "AI Tips 18 and 19 and the first SE 401 lab joined the standard captioned, progress-aware player. AI Tips 20 teaches learners to verify an answer against evidence outside the chat, and AI Tips 21 shows how to remove context that obscures required facts. Generated catalogs now expose all twenty-one tips, and About records what is published while the shared platform and Studio inference remain proposed work. The phone design pass also improved course navigation, footer tap targets and wide-table guidance.",
+        "title": "A complete lesson catalog, practical review habits and measurable learning",
+        "summary": "AI Tips 18 and 19 and the first SE 401 lab joined the standard captioned, progress-aware player. AI Tips 20 teaches learners to verify an answer against evidence outside the chat, and AI Tips 21 shows how to remove context that obscures required facts. Generated catalogs expose all twenty-one tips, while privacy-disclosed sign-in analytics and an owner-only reader view make learning activity measurable. About records what is published while the shared platform and Studio inference remain proposed work. The phone design pass also improved course navigation, footer tap targets and wide-table guidance.",
         "sources": [
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/392417e3390c4d0fa6756c64d1cb4aa7f44b4566",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/eb42ec4b2ee310a1f728ca9bb4335a72a36c157a",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/648c3018deeca146353bb8f97acdcd5d088c2bf6",
-          "https://github.com/clarkhuang/clarkhuang.github.io/commit/3f5846ab30057a1d1b989fa0d512bc3067780973"
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/3f5846ab30057a1d1b989fa0d512bc3067780973",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/aa2d4e97637e49713e1a6b78bcac67a80b5f4acc"
         ],
-        "release_count": 4,
+        "release_count": 5,
         "editorial": true,
         "unreviewed_count": 0
       },
@@ -814,13 +836,14 @@
     "monthly": [
       {
         "period": "2026-12",
-        "title": "Verification and focused context joined AI Tips",
-        "summary": "December opened with two published video lessons. AI Tips 20 teaches learners to verify a model’s answer against outside evidence, and AI Tips 21 shows how to keep only the context a task needs. About and the public catalogs now list twenty-one AI Tips. The proposed shared platform and Studio services remain roadmap work.",
+        "title": "Verification, focused context and measurable learning",
+        "summary": "December opened with two published video lessons. AI Tips 20 teaches learners to verify a model’s answer against outside evidence, and AI Tips 21 shows how to keep only the context a task needs. The site also added privacy-disclosed, pseudonymous sign-in analytics and an owner-only view of reader activity. About and the public catalogs list twenty-one AI Tips. The proposed shared platform and Studio services remain roadmap work.",
         "sources": [
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/648c3018deeca146353bb8f97acdcd5d088c2bf6",
-          "https://github.com/clarkhuang/clarkhuang.github.io/commit/3f5846ab30057a1d1b989fa0d512bc3067780973"
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/3f5846ab30057a1d1b989fa0d512bc3067780973",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/aa2d4e97637e49713e1a6b78bcac67a80b5f4acc"
         ],
-        "release_count": 2,
+        "release_count": 3,
         "editorial": true,
         "unreviewed_count": 0
       },

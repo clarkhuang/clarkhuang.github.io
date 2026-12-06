@@ -37,11 +37,18 @@
     s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
     document.head.appendChild(s);
     gtag("js", new Date());
-    gtag("config", "G-F50XBTM25X", {
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
       anonymize_ip: true,
       allow_google_signals: false,
       allow_ad_personalization_signals: false
-    });
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
   })();
   </script>
 </head>
@@ -69,6 +76,11 @@
 <div class="history-page"><h1>Change Log</h1><nav class="history-tabs" aria-label="Change Log views"><a href="/change-log/daily/" aria-current="page">Daily</a><a href="/change-log/weekly/">Weekly</a><a href="/change-log/monthly/">Monthly</a><a href="/change-log/archive/">Full Archive</a></nav>
 <p>Browse updates to the courses, book and learning tools. Dates use Detroit time.</p>
 <form hidden class="history-filter" data-history-filter="daily" data-initial-window="recent"><div class="history-filter-controls"><label for="periods">Show the last</label><span class="history-quantity"><input id="periods" name="periods" aria-label="Number of days" type="number" inputmode="numeric" value="7" min="1" max="9999" required><span>days</span></span><button class="btn" type="submit">Apply</button><button class="btn ghost" type="button" data-show-all>Show all</button></div><p role="status" class="small muted"></p></form><script defer src="/assets/change-log.js"></script>
+<section class="history-period" data-period-number="20793">
+<p class="history-date">Sunday, December 6, 2026</p>
+<h2>Privacy-disclosed insight into signed-in learning</h2>
+<p>The site can now distinguish a signed-in reader across visits with a pseudonymous analytics identifier and record GitHub sign-ins and saved progress in the reader service. An owner-only page reports that activity. GitHub handles, names and email addresses are not sent to Google Analytics, and the public privacy note documents the data flow.</p>
+<details class="history-details"><summary>Sources and release details</summary><p><a href="https://github.com/clarkhuang/clarkhuang.github.io/commit/aa2d4e97637e49713e1a6b78bcac67a80b5f4acc">Commit aa2d4e9</a></p></details></section>
 <section class="history-period" data-period-number="20791">
 <p class="history-date">Friday, December 4, 2026</p>
 <h2>A shorter path from context to answer</h2>

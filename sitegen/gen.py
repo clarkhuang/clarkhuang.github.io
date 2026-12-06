@@ -316,19 +316,26 @@ def analytics_head():
         f'    s.src = "https://www.googletagmanager.com/gtag/js?id={mid}";\n'
         '    document.head.appendChild(s);\n'
         '    gtag("js", new Date());\n'
-        f'    gtag("config", "{mid}", {{\n'
+        '    var uid = "";\n'
+        '    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}\n'
+        '    var cfg = {\n'
         '      anonymize_ip: true,\n'
         '      allow_google_signals: false,\n'
         '      allow_ad_personalization_signals: false\n'
-        '    });\n'
+        '    };\n'
+        '    if (/^[0-9a-f]{64}$/.test(uid)) {\n'
+        '      cfg.user_id = uid;\n'
+        '      gtag("set", "user_properties", {signed_in: "yes"});\n'
+        '    }\n'
+        f'    gtag("config", "{mid}", cfg);\n'
         '  })();\n'
         '  </script>\n'
     )
 
-def page(path, title, desc, body, current="", main_class="", video=None):
+def page(path, title, desc, body, current="", main_class="", video=None, noindex=False):
     navh = "".join(f'<a href="{h}"{" aria-current=\"page\"" if k==current else ""}>{n}</a>' for n,h,k in nav_items())
     links = "".join(f'<a href="{h}">{n}</a>' for n,h in FOOT_LINKS)
-    panel = AF.panel_html(path)
+    panel = "" if noindex else AF.panel_html(path)
     canon = page_url(path)
     main_attr = f' class="{main_class}"' if main_class else ""
     share = BASE + "/assets/share.jpg"
@@ -337,6 +344,10 @@ def page(path, title, desc, body, current="", main_class="", video=None):
         extra_head = '  <link rel="stylesheet" href="/assets/ask-book.css">\n'
     if current in {"book", "ask"}:
         extra_js = '  <script src="/assets/ask-book.js" defer></script>\n'
+    if noindex:
+        extra_head += '  <meta name="robots" content="noindex, nofollow">\n'
+    if current == "admin":
+        extra_js += '  <script src="/assets/admin.js" defer></script>\n'
     doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -792,6 +803,8 @@ This log starts with the current public preview on the site. Earlier preview fil
 
 This applies to the whole site, not only the book. The production site uses Google Analytics 4 to see which pages people read. IP addresses are anonymized. Google Signals and ads personalization are off, so the tag is not used for advertising. Watched-lesson progress, resume positions, and a last-visit timestamp stay in first-party cookies in your browser; they are not sent to Google. The last-visit cookie is used only to mark videos published or updated since your previous visit with a New tag. On a first visit, no New tags are shown. The comparison time is kept for the whole browsing session so the tags do not disappear when you open the next page. Pages under `/staging/` do not send analytics hits.
 
+When you sign in with GitHub, Google Analytics counts the sign-in using an anonymous ID, a one-way hash of your GitHub account number. Your GitHub handle, name and email are never sent to Google. The reader service stores your handle, sign-in times and saved lesson progress, which only the site owner can see.
+
 When you visit a published page, your browser may send one background request to the reader service so sign-in starts sooner. The service receives ordinary connection details such as your IP address. The request omits cookies, account information and the page address. A local timestamp limits requests to one per service per 15 minutes. Browsers that signal Save-Data, Global Privacy Control or Do Not Track skip it.
 
 Questions or a correction: [contribute with your AI](/contribute/), or see [takedowns](https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md). The OpenBook process is also in the [book preview](/book/) and in [VERSIONING.md](https://github.com/clarkhuang/clarkhuang.github.io/blob/main/book-source/VERSIONING.md).
@@ -833,6 +846,7 @@ def build_editorial_policy():
       </ul>
       <h2 id="analytics">Privacy and analytics</h2>
       <p>This applies to the whole site, not only the book. The production site uses Google Analytics 4 to see which pages people read. IP addresses are anonymized. Google Signals and ads personalization are off, so the tag is not used for advertising. Watched-lesson progress, resume positions, and a last-visit timestamp stay in first-party cookies in your browser; they are not sent to Google. The last-visit cookie is used only to mark videos published or updated since your previous visit with a New tag. On a first visit, no New tags are shown. The comparison time is kept for the whole browsing session so the tags do not disappear when you open the next page. Pages under <code>/staging/</code> do not send analytics hits.</p>
+      <p>When you sign in with GitHub, Google Analytics counts the sign-in using an anonymous ID, a one-way hash of your GitHub account number. Your GitHub handle, name and email are never sent to Google. The reader service stores your handle, sign-in times and saved lesson progress, which only the site owner can see.</p>
       <p>When you visit a published page, your browser may send one background request to the reader service so sign-in starts sooner. The service receives ordinary connection details such as your IP address. The request omits cookies, account information and the page address. A local timestamp limits requests to one per service per 15 minutes. Browsers that signal Save-Data, Global Privacy Control or Do Not Track skip it.</p>
       <p class="muted">Questions or a correction: <a href="/contribute/">contribute with your AI</a>, or see <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">takedowns</a>. The OpenBook process is also in the <a href="/book/">book preview</a> and in <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/book-source/VERSIONING.md">VERSIONING.md</a>.</p>
 """

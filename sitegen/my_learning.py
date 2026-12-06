@@ -31,13 +31,16 @@ def render():
             '<section data-learning-local hidden><h2>Continue on this device</h2><ul></ul></section>',
             '<section><h2>Your reader account</h2>',
             '<p data-learning-identity>Use GitHub sign-in to access your private profile and account bookmarks.</p>',
+            '<p class="muted">Sign-ins are counted in Google Analytics with an anonymous ID, never your GitHub handle. '
+            '<a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>',
             '<p data-learning-account-links hidden></p>',
             '<p>Playback on these public pages saves your place in this browser. '
             'Use the account player to save a position across devices.</p></section>',
             '<h2>Browse courses and book chapters</h2>']
     md = [desc, '## Your reader account',
           'Public lesson playback saves progress on this device. Use the account player for cross-device positions. '
-          'Open the private profile to manage preferences and agent permissions.',
+          'Open the private profile to manage preferences and agent permissions. '
+          'Sign-ins are counted in Google Analytics with an anonymous ID, never your GitHub handle.',
           '## Browse courses and book chapters']
     def group(title, entries):
         html.append(f'<details><summary>{escape(title)} ({len(entries)})</summary><ul>')

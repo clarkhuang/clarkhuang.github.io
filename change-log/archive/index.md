@@ -10,6 +10,8 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+- Signed-in readers can now be counted across visits with a pseudonymous analytics identifier, while the reader service gives the site owner an access-controlled view of GitHub sign-ins and saved progress. The privacy note explains the data flow, and GitHub handles, names and email addresses are not sent to Google Analytics. (Dec 06, 2026 · 03:41 EST) · [Commit aa2d4e9](https://github.com/clarkhuang/clarkhuang.github.io/commit/aa2d4e97637e49713e1a6b78bcac67a80b5f4acc) · [Pull request #238](https://github.com/clarkhuang/clarkhuang.github.io/pull/238)
+
 - AI Tips 21 shows learners how excess context can bury the facts a response must preserve. The lesson includes video, captions, transcript, rule and catalog links, and About now lists twenty-one AI Tips. (Dec 04, 2026 · 10:05 EST) · [Commit 3f5846a](https://github.com/clarkhuang/clarkhuang.github.io/commit/3f5846ab30057a1d1b989fa0d512bc3067780973) · [Pull request #236](https://github.com/clarkhuang/clarkhuang.github.io/pull/236)
 
 - AI Tips 20 teaches learners to verify an answer against an outside source instead of asking the same chat to grade itself. About and the generated catalogs now list twenty tips. (Dec 01, 2026 · 10:36 EST) · [Commit 648c301](https://github.com/clarkhuang/clarkhuang.github.io/commit/648c3018deeca146353bb8f97acdcd5d088c2bf6) · [Pull request #234](https://github.com/clarkhuang/clarkhuang.github.io/pull/234)

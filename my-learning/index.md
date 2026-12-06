@@ -10,7 +10,7 @@ Read and watch on the learning site, resume on this device, or open your private
 
 ## Your reader account
 
-Public lesson playback saves progress on this device. Use the account player for cross-device positions. Open the private profile to manage preferences and agent permissions.
+Public lesson playback saves progress on this device. Use the account player for cross-device positions. Open the private profile to manage preferences and agent permissions. Sign-ins are counted in Google Analytics with an anonymous ID, never your GitHub handle.
 
 ## Browse courses and book chapters
 
