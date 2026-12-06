@@ -80,7 +80,7 @@ class PagesIdentityTests(unittest.TestCase):
         self.assertEqual(self.identity(proof).status_code, 401)
         self.assertEqual(self.callback(state).location, self.pages + self.page)
         display = self.identity(proof)
-        self.assertEqual(display.json, {"login": "learner"})
+        self.assertEqual(display.json, {"login": "learner", "id": 123})
         self.assertEqual(display.headers["Access-Control-Allow-Origin"], self.pages)
         self.assertEqual(display.headers["Cache-Control"], "no-store")
         self.assertNotIn("Access-Control-Allow-Credentials", display.headers)
@@ -90,7 +90,7 @@ class PagesIdentityTests(unittest.TestCase):
         proof2, continuation2 = self.start("/staging/book/")
         self.assertEqual(self.client.get(continuation2, base_url=self.reader).location,
                          self.pages + "/staging/book/")
-        self.assertEqual(self.identity(proof2).json, {"login": "learner"})
+        self.assertEqual(self.identity(proof2).json, {"login": "learner", "id": 123})
         self.client.post("/logout", headers={"Origin": self.reader}, base_url=self.reader)
         self.assertEqual(self.identity(proof).status_code, 401)
         self.assertEqual(self.identity(proof2).status_code, 401)
@@ -124,4 +124,4 @@ class PagesIdentityTests(unittest.TestCase):
         self.assertEqual(cancel.location, self.pages + "/staging/about/")
         self.assertEqual(self.identity(second).status_code, 401)
         self.assertEqual(self.callback(state1).location, self.pages + self.page)
-        self.assertEqual(self.identity(first).json, {"login": "learner"})
+        self.assertEqual(self.identity(first).json, {"login": "learner", "id": 123})

@@ -7,11 +7,12 @@ from urllib.parse import urlsplit
 
 from flask import abort, jsonify, make_response, redirect, request, render_template, url_for
 from pymongo.errors import DuplicateKeyError, PyMongoError
+from admin_stats import register_admin
 from notices import register_notices
 
 
 def register_pages_login(app, db, pages_origin, env, now, current_session, authorize,
-                         github_identity, establish_session):
+                         github_identity, establish_session, catalog=None, admin_owners=frozenset()):
     origin = urlsplit(pages_origin)
     if (origin.scheme != "https" or not origin.hostname or origin.username or origin.password
             or origin.path or origin.query or origin.fragment or pages_origin != origin.geturl()):
@@ -139,6 +140,9 @@ def register_pages_login(app, db, pages_origin, env, now, current_session, autho
 
     register_notices(app, db, pages_origin, env, now, lambda: receipt_session("notice_challenge"))
 
+    register_admin(app, db, catalog or {}, pages_origin, env, now,
+                   lambda: receipt_session("_id"), admin_owners)
+
     @app.route("/api/pages/identity", methods=["GET", "OPTIONS"])
     def pages_identity():
         if request.headers.get("Origin") != pages_origin:
@@ -149,7 +153,7 @@ def register_pages_login(app, db, pages_origin, env, now, current_session, autho
                                      "Access-Control-Allow-Methods": "GET"})
         else:
             reader = receipt_session("_id")
-            response = jsonify({"login": reader["login"]} if reader else {})
+            response = jsonify({"login": reader["login"], "id": int(reader["owner"])} if reader else {})
             response.status_code = 200 if reader else 401
         response.headers["Access-Control-Allow-Origin"] = pages_origin
         response.vary.add("Origin")

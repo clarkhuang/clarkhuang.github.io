@@ -12,6 +12,7 @@ from urllib.request import Request, urlopen
 
 from catalog import load_catalog
 from flask import Flask, abort, jsonify, redirect, render_template, request, session, url_for
+from admin_stats import admin_ids
 from learning import register_learning
 from pages_login import register_pages_login
 from pymongo import MongoClient
@@ -161,6 +162,7 @@ def create_app(config=None, database=None):
         instant = now()
         db.reader_notices.update_one({"_id": row["owner"]},
                                      {"$setOnInsert": {"first_login_at": instant},
+                                      "$set": {"login": row["login"]},
                                       "$max": {"last_login_at": instant}}, upsert=True)
         session["sid"] = sid
         return row
@@ -169,7 +171,7 @@ def create_app(config=None, database=None):
     pages_callback = register_pages_login(
         app, db, pages_origin, env, now,
         lambda: valid(db.sessions, session.get("sid", "")), github_authorize,
-        github_identity, establish_session)
+        github_identity, establish_session, catalog, admin_ids(conf))
 
     @app.get("/login")
     def login():
@@ -235,7 +237,7 @@ def create_app(config=None, database=None):
     @app.get("/api/progress")
     def progress():
         owner,_ = principal("progress:read")
-        return jsonify(list(db.progress.find({"owner":owner},{"owner":0,"actor":0,"_id":0})))
+        return jsonify(list(db.progress.find({"owner":owner},{"owner":0,"actor":0,"_id":0,"updated_at":0})))
     @app.put("/api/progress")
     def save_progress():
         owner,actor = principal("progress:write")
@@ -252,7 +254,7 @@ def create_app(config=None, database=None):
             abort(400)
         try:
             result = db.progress.update_one({"owner":owner,"item":item,"revision":rev},
-                {"$set":{"position":pos,"completed":done,"actor":actor},"$inc":{"revision":1}},upsert=rev==0)
+                {"$set":{"position":pos,"completed":done,"actor":actor,"updated_at":now()},"$inc":{"revision":1}},upsert=rev==0)
         except DuplicateKeyError:
             abort(409)
         if not result.matched_count and result.upserted_id is None:

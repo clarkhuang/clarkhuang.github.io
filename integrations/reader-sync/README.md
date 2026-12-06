@@ -101,3 +101,24 @@ responses for one minute per worker, bounds each fetch to two seconds and 2 MB,
 and backs off temporarily on failure. The box appears on Pages when unread
 releases are available. Guests, readers who have caught up, and courses viewed
 during a feed outage can keep using the ordinary site.
+
+### Sign-in analytics and owner statistics
+
+`assets/site.js` reports a confirmed GitHub sign-in to Google Analytics 4 once, as a
+`login` event with `method: GitHub`. It sets the GA4 `user_id` to the SHA-256 hex of
+`clarkhuang.github.io:` plus the numeric GitHub account ID and sets the user property
+`signed_in` to `yes`. The identity receipt response carries the public numeric `id`
+for this. GA4 never receives the handle, name or email. The hash is cached in
+`localStorage` as `reader.ga.uid` so the head snippet can set `user_id` before
+`page_view`, and it is cleared on sign-out.
+
+The reader keeps each account's handle (`reader_notices.login`, refreshed at every
+sign-in), sign-in times and lesson progress (`progress`, with an `updated_at` time on
+saves made after this release) in its MongoDB database. `GET /api/pages/admin/stats`
+returns the sign-in count, per-reader activity and per-lesson totals. It requires the
+display receipt of an account whose numeric GitHub ID is in `ADMIN_GITHUB_IDS`
+(comma-separated, default `612010`, the site owner). Anyone else gets 403 and a missing
+or expired receipt gets 401. The response omits profile text, tokens and connection
+strings, and includes each reader's `ga_user_id` so a GA4 user maps back to a handle.
+The owner reads it at `/admin/` on Pages (noindex, outside the sitemap and the llms
+catalogs). Deploy the service before the Pages release that uses `id`.
