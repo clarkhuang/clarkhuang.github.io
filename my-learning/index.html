@@ -37,11 +37,18 @@
     s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
     document.head.appendChild(s);
     gtag("js", new Date());
-    gtag("config", "G-F50XBTM25X", {
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
       anonymize_ip: true,
       allow_google_signals: false,
       allow_ad_personalization_signals: false
-    });
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
   })();
   </script>
 </head>
@@ -71,6 +78,7 @@
 <section data-learning-local hidden><h2>Continue on this device</h2><ul></ul></section>
 <section><h2>Your reader account</h2>
 <p data-learning-identity>Use GitHub sign-in to access your private profile and account bookmarks.</p>
+<p class="muted">Sign-ins are counted in Google Analytics with an anonymous ID, never your GitHub handle. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
 <p data-learning-account-links hidden></p>
 <p>Playback on these public pages saves your place in this browser. Use the account player to save a position across devices.</p></section>
 <h2>Browse courses and book chapters</h2>
