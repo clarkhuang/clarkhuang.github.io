@@ -2020,6 +2020,60 @@
           "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se301-02"
         }
       ]
+    },
+    {
+      "id": "se401",
+      "title": "Software Engineering 401",
+      "subtitle": "Build it, run it, hand it off",
+      "page": "https://clarkhuang.github.io/software-engineering-401/",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-401/index.md",
+      "agents_url": "https://clarkhuang.github.io/software-engineering-401/AGENTS.md",
+      "status": "in development",
+      "summary": "Proposed course in building, running and handing off applications that other people rely on. Lesson 1, Build the Baseline, is available. The lab sequence is a public outline, and the shared hosting platform and provider adapters are planned, not live.",
+      "lessons": [
+        {
+          "id": "se401/01",
+          "number": 1,
+          "title": "Build the Baseline",
+          "status": "available",
+          "summary": "Use a fictional shift log to build the first test for a member app. Try scoring the sample handoff before the answer appears.",
+          "rule": "Write a handoff you would trust, score it against the source notes, then apply the same checks to a model’s draft.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/",
+          "video_url": "https://clarkhuang.github.io/videos/se401-01-build-the-baseline.mp4",
+          "video_version": "d8513965",
+          "watched_key": "se401/01@d8513965",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/se401-01-build-the-baseline.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/AGENTS.md",
+          "duration_seconds": 115.9,
+          "published": "2026-11-27",
+          "published_at": "2026-11-27T13:47:24-05:00",
+          "chapters": [
+            {
+              "start_seconds": 0.0,
+              "title": "Write the handoff first"
+            },
+            {
+              "start_seconds": 9.8,
+              "title": "The source notes"
+            },
+            {
+              "start_seconds": 33.3,
+              "title": "What earns a pass"
+            },
+            {
+              "start_seconds": 45.1,
+              "title": "The flawed draft"
+            },
+            {
+              "start_seconds": 83.7,
+              "title": "Your turn"
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se401-01-build-the-baseline.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se401-01"
+        }
+      ]
     }
   ],
   "book": "https://clarkhuang.github.io/book.json",

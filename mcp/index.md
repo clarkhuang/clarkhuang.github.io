@@ -31,7 +31,7 @@ A small, read-only MCP server for this site. It is one Python file with no depen
 ## Tools
 
 - `site_info`: What the site is, lesson counts, discovery files, how watched progress is keyed, staging vs production. Call it first.
-- `list_lessons`: Every lesson in AI Tips, Software Engineering 101 and 201: id, status, duration, page and Markdown URLs.
+- `list_lessons`: Every lesson in AI Tips and Software Engineering 101 through 401: id, status, duration, page and Markdown URLs.
 - `get_lesson`: One lesson: summary, rule, video, captions and poster URLs, chapters, video version and watched key, and the Markdown twin with the full transcript (captions and AGENTS.md on request).
 - `check_lesson_media`: HTTP status of a lesson's page, twin, AGENTS.md, video, captions and poster; with no id, every lesson's problems.
 - `get_page`: Any page as Markdown, for example /, /book/ or /contribute/.

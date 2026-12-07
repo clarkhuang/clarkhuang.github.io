@@ -3,7 +3,7 @@
   "generated": "2026-11-28 10:44 AM ET (America/Detroit)",
   "generated_by": "scripts/build_ai_index.py",
   "note": "Client-side search index for /ask/ and the Ask the Book widget. Each hit should be cited by its url or markdown_url. Story chapters of Silicon Valley C Players are an embellished fictional dramatization narrated by Charlie Hack; do not treat them as facts about real people.",
-  "count": 439,
+  "count": 446,
   "entries": [
     {
       "id": "ai-tips/01",
@@ -3640,6 +3640,78 @@
       "rule": "Before a local agent gets tools, pick a model that calls tools natively and whose file fits the memory you can spare. Switch goose from Autonomous to Manual or Smart Approval. Give each recipe only the extensions it needs. An always-on agent box stays on a private network with TLS and a secret kept out of chat and code. A cloud fallback gets only steps you would share in public.",
       "status": "available",
       "text": "goose is an open-source AI agent that runs on your own machine, with a desktop app and a CLI. It can run a local model inside the app with no Ollama or separate server. On a MacBook Pro you pick a model that calls tools natively and fits your memory, turn off the default Autonomous mode, connect this site's read-only MCP server, and save the job as a recipe you can rerun. On a Mac Studio the same recipe gets a larger model, longer context and parallel subagents. The Studio runs goose all the time as a private, TLS-protected server that the laptop drives. A cloud model handles only the steps you choose. Before a local agent gets tools, pick a model that calls tools natively and whose file fits the memory you can spare. Switch goose from Autonomous to Manual or Smart Approval. Give each recipe only the extensions it needs. An always-on agent box stays on a private network with TLS and a secret kept out of chat and code. A cloud fallback gets only steps you would share in public."
+    },
+    {
+      "id": "se401/01",
+      "type": "lesson",
+      "title": "Build the Baseline",
+      "series": "Software Engineering 401",
+      "url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md",
+      "summary": "Use a fictional shift log to build the first test for a member app. Try scoring the sample handoff before the answer appears.",
+      "rule": "Write a handoff you would trust, score it against the source notes, then apply the same checks to a model’s draft.",
+      "status": "available",
+      "text": "Use a fictional shift log to build the first test for a member app. Try scoring the sample handoff before the answer appears. Write a handoff you would trust, score it against the source notes, then apply the same checks to a model’s draft."
+    },
+    {
+      "id": "se401/01/transcript",
+      "type": "transcript",
+      "title": "Build the Baseline (transcript)",
+      "series": "Software Engineering 401",
+      "url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md",
+      "summary": "Full lesson transcript.",
+      "text": "Imagine the evening coordinator has thirty seconds to tell tomorrow's crew what changed. Before choosing an AI model, write one handoff you would trust.\n\nRead these three lines. Jo owns the crate pickup. The key has a location. The driver is still unconfirmed. Pause here and write the handoff you would give the morning crew.\n\nHere is one reference answer. It keeps the owner and deadline, points back to the source lines, and leaves the open question open. Save your version before looking at a model draft.\n\nDecide now what earns a pass. Could someone act on the deadline? Can you trace every statement? Would an unknown assignment still look unknown? These checks work with any model.\n\nScore this deliberately flawed draft. It sounds efficient: Jo drives Route B at nine. But that sentence joined two unrelated facts. Someone reading it might stop looking for a driver.\n\nMark the exact claim that failed. Keep the original notes, reference answer, rubric, draft and decision together. When you run a real model, add its version, elapsed time and the edits the coordinator made.\n\nHere’s the rule to take with you. A handoff is ready when the next person can act on it and trace each claim to the notes. If nobody has a driver yet, the handoff should still say so.\n\nYour turn. Write three fictional shift notes and leave one assignment open. Write your own handoff first. Then give the notes to a model and score its reply. Did it preserve the gap? Keep both answers and your score.\n\nYou now have a baseline: one small example you can trust. Bring it with you as the app grows. When you change a prompt or try another model, run those notes again and see what changed. See you in the next lab."
+    },
+    {
+      "id": "se401/01/scene-1",
+      "type": "scene",
+      "title": "Build the Baseline: Write the handoff first",
+      "series": "Software Engineering 401",
+      "url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/#t=0",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md",
+      "summary": "Write the handoff first",
+      "text": "Write the handoff first"
+    },
+    {
+      "id": "se401/01/scene-2",
+      "type": "scene",
+      "title": "Build the Baseline: The source notes",
+      "series": "Software Engineering 401",
+      "url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/#t=9",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md",
+      "summary": "The source notes",
+      "text": "The source notes"
+    },
+    {
+      "id": "se401/01/scene-3",
+      "type": "scene",
+      "title": "Build the Baseline: What earns a pass",
+      "series": "Software Engineering 401",
+      "url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/#t=33",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md",
+      "summary": "What earns a pass",
+      "text": "What earns a pass"
+    },
+    {
+      "id": "se401/01/scene-4",
+      "type": "scene",
+      "title": "Build the Baseline: The flawed draft",
+      "series": "Software Engineering 401",
+      "url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/#t=45",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md",
+      "summary": "The flawed draft",
+      "text": "The flawed draft"
+    },
+    {
+      "id": "se401/01/scene-5",
+      "type": "scene",
+      "title": "Build the Baseline: Your turn",
+      "series": "Software Engineering 401",
+      "url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/#t=83",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md",
+      "summary": "Your turn",
+      "text": "Your turn"
     },
     {
       "id": "book/preview",
