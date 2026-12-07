@@ -1,0 +1,66 @@
+[
+  [
+    "Meet goose",
+    "AN AI AGENT ON YOUR OWN MACHINE",
+    "Free and open source",
+    "Desktop app or terminal",
+    "Runs a local model inside the app",
+    "Meet goose. It's a free, open-source AI agent that runs on your own computer, as a desktop app or in the terminal. It can load a local model inside the app, with no separate model server."
+  ],
+  [
+    "Start on a MacBook Pro",
+    "YOU RUN",
+    "brew install block-goose-cli",
+    "goose local-models search gemma-4",
+    "goose local-models download <id>",
+    "Start on a MacBook Pro. Install goose, then search for a model and download it. The first request can be slow while the model loads. The goose docs say thirty seconds to two minutes."
+  ],
+  [
+    "Pick a model by memory",
+    "STARTING POINTS, NOT TEST RESULTS",
+    "16 GB: Gemma 4 E4B",
+    "36 to 48 GB: Gemma 4 26B A4B",
+    "64 GB and up: Gemma 4 31B",
+    "Pick the model by your memory. Try Gemma four, E four B on sixteen gigabytes, the twenty-six B on thirty-six to forty-eight, and the thirty-one B from sixty-four up. In between, take the smaller one. goose depends on tool calls, so choose a model that makes them natively. These are starting points, not test results."
+  ],
+  [
+    "Ask first. Add one tool.",
+    "YOU SET",
+    "/mode approve",
+    "Extension: site, read-only",
+    "Recipe lists only the tools it needs",
+    "At the start of a session, type slash mode approve. goose starts in autonomous mode, so this makes it ask before it acts. Then connect one tool server, the one for this site, which only reads public pages. In your recipe, list only the tools the job needs."
+  ],
+  [
+    "Save it as a recipe",
+    "A JOB YOU CAN RERUN",
+    "Instructions, tools, parameters",
+    "Validate it, then run it",
+    "Rerun it with a new topic",
+    "Save the job as a recipe: a small YAML file with instructions, the tools it may use, and parameters. Validate it, run it, then rerun it with a new topic. The lesson runs it hands-off only because its one tool is read-only. Check every link in the answer yourself, and keep your timings."
+  ],
+  [
+    "Scale to a Mac Studio",
+    "THE ALWAYS-ON BOX",
+    "goose serve --tls --host <private ip>",
+    "Secret key stays out of chat and code",
+    "Laptop connects over a private network",
+    "A Mac Studio can stay on all day, and it can be configured with more memory. The goose serve command runs goose as a server on a private address, with TLS and a secret key. Keep that key out of chat and out of your code. Your laptop connects over the private network. Never open a port to the internet."
+  ],
+  [
+    "What more memory buys",
+    "PLANS TO MEASURE",
+    "A bigger model, a longer context",
+    "Helper agents working in parallel",
+    "Cloud only for steps you choose",
+    "More memory lets you try a bigger model and a longer context. goose can split a task across helper agents, which it calls subagents, running in parallel. You can send one hard step to a cloud model. Nothing goes to a cloud model unless you set it up. None of this is measured yet. The Studio picks are plans."
+  ],
+  [
+    "Now do the lesson",
+    "THE DETAILED LESSON, BELOW",
+    "Exercises for both machines",
+    "Three copy-paste prompts",
+    "What it does not claim",
+    "The detailed lesson is right below. Three rules to keep: pick a model that calls tools natively, keep approval on unless every tool in the job is read-only, and give each recipe only the tools it needs."
+  ]
+]

@@ -10,6 +10,14 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+Week of December 7, 2026
+
+## From a first local endpoint to a rerunnable agent workflow
+
+SE 301 now has two published lessons. The second uses the open-source goose agent to connect a local model to the site's read-only MCP server, save a reusable recipe and plan the same work for the ordered Studio without presenting unmeasured Mac or Studio results. The first SE 401 lesson is now discoverable through the public catalogs and site MCP. Reading-width and wrapped-metadata fixes make the published lessons easier to follow; the shared hosting platform remains a proposal.
+
+[Commit 127b74f](https://github.com/clarkhuang/clarkhuang.github.io/commit/127b74fad4b2715b697e5503949f86241044224a)
+
 Week of November 30, 2026
 
 ## A complete lesson catalog, practical review habits and measurable learning

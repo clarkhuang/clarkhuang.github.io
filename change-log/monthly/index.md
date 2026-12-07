@@ -12,11 +12,11 @@ Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
 December 2026
 
-## Verification, focused context and measurable learning
+## Verification, focused context and a rerunnable local-agent workflow
 
-December opened with two published video lessons. AI Tips 20 teaches learners to verify a model’s answer against outside evidence, and AI Tips 21 shows how to keep only the context a task needs. The site also added privacy-disclosed, pseudonymous sign-in analytics and an owner-only view of reader activity. About and the public catalogs list twenty-one AI Tips. The proposed shared platform and Studio services remain roadmap work.
+December opened with AI Tips on independent verification and focused context, privacy-disclosed insight into signed-in learning, and a second SE 301 lesson. That lesson runs the open-source goose agent with a local model, connects the site's read-only MCP server, saves a reusable recipe and plans a later Studio replay without claiming unmeasured Mac results. The first SE 401 lesson is now discoverable across the public catalogs. The proposed shared platform and Studio services remain roadmap work.
 
-[Commit 648c301](https://github.com/clarkhuang/clarkhuang.github.io/commit/648c3018deeca146353bb8f97acdcd5d088c2bf6) · [Commit 3f5846a](https://github.com/clarkhuang/clarkhuang.github.io/commit/3f5846ab30057a1d1b989fa0d512bc3067780973) · [Commit aa2d4e9](https://github.com/clarkhuang/clarkhuang.github.io/commit/aa2d4e97637e49713e1a6b78bcac67a80b5f4acc)
+[Commit 648c301](https://github.com/clarkhuang/clarkhuang.github.io/commit/648c3018deeca146353bb8f97acdcd5d088c2bf6) · [Commit 3f5846a](https://github.com/clarkhuang/clarkhuang.github.io/commit/3f5846ab30057a1d1b989fa0d512bc3067780973) · [Commit aa2d4e9](https://github.com/clarkhuang/clarkhuang.github.io/commit/aa2d4e97637e49713e1a6b78bcac67a80b5f4acc) · [Commit 127b74f](https://github.com/clarkhuang/clarkhuang.github.io/commit/127b74fad4b2715b697e5503949f86241044224a)
 
 November 2026
 

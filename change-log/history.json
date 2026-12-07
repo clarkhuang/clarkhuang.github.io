@@ -2,6 +2,16 @@
   "schema_version": 1,
   "releases": [
     {
+      "sha": "127b74fad4b2715b697e5503949f86241044224a",
+      "sequence": 63,
+      "published_at": "2026-12-07T06:30:05-06:00",
+      "url": "https://github.com/clarkhuang/clarkhuang.github.io/commit/127b74fad4b2715b697e5503949f86241044224a",
+      "summary": "SE 301 Lesson 2 adds a 2:22 video primer and detailed written guide to running the open-source goose agent with a local model, connecting the site's read-only MCP server and saving a rerunnable recipe before planning the move to an always-on Mac Studio. The first SE 401 lesson is now discoverable across the public catalogs and site MCP. Reading and layout corrections keep long-form prose narrower and prevent metadata separators from hanging at the end of wrapped lines. Studio performance and the shared hosting service remain future work.",
+      "editorial": true,
+      "technical_summary": "",
+      "pull_request": 248
+    },
+    {
       "sha": "aa2d4e97637e49713e1a6b78bcac67a80b5f4acc",
       "sequence": 62,
       "published_at": "2026-12-06T02:41:31-06:00",
@@ -625,6 +635,17 @@
   "periods": {
     "daily": [
       {
+        "period": "2026-12-07",
+        "title": "A local agent recipe learners can replay",
+        "summary": "SE 301 Lesson 2 gives learners a short primer and a detailed recipe for running the open-source goose agent with a local model, connecting the site's read-only MCP server and planning a later move to an always-on Mac Studio. The first SE 401 lesson is now visible to catalogs, search and the site MCP. Reading and layout corrections improve long-form pages. The lesson records no Mac timing, and Studio performance and shared hosting remain future work.",
+        "sources": [
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/127b74fad4b2715b697e5503949f86241044224a"
+        ],
+        "release_count": 1,
+        "editorial": true,
+        "unreviewed_count": 0
+      },
+      {
         "period": "2026-12-06",
         "title": "Privacy-disclosed insight into signed-in learning",
         "summary": "The site can now distinguish a signed-in reader across visits with a pseudonymous analytics identifier and record GitHub sign-ins and saved progress in the reader service. An owner-only page reports that activity. GitHub handles, names and email addresses are not sent to Google Analytics, and the public privacy note documents the data flow.",
@@ -783,6 +804,17 @@
     ],
     "weekly": [
       {
+        "period": "2026-W50",
+        "title": "From a first local endpoint to a rerunnable agent workflow",
+        "summary": "SE 301 now has two published lessons. The second uses the open-source goose agent to connect a local model to the site's read-only MCP server, save a reusable recipe and plan the same work for the ordered Studio without presenting unmeasured Mac or Studio results. The first SE 401 lesson is now discoverable through the public catalogs and site MCP. Reading-width and wrapped-metadata fixes make the published lessons easier to follow; the shared hosting platform remains a proposal.",
+        "sources": [
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/127b74fad4b2715b697e5503949f86241044224a"
+        ],
+        "release_count": 1,
+        "editorial": true,
+        "unreviewed_count": 0
+      },
+      {
         "period": "2026-W49",
         "title": "A complete lesson catalog, practical review habits and measurable learning",
         "summary": "AI Tips 18 and 19 and the first SE 401 lab joined the standard captioned, progress-aware player. AI Tips 20 teaches learners to verify an answer against evidence outside the chat, and AI Tips 21 shows how to remove context that obscures required facts. Generated catalogs expose all twenty-one tips, while privacy-disclosed sign-in analytics and an owner-only reader view make learning activity measurable. About records what is published while the shared platform and Studio inference remain proposed work. The phone design pass also improved course navigation, footer tap targets and wide-table guidance.",
@@ -836,14 +868,15 @@
     "monthly": [
       {
         "period": "2026-12",
-        "title": "Verification, focused context and measurable learning",
-        "summary": "December opened with two published video lessons. AI Tips 20 teaches learners to verify a model’s answer against outside evidence, and AI Tips 21 shows how to keep only the context a task needs. The site also added privacy-disclosed, pseudonymous sign-in analytics and an owner-only view of reader activity. About and the public catalogs list twenty-one AI Tips. The proposed shared platform and Studio services remain roadmap work.",
+        "title": "Verification, focused context and a rerunnable local-agent workflow",
+        "summary": "December opened with AI Tips on independent verification and focused context, privacy-disclosed insight into signed-in learning, and a second SE 301 lesson. That lesson runs the open-source goose agent with a local model, connects the site's read-only MCP server, saves a reusable recipe and plans a later Studio replay without claiming unmeasured Mac results. The first SE 401 lesson is now discoverable across the public catalogs. The proposed shared platform and Studio services remain roadmap work.",
         "sources": [
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/648c3018deeca146353bb8f97acdcd5d088c2bf6",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/3f5846ab30057a1d1b989fa0d512bc3067780973",
-          "https://github.com/clarkhuang/clarkhuang.github.io/commit/aa2d4e97637e49713e1a6b78bcac67a80b5f4acc"
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/aa2d4e97637e49713e1a6b78bcac67a80b5f4acc",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/127b74fad4b2715b697e5503949f86241044224a"
         ],
-        "release_count": 3,
+        "release_count": 4,
         "editorial": true,
         "unreviewed_count": 0
       },

@@ -1,0 +1,154 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.795
+Meet goose. It's a free, open-source AI agent
+
+00:00:02.795 --> 00:00:05.589
+that runs on your own computer, as a
+
+00:00:05.589 --> 00:00:08.384
+desktop app or in the terminal. It can
+
+00:00:08.384 --> 00:00:11.179
+load a local model inside the app, with
+
+00:00:11.179 --> 00:00:12.576
+no separate model server.
+
+00:00:13.126 --> 00:00:15.921
+Start on a MacBook Pro. Install goose, then
+
+00:00:15.921 --> 00:00:18.717
+search for a model and download it. The
+
+00:00:18.717 --> 00:00:21.512
+first request can be slow while the model
+
+00:00:21.512 --> 00:00:24.307
+loads. The goose docs say thirty seconds to
+
+00:00:24.307 --> 00:00:25.006
+two minutes.
+
+00:00:25.566 --> 00:00:28.617
+Pick the model by your memory. Try Gemma
+
+00:00:28.617 --> 00:00:31.668
+four, E four B on sixteen gigabytes, the
+
+00:00:31.668 --> 00:00:34.719
+twenty-six B on thirty-six to forty-eight, and the
+
+00:00:34.719 --> 00:00:37.770
+thirty-one B from sixty-four up. In between, take
+
+00:00:37.770 --> 00:00:40.821
+the smaller one. goose depends on tool calls,
+
+00:00:40.821 --> 00:00:43.872
+so choose a model that makes them natively.
+
+00:00:43.872 --> 00:00:46.542
+These are starting points, not test results.
+
+00:00:47.092 --> 00:00:50.028
+At the start of a session, type slash
+
+00:00:50.028 --> 00:00:52.964
+mode approve. goose starts in autonomous mode, so
+
+00:00:52.964 --> 00:00:55.900
+this makes it ask before it acts. Then
+
+00:00:55.900 --> 00:00:58.836
+connect one tool server, the one for this
+
+00:00:58.836 --> 00:01:01.772
+site, which only reads public pages. In your
+
+00:01:01.772 --> 00:01:04.708
+recipe, list only the tools the job needs.
+
+00:01:05.258 --> 00:01:08.171
+Save the job as a recipe: a small
+
+00:01:08.171 --> 00:01:11.083
+YAML file with instructions, the tools it may
+
+00:01:11.083 --> 00:01:13.996
+use, and parameters. Validate it, run it, then
+
+00:01:13.996 --> 00:01:16.908
+rerun it with a new topic. The lesson
+
+00:01:16.908 --> 00:01:19.821
+runs it hands-off only because its one tool
+
+00:01:19.821 --> 00:01:22.734
+is read-only. Check every link in the answer
+
+00:01:22.734 --> 00:01:24.554
+yourself, and keep your timings.
+
+00:01:25.104 --> 00:01:27.677
+A Mac Studio can stay on all day,
+
+00:01:27.677 --> 00:01:30.250
+and it can be configured with more memory.
+
+00:01:30.250 --> 00:01:32.822
+The goose serve command runs goose as a
+
+00:01:32.822 --> 00:01:35.395
+server on a private address, with TLS and
+
+00:01:35.395 --> 00:01:37.968
+a secret key. Keep that key out of
+
+00:01:37.968 --> 00:01:40.541
+chat and out of your code. Your laptop
+
+00:01:40.541 --> 00:01:43.114
+connects over the private network. Never open a
+
+00:01:43.114 --> 00:01:44.400
+port to the internet.
+
+00:01:44.950 --> 00:01:47.703
+More memory lets you try a bigger model
+
+00:01:47.703 --> 00:01:50.456
+and a longer context. goose can split a
+
+00:01:50.456 --> 00:01:53.209
+task across helper agents, which it calls subagents,
+
+00:01:53.209 --> 00:01:55.962
+running in parallel. You can send one hard
+
+00:01:55.962 --> 00:01:58.715
+step to a cloud model. Nothing goes to
+
+00:01:58.715 --> 00:02:01.469
+a cloud model unless you set it up.
+
+00:02:01.469 --> 00:02:04.222
+None of this is measured yet. The Studio
+
+00:02:04.222 --> 00:02:05.254
+picks are plans.
+
+00:02:05.804 --> 00:02:08.814
+The detailed lesson is right below. Three rules
+
+00:02:08.814 --> 00:02:11.823
+to keep: pick a model that calls tools
+
+00:02:11.823 --> 00:02:14.833
+natively, keep approval on unless every tool in
+
+00:02:14.833 --> 00:02:17.843
+the job is read-only, and give each recipe
+
+00:02:17.843 --> 00:02:19.724
+only the tools it needs.

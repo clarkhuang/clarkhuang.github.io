@@ -1,0 +1,22 @@
+I reviewed the script against the facts and fix notes you gave; I could not open the lesson itself (access is limited to the primer folder), so issue 2 is a check for you to make.
+
+1. **Blocking, safety: Scene 8, "keep approval on whenever you're watching."** This ties approval to your presence, so a listener can take it as "turn approval off when you walk away", which is the riskier case. It also disagrees with Scene 5, where hands-off is allowed only because the one tool is read-only.
+   - Fix: "keep approval on unless every tool in the job is read-only".
+
+2. **Blocking unless the lesson confirms it: Scene 6 on-screen `goose serve --tls --host <private ip>`.** The verified facts cover `goose serve --tls`, the secret key and the default bind of 127.0.0.1, but not a `--host` flag. If the lesson's Studio step uses exactly this flag, this is not an issue. If not, a viewer copying a wrong flag off the screen is a correctness problem.
+   - Fix: match the lesson's command character for character, or replace the line with "goose serve --tls, bound to a private address".
+
+3. **Optional, on-screen vs spoken: Scene 4.** The screen says "Recipe lists only this tool" while the narration says "list only the tools the job needs". It also mentions recipes one scene before they are introduced.
+   - Fix: change the screen line to "Recipe lists only the tools it needs".
+
+4. **Optional, TTS: Scene 3, "Gemma 4 E four B".** The digit and the spelled-out number are mixed in one name, and "twenty-six B" drops the "A4B" shown on screen.
+   - Fix: "Gemma four, E four B" for consistent pronunciation; the dropped suffix is fine for speech.
+
+5. **Optional, TTS: Scene 4, "this site's,".** A possessive with no noun after it sounds like "this sites" when read aloud.
+   - Fix: "the one for this site, which only reads public pages".
+
+6. **Optional, length.** The narration is about 384 words by my count, above the 280–340 guide but about 2.5 minutes at normal TTS pace, inside the 1.5–3 minute target. If you want to trim, cut "The written lesson below has every step" from Scene 1 (Scene 8 says it again) and "Now scale up." from Scene 6.
+
+I found no Mac timing or speed claims, no claims about Clark or real companies, and no invented stories or statistics. The Studio content is labelled as plans, the load-time range is attributed to the goose docs, the model picks fit the stated file sizes, and "never open a port to the internet" is sound.
+
+VERDICT: NEEDS FIXES

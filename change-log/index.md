@@ -10,6 +10,14 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+Monday, December 7, 2026
+
+## A local agent recipe learners can replay
+
+SE 301 Lesson 2 gives learners a short primer and a detailed recipe for running the open-source goose agent with a local model, connecting the site's read-only MCP server and planning a later move to an always-on Mac Studio. The first SE 401 lesson is now visible to catalogs, search and the site MCP. Reading and layout corrections improve long-form pages. The lesson records no Mac timing, and Studio performance and shared hosting remain future work.
+
+[Commit 127b74f](https://github.com/clarkhuang/clarkhuang.github.io/commit/127b74fad4b2715b697e5503949f86241044224a)
+
 Sunday, December 6, 2026
 
 ## Privacy-disclosed insight into signed-in learning

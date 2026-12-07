@@ -2003,6 +2003,117 @@
           ],
           "captions_url": "https://clarkhuang.github.io/videos/se301-01-size-the-model-run-the-first-endpoint.vtt",
           "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se301-01"
+        },
+        {
+          "id": "se301/02",
+          "number": 2,
+          "title": "Run goose on a MacBook Pro, then scale it to a Mac Studio",
+          "status": "available",
+          "summary": "goose is an open-source AI agent that runs on your own machine, with a desktop app and a CLI. It can run a local model inside the app with no Ollama or separate server. On a MacBook Pro you pick a model that calls tools natively and fits your memory, turn off the default Autonomous mode, connect this site's read-only MCP server, and save the job as a recipe you can rerun. On a Mac Studio the same recipe gets a larger model, longer context and parallel subagents. The Studio runs goose all the time as a private, TLS-protected server that the laptop drives. A cloud model handles only the steps you choose. A short narrated video primer sits at the top of the page, and the detailed lesson follows.",
+          "rule": "Before a local agent gets tools, pick a model that calls tools natively and whose file fits the memory you can spare. Switch goose from Autonomous to Manual or Smart Approval. Give each recipe only the extensions it needs. An always-on agent box stays on a private network with TLS and a secret kept out of chat and code. A cloud fallback gets only steps you would share in public.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/",
+          "video_url": "https://clarkhuang.github.io/videos/se301-02-goose-primer.mp4",
+          "video_version": "5f068b59",
+          "watched_key": "se301/02@5f068b59",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/se301-02-goose-primer.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/AGENTS.md",
+          "recipe_url": "https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/se301-site-study-note.yaml",
+          "facts_checked": "2026-12-07",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se301-02",
+          "duration_seconds": 142.1,
+          "published": "2026-12-07",
+          "published_at": "2026-12-07T07:03:42-05:00",
+          "chapters": [
+            {
+              "start_seconds": 0.0,
+              "title": "Meet goose"
+            },
+            {
+              "start_seconds": 13.1,
+              "title": "Start on a MacBook Pro"
+            },
+            {
+              "start_seconds": 25.6,
+              "title": "Pick a model by memory"
+            },
+            {
+              "start_seconds": 47.1,
+              "title": "Ask first. Add one tool."
+            },
+            {
+              "start_seconds": 65.3,
+              "title": "Save it as a recipe"
+            },
+            {
+              "start_seconds": 85.1,
+              "title": "Scale to a Mac Studio"
+            },
+            {
+              "start_seconds": 105.0,
+              "title": "What more memory buys"
+            },
+            {
+              "start_seconds": 125.8,
+              "title": "Now do the lesson"
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se301-02-goose-primer.vtt",
+          "format": "written lesson with a video primer"
+        }
+      ]
+    },
+    {
+      "id": "se401",
+      "title": "Software Engineering 401",
+      "subtitle": "Build it, run it, hand it off",
+      "page": "https://clarkhuang.github.io/software-engineering-401/",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-401/index.md",
+      "agents_url": "https://clarkhuang.github.io/software-engineering-401/AGENTS.md",
+      "status": "in development",
+      "summary": "Proposed course in building, running and handing off applications that other people rely on. Lesson 1, Build the Baseline, is available. The lab sequence is a public outline, and the shared hosting platform and provider adapters are planned, not live.",
+      "lessons": [
+        {
+          "id": "se401/01",
+          "number": 1,
+          "title": "Build the Baseline",
+          "status": "available",
+          "summary": "Use a fictional shift log to build the first test for a member app. Try scoring the sample handoff before the answer appears.",
+          "rule": "Write a handoff you would trust, score it against the source notes, then apply the same checks to a model’s draft.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/",
+          "video_url": "https://clarkhuang.github.io/videos/se401-01-build-the-baseline.mp4",
+          "video_version": "d8513965",
+          "watched_key": "se401/01@d8513965",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/se401-01-build-the-baseline.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/AGENTS.md",
+          "duration_seconds": 115.9,
+          "published": "2026-11-27",
+          "published_at": "2026-11-27T13:47:24-05:00",
+          "chapters": [
+            {
+              "start_seconds": 0.0,
+              "title": "Write the handoff first"
+            },
+            {
+              "start_seconds": 9.8,
+              "title": "The source notes"
+            },
+            {
+              "start_seconds": 33.3,
+              "title": "What earns a pass"
+            },
+            {
+              "start_seconds": 45.1,
+              "title": "The flawed draft"
+            },
+            {
+              "start_seconds": 83.7,
+              "title": "Your turn"
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se401-01-build-the-baseline.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se401-01"
         }
       ]
     }

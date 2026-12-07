@@ -49,3 +49,7 @@ Before regenerating, run the tool against a temp copy and diff it. If a no-chang
 Also check open issues before filing a new one. This run’s catalog and About work were already `#215` and `#214`.
 
 On the same day, Impeccable 4.12’s detector marked the cream page background and the full-bleed video player as contrast and padding problems. Those match the site’s palette and the player. Do not recolor the paper or pad the video to clear them. Measure the header, footer targets, and sideways tables in a 390px Chrome window instead.
+
+Other sessions merge into `next-revision` while this pass runs. On 2026-12-07, `#245` landed between two of this run's merges. After your last merge, pull `next-revision` and rerun `check_site.py`, `test_watched_versions.py`, `about_state.py --check` and `stamp_versions.py --check` on the combined branch before you check staging. When you add a lesson to `lessons.json`, run `python3 sitegen/stamp_versions.py`, then `python3 sitegen/about_state.py`. `check_site.py` reports a hand-written catalog entry as stale until you do.
+
+For phone checks, serve the checkout on your own free port. 8765 is often taken by another process on the box. Then count the problem in the browser, for example dangling `.lesson-meta` separators or `npx impeccable detect <url> --no-advisory | grep -c line-length`, so the before and after numbers are measured rather than guessed.

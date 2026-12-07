@@ -1,0 +1,12 @@
+Tool calls:
+▸ site_info site
+▸ search site
+
+Final answer:
+# Concepts on Local Models from clarkhuang.github.io
+
+*   **Model Sizing for Local Execution:** Before downloading a local model, it is crucial to size it against the available machine. This process involves calculating the weight floor, adding runtime, operating system overhead, and a context cache (https://clarkhuang.github.io/software-engineering-301/01-size-the-model-run-the-first-endpoint/index.md).
+*   **Running the First Endpoint:** The process of running a local model involves sizing the model first, followed by the execution of the first endpoint, as outlined in the lesson (https://clarkhuang.github.io/software-engineering-301/01-size-the-model-run-the-first-endpoint/index.md).
+*   **Owning the AI Studio:** The concept of running an AI studio locally means taking ownership of the computer that runs the entire system, which is a core focus of Software Engineering 301 (https://clarkhuang.github.io/software-engineering-301/).
+
+Tools used: site__site_info, site__search
