@@ -58,6 +58,8 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [21. Don't Write a Novel](/ai-tips/21-dont-write-a-novel/)
 
+- [22. Pick the Model for the Job](/ai-tips/22-pick-the-model-for-the-job/)
+
 ### Software Engineering 101
 
 - [1. Plan, Build, Verify (and When to Skip It)](/software-engineering-101/01-plan-build-verify/)

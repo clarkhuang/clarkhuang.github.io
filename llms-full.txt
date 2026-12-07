@@ -626,6 +626,8 @@ Index: https://clarkhuang.github.io/ai-tips/index.md
   - Rule: Don't ask the same chat to confirm its own answer. Check it against something outside the chat: the original, a calculator, the page it cites, or a person who knows. Then send the correction.
 - Lesson 21: [Don't Write a Novel](https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/index.md) (published Dec 4, 2026) — A dinner note has to keep Friday at 7 and a question about fish. Pasting eight pages of old notes and a long style list buries both facts. Send only what the job needs, then read the short note back.
   - Rule: Give the AI only what the job needs: the goal, the facts that must stay, and what good looks like. Don't paste the whole archive or a long style list.
+- Lesson 22: [Pick the Model for the Job](https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/index.md) (published Dec 7, 2026) — Three friends split a $600 cabin bill, and Cara stayed only Saturday. A fast model might say $200 each. Decide what kind of job it is before you send; for math or multi-step work, switch to a thinking model, resend the same question, and check the answer.
+  - Rule: Before you send, decide what kind of job it is. Use a fast model for quick rewrites and a thinking model for math, multi-step plans or close reading, and still check the answer. If a hard answer comes back thin or off, switch models and resend the same prompt before you rewrite it.
 
 ### Software Engineering 101
 
