@@ -108,6 +108,10 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [2. Run goose on a MacBook Pro, then scale it to a Mac Studio](/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/)
 
+### Software Engineering 401
+
+- [1. Build the Baseline](/software-engineering-401/01-build-the-baseline/)
+
 ### Silicon Valley C Players
 
 - [Building Blocks](/book/chapters/17b-building-blocks/)
