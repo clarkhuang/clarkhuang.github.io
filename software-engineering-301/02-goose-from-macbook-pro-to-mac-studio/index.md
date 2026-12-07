@@ -1,6 +1,6 @@
 # Run goose on a MacBook Pro, then scale it to a Mac Studio
 
-_Software Engineering 301 · Lesson 2 · text lesson (no video yet)_
+_Software Engineering 301 · Lesson 2 · short video primer plus a detailed written lesson_
 
 HTML page: https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/
 
@@ -12,14 +12,30 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 - Series agents file: [https://clarkhuang.github.io/software-engineering-301/AGENTS.md](https://clarkhuang.github.io/software-engineering-301/AGENTS.md)
 - Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
 - This folder’s agents file: [https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/AGENTS.md](https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/AGENTS.md)
+- Video primer (MP4): https://clarkhuang.github.io/videos/se301-02-goose-primer.mp4
+- Duration: 2:22 (142.1 seconds)
+- Published: Dec 7, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/se301-02-goose-primer.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/se301-02-goose-primer.vtt
 - Recipe file: https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/se301-site-study-note.yaml
 - Previous lesson: [Size the model, then run the first endpoint](https://clarkhuang.github.io/software-engineering-301/01-size-the-model-run-the-first-endpoint/index.md)
 - Facts checked: December 7, 2026
 - How it was built (sources, facts, test run): https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se301-02
 
+## Primer chapters
+
+- [0:00] Meet goose
+- [0:13] Start on a MacBook Pro
+- [0:25] Pick a model by memory
+- [0:47] Ask first. Add one tool.
+- [1:05] Save it as a recipe
+- [1:25] Scale to a Mac Studio
+- [1:45] What more memory buys
+- [2:05] Now do the lesson
+
 ## The lesson
 
-goose is an open-source AI agent that runs on your own machine, with a desktop app and a CLI. It can run a local model inside the app with no Ollama or separate server. On a MacBook Pro you pick a model that calls tools natively and fits your memory, turn off the default Autonomous mode, connect this site's read-only MCP server, and save the job as a recipe you can rerun. On a Mac Studio the same recipe gets a larger model, longer context and parallel subagents. The Studio runs goose all the time as a private, TLS-protected server that the laptop drives. A cloud model handles only the steps you choose.
+goose is an open-source AI agent that runs on your own machine, with a desktop app and a CLI. It can run a local model inside the app with no Ollama or separate server. On a MacBook Pro you pick a model that calls tools natively and fits your memory, turn off the default Autonomous mode, connect this site's read-only MCP server, and save the job as a recipe you can rerun. On a Mac Studio the same recipe gets a larger model, longer context and parallel subagents. The Studio runs goose all the time as a private, TLS-protected server that the laptop drives. A cloud model handles only the steps you choose. A short narrated video primer sits at the top of the page, and the detailed lesson follows.
 
 ## What you will have at the end
 
@@ -28,7 +44,7 @@ goose is an open-source AI agent that runs on your own machine, with a desktop a
 3. One saved recipe that you validate, run, and rerun with new parameters.
 4. A written plan for moving the same recipe to a Mac Studio that runs goose all the time and that the laptop drives over a private network.
 
-Lesson 1 sized one model and ran one endpoint. A chat reply did not prove that tool calls work. This lesson adds the agent and checks tool calls on purpose. Facts below were checked on December 7, 2026. goose ships often, so check the version you install.
+Watch the short video primer at the top of the page first for the whole path in about two and a half minutes. It is a summary and gives no Mac timings. The steps, commands and checks are below. Lesson 1 sized one model and ran one endpoint. A chat reply did not prove that tool calls work. This lesson adds the agent and checks tool calls on purpose. Facts below were checked on December 7, 2026. goose ships often, so check the version you install.
 
 ## What goose is
 
@@ -283,6 +299,7 @@ Here are my goose laptop results: <paste the model, file size, memory tier, timi
 
 - File sizes come from `goose local-models search` on December 7, 2026 (mostly unsloth GGUF builds; Qwen3-Coder-Next from Qwen’s own repository). They are not memory measurements on a Mac.
 - The memory-tier model choices are starting points based on goose’s built-in inference post and Google’s Gemma 4 model card. They are not benchmark results.
+- The video primer repeats the plan in short form. It contains no benchmark, no Mac timing and no measured Studio result, and its Studio picks are starting points to test, not results.
 - The one recorded run used a CPU-only Linux box. No goose timings on a MacBook Pro or a Mac Studio have been recorded for this lesson.
 - Studio rows are plans. The 512 GB Studio has not arrived. Its candidate models are the playbook’s, still unmeasured.
 - goose changes quickly. Menu names and defaults are from the docs and the v1.61.1 CLI on December 7, 2026.
@@ -295,6 +312,42 @@ Here are my goose laptop results: <paste the model, file size, memory tier, timi
 - [Recipe reference](https://goose-docs.ai/docs/guides/recipes/recipe-reference) · [Subagents](https://goose-docs.ai/docs/guides/context-engineering/subagents) · [Remote goose server](https://goose-docs.ai/docs/guides/remote-goose-server) · [Headless mode](https://goose-docs.ai/docs/tutorials/headless-goose)
 - [Gemma 4 model card](https://gemma.ai/models/gemma-4/model-card.md) · [Gemma 4 on Hugging Face](https://huggingface.co/blog/gemma4) · [Qwen3-Coder-Next GGUF](https://huggingface.co/Qwen/Qwen3-Coder-Next-GGUF)
 - Apple specifications: [MacBook Pro](https://www.apple.com/macbook-pro/specs/) · [Mac Studio](https://www.apple.com/mac-studio/specs/)
+
+## Primer transcript
+
+The primer's narration, scene by scene. It matches the captions. The written lesson above is the full version.
+
+### Meet goose
+
+Meet goose. It's a free, open-source AI agent that runs on your own computer, as a desktop app or in the terminal. It can load a local model inside the app, with no separate model server.
+
+### Start on a MacBook Pro
+
+Start on a MacBook Pro. Install goose, then search for a model and download it. The first request can be slow while the model loads. The goose docs say thirty seconds to two minutes.
+
+### Pick a model by memory
+
+Pick the model by your memory. Try Gemma four, E four B on sixteen gigabytes, the twenty-six B on thirty-six to forty-eight, and the thirty-one B from sixty-four up. In between, take the smaller one. goose depends on tool calls, so choose a model that makes them natively. These are starting points, not test results.
+
+### Ask first. Add one tool.
+
+At the start of a session, type slash mode approve. goose starts in autonomous mode, so this makes it ask before it acts. Then connect one tool server, the one for this site, which only reads public pages. In your recipe, list only the tools the job needs.
+
+### Save it as a recipe
+
+Save the job as a recipe: a small YAML file with instructions, the tools it may use, and parameters. Validate it, run it, then rerun it with a new topic. The lesson runs it hands-off only because its one tool is read-only. Check every link in the answer yourself, and keep your timings.
+
+### Scale to a Mac Studio
+
+A Mac Studio can stay on all day, and it can be configured with more memory. The goose serve command runs goose as a server on a private address, with TLS and a secret key. Keep that key out of chat and out of your code. Your laptop connects over the private network. Never open a port to the internet.
+
+### What more memory buys
+
+More memory lets you try a bigger model and a longer context. goose can split a task across helper agents, which it calls subagents, running in parallel. You can send one hard step to a cloud model. Nothing goes to a cloud model unless you set it up. None of this is measured yet. The Studio picks are plans.
+
+### Now do the lesson
+
+The detailed lesson is right below. Three rules to keep: pick a model that calls tools natively, keep approval on unless every tool in the job is read-only, and give each recipe only the tools it needs.
 
 ## For agents
 

@@ -76,3 +76,14 @@ goose CLI v1.61.1, `--provider local`, `unsloth/gemma-4-E4B-it-GGUF:Q4_K_M`, the
 - **[judgment]** Use `GOOSE_MODE=auto` only for a single `goose run` of a read-only recipe; Manual Approval otherwise. The recorded run used auto with the read-only recipe. Approve mode with redirected, non-interactive output was not tested.
 - **[judgment]** Bind `goose serve` to a private or VPN address rather than `0.0.0.0`, and send a cloud model only steps you would share in public. These follow the SE 301 playbook's privacy rules.
 - **[judgment]** "Expect a MacBook Pro to be much faster" than the CPU-only run. That Apple silicon runs llama.cpp on the GPU is general knowledge. No Mac timing was recorded.
+
+## Video primer (added December 7, 2026)
+
+The primer (`primer-scenes.json`) repeats claims already in this file. It adds none. Where it is stricter than the lesson:
+
+- Model names on screen: Gemma 4 E4B (16 GB), Gemma 4 26B A4B (36 to 48 GB), Gemma 4 31B (64 GB and up). They are labeled "starting points, not test results". **[judgment]**
+- The 30 to 120 second model load time is attributed to the goose docs, not to a test of ours.
+- `brew install block-goose-cli`, `goose local-models search gemma-4`, `goose local-models download <id>`, `/mode approve` and `goose serve --tls --host <private ip>` match the lesson's commands. `--host` is listed by `goose serve --help` on v1.61.1.
+- The final rule ("pick a model that calls tools natively, keep approval on unless every tool in the job is read-only, and give each recipe only the tools it needs") restates the lesson's rule and the recorded run's read-only recipe.
+- No Mac timing, no measured Studio result, and no claim about Clark or any company appears in the narration or on screen.
+- Audio was not listened to by the builder. The captions are generated from the same text as the voice.

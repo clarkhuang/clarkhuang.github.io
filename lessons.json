@@ -2009,15 +2009,57 @@
           "number": 2,
           "title": "Run goose on a MacBook Pro, then scale it to a Mac Studio",
           "status": "available",
-          "format": "text",
-          "summary": "goose is an open-source AI agent that runs on your own machine, with a desktop app and a CLI. It can run a local model inside the app with no Ollama or separate server. On a MacBook Pro you pick a model that calls tools natively and fits your memory, turn off the default Autonomous mode, connect this site's read-only MCP server, and save the job as a recipe you can rerun. On a Mac Studio the same recipe gets a larger model, longer context and parallel subagents. The Studio runs goose all the time as a private, TLS-protected server that the laptop drives. A cloud model handles only the steps you choose.",
+          "summary": "goose is an open-source AI agent that runs on your own machine, with a desktop app and a CLI. It can run a local model inside the app with no Ollama or separate server. On a MacBook Pro you pick a model that calls tools natively and fits your memory, turn off the default Autonomous mode, connect this site's read-only MCP server, and save the job as a recipe you can rerun. On a Mac Studio the same recipe gets a larger model, longer context and parallel subagents. The Studio runs goose all the time as a private, TLS-protected server that the laptop drives. A cloud model handles only the steps you choose. A short narrated video primer sits at the top of the page, and the detailed lesson follows.",
           "rule": "Before a local agent gets tools, pick a model that calls tools natively and whose file fits the memory you can spare. Switch goose from Autonomous to Manual or Smart Approval. Give each recipe only the extensions it needs. An always-on agent box stays on a private network with TLS and a secret kept out of chat and code. A cloud fallback gets only steps you would share in public.",
           "page_url": "https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/",
+          "video_url": "https://clarkhuang.github.io/videos/se301-02-goose-primer.mp4",
+          "video_version": "5f068b59",
+          "watched_key": "se301/02@5f068b59",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/se301-02-goose-primer.jpg",
           "markdown_url": "https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/index.md",
           "agents_url": "https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/AGENTS.md",
           "recipe_url": "https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/se301-site-study-note.yaml",
           "facts_checked": "2026-12-07",
-          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se301-02"
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se301-02",
+          "duration_seconds": 142.1,
+          "published": "2026-12-07",
+          "published_at": "2026-12-07T07:03:42-05:00",
+          "chapters": [
+            {
+              "start_seconds": 0.0,
+              "title": "Meet goose"
+            },
+            {
+              "start_seconds": 13.1,
+              "title": "Start on a MacBook Pro"
+            },
+            {
+              "start_seconds": 25.6,
+              "title": "Pick a model by memory"
+            },
+            {
+              "start_seconds": 47.1,
+              "title": "Ask first. Add one tool."
+            },
+            {
+              "start_seconds": 65.3,
+              "title": "Save it as a recipe"
+            },
+            {
+              "start_seconds": 85.1,
+              "title": "Scale to a Mac Studio"
+            },
+            {
+              "start_seconds": 105.0,
+              "title": "What more memory buys"
+            },
+            {
+              "start_seconds": 125.8,
+              "title": "Now do the lesson"
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se301-02-goose-primer.vtt",
+          "format": "written lesson with a video primer"
         }
       ]
     },
