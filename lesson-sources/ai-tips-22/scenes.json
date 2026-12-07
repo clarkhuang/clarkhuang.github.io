@@ -1,0 +1,50 @@
+[
+  [
+    "Two jobs",
+    "TWO JOBS",
+    "Tidy a text: \"Running ten minutes late\"",
+    "Split a cabin bill by nights stayed",
+    "Both sent to whatever the app picked",
+    "Imagine two quick jobs. First, tidy up a text: running ten minutes late. Second, split a weekend cabin bill among three friends. It's easy to send both to whatever model the app already picked."
+  ],
+  [
+    "The cabin bill",
+    "YOU TYPE",
+    "Cabin: $300 a night, Fri and Sat.",
+    "Ana, Ben: both nights. Cara: Sat only.",
+    "Split each night among whoever stayed.",
+    "For the cabin, you type: three hundred dollars a night, Friday and Saturday. Ana and Ben stayed both nights. Cara stayed Saturday only. Split each night among whoever stayed."
+  ],
+  [
+    "The fast answer",
+    "A FAST MODEL MIGHT SAY, AND THE CATCH",
+    "Total $600, three people.",
+    "So $200 each.",
+    "Catch: Cara stayed one night, not two.",
+    "A fast model might reply: the total is six hundred dollars for three people, so two hundred each. But Cara stayed one night, and she's paying as much as the friends who stayed two."
+  ],
+  [
+    "Same question, thinking model",
+    "SWITCH, DON'T REWRITE",
+    "Check which model you're on",
+    "Pick a thinking model",
+    "Send the exact same question",
+    "Don't rewrite your question yet. Check which model you're on. Your app may call it a model or a mode. Pick a thinking one, and send the exact same question."
+  ],
+  [
+    "The careful answer",
+    "A THINKING MODEL MIGHT SAY",
+    "Friday: $300 ÷ 2 = $150 each, Ana and Ben",
+    "Saturday: $300 ÷ 3 = $100 each",
+    "Ana $250  •  Ben $250  •  Cara $100",
+    "This time you might get: Friday, three hundred split two ways, one-fifty each for Ana and Ben. Saturday, split three ways, a hundred each. So Ana and Ben pay two-fifty, and Cara pays a hundred. Check it: that adds up to six hundred. Same question, a better fit for the job."
+  ],
+  [
+    "Pick the model for the job",
+    "THE HABIT",
+    "Quick rewrite? Fast is fine.",
+    "Math, plans, close reading? Thinking.",
+    "Thin or off? Switch, then resend.",
+    "Before you send, decide what kind of job it is. A quick rewrite, like that text? A fast model is fine, and quicker. Math, a multi-step plan, or reading something closely? Pick a thinking model, and still check the answer. If a hard answer comes back thin or off, switch models and send the same prompt before you rewrite it. See you in the next tip."
+  ]
+]
