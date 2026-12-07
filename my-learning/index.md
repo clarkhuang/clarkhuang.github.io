@@ -106,6 +106,8 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [1. Size the model, then run the first endpoint](/software-engineering-301/01-size-the-model-run-the-first-endpoint/)
 
+- [2. Run goose on a MacBook Pro, then scale it to a Mac Studio](/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/)
+
 ### Silicon Valley C Players
 
 - [Building Blocks](/book/chapters/17b-building-blocks/)
