@@ -5,7 +5,7 @@
 3. One saved recipe that you validate, run, and rerun with new parameters.
 4. A written plan for moving the same recipe to a Mac Studio that runs goose all the time and that the laptop drives over a private network.
 
-Lesson 1 sized one model and ran one endpoint. A chat reply did not prove that tool calls work. This lesson adds the agent and checks tool calls on purpose. Facts below were checked on December 7, 2026. goose ships often, so check the version you install.
+Watch the short video primer at the top of the page first for the whole path in about two and a half minutes. It is a summary and gives no Mac timings. The steps, commands and checks are below. Lesson 1 sized one model and ran one endpoint. A chat reply did not prove that tool calls work. This lesson adds the agent and checks tool calls on purpose. Facts below were checked on December 7, 2026. goose ships often, so check the version you install.
 
 ## What goose is
 
@@ -260,6 +260,7 @@ Here are my goose laptop results: <paste the model, file size, memory tier, timi
 
 - File sizes come from `goose local-models search` on December 7, 2026 (mostly unsloth GGUF builds; Qwen3-Coder-Next from Qwen’s own repository). They are not memory measurements on a Mac.
 - The memory-tier model choices are starting points based on goose’s built-in inference post and Google’s Gemma 4 model card. They are not benchmark results.
+- The video primer repeats the plan in short form. It contains no benchmark, no Mac timing and no measured Studio result, and its Studio picks are starting points to test, not results.
 - The one recorded run used a CPU-only Linux box. No goose timings on a MacBook Pro or a Mac Studio have been recorded for this lesson.
 - Studio rows are plans. The 512 GB Studio has not arrived. Its candidate models are the playbook’s, still unmeasured.
 - goose changes quickly. Menu names and defaults are from the docs and the v1.61.1 CLI on December 7, 2026.
