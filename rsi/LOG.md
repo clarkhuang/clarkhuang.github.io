@@ -2,6 +2,48 @@
 
 One entry per weekly pass. Newest first.
 
+## 2026-12-07 — catalog gap, meta-row separators, reading measure
+
+### What I looked at
+
+- Reader: Impeccable on SE 301 Lesson 2, the new goose text lesson that no earlier entry covered, and the SE 401 course page. The detector also ran on home, About, SE 301, the book, chapter 36 and AI Tip 21. I measured in headless Chrome at 390px and 1280px against the public staging URL and a local copy of `next-revision`.
+- Agent: `lessons.json`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `search-index.json`, the SE 401 `AGENTS.md`, `/.well-known/mcp.json` and `mcp/clarkhuang_site_mcp.py`. I also called the clarkhuang-site connector's `list_lessons`, which returned 42 lessons and no SE 401.
+- Content owner: open issues (no outside-contributor issues are open; `#216` is an open Change Log PR, left alone) and the last entry's "look at next time" list. SE 401 Lesson 1 missing from `lessons.json` had been carried for two runs.
+
+`npx impeccable` is now 4.13.2, not 4.12. Its rules matched what this playbook expects. `claude -p --model fable` answered and was not rate-limited. It was not needed for these patches.
+
+### Scores
+
+Audited page: SE 301 Lesson 2. The SE 401 course page was audited with it.
+
+| | Before | After |
+|---|---:|---:|
+| Accessibility | 3 | 3 |
+| Performance | 3 | 3 |
+| Theming | 4 | 4 |
+| Responsive design | 3 | 4 |
+| Implementation integrity | 3 | 4 |
+| **Impeccable audit** | **16/20** | **18/20** |
+| `check_site.py` errors | 0 | 0 |
+| Broken internal links | 0 | 0 |
+
+Accessibility stays at 3. The Ask box placeholder is #757575 on the cream, 4.1:1, which is an advisory. Detector `line-length` hits on eight pages: 198 before, 2 after. Dangling meta-row separators at 390px: 2–3 on each of the 8 lesson and chapter pages checked before, none after. `python3 sitegen/test_watched_versions.py` passed 29 cases after every merge. `about_state.py --check` and `stamp_versions.py --check` are clean.
+
+### What changed
+
+1. SE 401 Lesson 1 is in `lessons.json`, `search-index.json`, `sitemap.xml` (SE 401 had no sitemap URL at all), `llms.txt`, `llms-full.txt`, the SE 401 page and its twin, and the SE 401 `AGENTS.md`. The MCP tool descriptions list se301 and se401 (server 1.0.2). My learning and About were refreshed by their scripts. [Issue #240](https://github.com/clarkhuang/clarkhuang.github.io/issues/240). [PR #243](https://github.com/clarkhuang/clarkhuang.github.io/pull/243), merged.
+2. Meta-row `·` separators show only between items on the same line. This is CSS only and covers every lesson, chapter and book page. [Issue #241](https://github.com/clarkhuang/clarkhuang.github.io/issues/241). [PR #244](https://github.com/clarkhuang/clarkhuang.github.io/pull/244), merged.
+3. Long-form prose is capped at a shared `--measure` of 60ch, about 75–78 characters, instead of 70–72ch, which rendered about 93. [Issue #242](https://github.com/clarkhuang/clarkhuang.github.io/issues/242). [PR #246](https://github.com/clarkhuang/clarkhuang.github.io/pull/246), merged.
+
+Another session merged `#245`, the SE 301 Lesson 2 video primer, into `next-revision` between `#244` and `#246`. After the last merge I reran the checks on the combined branch. Staging deploy [47817450048](https://github.com/clarkhuang/clarkhuang.github.io/actions/runs/47817450048) succeeded. I checked https://clarkhuang.github.io/staging/ at 390px and 1280px: the home page, SE 401 (with the new Lesson 1 section) and SE 301 Lesson 2. Over HTTP, staging serves the new stylesheet and `se401/01` in `lessons.json`, the sitemap, `llms.txt` and the search index. `main` was not touched.
+
+### Look at next time
+
+- Ask box placeholder contrast: 4.1:1, which needs a `::placeholder` color from the palette.
+- The home page still stacks three hero buttons before the bio on a phone. The phone header is still brand, a scrolling nav row and Sign in on its own row.
+- The two `line-length` hits left on the book page and chapter 36, and the paragraph stragglers that `text-wrap: pretty` would fix.
+- The production MCP connector reads production, so `list_lessons` will show SE 401 only after Clark merges to `main`. Recheck it then.
+
 ## 2026-11-30 — design pass after Impeccable 4.12
 
 Clark asked to update Impeccable, then audit the home page, the AI Tips index and a recent lesson, the SE 101–401 indexes, About, and the OpenBook landing.
