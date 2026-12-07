@@ -566,3 +566,13 @@ main [id] { scroll-margin-top: 7rem; }
 .lesson-meta > span[aria-hidden="true"]{display:none}
 .lesson-meta > span[aria-hidden="true"] + *{position:relative}
 .lesson-meta > span[aria-hidden="true"] + *::before{content:"·";content:"·" / "";position:absolute;inset-inline-start:-10px;top:50%;transform:translateY(-50%);color:var(--dimmer);font-weight:400;pointer-events:none}
+
+/* Reading measure: long-form prose stays near 75 characters a line.
+   In this typeface one ch is wider than an average character, so the old
+   70-72ch caps rendered about 93 characters. 60ch renders about 75-78. */
+:root{--measure:60ch}
+main :is(.wrap,section) > :is(p,ul,ol):not(.lede,.section-note,.lessons,.chapters),
+main > article.container > :is(p,ul,ol),
+.chapter-text,
+.chapter-preview p:not(.label),
+.bio{max-width:var(--measure)}
