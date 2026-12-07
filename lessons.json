@@ -2003,6 +2003,21 @@
           ],
           "captions_url": "https://clarkhuang.github.io/videos/se301-01-size-the-model-run-the-first-endpoint.vtt",
           "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se301-01"
+        },
+        {
+          "id": "se301/02",
+          "number": 2,
+          "title": "Run goose on a MacBook Pro, then scale it to a Mac Studio",
+          "status": "available",
+          "format": "text",
+          "summary": "goose is an open-source AI agent that runs on your own machine, with a desktop app and a CLI. It can run a local model inside the app with no Ollama or separate server. On a MacBook Pro you pick a model that calls tools natively and fits your memory, turn off the default Autonomous mode, connect this site's read-only MCP server, and save the job as a recipe you can rerun. On a Mac Studio the same recipe gets a larger model, longer context and parallel subagents. The Studio runs goose all the time as a private, TLS-protected server that the laptop drives. A cloud model handles only the steps you choose.",
+          "rule": "Before a local agent gets tools, pick a model that calls tools natively and whose file fits the memory you can spare. Switch goose from Autonomous to Manual or Smart Approval. Give each recipe only the extensions it needs. An always-on agent box stays on a private network with TLS and a secret kept out of chat and code. A cloud fallback gets only steps you would share in public.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/AGENTS.md",
+          "recipe_url": "https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/se301-site-study-note.yaml",
+          "facts_checked": "2026-12-07",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se301-02"
         }
       ]
     }
