@@ -1,0 +1,62 @@
+**Review of the 8-scene primer script.** I checked it only against the facts you supplied, not against the written lesson or the goose docs; items marked "verify" need a check there.
+
+**Blocking issues**
+
+1. **Scene 4: "No shell. No file writes." is unsupported and a safety problem.** The narration never says it, and nothing in the script makes it true. Adding one read-only extension does not remove goose's built-in tools; as far as I recall, the Developer extension (shell and file edits) is on by default. A viewer would believe they are sandboxed when they are not.
+   - Fix if the lesson has the viewer turn that extension off: add the step to the narration, e.g. "Turn off the built-in developer extension, then connect one tool server."
+   - Otherwise: replace the on-screen line with something the narration supports, such as "One tool server, read-only".
+
+2. **Scene 4: "Before your first session" contradicts the on-screen `/mode approve`.** That is a slash command typed inside a session. Whether the mode persists across sessions is not in your fact list (verify), and scene 8 says "keep approval on".
+   - Fix: "At the start of each session, type slash mode approve. goose starts in autonomous mode, so this makes it ask before it acts."
+   - If the lesson sets the mode persistently in config, say that instead.
+
+3. **Scene 2: the install line may not provide the `goose` command shown on the next two lines (verify).** From memory, the `block-goose` cask installs the desktop app, and the CLI is a separate install. If so, the three on-screen lines fail in sequence.
+   - Fix: show the lesson's exact CLI install line, or change line 1 to whatever makes `goose local-models …` runnable.
+   - Also verify the `local-models search` and `download` subcommands against the lesson.
+
+4. **Scene 6: "A Mac Studio has more memory, so it can run goose all the time" is a non sequitur and overstated.** Memory does not make a machine always-on, and a Studio does not necessarily have more memory than a MacBook Pro.
+   - Fix: "Now scale up. A Mac Studio can stay on all day, and you can buy one with more memory."
+
+5. **Scene 6: the on-screen line "Secret key stays out of chat and code" is never spoken.** The narration only says "a secret key".
+   - Fix: add "Keep that key out of chat and out of your code." You can drop "so the heavy work happens on the Studio" to pay for it.
+   - Also verify the `--host` flag; your fact list covers only `--tls`, the key variable and the default bind.
+
+6. **Scene 7: "For one hard step, you can send just that step to a cloud model" is not in the verified facts (verify).** "Anything that leaves the machine is your choice" is also too absolute, because the scene 4 tool server already makes network requests.
+   - Fix: "If the lesson's plan calls for it, you can point one hard step at a cloud model. Nothing goes to a cloud model unless you set that up."
+
+7. **Length: about 415 spoken words against a 280–340 target.** That is roughly 2:40–3:00 at TTS pace, at or over the ceiling. Cut 75 or more words:
+   - Scene 1: drop "This is a short primer."
+   - Scene 2: drop the repeated "goose runs the model inside the app, so".
+   - Scene 3: drop "The lesson suggests Gemma 4:" and fold it into the list.
+   - Scene 5: drop "and keep your timings" or the last sentence.
+   - Scene 6: drop "so the heavy work happens on the Studio".
+   - Scene 7: merge the last two sentences into "None of this is measured yet. The Studio picks are plans."
+   - Scene 8: do not re-read all three on-screen lines.
+
+**Should fix**
+
+8. **Scene 3: memory tiers have gaps.** The lines cover 16, 36–48 and 64+, so viewers with 18, 24 or 32 GB machines get no guidance.
+   - Fix: match the lesson's table exactly, or make the ranges contiguous if the lesson supports it ("up to 24", "32 to 48", "64 and up").
+   - Otherwise add: "In between, take the smaller one."
+
+9. **Scene 3: TTS pitfall on model names.** "E4B", "26B A4B" and "31B" may be read as "twenty-six billion" or run together.
+   - Fix: write spoken forms in the narration only ("E four B", "twenty-six B", "thirty-one B") and keep the exact names on screen.
+   - Dropping "A4B" from speech is fine, since the screen carries it.
+
+10. **Scene 2: "can take a minute or two" rounds up the documented 30–120 seconds and could be heard as a Mac timing.**
+    - Fix: "the first request can be slow while the model loads. The docs say thirty seconds to two minutes."
+
+11. **Scene 3: the label says "NOT TEST RESULTS" but the narration says "not benchmark results".** Pick one; "not test results" is plainer.
+
+12. **Scene 8: "The rule to keep:" is followed by three rules.**
+    - Fix: "Three rules to keep:". Also verify the "three copy-paste prompts" count against the lesson.
+
+13. **Scene 5: approve mode may not apply to recipe runs (verify).** If the lesson runs recipes headless with `goose run`, there is no one to ask for approval, which undercuts "keep approval on". If so, say the recipe is safe because it only has the read-only tool.
+
+**Optional**
+
+14. Scene 7: "helper agents" is fine, but add "goose calls them subagents" once so it matches the lesson's term.
+15. Scene 2: one clause on download size ("the files run from about five to seventeen gigabytes") would be useful and is supported, if the word budget allows.
+16. Scene 6: on-screen says "private network" and the narration says "private address". Use one.
+
+VERDICT: NEEDS FIXES

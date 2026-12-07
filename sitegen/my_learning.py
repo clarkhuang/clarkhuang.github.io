@@ -52,7 +52,7 @@ def render():
             md.append(f'- [{label}]({href})')
         html.append('</ul></details>')
     for series in catalog("lessons.json")["series"]:
-        group(series["title"], [(f'{l["number"]}. {l["title"]}', l["page_url"], l["watched_key"])
+        group(series["title"], [(f'{l["number"]}. {l["title"]}', l["page_url"], l.get("watched_key"))
                                for l in series["lessons"] if l["status"] == "available"])
     book = catalog("book.json")
     group(book["title"], [(c["title"], c["page_url"], None) for c in book["chapters"]])

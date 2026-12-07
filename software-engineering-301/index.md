@@ -18,6 +18,10 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 [Size the model, then run the first endpoint](https://clarkhuang.github.io/software-engineering-301/01-size-the-model-run-the-first-endpoint/index.md) is the first video lesson. It covers the weight floor, the first local endpoint, and a copy-paste install prompt for a Mac with Apple silicon or a Windows or Linux PC.
 
+## Lesson 2
+
+[Run goose on a MacBook Pro, then scale it to a Mac Studio](https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/index.md) has a 2:22 video primer and a detailed written lesson. It runs the open-source goose agent on a local model, connects this site’s read-only MCP server, saves a recipe you can rerun, and plans the move to an always-on Mac Studio. Model sizes are file sizes, and the Studio rows are plans, not measurements. The video gives no Mac timings.
+
 Jump to a lab: [1](#1-size-the-model-before-downloading-it) · [2](#2-build-the-first-endpoint) · [3](#3-put-a-router-in-front-of-the-models) · [4](#4-choose-how-the-minis-cooperate) · [Planned: assistant bots](#planned-lab-orchestrate-assistant-bots-on-the-studio) · [5](#5-give-the-coding-worker-a-finish-line) · [6](#6-produce-one-lesson-people-can-use) · [7](#7-interview-the-author) · [8](#8-meter-a-company-pilot) · [9](#9-rehearse-the-build-and-test-the-update-loop) · [10](#10-build-the-actual-studio--february-2027-field-report). Lab 10 stays reserved for the Studio’s arrival.
 
 ## Already running local AI?

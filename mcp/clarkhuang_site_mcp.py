@@ -30,7 +30,7 @@ import json, os, re, sys, urllib.request, urllib.parse, urllib.error
 PROD = "https://clarkhuang.github.io"
 REPO = "clarkhuang/clarkhuang.github.io"
 BASE = os.environ.get("CLARKHUANG_SITE", PROD).rstrip("/")
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"]
 UA = "clarkhuang-site-mcp/" + VERSION
 _cache = {}
@@ -130,7 +130,7 @@ def t_site_info(_):
     c = catalog()
     lines = ["# clarkhuang.github.io (read through the clarkhuang-site MCP server %s)" % VERSION,
              "Reading from: %s" % BASE, "",
-             "Clark Huang's public learning site: short narrated video lessons (AI Tips, Software Engineering 101 and 201) and a preview of the free OpenBook *Silicon Valley C Players*. Everything is AI-native: every page has a Markdown twin (index.md) and an AGENTS.md.", ""]
+             "Clark Huang's public learning site: short narrated lessons (AI Tips and Software Engineering 101 through 401) and a preview of the free OpenBook *Silicon Valley C Players*. Everything is AI-native: every page has a Markdown twin (index.md) and an AGENTS.md.", ""]
     for s in c["series"]:
         avail = sum(1 for l in s["lessons"] if l.get("status") == "available")
         lines.append("- %s (%s): %d of %d lessons available. %s" % (s["title"], s["id"], avail, len(s["lessons"]), s["page"]))
@@ -302,11 +302,11 @@ def t_draft_issue(a):
 
 TOOLS = [
     ("site_info", "What the site is, its series and lesson counts, the machine-readable discovery files, how watched progress is keyed, and how staging and production work. Call this first.", {}, [], t_site_info),
-    ("list_lessons", "List lessons across AI Tips (ai-tips), Software Engineering 101 (se101) and 201 (se201): id, title, status (available / coming soon), duration, page and Markdown URLs.",
-     {"series": {"type": "string", "description": "Optional series id: ai-tips, se101 or se201."},
+    ("list_lessons", "List lessons across AI Tips (ai-tips) and Software Engineering 101 (se101), 201 (se201), 301 (se301) and 401 (se401): id, title, status (available / coming soon), duration, page and Markdown URLs.",
+     {"series": {"type": "string", "description": "Optional series id: ai-tips, se101, se201, se301 or se401."},
       "status": {"type": "string", "description": "Optional: available or 'coming soon'."}}, [], t_list_lessons),
     ("get_lesson", "Everything about one lesson: summary, standing rule, video/captions/poster URLs, duration, chapters, the watched-progress key (lesson id @ video version), and, by default, the Markdown twin with the full transcript.",
-     {"id": {"type": "string", "description": "Lesson id such as 'se201/10' or 'ai-tips/01', or the lesson's page URL or slug."},
+     {"id": {"type": "string", "description": "Lesson id such as 'se201/10', 'se401/01' or 'ai-tips/01', or the lesson's page URL or slug."},
       "include": {"type": "array", "items": {"type": "string", "enum": ["transcript", "chapters", "captions", "agents"]},
                   "description": "What to add beyond the metadata. Default: transcript and chapters."}}, ["id"], t_get_lesson),
     ("check_lesson_media", "Check that a lesson's page, Markdown twin, AGENTS.md, video, captions and poster all load (HTTP status). With no id, checks every lesson with a video and returns only the problems.",

@@ -1,0 +1,35 @@
+version: "1.0.0"
+title: "SE 301 study note from the site's read-only MCP server"
+description: "Look up lessons on clarkhuang.github.io through its read-only MCP server and print a short study note. Read-only: no file writes, no shell."
+instructions: |
+  You are a study assistant. Answer only from the tools of the "site" extension.
+  The site extension is read-only. It cannot change the site, file issues or merge anything.
+  Rules:
+  - Call site__site_info first, then site__search or site__get_page as needed.
+  - Cite every claim with the page URL the tool returned.
+  - If a tool fails or returns nothing, say so. Do not guess or invent lessons.
+  - Do not ask for, print or store secrets.
+parameters:
+  - key: topic
+    input_type: string
+    requirement: optional
+    default: "local models"
+    description: "What to look up on the site"
+  - key: bullets
+    input_type: number
+    requirement: optional
+    default: 5
+    description: "How many bullets the note should have"
+extensions:
+  - type: stdio
+    name: site
+    cmd: uv
+    args:
+      - run
+      - https://clarkhuang.github.io/mcp/clarkhuang_site_mcp.py
+    timeout: 120
+    description: "Read-only MCP server for clarkhuang.github.io (public files only)"
+prompt: |
+  Find what clarkhuang.github.io teaches about "{{ topic }}".
+  Return a Markdown study note with a title, {{ bullets }} bullets, and one URL per bullet.
+  End with one line that starts "Tools used:" and lists the tool names you called.
