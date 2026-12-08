@@ -8,7 +8,7 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 You can start with a task you already know how to check. For a first exercise, give an assistant a sample volunteer schedule with one shift left open. Ask it to name the gap and point to the row that proves it. No coding experience is needed. Each short lesson teaches a habit you can try again on your own work.
 
-21 of 21 lessons available.
+22 of 22 lessons available.
 
 ## Lessons
 
@@ -179,6 +179,14 @@ A dinner note has to keep Friday at 7 and a question about fish. Pasting eight p
 Published: Dec 4, 2026
 
 **Rule:** Give the AI only what the job needs: the goal, the facts that must stay, and what good looks like. Don't paste the whole archive or a long style list.
+
+### 22. [Pick the Model for the Job](https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/index.md) (available)
+
+Three friends split a $600 cabin bill, and Cara stayed only Saturday. A fast model might say $200 each. Decide what kind of job it is before you send; for math or multi-step work, switch to a thinking model, resend the same question, and check the answer.
+
+Published: Dec 7, 2026
+
+**Rule:** Before you send, decide what kind of job it is. Use a fast model for quick rewrites and a thinking model for math, multi-step plans or close reading, and still check the answer. If a hard answer comes back thin or off, switch models and resend the same prompt before you rewrite it.
 
 ## For agents
 

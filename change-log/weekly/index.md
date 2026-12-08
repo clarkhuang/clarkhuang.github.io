@@ -12,11 +12,11 @@ Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
 Week of December 7, 2026
 
-## From a first local endpoint to a rerunnable agent workflow
+## Choose the model and save the workflow
 
-SE 301 now has two published lessons. The second uses the open-source goose agent to connect a local model to the site's read-only MCP server, save a reusable recipe and plan the same work for the ordered Studio without presenting unmeasured Mac or Studio results. The first SE 401 lesson is now discoverable through the public catalogs and site MCP. Reading-width and wrapped-metadata fixes make the published lessons easier to follow; the shared hosting platform remains a proposal.
+AI Tips 22 teaches learners to match a fast or thinking model to the job and verify the result. SE 301 now has two published lessons; the second connects the open-source goose agent and a local model to the site's read-only MCP server, saves a reusable recipe and plans the same work for the ordered Studio without presenting unmeasured Mac results. The first SE 401 lesson is now discoverable through the public catalogs and site MCP. Reading-width and wrapped-metadata fixes make the published lessons easier to follow, while the shared hosting platform remains a proposal.
 
-[Commit 127b74f](https://github.com/clarkhuang/clarkhuang.github.io/commit/127b74fad4b2715b697e5503949f86241044224a)
+[Commit 127b74f](https://github.com/clarkhuang/clarkhuang.github.io/commit/127b74fad4b2715b697e5503949f86241044224a) · [Commit dd67e11](https://github.com/clarkhuang/clarkhuang.github.io/commit/dd67e11bcb34c9cf7224f6afcfc3b4764068c2d8)
 
 Week of November 30, 2026
 

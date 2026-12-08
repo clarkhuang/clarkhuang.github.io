@@ -12,11 +12,11 @@ Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
 Monday, December 7, 2026
 
-## A local agent recipe learners can replay
+## Choose the model, then make the work repeatable
 
-SE 301 Lesson 2 gives learners a short primer and a detailed recipe for running the open-source goose agent with a local model, connecting the site's read-only MCP server and planning a later move to an always-on Mac Studio. The first SE 401 lesson is now visible to catalogs, search and the site MCP. Reading and layout corrections improve long-form pages. The lesson records no Mac timing, and Studio performance and shared hosting remain future work.
+AI Tips 22 teaches learners to use a fast model for quick rewrites and a thinking model for math, multi-step work or close reading, then check the answer. SE 301 Lesson 2 gives them a primer and a detailed recipe for running the open-source goose agent with a local model, connecting the site's read-only MCP server and planning a later Studio replay. The first SE 401 lesson is now visible across the public catalogs, while reading and layout corrections improve long-form pages. Mac and Studio performance and the shared hosting platform remain future work.
 
-[Commit 127b74f](https://github.com/clarkhuang/clarkhuang.github.io/commit/127b74fad4b2715b697e5503949f86241044224a)
+[Commit 127b74f](https://github.com/clarkhuang/clarkhuang.github.io/commit/127b74fad4b2715b697e5503949f86241044224a) · [Commit dd67e11](https://github.com/clarkhuang/clarkhuang.github.io/commit/dd67e11bcb34c9cf7224f6afcfc3b4764068c2d8)
 
 Sunday, December 6, 2026
 

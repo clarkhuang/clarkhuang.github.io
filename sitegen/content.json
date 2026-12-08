@@ -243,6 +243,18 @@
     "rule": "Give the AI only what the job needs: the goal, the facts that must stay, and what good looks like. Don't paste the whole archive or a long style list.",
     "chapters": [[0.0, "The long paste"], [17.5, "The first draft"], [28.6, "What got lost"], [39.0, "Send only what it needs"], [50.1, "The short note"], [64.9, "The habit"]],
     "duration": 81.9
+   },
+   {
+    "n": 22,
+    "slug": "22-pick-the-model-for-the-job",
+    "id": "ai-tips/22",
+    "title": "Pick the Model for the Job",
+    "video": "ai-tips-22-pick-the-model-for-the-job.mp4",
+    "captions": "ai-tips-22-pick-the-model-for-the-job.vtt",
+    "summary": "Three friends split a $600 cabin bill, and Cara stayed only Saturday. A fast model might say $200 each. Decide what kind of job it is before you send; for math or multi-step work, switch to a thinking model, resend the same question, and check the answer.",
+    "rule": "Before you send, decide what kind of job it is. Use a fast model for quick rewrites and a thinking model for math, multi-step plans or close reading, and still check the answer. If a hard answer comes back thin or off, switch models and resend the same prompt before you rewrite it.",
+    "chapters": [[0.0, "Two jobs"], [13.1, "The cabin bill"], [25.6, "The fast answer"], [35.6, "Same question, thinking model"], [45.7, "The careful answer"], [65.2, "Pick the model for the job"]],
+    "duration": 90.0
    }
   ],
   "soon": []

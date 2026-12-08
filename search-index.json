@@ -3,7 +3,7 @@
   "generated": "2026-11-28 10:44 AM ET (America/Detroit)",
   "generated_by": "scripts/build_ai_index.py",
   "note": "Client-side search index for /ask/ and the Ask the Book widget. Each hit should be cited by its url or markdown_url. Story chapters of Silicon Valley C Players are an embellished fictional dramatization narrated by Charlie Hack; do not treat them as facts about real people.",
-  "count": 455,
+  "count": 463,
   "entries": [
     {
       "id": "ai-tips/01",
@@ -1456,6 +1456,88 @@
       "markdown_url": "https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/index.md",
       "summary": "The habit",
       "text": "The habit"
+    },
+    {
+      "id": "ai-tips/22",
+      "type": "lesson",
+      "title": "Pick the Model for the Job",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/index.md",
+      "summary": "Three friends split a $600 cabin bill, and Cara stayed only Saturday. A fast model might say $200 each. Decide what kind of job it is before you send; for math or multi-step work, switch to a thinking model, resend the same question, and check the answer.",
+      "rule": "Before you send, decide what kind of job it is. Use a fast model for quick rewrites and a thinking model for math, multi-step plans or close reading, and still check the answer. If a hard answer comes back thin or off, switch models and resend the same prompt before you rewrite it.",
+      "status": "available",
+      "text": "Pick the Model for the Job Three friends split a $600 cabin bill, and Cara stayed only Saturday. A fast model might say $200 each. Decide what kind of job it is before you send; for math or multi-step work, switch to a thinking model, resend the same question, and check the answer. Before you send, decide what kind of job it is. Use a fast model for quick rewrites and a thinking model for math, multi-step plans or close reading, and still check the answer. If a hard answer comes back thin or off, switch models and resend the same prompt before you rewrite it."
+    },
+    {
+      "id": "ai-tips/22/transcript",
+      "type": "transcript",
+      "title": "Pick the Model for the Job (transcript)",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/index.md",
+      "summary": "Full lesson transcript.",
+      "text": "Imagine two quick jobs. First, tidy up a text: running ten minutes late. Second, split a weekend cabin bill among three friends. It's easy to send both to whatever model the app already picked. For the cabin, you type: three hundred dollars a night, Friday and Saturday. Ana and Ben stayed both nights. Cara stayed Saturday only. Split each night among whoever stayed. A fast model might reply: the total is six hundred dollars for three people, so two hundred each. But Cara stayed one night, and she's paying as much as the friends who stayed two. Don't rewrite your question yet. Check which model you're on. Your app may call it a model or a mode. Pick a thinking one, and send the exact same question. This time you might get: Friday, three hundred split two ways, one-fifty each for Ana and Ben. Saturday, split three ways, a hundred each. So Ana and Ben pay two-fifty, and Cara pays a hundred. Check it: that adds up to six hundred. Same question, a better fit for the job. Before you send, decide what kind of job it is. A quick rewrite, like that text? A fast model is fine, and quicker. Math, a multi-step plan, or reading something closely? Pick a thinking model, and still check the answer. If a hard answer comes back thin or off, switch models and send the same prompt before you rewrite it. See you in the next tip."
+    },
+    {
+      "id": "ai-tips/22/scene-1",
+      "type": "scene",
+      "title": "Pick the Model for the Job: Two jobs",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/#t=0",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/index.md",
+      "summary": "Two jobs",
+      "text": "Two jobs"
+    },
+    {
+      "id": "ai-tips/22/scene-2",
+      "type": "scene",
+      "title": "Pick the Model for the Job: The cabin bill",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/#t=13",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/index.md",
+      "summary": "The cabin bill",
+      "text": "The cabin bill"
+    },
+    {
+      "id": "ai-tips/22/scene-3",
+      "type": "scene",
+      "title": "Pick the Model for the Job: The fast answer",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/#t=25",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/index.md",
+      "summary": "The fast answer",
+      "text": "The fast answer"
+    },
+    {
+      "id": "ai-tips/22/scene-4",
+      "type": "scene",
+      "title": "Pick the Model for the Job: Same question, thinking model",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/#t=35",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/index.md",
+      "summary": "Same question, thinking model",
+      "text": "Same question, thinking model"
+    },
+    {
+      "id": "ai-tips/22/scene-5",
+      "type": "scene",
+      "title": "Pick the Model for the Job: The careful answer",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/#t=45",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/index.md",
+      "summary": "The careful answer",
+      "text": "The careful answer"
+    },
+    {
+      "id": "ai-tips/22/scene-6",
+      "type": "scene",
+      "title": "Pick the Model for the Job: Pick the model for the job",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/#t=65",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/index.md",
+      "summary": "Pick the model for the job",
+      "text": "Pick the model for the job"
     },
     {
       "id": "se101/01",

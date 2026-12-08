@@ -835,6 +835,51 @@
             }
           ],
           "captions_url": "https://clarkhuang.github.io/videos/ai-tips-21-dont-write-a-novel.vtt"
+        },
+        {
+          "id": "ai-tips/22",
+          "number": 22,
+          "title": "Pick the Model for the Job",
+          "status": "available",
+          "summary": "Three friends split a $600 cabin bill, and Cara stayed only Saturday. A fast model might say $200 each. Decide what kind of job it is before you send; for math or multi-step work, switch to a thinking model, resend the same question, and check the answer.",
+          "rule": "Before you send, decide what kind of job it is. Use a fast model for quick rewrites and a thinking model for math, multi-step plans or close reading, and still check the answer. If a hard answer comes back thin or off, switch models and resend the same prompt before you rewrite it.",
+          "page_url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/",
+          "video_url": "https://clarkhuang.github.io/videos/ai-tips-22-pick-the-model-for-the-job.mp4",
+          "video_version": "2dcbad7f",
+          "watched_key": "ai-tips/22@2dcbad7f",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/ai-tips-22-pick-the-model-for-the-job.jpg",
+          "markdown_url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/index.md",
+          "agents_url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/AGENTS.md",
+          "duration_seconds": 90.0,
+          "published": "2026-12-07",
+          "published_at": "2026-12-07T10:05:00-05:00",
+          "chapters": [
+            {
+              "start_seconds": 0.0,
+              "title": "Two jobs"
+            },
+            {
+              "start_seconds": 13.1,
+              "title": "The cabin bill"
+            },
+            {
+              "start_seconds": 25.6,
+              "title": "The fast answer"
+            },
+            {
+              "start_seconds": 35.6,
+              "title": "Same question, thinking model"
+            },
+            {
+              "start_seconds": 45.7,
+              "title": "The careful answer"
+            },
+            {
+              "start_seconds": 65.2,
+              "title": "Pick the model for the job"
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/ai-tips-22-pick-the-model-for-the-job.vtt"
         }
       ]
     },
