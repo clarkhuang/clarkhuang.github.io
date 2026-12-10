@@ -60,6 +60,8 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [22. Pick the Model for the Job](/ai-tips/22-pick-the-model-for-the-job/)
 
+- [23. Chat Talks, Agents Act](/ai-tips/23-chat-talks-agents-act/)
+
 ### Software Engineering 101
 
 - [1. Plan, Build, Verify (and When to Skip It)](/software-engineering-101/01-plan-build-verify/)

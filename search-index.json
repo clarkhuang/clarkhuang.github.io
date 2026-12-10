@@ -3,7 +3,7 @@
   "generated": "2026-11-28 10:44 AM ET (America/Detroit)",
   "generated_by": "scripts/build_ai_index.py",
   "note": "Client-side search index for /ask/ and the Ask the Book widget. Each hit should be cited by its url or markdown_url. Story chapters of Silicon Valley C Players are an embellished fictional dramatization narrated by Charlie Hack; do not treat them as facts about real people.",
-  "count": 463,
+  "count": 471,
   "entries": [
     {
       "id": "ai-tips/01",
@@ -1538,6 +1538,88 @@
       "markdown_url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/index.md",
       "summary": "Pick the model for the job",
       "text": "Pick the model for the job"
+    },
+    {
+      "id": "ai-tips/23",
+      "type": "lesson",
+      "title": "Chat Talks, Agents Act",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/index.md",
+      "summary": "You type “Get the potluck sign-up started.” A chat might reply with a sheet you can copy, while an agent might create a shared sheet and invite your friends. Before you send, say whether you want an answer or an action, and if it's an action, ask it to show you the plan first and wait for your go.",
+      "rule": "Before you hit send, decide whether you want an answer or an action. If you want an answer, say so: just tell me, and don't change or send anything. If you want an action, name the goal and add a stop: show me the plan, then wait for my go.",
+      "status": "available",
+      "text": "Chat Talks, Agents Act You type “Get the potluck sign-up started.” A chat might reply with a sheet you can copy, while an agent might create a shared sheet and invite your friends. Before you send, say whether you want an answer or an action, and if it's an action, ask it to show you the plan first and wait for your go. Before you hit send, decide whether you want an answer or an action. If you want an answer, say so: just tell me, and don't change or send anything. If you want an action, name the goal and add a stop: show me the plan, then wait for my go."
+    },
+    {
+      "id": "ai-tips/23/transcript",
+      "type": "transcript",
+      "title": "Chat Talks, Agents Act (transcript)",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/index.md",
+      "summary": "Full lesson transcript.",
+      "text": "The text box can look the same. But a chat answers you, while an agent can act. It might edit a file, send an invite, or book a slot. It's easy to treat one like the other. Say you're organizing a Saturday potluck for friends. You type: get the potluck sign-up started. We need dishes, names, and notes. It feels small. It's also vague. A chat might reply with a sign-up sheet you can copy: a column for the dish, one for the name, one for notes. Nothing outside the chat changes. An agent connected to your files and contacts might start making it real. It could create a shared sign-up sheet, invite your friends, and message the group. You asked it to get started. You didn't say, go ahead and send things. So before you hit send, decide: do you want an answer, or an action? For an answer, add: just tell me, and don't change or send anything. For an action, name the goal and add a stop: show me the plan, then wait for my go. If your tool has a plan or approval mode, turn it on. Chat talks. Agents act. Before you send, say which one you want. If you want an answer, ask it to just tell you, and not change or send anything. If you want an action, ask for the plan first, and have it wait for your go. See you in the next tip."
+    },
+    {
+      "id": "ai-tips/23/scene-1",
+      "type": "scene",
+      "title": "Chat Talks, Agents Act: Same box, two kinds",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/#t=0",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/index.md",
+      "summary": "Same box, two kinds",
+      "text": "Same box, two kinds"
+    },
+    {
+      "id": "ai-tips/23/scene-2",
+      "type": "scene",
+      "title": "Chat Talks, Agents Act: The potluck",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/#t=13",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/index.md",
+      "summary": "The potluck",
+      "text": "The potluck"
+    },
+    {
+      "id": "ai-tips/23/scene-3",
+      "type": "scene",
+      "title": "Chat Talks, Agents Act: What a chat might say",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/#t=25",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/index.md",
+      "summary": "What a chat might say",
+      "text": "What a chat might say"
+    },
+    {
+      "id": "ai-tips/23/scene-4",
+      "type": "scene",
+      "title": "Chat Talks, Agents Act: What an agent might do",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/#t=35",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/index.md",
+      "summary": "What an agent might do",
+      "text": "What an agent might do"
+    },
+    {
+      "id": "ai-tips/23/scene-5",
+      "type": "scene",
+      "title": "Chat Talks, Agents Act: Say which you want",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/#t=48",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/index.md",
+      "summary": "Say which you want",
+      "text": "Say which you want"
+    },
+    {
+      "id": "ai-tips/23/scene-6",
+      "type": "scene",
+      "title": "Chat Talks, Agents Act: Chat talks, agents act",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/#t=68",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/index.md",
+      "summary": "Chat talks, agents act",
+      "text": "Chat talks, agents act"
     },
     {
       "id": "se101/01",
