@@ -880,6 +880,51 @@
             }
           ],
           "captions_url": "https://clarkhuang.github.io/videos/ai-tips-22-pick-the-model-for-the-job.vtt"
+        },
+        {
+          "id": "ai-tips/23",
+          "number": 23,
+          "title": "Chat Talks, Agents Act",
+          "status": "available",
+          "summary": "You type “Get the potluck sign-up started.” A chat might reply with a sheet you can copy, while an agent might create a shared sheet and invite your friends. Before you send, say whether you want an answer or an action, and if it's an action, ask it to show you the plan first and wait for your go.",
+          "rule": "Before you hit send, decide whether you want an answer or an action. If you want an answer, say so: just tell me, and don't change or send anything. If you want an action, name the goal and add a stop: show me the plan, then wait for my go.",
+          "page_url": "https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/",
+          "video_url": "https://clarkhuang.github.io/videos/ai-tips-23-chat-talks-agents-act.mp4",
+          "video_version": "731b0f03",
+          "watched_key": "ai-tips/23@731b0f03",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/ai-tips-23-chat-talks-agents-act.jpg",
+          "markdown_url": "https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/index.md",
+          "agents_url": "https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/AGENTS.md",
+          "duration_seconds": 87.0,
+          "published": "2026-12-10",
+          "published_at": "2026-12-10T10:05:00-05:00",
+          "chapters": [
+            {
+              "start_seconds": 0.0,
+              "title": "Same box, two kinds"
+            },
+            {
+              "start_seconds": 13.1,
+              "title": "The potluck"
+            },
+            {
+              "start_seconds": 25.2,
+              "title": "What a chat might say"
+            },
+            {
+              "start_seconds": 35.0,
+              "title": "What an agent might do"
+            },
+            {
+              "start_seconds": 48.8,
+              "title": "Say which you want"
+            },
+            {
+              "start_seconds": 68.3,
+              "title": "Chat talks, agents act"
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/ai-tips-23-chat-talks-agents-act.vtt"
         }
       ]
     },

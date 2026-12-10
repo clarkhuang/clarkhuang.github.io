@@ -74,6 +74,7 @@ Keep that note for the next time you try a different way of asking. You'll alrea
 - Lesson 20: [Don't Let It Grade Itself](https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/index.md) (available)
 - Lesson 21: [Don't Write a Novel](https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/index.md) (available)
 - Lesson 22: [Pick the Model for the Job](https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/index.md) (available)
+- Lesson 23: [Chat Talks, Agents Act](https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/index.md) (available)
 
 ## For agents
 
