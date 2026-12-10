@@ -1,0 +1,50 @@
+[
+  [
+    "Same box, two kinds",
+    "THE SAME TEXT BOX",
+    "A chat answers you.",
+    "An agent can act: edit files, send invites.",
+    "Easy to treat one like the other.",
+    "The text box can look the same. But a chat answers you, while an agent can act. It might edit a file, send an invite, or book a slot. It's easy to treat one like the other."
+  ],
+  [
+    "The potluck",
+    "YOU TYPE",
+    "Get the potluck sign-up started.",
+    "We need dishes, names, and notes.",
+    "It feels small. It's also vague.",
+    "Say you're organizing a Saturday potluck for friends. You type: get the potluck sign-up started. We need dishes, names, and notes. It feels small. It's also vague."
+  ],
+  [
+    "What a chat might say",
+    "A CHAT MIGHT SAY",
+    "Here's a sign-up sheet you can copy.",
+    "Dish  •  Name  •  Notes",
+    "Nothing outside the chat changes.",
+    "A chat might reply with a sign-up sheet you can copy: a column for the dish, one for the name, one for notes. Nothing outside the chat changes."
+  ],
+  [
+    "What an agent might do",
+    "AN AGENT MIGHT",
+    "Create a shared sign-up sheet",
+    "Invite your friends to it",
+    "Message the group about it",
+    "An agent connected to your files and contacts might start making it real. It could create a shared sign-up sheet, invite your friends, and message the group. You asked it to get started. You didn't say, go ahead and send things."
+  ],
+  [
+    "Say which you want",
+    "BEFORE YOU SEND",
+    "Want an answer? Just tell me. Don't change anything.",
+    "Want an action? Show me the plan, then wait for my go.",
+    "Turn on a plan or approval mode, if there is one.",
+    "So before you hit send, decide: do you want an answer, or an action? For an answer, add: just tell me, and don't change or send anything. For an action, name the goal and add a stop: show me the plan, then wait for my go. If your tool has a plan or approval mode, turn it on."
+  ],
+  [
+    "Chat talks, agents act",
+    "THE HABIT",
+    "Chat talks. Agents act.",
+    "Answer? Just tell me.",
+    "Action? Plan first, then wait for my go.",
+    "Chat talks. Agents act. Before you send, say which one you want. If you want an answer, ask it to just tell you, and not change or send anything. If you want an action, ask for the plan first, and have it wait for your go. See you in the next tip."
+  ]
+]

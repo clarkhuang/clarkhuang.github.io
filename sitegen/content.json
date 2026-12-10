@@ -255,6 +255,18 @@
     "rule": "Before you send, decide what kind of job it is. Use a fast model for quick rewrites and a thinking model for math, multi-step plans or close reading, and still check the answer. If a hard answer comes back thin or off, switch models and resend the same prompt before you rewrite it.",
     "chapters": [[0.0, "Two jobs"], [13.1, "The cabin bill"], [25.6, "The fast answer"], [35.6, "Same question, thinking model"], [45.7, "The careful answer"], [65.2, "Pick the model for the job"]],
     "duration": 90.0
+   },
+   {
+    "n": 23,
+    "slug": "23-chat-talks-agents-act",
+    "id": "ai-tips/23",
+    "title": "Chat Talks, Agents Act",
+    "video": "ai-tips-23-chat-talks-agents-act.mp4",
+    "captions": "ai-tips-23-chat-talks-agents-act.vtt",
+    "summary": "You type “Get the potluck sign-up started.” A chat might reply with a sheet you can copy, while an agent might create a shared sheet and invite your friends. Before you send, say whether you want an answer or an action, and if it's an action, ask it to show you the plan first and wait for your go.",
+    "rule": "Before you hit send, decide whether you want an answer or an action. If you want an answer, say so: just tell me, and don't change or send anything. If you want an action, name the goal and add a stop: show me the plan, then wait for my go.",
+    "chapters": [[0.0, "Same box, two kinds"], [13.1, "The potluck"], [25.2, "What a chat might say"], [35.0, "What an agent might do"], [48.8, "Say which you want"], [68.3, "Chat talks, agents act"]],
+    "duration": 87.0
    }
   ],
   "soon": []
