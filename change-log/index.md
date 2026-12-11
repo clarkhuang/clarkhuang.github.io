@@ -10,13 +10,69 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+Thursday, December 10, 2026
+
+## Say whether the AI should answer or act
+
+AI Tips 23 helps learners decide whether a prompt should produce information or an external action. It shows how to keep a chat read-only, or ask an agent to show its plan and wait for approval before changing or sending anything. The published lesson includes video, captions, transcript, standing rule and catalog links. About and the public catalogs now list twenty-three AI Tips.
+
+[Commit 7dc6dbe](https://github.com/clarkhuang/clarkhuang.github.io/commit/7dc6dbee577c2b9f6a5d859fc09c99d2bc76c341)
+
+Monday, December 7, 2026
+
+## Choose the model, then make the work repeatable
+
+AI Tips 22 teaches learners to use a fast model for quick rewrites and a thinking model for math, multi-step work or close reading, then check the answer. SE 301 Lesson 2 gives them a primer and a detailed recipe for running the open-source goose agent with a local model, connecting the site's read-only MCP server and planning a later Studio replay. The first SE 401 lesson is now visible across the public catalogs, while reading and layout corrections improve long-form pages. Mac and Studio performance and the shared hosting platform remain future work.
+
+[Commit 127b74f](https://github.com/clarkhuang/clarkhuang.github.io/commit/127b74fad4b2715b697e5503949f86241044224a) · [Commit dd67e11](https://github.com/clarkhuang/clarkhuang.github.io/commit/dd67e11bcb34c9cf7224f6afcfc3b4764068c2d8)
+
+Sunday, December 6, 2026
+
+## Privacy-disclosed insight into signed-in learning
+
+The site can now distinguish a signed-in reader across visits with a pseudonymous analytics identifier and record GitHub sign-ins and saved progress in the reader service. An owner-only page reports that activity. GitHub handles, names and email addresses are not sent to Google Analytics, and the public privacy note documents the data flow.
+
+[Commit aa2d4e9](https://github.com/clarkhuang/clarkhuang.github.io/commit/aa2d4e97637e49713e1a6b78bcac67a80b5f4acc)
+
+Friday, December 4, 2026
+
+## A shorter path from context to answer
+
+AI Tips 21 uses a dinner note to show how unnecessary history and instructions can hide the few facts a response must preserve. The published lesson includes video, captions, transcript, rule and catalog links. About and the public catalogs now list twenty-one AI Tips.
+
+[Commit 3f5846a](https://github.com/clarkhuang/clarkhuang.github.io/commit/3f5846ab30057a1d1b989fa0d512bc3067780973)
+
+Tuesday, December 1, 2026
+
+## A twentieth tip on independent verification
+
+AI Tips 20 uses a recipe-scaling error to show why a learner should check an answer against the original source or their own math instead of asking the same chat if it is sure. The published lesson includes video, captions, transcript, rule and catalog links. About now lists twenty AI Tips.
+
+[Commit 648c301](https://github.com/clarkhuang/clarkhuang.github.io/commit/648c3018deeca146353bb8f97acdcd5d088c2bf6)
+
+Monday, November 30, 2026
+
+## Published lessons became easier to find and use
+
+AI Tips 18 and 19 and the first SE 401 lab now use the standard player, with captions, progress and neighboring lessons. The public catalogs list all nineteen tips, and About reflects the published inventory while keeping the shared platform and Studio services in the proposed roadmap. A phone design pass keeps course navigation compact, enlarges footer tap targets and marks wide course tables as horizontally scrollable.
+
+[Commit 392417e](https://github.com/clarkhuang/clarkhuang.github.io/commit/392417e3390c4d0fa6756c64d1cb4aa7f44b4566) · [Commit eb42ec4](https://github.com/clarkhuang/clarkhuang.github.io/commit/eb42ec4b2ee310a1f728ca9bb4335a72a36c157a)
+
+Saturday, November 28, 2026
+
+## A measured rehearsal for the planned Studio queue
+
+SE 301 now includes a planned assistant-bot orchestration lab with private access, per-bot keys and a queue that protects interactive work. A sample house walkthrough supplies a measured CPU-only baseline for the February 2027 Studio build; Apple Silicon performance and the shared service remain future work.
+
+[Commit 914de6d](https://github.com/clarkhuang/clarkhuang.github.io/commit/914de6d65a5345867c6aaeaff324b27810707a73)
+
 Friday, November 27, 2026
 
-## The first SE 301 lesson is ready to run
+## Two beginner AI tips and two engineering labs
 
-Learners can now size a model, start a local endpoint and save a reproducible baseline with the first SE 301 video lesson and install prompt. The homepage book card also links both released chapter previews: Building Blocks and Sick, Well, Fit. Search now finds SE 401 and About, the Markdown homepage links to the course, and the chapter guide points readers to the Building Blocks videobook.
+Learners can now size a model, start a local endpoint and save a reproducible baseline with the first SE 301 video lesson and install prompt. The homepage book card also links both released chapter previews: Building Blocks and Sick, Well, Fit. AI Tips 18 and 19 show how to catch a missing detail and review one example before expanding a job. SE 301 Video 1 tests a local model endpoint. SE 401 Video 1 uses a shift handoff to show how to check a model’s work. The release notes now link the four-video production release to the daily, weekly, monthly and archive entries.
 
-[Commit 364f41a](https://github.com/clarkhuang/clarkhuang.github.io/commit/364f41aa9eacb2ec9a0adc954c2991d20485b9af) · [Commit 0a98dfd](https://github.com/clarkhuang/clarkhuang.github.io/commit/0a98dfdd2522275cdf1495fe8fe88e3bb9702c39) · [Commit 1c28659](https://github.com/clarkhuang/clarkhuang.github.io/commit/1c286595259a533019df8fe7393a74da8701bbd5)
+[Commit 364f41a](https://github.com/clarkhuang/clarkhuang.github.io/commit/364f41aa9eacb2ec9a0adc954c2991d20485b9af) · [Commit 0a98dfd](https://github.com/clarkhuang/clarkhuang.github.io/commit/0a98dfdd2522275cdf1495fe8fe88e3bb9702c39) · [Commit 5ecfa32](https://github.com/clarkhuang/clarkhuang.github.io/commit/5ecfa32c5bafc4537cb788ecb1b44c9d0644c57b) · [Commit 1c60ff4](https://github.com/clarkhuang/clarkhuang.github.io/commit/1c60ff4bffbc33b2f1268b4b4a4c815c48ddbf1a)
 
 Thursday, November 26, 2026
 
