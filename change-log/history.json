@@ -2,6 +2,16 @@
   "schema_version": 1,
   "releases": [
     {
+      "sha": "7dc6dbee577c2b9f6a5d859fc09c99d2bc76c341",
+      "sequence": 65,
+      "published_at": "2026-12-10T09:12:37-06:00",
+      "url": "https://github.com/clarkhuang/clarkhuang.github.io/commit/7dc6dbee577c2b9f6a5d859fc09c99d2bc76c341",
+      "summary": "AI Tips 23 helps learners decide whether they want an answer or an action before prompting. It shows how to keep a chat read-only or ask an agent to present a plan and wait for approval before acting. The lesson includes a 1:27 video, captions, transcript, standing rule and catalog links, and About now lists twenty-three AI Tips.",
+      "editorial": true,
+      "technical_summary": "",
+      "pull_request": 252
+    },
+    {
       "sha": "dd67e11bcb34c9cf7224f6afcfc3b4764068c2d8",
       "sequence": 64,
       "published_at": "2026-12-07T13:09:37-06:00",
@@ -645,6 +655,17 @@
   "periods": {
     "daily": [
       {
+        "period": "2026-12-10",
+        "title": "Say whether the AI should answer or act",
+        "summary": "AI Tips 23 helps learners decide whether a prompt should produce information or an external action. It shows how to keep a chat read-only, or ask an agent to show its plan and wait for approval before changing or sending anything. The published lesson includes video, captions, transcript, standing rule and catalog links. About and the public catalogs now list twenty-three AI Tips.",
+        "sources": [
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/7dc6dbee577c2b9f6a5d859fc09c99d2bc76c341"
+        ],
+        "release_count": 1,
+        "editorial": true,
+        "unreviewed_count": 0
+      },
+      {
         "period": "2026-12-07",
         "title": "Choose the model, then make the work repeatable",
         "summary": "AI Tips 22 teaches learners to use a fast model for quick rewrites and a thinking model for math, multi-step work or close reading, then check the answer. SE 301 Lesson 2 gives them a primer and a detailed recipe for running the open-source goose agent with a local model, connecting the site's read-only MCP server and planning a later Studio replay. The first SE 401 lesson is now visible across the public catalogs, while reading and layout corrections improve long-form pages. Mac and Studio performance and the shared hosting platform remain future work.",
@@ -816,13 +837,14 @@
     "weekly": [
       {
         "period": "2026-W50",
-        "title": "Choose the model and save the workflow",
-        "summary": "AI Tips 22 teaches learners to match a fast or thinking model to the job and verify the result. SE 301 now has two published lessons; the second connects the open-source goose agent and a local model to the site's read-only MCP server, saves a reusable recipe and plans the same work for the ordered Studio without presenting unmeasured Mac results. The first SE 401 lesson is now discoverable through the public catalogs and site MCP. Reading-width and wrapped-metadata fixes make the published lessons easier to follow, while the shared hosting platform remains a proposal.",
+        "title": "Choose the model, define the action and save the workflow",
+        "summary": "AI Tips 22 teaches learners to match a fast or thinking model to the job and verify the result. AI Tips 23 then asks them to decide whether they want an answer or an action, keeping a chat read-only or requiring an agent to show its plan and wait for approval. SE 301 now has two published lessons; the second connects the open-source goose agent and a local model to the site's read-only MCP server, saves a reusable recipe and plans the same work for the ordered Studio without presenting unmeasured Mac results. The first SE 401 lesson is discoverable through the public catalogs and site MCP. The shared hosting platform remains a proposal.",
         "sources": [
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/127b74fad4b2715b697e5503949f86241044224a",
-          "https://github.com/clarkhuang/clarkhuang.github.io/commit/dd67e11bcb34c9cf7224f6afcfc3b4764068c2d8"
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/dd67e11bcb34c9cf7224f6afcfc3b4764068c2d8",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/7dc6dbee577c2b9f6a5d859fc09c99d2bc76c341"
         ],
-        "release_count": 2,
+        "release_count": 3,
         "editorial": true,
         "unreviewed_count": 0
       },
@@ -880,16 +902,17 @@
     "monthly": [
       {
         "period": "2026-12",
-        "title": "Verification, model choice and a rerunnable local-agent workflow",
-        "summary": "December opened with AI Tips on independent verification, focused context and matching a fast or thinking model to the job. The site added privacy-disclosed insight into signed-in learning and a second SE 301 lesson that connects the open-source goose agent and a local model to the site's read-only MCP server, saves a reusable recipe and plans a later Studio replay without claiming unmeasured Mac results. The first SE 401 lesson is now discoverable across the public catalogs. The proposed shared platform and Studio services remain roadmap work.",
+        "title": "Verification, model choice and controlled agent action",
+        "summary": "December opened with AI Tips on independent verification, focused context, matching a fast or thinking model to the job, and deciding whether an AI should answer or act before a prompt is sent. The site added privacy-disclosed insight into signed-in learning and a second SE 301 lesson that connects the open-source goose agent and a local model to the site's read-only MCP server, saves a reusable recipe and plans a later Studio replay without claiming unmeasured Mac results. The first SE 401 lesson is discoverable across the public catalogs. The proposed shared platform and Studio services remain roadmap work.",
         "sources": [
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/648c3018deeca146353bb8f97acdcd5d088c2bf6",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/3f5846ab30057a1d1b989fa0d512bc3067780973",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/aa2d4e97637e49713e1a6b78bcac67a80b5f4acc",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/127b74fad4b2715b697e5503949f86241044224a",
-          "https://github.com/clarkhuang/clarkhuang.github.io/commit/dd67e11bcb34c9cf7224f6afcfc3b4764068c2d8"
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/dd67e11bcb34c9cf7224f6afcfc3b4764068c2d8",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/7dc6dbee577c2b9f6a5d859fc09c99d2bc76c341"
         ],
-        "release_count": 5,
+        "release_count": 6,
         "editorial": true,
         "unreviewed_count": 0
       },

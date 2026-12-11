@@ -12,11 +12,11 @@ Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
 Week of December 7, 2026
 
-## Choose the model and save the workflow
+## Choose the model, define the action and save the workflow
 
-AI Tips 22 teaches learners to match a fast or thinking model to the job and verify the result. SE 301 now has two published lessons; the second connects the open-source goose agent and a local model to the site's read-only MCP server, saves a reusable recipe and plans the same work for the ordered Studio without presenting unmeasured Mac results. The first SE 401 lesson is now discoverable through the public catalogs and site MCP. Reading-width and wrapped-metadata fixes make the published lessons easier to follow, while the shared hosting platform remains a proposal.
+AI Tips 22 teaches learners to match a fast or thinking model to the job and verify the result. AI Tips 23 then asks them to decide whether they want an answer or an action, keeping a chat read-only or requiring an agent to show its plan and wait for approval. SE 301 now has two published lessons; the second connects the open-source goose agent and a local model to the site's read-only MCP server, saves a reusable recipe and plans the same work for the ordered Studio without presenting unmeasured Mac results. The first SE 401 lesson is discoverable through the public catalogs and site MCP. The shared hosting platform remains a proposal.
 
-[Commit 127b74f](https://github.com/clarkhuang/clarkhuang.github.io/commit/127b74fad4b2715b697e5503949f86241044224a) · [Commit dd67e11](https://github.com/clarkhuang/clarkhuang.github.io/commit/dd67e11bcb34c9cf7224f6afcfc3b4764068c2d8)
+[Commit 127b74f](https://github.com/clarkhuang/clarkhuang.github.io/commit/127b74fad4b2715b697e5503949f86241044224a) · [Commit dd67e11](https://github.com/clarkhuang/clarkhuang.github.io/commit/dd67e11bcb34c9cf7224f6afcfc3b4764068c2d8) · [Commit 7dc6dbe](https://github.com/clarkhuang/clarkhuang.github.io/commit/7dc6dbee577c2b9f6a5d859fc09c99d2bc76c341)
 
 Week of November 30, 2026
 

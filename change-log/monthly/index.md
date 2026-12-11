@@ -12,11 +12,11 @@ Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
 December 2026
 
-## Verification, model choice and a rerunnable local-agent workflow
+## Verification, model choice and controlled agent action
 
-December opened with AI Tips on independent verification, focused context and matching a fast or thinking model to the job. The site added privacy-disclosed insight into signed-in learning and a second SE 301 lesson that connects the open-source goose agent and a local model to the site's read-only MCP server, saves a reusable recipe and plans a later Studio replay without claiming unmeasured Mac results. The first SE 401 lesson is now discoverable across the public catalogs. The proposed shared platform and Studio services remain roadmap work.
+December opened with AI Tips on independent verification, focused context, matching a fast or thinking model to the job, and deciding whether an AI should answer or act before a prompt is sent. The site added privacy-disclosed insight into signed-in learning and a second SE 301 lesson that connects the open-source goose agent and a local model to the site's read-only MCP server, saves a reusable recipe and plans a later Studio replay without claiming unmeasured Mac results. The first SE 401 lesson is discoverable across the public catalogs. The proposed shared platform and Studio services remain roadmap work.
 
-[Commit 648c301](https://github.com/clarkhuang/clarkhuang.github.io/commit/648c3018deeca146353bb8f97acdcd5d088c2bf6) · [Commit 3f5846a](https://github.com/clarkhuang/clarkhuang.github.io/commit/3f5846ab30057a1d1b989fa0d512bc3067780973) · [Commit aa2d4e9](https://github.com/clarkhuang/clarkhuang.github.io/commit/aa2d4e97637e49713e1a6b78bcac67a80b5f4acc) · [Commit 127b74f](https://github.com/clarkhuang/clarkhuang.github.io/commit/127b74fad4b2715b697e5503949f86241044224a) · [Commit dd67e11](https://github.com/clarkhuang/clarkhuang.github.io/commit/dd67e11bcb34c9cf7224f6afcfc3b4764068c2d8)
+[Commit 648c301](https://github.com/clarkhuang/clarkhuang.github.io/commit/648c3018deeca146353bb8f97acdcd5d088c2bf6) · [Commit 3f5846a](https://github.com/clarkhuang/clarkhuang.github.io/commit/3f5846ab30057a1d1b989fa0d512bc3067780973) · [Commit aa2d4e9](https://github.com/clarkhuang/clarkhuang.github.io/commit/aa2d4e97637e49713e1a6b78bcac67a80b5f4acc) · [Commit 127b74f](https://github.com/clarkhuang/clarkhuang.github.io/commit/127b74fad4b2715b697e5503949f86241044224a) · [Commit dd67e11](https://github.com/clarkhuang/clarkhuang.github.io/commit/dd67e11bcb34c9cf7224f6afcfc3b4764068c2d8) · [Commit 7dc6dbe](https://github.com/clarkhuang/clarkhuang.github.io/commit/7dc6dbee577c2b9f6a5d859fc09c99d2bc76c341)
 
 November 2026
 

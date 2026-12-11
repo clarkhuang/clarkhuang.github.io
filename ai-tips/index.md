@@ -8,7 +8,7 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 You can start with a task you already know how to check. For a first exercise, give an assistant a sample volunteer schedule with one shift left open. Ask it to name the gap and point to the row that proves it. No coding experience is needed. Each short lesson teaches a habit you can try again on your own work.
 
-22 of 22 lessons available.
+23 of 23 lessons available.
 
 ## Lessons
 
@@ -187,6 +187,14 @@ Three friends split a $600 cabin bill, and Cara stayed only Saturday. A fast mod
 Published: Dec 7, 2026
 
 **Rule:** Before you send, decide what kind of job it is. Use a fast model for quick rewrites and a thinking model for math, multi-step plans or close reading, and still check the answer. If a hard answer comes back thin or off, switch models and resend the same prompt before you rewrite it.
+
+### 23. [Chat Talks, Agents Act](https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/index.md) (available)
+
+You type “Get the potluck sign-up started.” A chat might reply with a sheet you can copy, while an agent might create a shared sheet and invite your friends. Before you send, say whether you want an answer or an action, and if it's an action, ask it to show you the plan first and wait for your go.
+
+Published: Dec 10, 2026
+
+**Rule:** Before you hit send, decide whether you want an answer or an action. If you want an answer, say so: just tell me, and don't change or send anything. If you want an action, name the goal and add a stop: show me the plan, then wait for my go.
 
 ## For agents
 

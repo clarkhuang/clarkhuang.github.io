@@ -628,6 +628,8 @@ Index: https://clarkhuang.github.io/ai-tips/index.md
   - Rule: Give the AI only what the job needs: the goal, the facts that must stay, and what good looks like. Don't paste the whole archive or a long style list.
 - Lesson 22: [Pick the Model for the Job](https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/index.md) (published Dec 7, 2026) — Three friends split a $600 cabin bill, and Cara stayed only Saturday. A fast model might say $200 each. Decide what kind of job it is before you send; for math or multi-step work, switch to a thinking model, resend the same question, and check the answer.
   - Rule: Before you send, decide what kind of job it is. Use a fast model for quick rewrites and a thinking model for math, multi-step plans or close reading, and still check the answer. If a hard answer comes back thin or off, switch models and resend the same prompt before you rewrite it.
+- Lesson 23: [Chat Talks, Agents Act](https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/index.md) (published Dec 10, 2026) — You type “Get the potluck sign-up started.” A chat might reply with a sheet you can copy, while an agent might create a shared sheet and invite your friends. Before you send, say whether you want an answer or an action, and if it's an action, ask it to show you the plan first and wait for your go.
+  - Rule: Before you hit send, decide whether you want an answer or an action. If you want an answer, say so: just tell me, and don't change or send anything. If you want an action, name the goal and add a stop: show me the plan, then wait for my go.
 
 ### Software Engineering 101
 

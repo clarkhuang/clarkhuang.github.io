@@ -10,6 +10,14 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+Thursday, December 10, 2026
+
+## Say whether the AI should answer or act
+
+AI Tips 23 helps learners decide whether a prompt should produce information or an external action. It shows how to keep a chat read-only, or ask an agent to show its plan and wait for approval before changing or sending anything. The published lesson includes video, captions, transcript, standing rule and catalog links. About and the public catalogs now list twenty-three AI Tips.
+
+[Commit 7dc6dbe](https://github.com/clarkhuang/clarkhuang.github.io/commit/7dc6dbee577c2b9f6a5d859fc09c99d2bc76c341)
+
 Monday, December 7, 2026
 
 ## Choose the model, then make the work repeatable
