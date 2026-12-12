@@ -2,48 +2,38 @@
 
 **Course in development.** This is the public design and lab outline. The shared hosting platform and provider adapters are planned. Watch [Lesson 1, Build the Baseline](/software-engineering-401/01-build-the-baseline/). Start today with the [SE 301 playbook](/software-engineering-301/).
 
-The aim of SE 401 is to teach people how to build an application others can rely on, then give approved projects a way to keep it running. The proposed foundation would help fund both the public labs and a shared hosting service. Anyone could study the recipes and take the code to a host of their choice.
+An employee who knows a workflow should be able to improve it with AI, test the result and own it after release. The platform team supplies a shared monorepo, identity, data access, tests and release controls. In SE 401 your organization designs that system in its own Google Cloud project. Start with one fictional shift handoff. Finish when a second department can build and operate another app without asking engineering to set up new infrastructure.
 
-Choose someone with a weekly task. A sole proprietor might turn a customer inquiry into a draft estimate. A nonprofit coordinator might plan tomorrow’s deliveries. An individual learning to code can take either example through the labs. A small business can bring a workflow of its own and judge the result with its staff.
-
-The proposed platform would give those builders a Vercel-style experience through an agent. Start with a GitHub account, give your agent the SE 401 URL and review its plan. With your authorization, it would publish the lab frontend under your own github.io address and request an isolated Render backend and MongoDB database from the shared platform. The platform operator would hold the provider accounts and keep each project’s credentials and data separate. The builder would sign up only with GitHub.
-
-The project’s own reader service gives the class a working example to study. A useful acceptance test is whether one reader can stop a lesson on a laptop and resume on a phone while a second reader’s bookmarks stay private. The shared provisioning service for student projects is a future build.
+The [Google Cloud blueprint and single starting prompt](./platform.md) includes a [runnable offline test](./platform_lab.py). The cloud platform is a design to implement. No hosted environment is provided.
 
 ## Lesson 1
 
 [Build the Baseline](https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md) is the first video lesson (1:55). It uses a fictional shift log to build the first test for a member app: write a handoff you would trust, score it against the source notes, then apply the same checks to a model’s draft.
+
+## Employee app platform labs
+
+| Lab | How to pass |
+| --- | --- |
+| 1. Build the baseline | Score a fictional shift handoff against the original notes. |
+| 2. Rehearse provisioning | Interrupt setup and retry without duplicates. Deny a second owner access. |
+| 3. Organize one repository | Change a shared package and identify every app that needs testing. |
+| 4. Encode the rules | Switch agents and prove neither can override an organization restriction. |
+| 5. Prepare Google Cloud | Review the infrastructure plan and verify private access in an authorized sandbox. |
+| 6. Build the employee console | Find an existing app, request a change and open a private preview. |
+| 7. Connect a data source | Test two identities, a revoked grant and a stale BI refresh. |
+| 8. Verify a release | Break a button and show that browser tests block promotion. |
+| 9. Operate by exception | Simulate a scheduled release, hold one app and roll back a failed change. |
+| 10. Hand it to another team | A second department builds, measures, restores and retires a different app. |
+
+## Optional extension for independent members
+
+The proposed foundation service has a different operator and a separate [hosting decision](https://github.com/clarkhuang/clarkhuang.github.io/issues/192). It is optional for the internal course.
 
 ## One possible first cohort
 
 A nonprofit and eCIO could bring one recent gift that staff had trouble identifying. A learner would replay the handoff with information staff already collect, record where someone had to ask a question, and compare a proposed destination fund or split with the actual subaccounting entry. The exercise could run alongside existing operations without changing the donor’s Giving Page or posting to a live account.
 
 If staff find the replay useful, they could test it over a defined period and count follow-up requests per eligible gift across both partners. A second nonprofit could try the workflow from a standard file import. Those experiments would tell us what travels beyond eCIO. A cohort might share an open-source release and, with both partners’ permission, a redacted walkthrough. These are starting hypotheses for the people doing the work to revise.
-
-## What a learner should be able to do
-
-| Goal | Evidence we want to see |
-|---|---|
-| Start with a GitHub account and a course URL | A fresh agent discovers a versioned recipe, explains its resource plan and identifies every step requiring the owner. |
-| Ship a useful first feature | The product owner names a user and an observable outcome. The user can try it at a preview URL. |
-| Give people and agents appropriate access | Two users can save their own data. An agent with a read grant can retrieve approved data, and revoking its grant ends access. |
-| Keep the service affordable | The team publishes a unit cost, a free allowance, and the behavior when that allowance runs out. |
-| Hand the application to another team | A second team can deploy, recover, export and retire it using the repository and its own accounts. |
-
-## Proposed lab sequence
-
-| Lab | What the team builds | How it earns a pass |
-|---|---|---|
-| 1. Find the first user | A one-page brief, a real constraint and an acceptance test | The user can say what would make the feature worth keeping. |
-| 2. Teach an agent to provision | A discoverable recipe with prerequisites, versions and owner prompts | Interrupt setup and rerun it without duplicating paid or free resources. |
-| 3. Put a preview behind a pull request | A static frontend and an optional free-tier app runtime | Follow the preview link on a phone and roll back one change. |
-| 4. Own the data model | A Postgres or MongoDB implementation and an export format | Restore a clean copy and explain which records each user may access. |
-| 5. Give an agent one useful tool | A narrowly scoped MCP tool | Demonstrate authorization, isolation and revocation using two test identities. |
-| 6. Evaluate search | A small benchmark for keyword and vector retrieval | Publish which approach answered real questions accurately enough for the app. |
-| 7. Handle an email end to end | An inbound address on a teaching subdomain and a SendGrid test reply | Replaying a delivery event creates one reply. A failed delivery is visible. |
-| 8. Add a communication channel | One opt-in voice, SMS or WhatsApp use case through Twilio. Instagram, LinkedIn and Facebook are optional extensions subject to provider access. | Demonstrate consent, opt-out and a spending limit with test users. |
-| 9. Operate a shared lab | Project ownership, quotas, recovery instructions and cost reporting | One team reaching its limit leaves another team’s work available. |
-| 10. Hand it off | A live app, an operating record and an agent-readable rebuild recipe | A second team reproduces the app without the original chat and reports the steps that failed. |
 
 ## One GitHub sign-in for member apps
 
