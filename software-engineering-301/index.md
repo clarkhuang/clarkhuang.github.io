@@ -24,6 +24,8 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 ## Lesson 3 · Choose a route in T3 Code
 
+[Watch Lesson 3 · Trace a request through T3 Code (2:09)](https://clarkhuang.github.io/software-engineering-301/03-trace-a-request-through-t3-code/index.md)
+
 Keep the endpoint from Lesson 1 as a control. Lesson 2 uses goose for a job you can repeat from a recipe. Use T3 when you want to choose an agent interactively and compare results across threads. These are parallel paths. You can try either without installing the other. If goose already has a model loaded, check memory before starting another runtime.
 
 [Read the written lesson, architecture diagram and routing tests](https://clarkhuang.github.io/software-engineering-301/#t3-code).
@@ -143,7 +145,7 @@ The phone controls the T3 environment on the Mac. The agent runs on that Mac, an
 
 #### Local route to test on the laptop and Studio
 
-**Installation finding.** Adding OpenCode in T3 created an instance but left it unavailable because the CLI was missing. The restricted shell could not resolve the installer hosts. The following is a proposed replay, pending a successful local run.
+**Installation finding.** Adding OpenCode in T3 created an instance but left it unavailable because the CLI was missing. We later installed OpenCode 1.19.6 and llmster 0.1.5 in a temporary directory and verified the four-bit Qwen2.5-Coder-7B download. The server listened on loopback, but MLX could not access Metal in the restricted session. No local reply was verified. Use the steps below to test your own machine.
 
 1. Finish Lesson 1 first. Record the actual loopback address, model ID and HTTP 200 with a nonempty reply. Stop there until the learner requests the agent test.
 2. With approval, follow the [OpenCode installation instructions](https://opencode.ai/docs/) on the same machine. Check `opencode --version`. In T3 use Settings → Providers → Add provider → OpenCode. If necessary, set Binary path to the result of `command -v opencode`. The OpenCode Server URL field is for an OpenCode service. The model URL belongs in [OpenCode’s provider configuration](https://opencode.ai/docs/providers/).
