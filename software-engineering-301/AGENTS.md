@@ -14,3 +14,5 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 > Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-301/index.md (plus https://clarkhuang.github.io/software-engineering-301/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
 
 The lab’s own copy-paste prompt is on the playbook page under “Copy-paste prompt.” It stops before an install, a firewall change, or a live gateway call.
+
+Lesson 3 is a [written T3 Code routing lab](https://clarkhuang.github.io/software-engineering-301/#t3-code). Keep goose as a parallel recipe path. Distinguish the three hosted marker checks from the proposed local and outside-agent tests. Grok Bot would call T3 over MCP. Grok Build is a selectable provider. Stop before sign-in or granting external access.
