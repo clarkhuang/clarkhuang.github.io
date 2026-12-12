@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Practice desk · SE 301</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1b2b;color:#f5f8fa;font:1.05rem/1.55 system-ui,sans-serif}main{max-width:39rem;margin:6vh auto;padding:1.35rem}small{font-weight:700;color:#76ebcd;letter-spacing:.13em}h1{font-size:clamp(2rem,6vw,3rem);margin:.25em 0;line-height:1.15}section{background:#142e45;padding:1.2rem;border-radius:14px;margin-top:1.5rem}select,button{font:inherit;border:0;border-radius:7px;padding:.7rem 1rem;min-height:48px}select{display:block;width:100%;margin:.4rem 0 1rem;background:#fff;color:#112234}button{font-weight:700;background:#79e7ca;color:#092435;margin:.2rem .4rem .2rem 0;cursor:pointer}button+button{background:transparent;color:#fff;border:1px solid #8ba6bd}button:focus-visible,select:focus-visible{outline:3px solid #ffd68a;outline-offset:3px}output{display:block;margin-top:1em;color:#ffd68a;font-weight:650;overflow-wrap:anywhere}
+</style></head><body><main>
+<small>SE 301 / PRACTICE DESK</small>
+<h1>Volunteer orientation</h1>
+<p>Try a practice booking. This page sends no requests and saves no information. No real booking will be made.</p>
+<section aria-label="Practice booking">
+<label for="slot">Session</label>
+<select id="slot"><option value="">Choose a session</option><option>Tuesday morning</option><option>Thursday afternoon</option><option>Friday morning</option></select>
+<button id="preview">Preview booking</button><button id="reset">Reset</button>
+<output id="result" for="slot" aria-live="polite">No preview yet</output>
+</section></main><script>
+const slot=document.querySelector('#slot'),result=document.querySelector('#result');
+function clearPreview(){result.textContent='No preview yet'}
+slot.onchange=clearPreview;
+document.querySelector('#reset').onclick=()=>{slot.value='';clearPreview()};
+document.querySelector('#preview').onclick=()=>{
+ if(!slot.value){result.textContent='Choose a session first';return}
+ const code=crypto.getRandomValues(new Uint32Array(1))[0].toString(16).toUpperCase().padStart(8,'0');
+ result.textContent=slot.value+' · Preview '+code;
+};
+</script></body></html>

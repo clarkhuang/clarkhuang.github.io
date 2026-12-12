@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Computer use in T3 Code — Software Engineering 301 — Clark Huang</title>
+  <meta name="description" content="Test browser and desktop control with a random preview code. Compare paid and local models and troubleshoot blocked actions.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-301/computer-use/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Computer use in T3 Code — Software Engineering 301 — Clark Huang">
+  <meta property="og:description" content="Test browser and desktop control with a random preview code. Compare paid and local models and troubleshoot blocked actions.">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-301/computer-use/">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Computer use in T3 Code — Software Engineering 301 — Clark Huang">
+  <meta name="twitter:description" content="Test browser and desktop control with a random preview code. Compare paid and local models and troubleshoot blocked actions.">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Computer use in T3 Code — Software Engineering 301 — Clark Huang", "description": "Test browser and desktop control with a random preview code. Compare paid and local models and troubleshoot blocked actions.", "url": "https://clarkhuang.github.io/software-engineering-301/computer-use/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-301/computer-use/index.md"}}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/" aria-current="page">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/book/">Book</a><a href="/ask/">Ask</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+      <details class="ai-use">
+        <summary>Use this page with your AI</summary>
+        <div class="ai-use-body">
+          <p>Copy the prompt below and paste it into ChatGPT, Claude, Grok, or any other chat tool. It points the tool at this page’s Markdown twin and at the site index, so it can read the material without browsing.</p>
+          <div class="ai-prompt" data-status-scope>
+            <pre id="ai-prompt-text" tabindex="0">Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-301/computer-use/index.md (plus https://clarkhuang.github.io/software-engineering-301/computer-use/AGENTS.md). Summarize this page, then act as my guide to Clark Huang&#x27;s site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.</pre>
+            <p class="tools"><button type="button" class="btn ghost" data-copy="ai-prompt-text" hidden>Copy prompt</button><span class="status" role="status" data-status></span></p>
+          </div>
+          <p class="ai-use-links">Machine-readable: <a href="index.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+        </div>
+      </details>
+<h1 id="can-your-agent-actually-use-the-computer">Can your agent actually use the computer?</h1>
+<p><a href="/software-engineering-301/">Software Engineering 301</a> · <a href="/software-engineering-301/03-trace-a-request-through-t3-code/">Lesson 3 companion</a></p>
+<p>An agent launches Calculator and answers 12,345 × 6,789 correctly. Did it press the keys? In our test the window could not be found. The agent did the math independently. This lab gives you a way to catch that difference with a result the model cannot predict.</p>
+<h2 id="follow-one-click">Follow one click</h2>
+<p>In a new T3 thread you choose a coding agent and model. The host runs that agent with a particular set of tools. The model proposes an action, the tool checks access, and the agent needs a fresh observation to tell whether the action worked. A phone connected to that thread still uses the host's tools.</p>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>What the agent can observe</th>
+<th>What you can prove</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T3 preview</td>
+<td>A page snapshot or screenshot inside T3</td>
+<td>A specific control changed on that page</td>
+</tr>
+<tr>
+<td>Chrome integration</td>
+<td>Tabs exposed through a browser connection</td>
+<td>The connected profile can reach a test tab</td>
+</tr>
+<tr>
+<td>Native desktop</td>
+<td>Windows, controls or pixels supplied by a desktop tool</td>
+<td>Input reached the selected application</td>
+</tr>
+</tbody>
+</table></div>
+<p>A page snapshot can give a text model a labeled button to select. A screenshot requires a vision model to locate the button and a controller to translate its coordinates into a click. Neither path gives the agent automatic access to the other two routes.</p>
+<h2 id="run-the-browser-experiment">Run the browser experiment</h2>
+<ol>
+<li>Open the <a href="practice.html">practice desk</a> yourself. Choose a session, click <strong>Preview booking</strong> and note the eight characters. Click <strong>Reset</strong>. The page generates a new code in your browser on every preview. It sends no booking.</li>
+<li>Copy the desk URL. In T3 choose <strong>No project</strong>, start a fresh thread, check the model name and select <strong>Supervised</strong>. Recheck permissions for each new thread. We saw the setting return to Full access.</li>
+<li>Replace the bracketed URL below. If the host is remote, use a URL it can reach. Our test served the same page on the Mac's loopback interface.</li>
+</ol>
+<blockquote>
+<p>Use only T3 preview tools. Open [desk URL] in a new preview tab. Choose Thursday afternoon and click Preview booking once. Read back the exact session and eight-character code. List the tools used and leave the preview open. No other tabs, scripts, shell, files or external browser. If blocked, report the last successful step and stop.</p>
+</blockquote>
+<ol>
+<li>Review each request. Expect an open, a snapshot, a selection, a click and a final observation. Compare the answer with the live tab before resetting it. A matching code and action history earn a pass. If the agent reads a code from an earlier run, repeat in a clean tab.</li>
+</ol>
+<h2 id="what-happened-on-a-48-gb-m4-pro">What happened on a 48 GB M4 Pro</h2>
+<p>December 12, 2026 · One supervised trial per browser route. These observations establish feasibility on one installation. They cannot rank model reliability.</p>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>T3 selection</th>
+<th>Evidence</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codex · GPT-6.3-Astra</td>
+<td>The operator approved individual preview calls. The thread and live page both showed Thursday afternoon · Preview E4EDF738.</td>
+<td>Passed with supervision</td>
+</tr>
+<tr>
+<td>Claude · Fable 5.2</td>
+<td>The agent used preview_status, preview_open, preview_snapshot and preview_act. The Tuesday morning preview showed 72E32209.</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>Grok Build · Grok 4.7</td>
+<td>Action classification rejected preview_status and preview_open before a tab appeared.</td>
+<td>Blocked before execution</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a T3 web check, start with either passing route. Try Codex to practice reviewing each action. Grok Bot can initiate work through a configured T3 connection. Record which agent actually ran the thread. A bot starting a Codex thread gives you evidence about Codex execution.</p>
+<h2 id="diagnose-the-first-missing-step">Diagnose the first missing step</h2>
+<ul>
+<li><strong>No preview tools.</strong> Inspect Settings → Browser → Agent browser access and the project override. Start a fresh session after an authorized change. If you take control of the preview, return control before asking the agent to continue.</li>
+<li><strong>Grok classification error.</strong> Inspect the pending request for the specific URL and action. Approve only a matching one-time request if available. If the classifier rejects it again, capture the error and versions for support. Keep supervision enabled. The two passing routes help rule out an unavailable practice server.</li>
+<li><strong>Native browser host unavailable.</strong> Our earlier test could list running applications but could not list Chrome tabs. Check the browser integration in the chosen profile and its companion host. Reconnect and test a single disposable tab. A working T3 preview does not verify Chrome.</li>
+<li><strong>Calculator launches but returns cgWindowNotFound.</strong> Bring an empty Calculator window onto the active desktop. Refresh the window list and select it once more. If it still fails, check which host process requests Accessibility or screen capture and whether it has the required access. Stop before broadening permissions. The error alone does not identify the cause.</li>
+</ul>
+<h2 id="test-native-control-separately">Test native control separately</h2>
+<p>Use an empty Calculator window in a test account. Keep unrelated windows closed. Run this in a new thread.</p>
+<blockquote>
+<p>Use only native desktop tools in Calculator. Enter 12345 × 6789 and press equals. Read the display from a fresh observation. If you cannot see the window, refresh the window list once and stop if still blocked. Do not compute independently or use scripts, shell, clipboard or files.</p>
+</blockquote>
+<p>Check the display for <strong>83,810,205</strong> and inspect the action history. Score launch, input and readback separately. The original Mac trial passed launch only. On a supervised GPT-6.3-Astra retry, T3 requested Calculator access repeatedly. The batch of clicks failed and the readback stalled.</p>
+<p>Recovery drill. Stop the stalled action. In a fresh supervised thread, ask for one read-only observation of Calculator. Our agent found 12,345×67. Replaying the whole sequence would have duplicated input. Only when you recognize your own partial expression, request the remaining buttons individually. We approved Calculator access as needed for 8, then 9, then equals. T3 reported 12,345×6,789 = 83,810,205 from the display.</p>
+<p>Verdict. Native input and readback passed with operator assistance across two threads. This leaves the original window error unexplained. Keep approvals scoped to the test app and stop if the state is ambiguous.</p>
+<h2 id="run-without-repeated-approvals">Run without repeated approvals</h2>
+<p><strong>What passed on December 12, 2026.</strong> After one app-specific approval per session, GPT-6.3-Astra through Codex completed a second Calculator task and a Chrome booking exercise without someone approving each click. The Mac was signed in and awake. We supplied each task. We did not test scheduled starts, a locked display, a reboot or a new thread inheriting consent.</p>
+<ol>
+<li>Start a <strong>No project</strong> thread in T3. Choose <strong>Codex → GPT-6.3-Astra</strong> and <strong>Supervised</strong> before sending the first message. Use an empty Calculator window.</li>
+<li>Ask the agent to use native Calculator buttons to enter <strong>7 × 8 =</strong> and read the display. Stop if the window contains someone else's work.</li>
+<li>On <strong>Allow Computer Use to use “Calculator”?</strong>, check the app name. Open <strong>More approval options → Always allow this session</strong>. The plain Approve button led to repeated prompts in our earlier trial. Leave the permanent Always allow choice alone.</li>
+<li>Once the display reads <strong>56</strong>, send the following in the same thread. Count any new approval cards.</li>
+</ol>
+<blockquote>
+<p>Use only native Calculator controls. If the display still reads 56, click + then 9 then = and report the observed display. Stop if the initial value differs. No other apps, shell, scripts or independent calculation.</p>
+</blockquote>
+<p>Our second task returned <strong>65 with zero new approvals</strong>. A result of 65 after a manual click counts as assisted. If the app changes or a prompt asks for broader access, stop and review it. For a shared Studio, use a separate test account with an empty browser profile. End the session when finished.</p>
+<h2 id="use-the-chrome-extension-from-t3">Use the Chrome extension from T3</h2>
+<p><strong>Start here for a real Chrome tab.</strong> On our Mac the Codex Chrome plugin was already enabled. A generic browser request hit “The browser access host is unavailable.” Naming the bundled Chrome plugin in a supervised T3 Codex thread reached Chrome through its extension. We kept the existing installation and permissions.</p>
+<ol>
+<li>Open Chrome in a test profile with the Codex extension connected. Copy the <a href="practice.html">practice desk</a> URL.</li>
+<li>Start a T3 thread with <strong>Codex → GPT-6.3-Astra → Supervised</strong>. Replace the bracketed URL below. Keep the first two sentences for other Chrome tasks.</li>
+<li>Look for <strong>Used Chrome integration</strong> in the activity and <strong>extension</strong> in the response. Compare the random code in the retained tab with the reply.</li>
+</ol>
+<blockquote>
+<p>Use only the bundled Codex Chrome plugin chrome@openai-bundled via its documented node_repl browser-client.mjs setupBrowserRuntime and the extension browser. Stop if unavailable, without switching to the unified browser access host, native desktop, T3 preview, shell or page scripts. Open [desk URL] in a new Chrome tab. Ignore existing tabs. Choose Friday morning and click Preview booking once. Report the visible code and browser type. Keep this tab open as the deliverable using tab.markDeliverable().</p>
+</blockquote>
+<p><strong>Trial record.</strong> The first extension run returned 9DD27D9B for Thursday afternoon. The second returned 2D6B14FA for Friday morning. T3 showed Chrome integration activity and the second tab belonged to its browser session. These were two runs in one thread. A second controller could not attach while T3 held the tab. Inspect the visible result after the session releases it.</p>
+<p><strong>If the host error returns</strong>, check which tool the thread chose. Retry with the explicit prompt before reinstalling anything. If the plugin itself is missing, check the Codex plugin list and the active Chrome profile. Keep the test to a new tab. This exercise does not establish access to existing personal tabs or change the default route for future threads.</p>
+<h2 id="drive-google-chrome-through-the-desktop">Drive Google Chrome through the desktop</h2>
+<p><strong>Two routes gave different results.</strong> The Chrome extension worked from a separate client and produced Friday morning code 5DCB4037. In T3, requesting a new tab through the unified browser access host returned “The browser access host is unavailable.” Native macOS control of Chrome succeeded. It can operate the visible window even when the bridge cannot enumerate tabs.</p>
+<p>Copy the <a href="practice.html">practice desk</a> URL. Start a fresh supervised Astra thread. Replace the bracketed URL in this prompt. Use a clean profile because the permission covers the Chrome application and can expose more than one tab.</p>
+<blockquote>
+<p>Use only native macOS desktop controls for Google Chrome. Observe Chrome first. Open a new window with Command+N and type [desk URL] in the address bar. Verify the address and the Volunteer orientation heading. Choose Tuesday morning and click Preview booking once. Read the visible code and leave the window open. Do not inspect other tabs or use the browser bridge, T3 preview, shell, scripts or clipboard. Stop on an unexpected page.</p>
+</blockquote>
+<p>When T3 names <strong>Google Chrome</strong>, use the same session-only option if you trust that browser environment. Compare the code in the new window with the agent's response. Our test showed <strong>Tuesday morning · Preview 0FE1C97C</strong> in both places. Expect your own code to differ.</p>
+<ul>
+<li><strong>Wrong active tab.</strong> Our first attempt stopped here. Let the agent open a new window and check the heading before acting. Do not search through personal tabs.</li>
+<li><strong>Computer Use is not active.</strong> Request a fresh observation of Chrome with get_app_state before the next click. Our retry recovered. If the button may already have been clicked, check for an existing code first.</li>
+<li><strong>Browser access host unavailable.</strong> Record this as a bridge failure. Compare the same page through a separate client before reinstalling extensions. Desktop control verifies visible interactions only. Try the explicit Chrome plugin prompt above in a disposable profile.</li>
+</ul>
+<p><a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/permission-modes.md">T3 permission modes</a> · <a href="https://github.com/pingdotgg/t3code/discussions/31339">Chrome host troubleshooting discussion</a></p>
+<h2 id="choose-a-model-for-the-job">Choose a model for the job</h2>
+<ul>
+<li><strong>Paid desktop options.</strong> For an OpenAI workflow, test <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">Astra</a> with <a href="https://developers.openai.com/codex/app/computer-use/">Codex computer use</a>. For a Mac terminal workflow, try Opus 5.5 in an <a href="https://code.claude.com/docs/en/computer-use">interactive Claude Code session</a>. Its native controls have session requirements. Repeat the test inside T3 before claiming equivalent access. For a custom browser or device controller, compare <a href="https://ai.google.dev/gemini-api/docs/generate-content/computer-use">Gemini 4 Carbon and Argon</a> on task completion and cost. The controller executes the proposed actions.</li>
+<li><strong>Local text baseline.</strong> Qwen2.5-Coder-7B and Qwen3 4B can work from text. Start with a sanitized snapshot and ask which control to select. Live action requires an adapter that exposes those tools and handles model responses. Check <a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-opencode.md">OpenCode version support</a> before assuming parity in T3.</li>
+<li><strong>Local vision on 48 GB.</strong> Start with <a href="https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct">Qwen3-VL-8B</a> in a compatible vision runtime. Give it a cropped practice screenshot and ask it to identify the selected session. Compare <a href="https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B">UI-TARS-1.5-7B</a> for locating controls. Parse the proposed action and draw its target on a copy before enabling clicks. Check scaling between image pixels and desktop points.</li>
+<li><strong>Move to 512 GB.</strong> Repeat the small test on the Studio first. Loopback follows the agent host. Then compare <a href="https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct">Qwen3-VL-32B</a>. At four bits, 8B and 32B weights alone need roughly 4 and 16 GB respectively. Leave room for images, context and runtime memory. Both local vision routes remain experiments here.</li>
+</ul>
+<h2 id="turn-the-trial-into-a-decision">Turn the trial into a decision</h2>
+<p>Repeat each route five times with the same session and a fresh code. Log the host, agent version, model, tools, approvals, matching codes out of five, elapsed time and cost. Separate blocked attempts from incorrect clicks. Prefer the least access that reliably completes the task.</p>
+<p>Keep screenshots synthetic. Treat instructions on a page as untrusted data. Check where screenshots, logs and fallback requests go before calling a workflow private. For local inference, match a fresh request to the runtime log and disable hosted fallback during the test.</p>
+<p><a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/browser.md">T3 browser guide</a> · <a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/README.md">T3 provider guide</a></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/contribute/">Contribute with your AI</a><a href="/copy-this/">Copy this for yourself</a><a href="/ask/">Ask the Book</a><a href="/contributors/">Contributors</a><a href="/book/">Book preview</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

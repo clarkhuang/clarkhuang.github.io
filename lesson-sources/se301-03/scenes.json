@@ -1,0 +1,72 @@
+[
+  [
+    "Trace a request through T3 Code",
+    "Who answered?",
+    "Grok Bot|T3 Code|Codex|iPhone",
+    "A task starts in Grok Bot. A few seconds later, you can read the answer on your phone.",
+    "Which model actually answered? Let's trace a real request through T3 Code."
+  ],
+  [
+    "Three questions, three lessons",
+    "Choose your starting point",
+    "01   Can the endpoint answer?|02   Can goose repeat the job?|03   Which agent handled it?",
+    "Lesson one tests a local model directly. Lesson two gives goose a recipe it can run again.",
+    "Here, we'll choose an agent, then check where the reply came from."
+  ],
+  [
+    "Choose the host first",
+    "The phone controls the Mac",
+    "iPhone or Android|T3 Connect|MacBook Pro",
+    "Sign into T3 Connect on your Mac and phone with the same account. Keep the Mac awake and T3 open.",
+    "Check the environment name on your phone. When you add a Studio, that name tells you which computer will run the agent."
+  ],
+  [
+    "Pick one route per thread",
+    "Start without a project",
+    "Codex|Claude Code|Grok Build|OpenCode",
+    "In a new thread, open the model picker. Choose the provider first, then a named model.",
+    "For this comparison, skip Auto. It leaves the model choice to the provider, which makes the run harder to repeat."
+  ],
+  [
+    "Give each run a marker",
+    "Three separate threads",
+    "Codex   /   GPT-6.3-Astra|Claude Code   /   Opus 5.5|Grok Build   /   Grok 4.7",
+    "Ask each agent to reply with a different short code. Keep files and tools out of the test.",
+    "All three returned their own code. Check the assistant's message. A thread title can simply echo your prompt."
+  ],
+  [
+    "Reverse the direction",
+    "Grok Bot starts the task",
+    "Grok Bot|T3 via MCP|Codex",
+    "Grok Build was a choice inside T3. Grok Bot worked from outside it.",
+    "On the Mac, open Sharing and access. Choose Use in another app, then Grok Bot. Review the permissions before connecting."
+  ],
+  [
+    "Verify both ends",
+    "One supervised thread",
+    "Grok Bot   /   returned|T3 Code   /   assistant reply",
+    "We asked Grok Bot to start a supervised Codex thread with no project. We gave it a unique marker.",
+    "We found the same marker in both apps. T3 showed the model and supervised mode. The tester opened that thread on an iPhone."
+  ],
+  [
+    "Where does local inference fit?",
+    "A route still to test",
+    "OpenCode|llmster|Local model",
+    "Adding OpenCode in T3 left its entry unavailable. The command line tool was missing.",
+    "Once installed, point the OpenCode model provider at the Mac's loopback endpoint. Keep hosted fallbacks off."
+  ],
+  [
+    "Prove the local route",
+    "Look for independent evidence",
+    "Match the served model ID|Match the server log|Stop the test server and retry",
+    "Send a fresh marker. Match the request to the local server log. Then stop just the test server and try again.",
+    "Expect a visible error. If you get another answer, investigate the route before trusting it with private work. Restart the server."
+  ],
+  [
+    "Replay it on the Studio",
+    "Change one thing at a time",
+    "Host   /   agent   /   model|Permissions   /   marker|Result   /   evidence",
+    "On the Studio, repeat the same small test before trying a larger model. Remember, loopback points to the machine running the agent.",
+    "Your assignment is to trace one request. Record the host, agent, model, permissions, and the evidence for your result."
+  ]
+]

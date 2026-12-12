@@ -1,0 +1,60 @@
+name: Verify SE 401 staging
+on:
+  push:
+    branches: [docs/se401-hosting-boundaries-192]
+    paths:
+      - '.github/workflows/check-se401.yml'
+      - 'software-engineering-401/**'
+      - 'sitegen/**'
+      - 'lessons.json'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check course metadata and site links
+        run: |
+          python3 sitegen/stamp_versions.py
+          git diff --exit-code -- software-engineering-401/ lessons.json
+          python3 sitegen/about_state.py
+          python3 sitegen/about_state.py --check
+          python3 sitegen/my_learning.py
+          python3 -I software-engineering-401/platform_lab.py
+          python3 sitegen/check_site.py .
+      - name: Check preview URLs and all ten media versions
+        run: |
+          python3 sitegen/stage_site.py .
+          python3 - <<'PY'
+          from pathlib import Path
+          from urllib.parse import urlparse
+          import json,hashlib
+          def local(url):
+              path=urlparse(url).path
+              assert path.startswith('/staging/'), path
+              return Path(path.removeprefix('/staging/'))
+          lessons=next(s for s in json.loads(Path('lessons.json').read_text())['series'] if s['id']=='se401')['lessons']
+          assert len(lessons)==10
+          index=Path('software-engineering-401/index.html').read_text()
+          for l in lessons:
+              page=local(l['page_url'])
+              h=(page/'index.html').read_text()
+              assert '/staging/'+str(page)+'/' in index
+              assert 'noindex' in h and 'Staging preview' in h
+              for field in ('video_url','poster_url','captions_url','markdown_url','agents_url'):
+                  p=local(l[field])
+                  assert p.stat().st_size>0
+                  if field in ('video_url','poster_url','captions_url'): assert '/staging/'+str(p) in h
+              v=hashlib.sha256(local(l['video_url']).read_bytes()).hexdigest()[:8]
+              assert l['watched_key']==l['id']+'@'+v and f'data-video-version="{v}"' in h
+              assert h.count('data-seek=')==len(l['chapters'])
+              print(l['id'], v, l['title'])
+          PY

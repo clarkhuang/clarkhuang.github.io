@@ -1,0 +1,57 @@
+name: SE 401 narrated review
+on:
+  push:
+    branches: [docs/se401-hosting-boundaries-192]
+    paths: [.github/workflows/se401-review.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: se401-lesson-one-narration
+  cancel-in-progress: false
+jobs:
+  narrate:
+    if: github.repository == 'clarkhuang/clarkhuang.github.io' && github.actor == 'clarkhuang' && (github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Render SE 401 Lesson 1 with the project voice')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 35fe2948631a4366909a7d22bc2fff3c5266d669
+          persist-credentials: false
+          sparse-checkout: |
+            lesson-sources/ai-tips-19
+            lesson-sources/se401-01/platform
+            software-engineering-401
+      - name: Check all frames before requesting audio
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg python3-pil fonts-liberation2
+          mkdir -p "$RUNNER_TEMP/fonts"
+          font="$(find /usr/share/fonts -name LiberationSans-Regular.ttf -print -quit)"
+          test -f "$font"
+          cp "$font" "$RUNNER_TEMP/fonts/Arial.ttf"
+          export VIDEO_FONT_DIR="$RUNNER_TEMP/fonts"
+          /usr/bin/python3 lesson-sources/se401-01/platform/build.py
+      - name: Record the approved eleven scenes
+        env:
+          XAI_API_KEY: ${{ secrets.GROKBOT_CLARKBOT_XAI_KEY }}
+        run: |
+          test -n "$XAI_API_KEY" || { echo "Missing project narration secret"; exit 1; }
+          export VIDEO_FONT_DIR="$RUNNER_TEMP/fonts"
+          /usr/bin/python3 lesson-sources/se401-01/platform/build.py --narrate
+      - name: Verify recording and captions
+        working-directory: lesson-sources/se401-01/platform/review/videos
+        run: |
+          ffmpeg -v error -xerror -i se401-01-platform-review.mp4 -map 0:v -map 0:a -f null -
+          test -s se401-01-platform-review.vtt
+          ffprobe -v error -show_entries format=duration se401-01-platform-review.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SE401-Lesson-1-Grok
+          path: |
+            lesson-sources/se401-01/platform/review/videos/*.mp4
+            lesson-sources/se401-01/platform/review/videos/*.vtt
+            lesson-sources/se401-01/platform/review/videos/posters/*.jpg
+          if-no-files-found: error
+          retention-days: 14

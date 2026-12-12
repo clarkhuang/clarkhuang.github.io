@@ -14,3 +14,7 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 > Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-301/index.md (plus https://clarkhuang.github.io/software-engineering-301/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
 
 The lab’s own copy-paste prompt is on the playbook page under “Copy-paste prompt.” It stops before an install, a firewall change, or a live gateway call.
+
+Lesson 3 is a [T3 Code video and routing lab](https://clarkhuang.github.io/software-engineering-301/03-trace-a-request-through-t3-code/index.md). Keep goose as a parallel recipe path. Three hosted markers and a supervised Grok Bot → MCP → T3 → Codex marker passed. Same-account iOS registration was observed and the tester confirmed opening the Grok Bot thread on the iPhone. Android, phone-originated tasks and local inference remain untested. See [mobile setup](https://clarkhuang.github.io/software-engineering-301/#t3-mobile). Grok Build is a selectable provider. Stop before sign-in or granting external access.
+
+[Lesson 3 lab · Test computer use in T3 Code](https://clarkhuang.github.io/software-engineering-301/computer-use/)
