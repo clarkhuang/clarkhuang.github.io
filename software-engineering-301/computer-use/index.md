@@ -51,7 +51,11 @@ Use an empty Calculator window in a test account. Keep unrelated windows closed.
 
 > Use only native desktop tools in Calculator. Enter 12345 × 6789 and press equals. Read the display from a fresh observation. If you cannot see the window, refresh the window list once and stop if still blocked. Do not compute independently or use scripts, shell, clipboard or files.
 
-Check the display for **83,810,205** and inspect the action history. Score launch, input and readback separately. The original Mac trial passed launch only. A subsequent independent inspection lacked permission, so the window issue remains open.
+Check the display for **83,810,205** and inspect the action history. Score launch, input and readback separately. The original Mac trial passed launch only. On a supervised GPT-6.3-Astra retry, T3 requested Calculator access repeatedly. The batch of clicks failed and the readback stalled.
+
+Recovery drill. Stop the stalled action. In a fresh supervised thread, ask for one read-only observation of Calculator. Our agent found 12,345×67. Replaying the whole sequence would have duplicated input. Only when you recognize your own partial expression, request the remaining buttons individually. We approved Calculator access as needed for 8, then 9, then equals. T3 reported 12,345×6,789 = 83,810,205 from the display.
+
+Verdict. Native input and readback passed with operator assistance across two threads. This leaves the original window error unexplained. Keep approvals scoped to the test app and stop if the state is ambiguous.
 
 ## Choose a model for the job
 
