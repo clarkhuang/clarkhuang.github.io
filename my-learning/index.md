@@ -112,6 +112,8 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [2. Run goose on a MacBook Pro, then scale it to a Mac Studio](https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/index.md) (2:22)
 
+- [3. Trace a request through T3 Code](https://clarkhuang.github.io/software-engineering-301/03-trace-a-request-through-t3-code/index.md) (2:09)
+
 ### Software Engineering 401
 
 - [1. Build the Baseline](https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md) (1:55)
