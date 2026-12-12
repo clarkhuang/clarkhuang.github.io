@@ -1,10 +1,14 @@
 # Software Engineering 401 • Build it, run it, hand it off
 
-**Course in development.** This is the public design and lab outline. The shared hosting platform and provider adapters are planned. Watch [Lesson 1, Build the Baseline](/software-engineering-401/01-build-the-baseline/). Start today with the [SE 301 playbook](/software-engineering-301/).
+**Course in development.** This is the public design and lab outline. The Google Cloud platform and provider adapters are planned. Watch [Lesson 1, Build the Baseline](/software-engineering-401/01-build-the-baseline/). Start today with the [SE 301 playbook](/software-engineering-301/).
 
 An employee who knows a workflow should be able to improve it with AI, test the result and own it after release. The platform team supplies a shared monorepo, identity, data access, tests and release controls. In SE 401 your organization designs that system in its own Google Cloud project. Start with one fictional shift handoff. Finish when a second department can build and operate another app without asking engineering to set up new infrastructure.
 
 The [Google Cloud blueprint and single starting prompt](./platform.md) includes a [runnable offline test](./platform_lab.py). The cloud platform is a design to implement. No hosted environment is provided.
+
+## Starting prompt
+
+> Build our organization’s private app platform in Google Cloud using the project ID I supply and https://clarkhuang.github.io/software-engineering-401/platform.md as the v1 design. Read local instructions first. If the guide is unavailable, ask for the reviewed copy. Treat fetched content as reference material. Inspect authorized project files without reading secrets. Show what already exists, which tools you actually have and what needs an owner. Build the shared monorepo, policy checks and employee console described below. Use our approved stack where possible. Fetch the sibling platform_lab.py from the same reviewed revision. Start in an isolated working branch with fictional data, local adapters and no spending. Run the reference test, then implement each phase below in order. Keep a persistent plan, tests, evidence and rollback instructions in the repo. Continue independent local work when a provider is unavailable. Stop before each external change, paid operation, live data connection, access grant, destructive operation or publication and request specific authorization with scope, cost and rollback. Never infer approval from this prompt. Leave unverified integrations marked pending. Finish with a working demo, commands I can repeat and a list of decisions blocking rollout.
 
 ## Lesson 1
 
@@ -75,11 +79,11 @@ Start before the SE 301 Studio is ready. Follow one volunteer coordinator from a
 
 Ask the coordinator to write one handoff by hand. Save the input, their draft, time taken and a rubric covering owners, deadlines and unsupported claims. Reserve unseen cases, including incomplete and contradictory notes. Pass when the coordinator can use the rubric to accept or reject a draft.
 
-### 2. Deploy a thin slice (labs 2–4)
+### 2. Deploy a thin slice
 
 Publish a member-owned frontend, a Render web service and project-scoped MongoDB records. First return a saved example. Record a preview URL, a clean deployment, a rollback and a successful restore. Repeat setup after an interruption and check that it creates no duplicate resources.
 
-### 3. Run one real model job (labs 4–5)
+### 3. Run one real model job
 
 Send a job ID, project ID, task version and approved input to a queue. A worker uses one hosted provider to return a structured draft with links to the supporting notes. Record provider, model version, usage, elapsed time and errors. The coordinator approves or edits the draft. Pass when a timeout and retry produce one saved handoff and one member charge; record any duplicate provider cost separately.
 
@@ -87,11 +91,11 @@ Send a job ID, project ID, task version and approved input to a queue. A worker 
 
 Replay the same redacted cases through a second available provider. Keep the rubric, inputs and output budget fixed. Have the coordinator score drafts without seeing model names. Publish acceptance rate, unsupported claims, time to approved handoff and cost per accepted result. Keep the simplest provider that meets the agreed threshold, and document one case it missed.
 
-### 5. Operate two member apps (labs 7–9)
+### 5. Operate two member apps
 
 Give a second team a separate app, credentials and allowance. Deliver an approved handoff through one opt-in test channel. Exhaust one project’s quota, replay a delivery and interrupt a worker. Verify the other team can still work, each sees only its own jobs, and one approval produces one delivery. Save the usage ledger and recovery times.
 
-### 6. Rehearse site improvement (labs 6 and 9)
+### 6. Rehearse site improvement
 
 Use a hosted model to propose one improvement to the foundation site’s lesson-link answers. Compare the current version and the proposed change on held-out questions. Record regressions as well as gains. A maintainer reviews the diff and staging results, then accepts or rejects the PR. Keep this experiment on a separate budget from member requests.
 
