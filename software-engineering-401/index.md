@@ -1,26 +1,62 @@
 # Software Engineering 401 • Build it, run it, hand it off
 
-**Course in development.** This is the public design and lab outline. The Google Cloud platform and provider adapters are planned. Watch [Lesson 1, Build the Baseline](/software-engineering-401/01-build-the-baseline/). Start today with the [SE 301 playbook](/software-engineering-301/).
+**Course in development.** This is the public design and lab outline. The Google Cloud platform and provider adapters are planned. Optional earlier video exercise — [Build the Baseline](/software-engineering-401/01-build-the-baseline/). Start today with the [SE 301 playbook](/software-engineering-301/).
 
 Give an administrator’s coding agent this course URL and say “Build this.” It should ask about Google Cloud, GitHub, Google sign-in and an approved model. Employees then use a private website to describe an app, try it and share it. The organization runs T3 Code behind the scenes. Employees need only their work Google account for the sample app.
 
 **[Start the build brief](https://clarkhuang.github.io/software-engineering-401/build.md)** · [Platform contract](./platform.md) · [Offline test](./platform_lab.py)
 
-An employee who knows a workflow should be able to improve it with AI, test the result and own it after release. The platform team supplies a shared monorepo, identity, data access, tests and release controls. In SE 401 your organization designs that system in its own Google Cloud project. Start with one fictional shift handoff. Finish when a second department can build and operate another app without asking engineering to set up new infrastructure.
+An employee who knows a workflow should be able to improve it with AI, test the result and own it after release. The platform team supplies a shared monorepo, identity, data access, tests and release controls. In SE 401 your organization designs that system in its own Google Cloud project. Start with one fictional gift review. Finish when a second department can build and operate another app without asking engineering to set up new infrastructure.
 
 ## Starting prompt
 
 > Build this for our organization from https://clarkhuang.github.io/software-engineering-401/. Read the linked build brief and platform contract first. Ask only for missing setup information. Start locally with fictional data. Get explicit approval before external changes, charges, live data access or publication. Prove the Google sign-in and isolated T3 workflow before calling the pilot ready.
 
-## Lesson 1
+## Lesson 1 • Build the platform first
 
-[Build the Baseline](https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md) is the first video lesson (1:55). It uses a fictional shift log to build the first test for a member app: write a handoff you would trust, score it against the source notes, then apply the same checks to a model’s draft.
+An employee asks for a tool to flag gifts with missing instructions. What happens between that request and a working app? Follow three paths through the proposed system. The platform team sets up the shared services once. Each employee can then describe a workflow, test a change and share the result with an approved group.
+
+![Google Cloud architecture](./architecture.png)
+
+[Read the narration script](./lesson-one.md)
+
+### 1. Request a change
+
+Google Identity-Aware Proxy (IAP) checks who can enter the Cloud Run portal. The employee searches for an existing tool and agrees on a test. The platform checks permissions, selects an approved model and reserves budget before Cloud Tasks dispatches a job.
+
+### 2. Build a private preview
+
+An isolated T3 session receives the approved source files, test records and schema. The GitHub App broker checks the proposed patch and opens a pull request. Cloud Build runs the affected tests. A release controller checks the evidence and promotes the tested version only under an authorized policy.
+
+### 3. Run the app as the viewer
+
+The running app sends a named request to the data gateway. The gateway checks the current viewer’s rights at the source. A colleague who opens a shared preview never inherits the creator’s access. Test this with exports, totals and cached results as well as the screen.
+
+## Possible reference apps for a nonprofit and eCIO
+
+These fictional exercises illustrate how a nonprofit and its advisor could use the platform. No partnership, live data connection or operational change is assumed.
+
+### Gift intake
+
+A $1,000 gift assigns $600 to Fund A. Show $400 as unassigned and request instructions. Fail the test if the app chooses Fund B on its own.
+
+### Split reconciliation
+
+Add a fictional instruction assigning the remaining $400 to Fund B. Compare it with a sample entry of $650 and $350. Both totals equal $1,000. Flag the $50 discrepancy in each fund without posting an adjustment.
+
+### Follow-up queue
+
+Route the open question to an authorized reviewer. Import the same gift twice and verify only one task appears. Track follow-up requests per eligible gift. A second nonprofit should be able to reuse the workflow with its own file and permissions.
+
+### Your architecture test
+
+Draw the boundary between building code and reading records. Give one reviewer access to both funds and a second reviewer access only to Fund A. Keep the whole mixed gift private if a partial view would expose the restricted amount. Revoke the first grant and refresh. The preview, export and cached totals must all respect the new permissions.
 
 ## Employee app platform labs
 
 | Lab | How to pass |
 | --- | --- |
-| 1. Build the baseline | Score a fictional shift handoff against the original notes. |
+| 1. Map the platform | Trace a request through a build and show where a revoked grant stops access. |
 | 2. Rehearse provisioning | Interrupt setup and retry without duplicates. Deny a second owner access. |
 | 3. Organize one repository | Change a shared package and identify every app that needs testing. |
 | 4. Encode the rules | Switch agents and prove neither can override an organization restriction. |
@@ -34,12 +70,6 @@ An employee who knows a workflow should be able to improve it with AI, test the 
 ## Optional extension for independent members
 
 The proposed foundation service has a different operator and a separate [hosting decision](https://github.com/clarkhuang/clarkhuang.github.io/issues/192). It is optional for the internal course.
-
-## One possible first cohort
-
-A nonprofit and eCIO could bring one recent gift that staff had trouble identifying. A learner would replay the handoff with information staff already collect, record where someone had to ask a question, and compare a proposed destination fund or split with the actual subaccounting entry. The exercise could run alongside existing operations without changing the donor’s Giving Page or posting to a live account.
-
-If staff find the replay useful, they could test it over a defined period and count follow-up requests per eligible gift across both partners. A second nonprofit could try the workflow from a standard file import. Those experiments would tell us what travels beyond eCIO. A cohort might share an open-source release and, with both partners’ permission, a redacted walkthrough. These are starting hypotheses for the people doing the work to revise.
 
 ## One GitHub sign-in for member apps
 
@@ -77,7 +107,7 @@ Each integration would declare its permissions, provider eligibility, test mode,
 
 Start before the SE 301 Studio is ready. Follow one volunteer coordinator from a page of fictional shift notes to a handoff they can approve. Claude, ChatGPT or Grok can help the builder write code and review results from day one. For the running app, the operator would connect one approved server-side API from Anthropic, OpenAI or xAI, with its own credentials and spending limit. A learner can rehearse the flow with saved sample responses before anyone turns on billing.
 
-### 1. Establish the baseline (course lab 1)
+### 1. Establish the baseline
 
 Ask the coordinator to write one handoff by hand. Save the input, their draft, time taken and a rubric covering owners, deadlines and unsupported claims. Reserve unseen cases, including incomplete and contradictory notes. Pass when the coordinator can use the rubric to accept or reject a draft.
 

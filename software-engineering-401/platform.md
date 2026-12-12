@@ -4,7 +4,7 @@ Reference design v1 • December 12, 2026 • Proposed lab 2
 
 Begin with [the build brief](./build.md). Follow its administrator intake, approval boundaries and employee acceptance tests. Read local project instructions first. Use only approved tools. Keep a resumable plan, test evidence and rollback steps. Continue safe local work while access is pending.
 
-A volunteer coordinator needs the next shift to see an approved handoff. Start with [Lesson 1](./01-build-the-baseline/index.md). Build a platform that can repeat the same process for another team without giving either team the other's data. The first deliverable is a private preview. A company runs the platform in its own environment. Foundation hosting for independent operators remains [unresolved](https://github.com/clarkhuang/clarkhuang.github.io/issues/192).
+A reviewer needs to spot missing gift instructions. Start with [Lesson 1](./lesson-one.md) and the [architecture diagram](./architecture.png). Build a platform that can repeat the same process for another team without giving either team the other's data. The first deliverable is a private preview. A company runs the platform in its own environment. Foundation hosting for independent operators remains [unresolved](https://github.com/clarkhuang/clarkhuang.github.io/issues/192).
 
 ## Copy this prompt into T3 or another coding agent
 
@@ -80,7 +80,7 @@ Write `platform/plan.md` with owner, users, approved data classes, retention, re
 
 ### 1. Build one local app
 
-Write `apps/shift/spec.md` with fictional notes, expected owner, next action, deadline and missing facts. Generate a form, draft, source comparison and explicit human approval. Mark missing facts unknown. Store drafts separately from approvals. Use server-side fixture sessions in local test mode only. Refuse to start a deployed environment with fixture auth. Test two users, reload and export. A second user must receive no private fields even by direct API request.
+Write `apps/gift-review/spec.md` with a fictional $1,000 gift, $600 assigned to Fund A and no instructions for the balance. Require the app to flag $400 and leave its destination open. Generate a form, draft, source comparison and explicit human approval. Mark missing facts unknown. Store drafts separately from approvals. Use server-side fixture sessions in local test mode only. Refuse to start a deployed environment with fixture auth. Test two users, reload and export. A second user must receive no private fields even by direct API request.
 
 ### 2. Turn the app into a reusable service
 

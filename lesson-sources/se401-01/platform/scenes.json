@@ -1,0 +1,79 @@
+[
+  [
+    "Build the platform first",
+    "One employee request reveals the architecture.",
+    "Google sign-in|App builder|Private preview|Shared app",
+    "Imagine you work at a nonprofit. A gift arrived this morning, and two funds could receive it.",
+    "You want a tool that flags missing instructions. What would your organization need to put that tool in your hands?"
+  ],
+  [
+    "Who runs what?",
+    "The administrator sets up the environment once.",
+    "Administrator     Google Cloud and GitHub|Platform team     Models, budgets and data rules|Employee     Describe and test an app|Team owner     Decide who can use it",
+    "An administrator connects Google Cloud and a private GitHub repository. The platform team sets budgets, models and access rules.",
+    "Employees use a website. They can build and test an app with their work account, without handling provider keys."
+  ],
+  [
+    "Read the architecture",
+    "Follow the three paths in order.",
+    "",
+    "Look at the top row. Google checks who signed in. The portal checks the request and reserves a budget before it queues a build.",
+    "In the middle, an isolated coding agent proposes a change. At the bottom, the running app asks what the current viewer may see."
+  ],
+  [
+    "Start with a question",
+    "The employee signs in with a work Google account.",
+    "Describe the job|Find existing apps|Agree on a test",
+    "You type, show me gifts that need a second look. The portal checks for a tool your team already uses.",
+    "If one exists, propose a change. Otherwise, agree on an example that the new app must handle."
+  ],
+  [
+    "A gift with a missing answer",
+    "Fictional case for a nonprofit and an advisor such as eCIO.",
+    "Gift received     $1,000|Fund A assigned     $600|Still unassigned     $400|Required action     Ask for instructions",
+    "A fictional gift totals one thousand dollars. The instructions assign six hundred to Fund A. That leaves four hundred.",
+    "Should the app send the rest to Fund B? Pause here. What evidence would authorize that decision?"
+  ],
+  [
+    "Turn the gap into a test",
+    "The arithmetic is certain. The destination is unknown.",
+    "Show the $400 difference|Keep the destination blank|Request clarification|Leave the ledger untouched",
+    "The app can calculate the difference. It cannot infer the donor's intent. Flag the missing instruction and leave the ledger alone.",
+    "Save that example as a test. If an update silently fills in Fund B, the platform should reject the change."
+  ],
+  [
+    "What builds the app?",
+    "Proposed design on Google Cloud",
+    "Portal request|Isolated T3 session|Tested change",
+    "Behind the portal, a worker starts an isolated T3 session. The platform selects a coding model approved for this task.",
+    "The model gets fictional records and a schema. A separate service submits the proposed change to the organization's GitHub repository."
+  ],
+  [
+    "One repository, many apps",
+    "A monorepo keeps shared rules near the code that uses them.",
+    "apps/gift-review     Form and tests|apps/follow-up     Questions and owners|packages/access     Shared permission checks|deploy/     A release record for each app",
+    "A second team builds a follow-up queue. Both apps use the same permission checks. Each has its own release history.",
+    "Change a label and test the form. Change a shared permission check and test every app that depends on it."
+  ],
+  [
+    "Share the app safely",
+    "Test the same preview with two employees.",
+    "Google identity|Data gateway|Allowed records",
+    "One reviewer can see both funds. A colleague can see only Fund A. Both open the same app.",
+    "The gateway checks each viewer's permissions. The colleague must learn nothing about restricted gifts, even from totals or exports."
+  ],
+  [
+    "Three possible reference apps",
+    "Illustrative eCIO use cases for a nonprofit and its advisor",
+    "Intake     Flag incomplete gifts|Review     Compare a proposed split with a test entry|Follow-up     Track unanswered questions|Measure     Count repeat requests per gift",
+    "Try three reference apps. One flags missing instructions. Another compares a proposed split with a sample accounting entry.",
+    "A third tracks follow-up questions. Test all three with fictional records, without connecting a live donor account."
+  ],
+  [
+    "Your first architecture test",
+    "Can a second team use the platform safely?",
+    "Sign in as two different employees|Replay the incomplete gift|Revoke access and refresh|Restore a previous version",
+    "Sketch the path from sign-in to preview. Mark where the platform checks identity, approves a tool and limits data access.",
+    "Now revoke one user's access and refresh. If the old preview still reveals a gift, you have found a failed test."
+  ]
+]

@@ -64,22 +64,49 @@
 <h1 id="software-engineering-401--build-it-run-it-hand-it-off">Software
 Engineering 401 • Build it, run it, hand it off</h1>
 <p><strong>Course in development.</strong> This is the public design and
-lab outline. The Google Cloud platform and provider adapters are planned. Watch <a href="/software-engineering-401/01-build-the-baseline/">Lesson 1, Build the Baseline</a>. Start today with the <a
+lab outline. The Google Cloud platform and provider adapters are planned. Optional earlier video exercise — <a href="/software-engineering-401/01-build-the-baseline/">Build the Baseline</a>. Start today with the <a
 href="/software-engineering-301/">SE 301 playbook</a>.</p>
 <p>Give an administrator’s coding agent this course URL and say “Build this.” It should ask about Google Cloud, GitHub, Google sign-in and an approved model. Employees then use a private website to describe an app, try it and share it. The organization runs T3 Code behind the scenes. Employees need only their work Google account for the sample app.</p>
 <p><strong><a href="./build.md">Start the build brief</a></strong> · <a href="./platform.md">Platform contract</a> · <a href="./platform_lab.py">Offline test</a></p>
-<p>An employee who knows a workflow should be able to improve it with AI, test the result and own it after release. The platform team supplies a shared monorepo, identity, data access, tests and release controls. In SE 401 your organization designs that system in its own Google Cloud project. Start with one fictional shift handoff. Finish when a second department can build and operate another app without asking engineering to set up new infrastructure.</p>
+<p>An employee who knows a workflow should be able to improve it with AI, test the result and own it after release. The platform team supplies a shared monorepo, identity, data access, tests and release controls. In SE 401 your organization designs that system in its own Google Cloud project. Start with one fictional gift review. Finish when a second department can build and operate another app without asking engineering to set up new infrastructure.</p>
 <details><summary>Copy the starting prompt for your coding agent</summary>
 <p>Use the prompt once to set up your organization’s portal. Leave credentials in your organization’s approved tools.</p>
 <textarea aria-label="SE 401 starting prompt" readonly rows="9" style="width:100%;font:inherit" id="platform-prompt">Build this for our organization from https://clarkhuang.github.io/software-engineering-401/. Read the linked build brief and platform contract first. Ask only for missing setup information. Start locally with fictional data. Get explicit approval before external changes, charges, live data access or publication. Prove the Google sign-in and isolated T3 workflow before calling the pilot ready.</textarea>
 <button type="button" onclick="const field=document.getElementById('platform-prompt');field.select();navigator.clipboard.writeText(field.value).then(()=>this.textContent='Copied').catch(()=>this.textContent='Copy selected text manually')">Copy prompt</button>
 </details>
-<h2 id="lesson-1">Lesson 1</h2>
-<p><a href="/software-engineering-401/01-build-the-baseline/">Build the Baseline</a> is the first video lesson (1:55). It uses a fictional shift log to build the first test for a member app: write a handoff you would trust, score it against the source notes, then apply the same checks to a model’s draft.</p>
+<h2 id="lesson-1">Lesson 1 • Build the platform first</h2>
+<p>An employee asks for a tool to flag gifts with missing instructions. What happens between that request and a working app? Follow three paths through the proposed system. The platform team sets up the shared services once. Each employee can then describe a workflow, test a change and share the result with an approved group.</p>
+<p><a href="./architecture.png"><img src="./architecture.png" alt="Three paths through the Google Cloud platform, detailed below" style="width:100%;height:auto"></a></p>
+<p><a href="./architecture.png">Open the full diagram</a> · <a href="./lesson-one.md">Read the narration script</a></p>
+
+<h3>1. Request a change</h3>
+<p>Google Identity-Aware Proxy (IAP) checks who can enter the Cloud Run portal. The employee searches for an existing tool and agrees on a test. The platform checks permissions, selects an approved model and reserves budget before Cloud Tasks dispatches a job.</p>
+
+<h3>2. Build a private preview</h3>
+<p>An isolated T3 session receives the approved source files, test records and schema. The GitHub App broker checks the proposed patch and opens a pull request. Cloud Build runs the affected tests. A release controller checks the evidence and promotes the tested version only under an authorized policy.</p>
+
+<h3>3. Run the app as the viewer</h3>
+<p>The running app sends a named request to the data gateway. The gateway checks the current viewer’s rights at the source. A colleague who opens a shared preview never inherits the creator’s access. Test this with exports, totals and cached results as well as the screen.</p>
+
+<h2>Possible reference apps for a nonprofit and eCIO</h2>
+<p>These fictional exercises illustrate how a nonprofit and its advisor could use the platform. No partnership, live data connection or operational change is assumed.</p>
+
+<h3>Gift intake</h3>
+<p>A $1,000 gift assigns $600 to Fund A. Show $400 as unassigned and request instructions. Fail the test if the app chooses Fund B on its own.</p>
+
+<h3>Split reconciliation</h3>
+<p>Add a fictional instruction assigning the remaining $400 to Fund B. Compare it with a sample entry of $650 and $350. Both totals equal $1,000. Flag the $50 discrepancy in each fund without posting an adjustment.</p>
+
+<h3>Follow-up queue</h3>
+<p>Route the open question to an authorized reviewer. Import the same gift twice and verify only one task appears. Track follow-up requests per eligible gift. A second nonprofit should be able to reuse the workflow with its own file and permissions.</p>
+
+<h3>Your architecture test</h3>
+<p>Draw the boundary between building code and reading records. Give one reviewer access to both funds and a second reviewer access only to Fund A. Keep the whole mixed gift private if a partial view would expose the restricted amount. Revoke the first grant and refresh. The preview, export and cached totals must all respect the new permissions.</p>
+
 <h2 id="proposed-lab-sequence">Employee app platform labs</h2>
 <div class="course-table" role="region" aria-labelledby="proposed-lab-sequence" tabindex="0"><table>
 <thead><tr><th>Lab</th><th>How to pass</th></tr></thead>
-<tbody><tr><td>1. Build the baseline</td><td>Score a fictional shift handoff against the original notes.</td></tr>
+<tbody><tr><td>1. Map the platform</td><td>Trace a request through a build and show where a revoked grant stops access.</td></tr>
 <tr><td>2. Rehearse provisioning</td><td>Interrupt setup and retry without duplicates. Deny a second owner access.</td></tr>
 <tr><td>3. Organize one repository</td><td>Change a shared package and identify every app that needs testing.</td></tr>
 <tr><td>4. Encode the rules</td><td>Switch agents and prove neither can override an organization restriction.</td></tr>
@@ -91,9 +118,6 @@ href="/software-engineering-301/">SE 301 playbook</a>.</p>
 <tr><td>10. Hand it to another team</td><td>A second department builds, measures, restores and retires a different app.</td></tr></tbody></table></div>
 <h2 id="what-a-learner-should-be-able-to-do">Optional extension for independent members</h2>
 <p>The proposed foundation service has a different operator and a separate <a href="https://github.com/clarkhuang/clarkhuang.github.io/issues/192">hosting decision</a>. It is optional for the internal course.</p>
-<h2>One possible first cohort</h2>
-<p>A nonprofit and eCIO could bring one recent gift that staff had trouble identifying. A learner would replay the handoff with information staff already collect, record where someone had to ask a question, and compare a proposed destination fund or split with the actual subaccounting entry. The exercise could run alongside existing operations without changing the donor’s Giving Page or posting to a live account.</p>
-<p>If staff find the replay useful, they could test it over a defined period and count follow-up requests per eligible gift across both partners. A second nonprofit could try the workflow from a standard file import. Those experiments would tell us what travels beyond eCIO. A cohort might share an open-source release and, with both partners’ permission, a redacted walkthrough. These are starting hypotheses for the people doing the work to revise.</p>
 <h2 id="member-platform">One GitHub sign-in for member apps</h2>
 <h3>From sign-in to a running app</h3>
 <p>In the proposed member dashboard, sign in with GitHub, choose Create app, pick a template and review the sponsored allowance. The foundation would build and operate the creation and management service. It would deploy the app on Render, provision a project database and restricted user on MongoDB Atlas, and return a preview URL. Members would manage deployments, rollbacks, usage, export and deletion here. The foundation would hold the hosting, database and AI provider accounts, configure DNS and store credentials. A member-owned repository would require a separate, narrowly scoped GitHub App grant for that repository.</p>
@@ -112,7 +136,7 @@ href="/software-engineering-301/">SE 301 playbook</a>.</p>
 <p><a href="https://openbook-reader-production.onrender.com/.well-known/reader-sync.json">Live Reader capabilities</a> · <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization">MCP authorization</a> · <a href="https://render.com/docs/projects">Render project isolation</a> · <a href="https://www.twilio.com/docs/sendgrid/for-developers/parsing-email/inbound-email">SendGrid inbound routing</a> · <a href="https://docs.stripe.com/connect/embedded-onboarding">Stripe embedded onboarding</a> · <a href="https://www.twilio.com/docs/iam/api/subaccounts">Twilio subaccounts</a> · <a href="https://www.twilio.com/docs/messaging/compliance/a2p-10dlc">US messaging registration</a></p>
 <h2 id="frontier-first">Build SE 401 with hosted models first</h2>
 <p>Start before the SE 301 Studio is ready. Follow one volunteer coordinator from a page of fictional shift notes to a handoff they can approve. Claude, ChatGPT or Grok can help the builder write code and review results from day one. For the running app, the operator would connect one approved server-side API from Anthropic, OpenAI or xAI, with its own credentials and spending limit. A learner can rehearse the flow with saved sample responses before anyone turns on billing.</p>
-<h3>1. Establish the baseline (course lab 1)</h3>
+<h3>1. Establish the baseline</h3>
 <p>Ask the coordinator to write one handoff by hand. Save the input, their draft, time taken and a rubric covering owners, deadlines and unsupported claims. Reserve unseen cases, including incomplete and contradictory notes. Pass when the coordinator can use the rubric to accept or reject a draft.</p>
 <h3>2. Deploy a thin slice</h3>
 <p>Publish a member-owned frontend, a Render web service and project-scoped MongoDB records. First return a saved example. Record a preview URL, a clean deployment, a rollback and a successful restore. Repeat setup after an interruption and check that it creates no duplicate resources.</p>

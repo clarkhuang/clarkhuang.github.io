@@ -13,7 +13,7 @@ Read [the platform contract](./platform.md) and [the test](./platform_lab.py) fr
 3. Which Google Workspace or Cloud Identity organization, pilot group and administrator group should have access? Name two test employees with different data entitlements and one excluded test identity. Use synthetic identities locally.
 4. Which organization-funded coding provider is cleared for source code, in which region and under what spending ceiling? Is there an existing secret reference or approved gateway? Until confirmed, use recorded responses and zero paid capacity.
 
-Offer defaults together. Use an isolated private pilot, fictional shift notes, no live connectors, no external sharing, no public deployment and no paid resources. Let the owner defer custom domains, extra models, enterprise data and production. If project access is missing, continue locally. Prepare one administrator checklist grouped by cloud, identity, repository and model owners. Supply links or commands for authorization in their own consoles. Do not ask employees to complete infrastructure setup.
+Offer defaults together. Use an isolated private pilot, fictional gift records, no live connectors, no external sharing, no public deployment and no paid resources. Let the owner defer custom domains, extra models, enterprise data and production. If project access is missing, continue locally. Prepare one administrator checklist grouped by cloud, identity, repository and model owners. Supply links or commands for authorization in their own consoles. Do not ask employees to complete infrastructure setup.
 
 ## What to build in the target repository
 
@@ -22,7 +22,7 @@ Create a working product in the organization's private repository, outside this 
 | Command | Required behavior |
 | --- | --- |
 | `make doctor` | Read-only discovery. Emit a redacted report with each capability marked ready, missing or unknown, its owner and remedy. Never infer write access from successful reads. |
-| `make demo` | Serve loopback-only fixture sessions, saved model output, a local queue, the shift app and a fake connector. Start with empty state on demand. |
+| `make demo` | Serve loopback-only fixture sessions, saved model output, a local queue, the gift review app and a fake connector. Start with empty state on demand. |
 | `make verify` | Run policy, retry, browser, data isolation and rollback tests. Produce versioned machine-readable evidence and fail on skipped mandatory cases. |
 | `make plan` | Produce a scoped infrastructure diff, identities, network paths, maximum configured capacity, estimated spend and cleanup plan. Keep state and plan files private. |
 | `make pilot` | Require approved plan hash, target project, repository ID and current authorization. Stop on drift. Deploy private services, seed fictional data and return the portal URL. |
@@ -48,7 +48,7 @@ Keep configuration in a validated, secret-free file. Require explicit values for
 
 **Home.** Show “What would you like to improve?”, existing apps the employee can see, recent work and remaining allowance. Search for an existing capability before offering to create an app. Show a plain-language reason when access is denied without exposing private app names.
 
-**Build.** Try “Turn my shift notes into a handoff. Flag missing owners and deadlines. Let me approve the draft before teammates see it.” Ask who will use it, what a correct result looks like and what information it needs. Show a short editable spec, proposed data fields, audience, cost bound and test examples. The employee approves the scope. This authorizes only a private build within existing grants.
+**Build.** Try “Show gifts with incomplete instructions. Flag the unassigned amount and ask me to review it. Never post an entry.” Ask who will use it, what a correct result looks like and what information it needs. Show a short editable spec, proposed data fields, audience, cost bound and test examples. The employee approves the scope. This authorizes only a private build within existing grants.
 
 **Preview.** Stream progress through planning, building, testing and preview. Show the working app beside its acceptance checks and a plain-language change summary. Offer “Change it”, “Cancel”, “Compare” and “Restore”. A failed build preserves the last working preview. Retrying resumes the same operation. A visible badge distinguishes sample data from connected data.
 
@@ -92,7 +92,7 @@ For [BigQuery queries](https://docs.cloud.google.com/bigquery/docs/reference/res
 Record each result with revision, environment, evidence location and date. Grade local, cloud, T3 and business-data readiness separately.
 
 1. A new administrator can follow only the course link, supply the four answers and reproduce the plan. A second run proposes no duplicate resources.
-2. An employee with only Google SSO creates a private shift app from the example. An excluded identity cannot enter. No personal developer accounts are requested.
+2. An employee with only Google SSO creates a private gift review app from the example. An excluded identity cannot enter. No personal developer accounts are requested.
 3. A real T3 run produces a patch, passing browser checks and a private preview. The employee requests a change and restores the previous revision. A broken save button blocks promotion.
 4. A teammate can use the shared app but cannot see the creator's private rows, build history or credentials. Missing identity and a revoked grant fail closed. Cancellation stops further tool calls.
 5. A spend-limit test refuses the next job. A failed worker retry creates no duplicate PR or allocation. Evidence links the employee, issue, agent, model, tests, deployment digest and cost.
