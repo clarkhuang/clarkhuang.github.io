@@ -34,7 +34,7 @@ Start on the laptop with the editor, site checkout, job queue and model gateway 
 
 | Stage | On the 48 GB laptop now | On the 512 GB Studio in February |
 |---|---|---|
-| First request | Install llmster, load one model, run a short streamed answer and a structured tool call. Record the revision and memory use. | Restore the pinned configuration and replay both requests before installing larger models. |
+| First request | After separate approvals for llmster and the model, test one non-streaming reply. Record revision and memory use. Save streaming and tool calls for Lab 2. | Restore the pinned configuration and replay the baseline before installing larger models. |
 | Personal coding | Point OpenCode at a stable code-fast gateway alias. Work one real issue in a disposable worktree. Record time to an accepted patch. | Point the alias at Qwen3-Coder-Next. Keep using the laptop as your editing client. Compare the patch on the same base commit. |
 | Site worker | Keep a single queued job. Build a staging preview, interrupt it, resume it, and verify one change. | Move the durable queue and worker to the wired Studio. Rehearse reboot recovery before enabling unattended jobs. |
 | Media and interviews | Render one short scene with captions. Record one consented interview sample and check its timestamps. Keep recordings private. | Restore the approved assets, render the full lesson, and test concurrent editing while the render runs. |
@@ -74,7 +74,7 @@ On our Studio, start with Qwen3-Coder-Next MLX 4-bit for code and GLM-5.3-Flash 
 
 ## 2. Build the first endpoint
 
-On first login, record the machine inventory and free space. Set up a service account, wired networking, encrypted backups and a recovery procedure. Install a pinned llmster runtime and one supported MLX model. Bind inference to loopback. Send a completion, a streaming request, a cancelled request and a structured tool call. Save the request fixtures and outputs with the model manifest. A successful chat alone does not establish tool compatibility.
+After the single Lesson 1 check, request permission for these additional tests. On first login, record the machine inventory and free space. Set up a service account, wired networking, encrypted backups and a recovery procedure. Install a pinned llmster runtime and one supported MLX model. Bind inference to loopback. Send a completion, a streaming request, a cancelled request and a structured tool call. Save the request fixtures and outputs with the model manifest. A successful chat alone does not establish tool compatibility.
 
 ## 3. Put a router in front of the models
 
@@ -83,6 +83,48 @@ Connect OpenCode to LiteLLM through an OpenAI-compatible base URL. Give clients 
 The planned assistant-bot lab extends these aliases, per-app keys, PostgreSQL records, and the single background job. It is a design to evaluate. [Orchestrate assistant bots on the Studio](#planned-lab-orchestrate-assistant-bots-on-the-studio).
 
 [Serving daemon](https://lmstudio.ai/docs/developer/core/headless) · [Gateway keys](https://docs.litellm.ai/docs/proxy/virtual_keys) · [Coding client](https://opencode.ai/docs/providers/)
+
+### Choose a coding agent in T3 Code
+
+Suppose you want a second opinion on a failing test. T3 lets you open separate threads, choose a coding agent for each and compare replies in one window. Use a synthetic example until you know which service receives the prompt. A desktop window can still send work to a hosted model.
+
+**Install and check.** On macOS, look in Applications first. If T3 is missing, use the [official desktop download](https://github.com/pingdotgg/t3code/releases) or, with approval and Homebrew installed, run `brew install --cask t3-code`. Open Settings → Providers and select the machine where the agent will run. Enable the provider or use Add provider. Check its CLI version and authentication there. A signed-in desktop app alone does not establish a CLI session. Complete any sign-in yourself. See the [T3 installation guide](https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md).
+
+#### Who chooses the model?
+
+| T3 provider | Destination | Test |
+|---|---|---|
+| Codex | OpenAI via ChatGPT | Passed |
+| Claude Code | Anthropic | Passed |
+| Grok Build | Grok 4.7 | Passed |
+| OpenCode | llmster → local MLX | Planned |
+
+**You choose the route.** Start without a project and open the model picker beside the message box. Select an enabled provider, then a model. Check both before submitting. In our test a new thread could retain the previous selection. T3 handed the request to the selected agent. We saw no evidence of T3 reading the task and choosing the cheapest, fastest or most private service.
+
+**The agent handles the request.** Codex can use a ChatGPT subscription, Claude Code can use a Claude subscription, and Grok Build has its own account. If you choose Auto inside Grok Build, you delegate model choice to that provider. The picker alone cannot tell you which model answered. Use a named model for a reproducible comparison.
+
+**A gateway adds a separate decision.** With OpenCode, the configured base URL determines where inference goes. A direct connection uses the selected local model ID. In the planned LiteLLM setup, a name such as `code-fast` maps to a model and endpoint you configure. Keep the local route free of hosted fallbacks. If it fails, surface the error and let the user decide whether to share anything with a commercial service.
+
+#### Test one route at a time
+
+In a fresh No project thread, send `Use no tools, files or external context. Reply with only SE301-TEST-42`. Change the marker for each run. Check the assistant message, since the thread title can repeat the prompt. Record the provider, model, CLI version and exact match. This tests a round trip through the selected agent. It cannot independently attest to backend weights, coding ability or tool use.
+
+**Tested December 12, 2026** on an M4 Pro MacBook Pro with 48 GB unified memory, macOS 26.7.3 and T3 Code Beta 0.1.6. Three separate threads returned the requested markers.
+
+- **OpenAI** — Codex 0.177.3 with ChatGPT authentication, GPT-6.3-Astra returned `SE301-OAI-71`.
+- **Anthropic** — Claude Code 2.1.346 with Claude authentication, Claude Opus 5.5 returned `SE301-CLA-82` after CLI sign-in.
+- **Grok Build** — version 1.5.5 with Grok 4.7 selected explicitly returned `SE301-GB-93`.
+
+**Grok Bot is a separate check.** This build showed Grok Build in the model picker. Grok Bot was absent there. A handoff that opens another app is a different operation. To count a direct route, verify a distinct provider selection, send a unique marker and see it return in the same T3 thread. Leave this test unverified if any step is missing.
+
+#### Local route to test on the laptop and Studio
+
+**Installation finding.** Adding OpenCode in T3 created an instance but left it unavailable because the CLI was missing. The restricted shell could not resolve the installer hosts. The following is a proposed replay, pending a successful local run.
+
+1. Finish Lesson 1 first. Record the actual loopback address, model ID and HTTP 200 with a nonempty reply. Stop there until the learner requests the agent test.
+2. With approval, follow the [OpenCode installation instructions](https://opencode.ai/docs/) on the same machine. Check `opencode --version`. In T3 use Settings → Providers → Add provider → OpenCode. If necessary, set Binary path to the result of `command -v opencode`. The OpenCode Server URL field is for an OpenCode service. The model URL belongs in [OpenCode’s provider configuration](https://opencode.ai/docs/providers/).
+3. Check the LM Studio provider against the confirmed loopback base URL, typically `http://127.0.0.1:1234/v1`. Match the model in the picker to the served ID. Stop if the local model is missing. Select OpenCode and that model in a new T3 thread. Send a fresh marker and correlate the reply with a matching request in the local server log. With only the test endpoint stopped, repeat once and require a visible failure. Restore the endpoint.
+4. For the Studio, save the versions, model revision, alias mapping, short context setting and synthetic tests in a private configuration repository. Exclude credentials and session data. Run the same setup on the Studio with its own loopback address and fresh sign-ins. A laptop’s loopback still points to the laptop. Replay the checks before changing the model behind `code-fast`.
 
 ## 4. Choose how the minis cooperate
 
