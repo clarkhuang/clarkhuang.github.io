@@ -8,7 +8,7 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 This page lists the people whose contributions have landed on Clark Huang's learning site and the free OpenBook *Silicon Valley C Players*. Credits use a public GitHub display name when the profile has one, otherwise the GitHub handle, or the name the person consented to publish on a guest story. A name is never invented. You can choose how, or whether, you are listed when you file an issue.
 
-Machine-readable: [contributors.json](https://clarkhuang.github.io/contributors.json) (also [credits.json](https://clarkhuang.github.io/credits.json)). Last generated 2026-11-25 8:08 AM ET (America/New_York).
+Machine-readable: [contributors.json](https://clarkhuang.github.io/contributors.json) (also [credits.json](https://clarkhuang.github.io/credits.json)). Last generated 2026-12-12 3:02 PM ET (America/New_York).
 
 ## Author
 
@@ -16,6 +16,7 @@ Machine-readable: [contributors.json](https://clarkhuang.github.io/contributors.
 
 ## Feedback
 
+- [@app/cursor](https://github.com/app/cursor) — [#225](https://github.com/clarkhuang/clarkhuang.github.io/issues/225), [PR #232](https://github.com/clarkhuang/clarkhuang.github.io/pull/232), [#227](https://github.com/clarkhuang/clarkhuang.github.io/issues/227), [PR #230](https://github.com/clarkhuang/clarkhuang.github.io/pull/230), [#226](https://github.com/clarkhuang/clarkhuang.github.io/issues/226), [PR #229](https://github.com/clarkhuang/clarkhuang.github.io/pull/229), [PR #228](https://github.com/clarkhuang/clarkhuang.github.io/pull/228), [#219](https://github.com/clarkhuang/clarkhuang.github.io/issues/219), [PR #224](https://github.com/clarkhuang/clarkhuang.github.io/pull/224), [PR #220](https://github.com/clarkhuang/clarkhuang.github.io/pull/220)
 - [Himanshu Kumar (@himanshu112-wq)](https://github.com/himanshu112-wq) — Feedback in issue #80 that led to the reworded “AI writes essentially all the code” claim (point 4) and the book's public editorial policy (point 7). — [#80](https://github.com/clarkhuang/clarkhuang.github.io/issues/80), [PR #96](https://github.com/clarkhuang/clarkhuang.github.io/pull/96), [PR #104](https://github.com/clarkhuang/clarkhuang.github.io/pull/104), [PR #106](https://github.com/clarkhuang/clarkhuang.github.io/pull/106)
 
 ## Stories
