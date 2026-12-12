@@ -1,24 +1,20 @@
-"""SE 301 Lesson 3 review cut. Run python3 render.py in this folder on macOS.
-Requires Pillow, Avenir Next, node and ffmpeg with libx264. Put the GPL
-eSpeak generator from https://github.com/kripken/speak.js/blob/master/speakGenerator.js
-in build/speakGenerator.js first. This review voice is not the Lesson 1 voice.
-Only the diagrams and synthetic prompts are reproduced. No account data is needed.
+"""Render Clark's SE301 Lesson 3 on macOS using the verified Actions MP3s.
+Download the se301-clark-audio artifact into build/clark/source first.
+Requires Avenir Next, Python with Pillow, and ffmpeg with libx264.
 """
-import os,hashlib
+import os,hashlib,json,math,subprocess,wave,functools
 from pathlib import Path
-import subprocess
 root=Path(__file__).resolve().parent
-os.chdir(root/'build')
-gen=Path('speakGenerator.js').read_bytes()
-if hashlib.sha256(gen).hexdigest()!='d83ce9905647988e7496fed48f897564cab264580c77de4d3191cb794dd29898':
- raise ValueError('Unexpected eSpeak generator version')
-Path('scenes.json').write_bytes((root/'scenes.json').read_bytes())
-Path('synth.js').write_bytes(gen+"\nlet list=require('./scenes.json')\nlist.forEach((s,i)=>s.slice(3).forEach((line,j)=>{\nlet str=line.replaceAll('T3','T three').replaceAll('OpenCode','Open Code').replaceAll('llmster','ell ell em ster').replaceAll('MCP','em see pee').replaceAll('Codex','Code ex').replaceAll('iPhone','eye phone')\nrequire('fs').writeFileSync(i+'-'+j+'.wav',generateSpeech(str,{speed:157,pitch:46,amplitude:92}))\n}))\n".encode())
-subprocess.run(['node','synth.js'],check=True)
-import json,math,subprocess,wave,functools
+os.chdir(root/'build'/'clark')
+source=(root/'scenes.json').read_bytes()
+if hashlib.sha256(source).hexdigest()!='06d23dcbd1344ebe41443b2e1ac138fb1f00b18b5fdcffe94615d4bd3d0bd8a1':
+ raise SystemExit('Recording and scene versions differ')
+sc=json.loads(source)
+for i,scene in enumerate(sc):
+ for j,_ in enumerate(scene[3:]):
+  clip=f'{i}-{j}'
+  subprocess.run(['ffmpeg','-xerror','-loglevel','error','-y','-i',f'source/{clip}.mp3','-ac','1','-ar','44100','-c:a','pcm_s16le',clip+'.wav'],check=True)
 from PIL import Image,ImageDraw,ImageFont
-from pathlib import Path
-sc=json.load(open('scenes.json'))
 @functools.lru_cache(None)
 def font(size,i):
  return ImageFont.truetype('/System/Library/Fonts/Avenir Next.ttc',size,index=i)
@@ -30,14 +26,14 @@ def box(x,y,r,b,color,outline=None):
 def stamp(t):
  ms=round(t*1000);return f'00:{ms//60000:02}:{ms//1000%60:02}.{ms%1000:03}'
 green='#60E5C4';gray='#B3C5D9';dark='#0A1729';yellow='#FFD080'
-vtt=['WEBVTT',''];audio=bytearray();slides=[];chap=[];rate=22050
+vtt=['WEBVTT',''];audio=bytearray();slides=[];chap=[];rate=44100
 for i,(title,subtitle,items,*speech) in enumerate(sc):
  labels=items.split('|');chap.append((len(audio)/2/rate,title))
  for j,line in enumerate(speech):
   with wave.open(f'{i}-{j}.wav') as src:
    assert src.getframerate()==rate and src.getnchannels()==1
    samples=src.readframes(src.getnframes())
-  start=len(audio)/2/rate;audio+=bytes(2*int(.20*rate))+samples+bytes(2*int(.40*rate));end=len(audio)/2/rate
+  start=len(audio)/2/rate;audio+=bytes(2*int(.10*rate))+samples+bytes(2*int(.25*rate));end=len(audio)/2/rate
   vtt.extend([stamp(start)+' --> '+stamp(end),line,''])
   im=Image.new('RGB',(1280,720),dark);d=ImageDraw.Draw(im)
   col=yellow if i in (7,8) else green
@@ -82,3 +78,5 @@ Path('chapters.json').write_text(json.dumps(chap,indent=2))
 Path('slides.txt').write_text('\n'.join(slides)+"\nfile 'frame91.png'\n")
 print(end)
 subprocess.run(['ffmpeg','-loglevel','error','-y','-f','concat','-safe','0','-i','slides.txt','-i','speech.wav','-vf','fps=24,format=yuv420p','-af','highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=9','-ar','44100','-c:a','aac','-b:a','128k','-c:v','libx264','-preset','veryfast','-crf','17','-t',str(end),'-movflags','+faststart','lesson.mp4'],check=True)
+
+subprocess.run(['ffmpeg','-loglevel','error','-y','-i','lesson.mp4','-vn','-c:a','copy','narration.m4a'],check=True)
