@@ -22,6 +22,12 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 [Run goose on a MacBook Pro, then scale it to a Mac Studio](https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/index.md) has a 2:22 video primer and a detailed written lesson. It runs the open-source goose agent on a local model, connects this site’s read-only MCP server, saves a recipe you can rerun, and plans the move to an always-on Mac Studio. Model sizes are file sizes, and the Studio rows are plans, not measurements. The video gives no Mac timings.
 
+## Lesson 3 · Choose a route in T3 Code
+
+Keep the endpoint from Lesson 1 as a control. Lesson 2 uses goose for a job you can repeat from a recipe. Use T3 when you want to choose an agent interactively and compare results across threads. These are parallel paths. You can try either without installing the other. If goose already has a model loaded, check memory before starting another runtime.
+
+[Read the written lesson, architecture diagram and routing tests](https://clarkhuang.github.io/software-engineering-301/#t3-code).
+
 Jump to a lab: [1](#1-size-the-model-before-downloading-it) · [2](#2-build-the-first-endpoint) · [3](#3-put-a-router-in-front-of-the-models) · [4](#4-choose-how-the-minis-cooperate) · [Planned: assistant bots](#planned-lab-orchestrate-assistant-bots-on-the-studio) · [5](#5-give-the-coding-worker-a-finish-line) · [6](#6-produce-one-lesson-people-can-use) · [7](#7-interview-the-author) · [8](#8-meter-a-company-pilot) · [9](#9-rehearse-the-build-and-test-the-update-loop) · [10](#10-build-the-actual-studio--february-2027-field-report). Lab 10 stays reserved for the Studio’s arrival.
 
 ## Already running local AI?
@@ -115,7 +121,15 @@ In a fresh No project thread, send `Use no tools, files or external context. Rep
 - **Anthropic** — Claude Code 2.1.346 with Claude authentication, Claude Opus 5.5 returned `SE301-CLA-82` after CLI sign-in.
 - **Grok Build** — version 1.5.5 with Grok 4.7 selected explicitly returned `SE301-GB-93`.
 
-**Grok Bot is a separate check.** This build showed Grok Build in the model picker. Grok Bot was absent there. A handoff that opens another app is a different operation. To count a direct route, verify a distinct provider selection, send a unique marker and see it return in the same T3 thread. Leave this test unverified if any step is missing.
+#### Grok Bot as an outside agent
+
+Grok Bot → T3 over MCP → selected coding agent. This proposed path reverses the direction of the provider picker. Grok Bot would ask T3 to inspect or start a thread. The agent selected for that thread would do the work. Grok Build remains a separate choice inside T3. We found no commitment to a native Grok Bot model entry.
+
+In Settings → Sharing & access → Use in another app (MCP), the Mac prompted for T3 Connect sign-in. Stop for the owner. For a hosted client, use the approved T3 Connect MCP address and OAuth. Keep the inference server on loopback. Even when inference runs locally, an outside client may receive thread contents. Review what it can read before granting access.
+
+Proposed check in an isolated test environment. Start with read-only access. Ask Grok Bot to list the available providers and compare the list with T3. With separate approval for supervised access, have it start a project-free thread using a named provider and a fresh marker. Match the thread ID, provider and reply in T3 and Grok Bot. Revoke access and confirm the next request fails. Record any unsupported step. No end-to-end Grok Bot test has passed yet.
+
+[T3 guide to outside agents and permissions](https://github.com/pingdotgg/t3code/blob/main/docs/user/outside-agents.md)
 
 #### Local route to test on the laptop and Studio
 
