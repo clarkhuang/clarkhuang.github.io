@@ -1,0 +1,104 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.795
+Your first cloud deployment should display a single sentence.
+
+00:00:03.795 --> 00:00:07.142
+Welcome to the pilot. If an employee outside the pilot
+
+00:00:07.142 --> 00:00:08.623
+can see it, stop there.
+
+00:00:08.623 --> 00:00:12.463
+You have learned something important before uploading a single gift
+
+00:00:12.463 --> 00:00:14.712
+record or paying for a model call.
+
+00:00:15.552 --> 00:00:19.691
+Ask the administrator for the project identifier, approved region and
+
+00:00:19.691 --> 00:00:23.534
+pilot group. Check billing, enabled services and organization
+
+00:00:23.534 --> 00:00:28.027
+restrictions using read-only access. If you cannot inspect a setting,
+
+00:00:28.027 --> 00:00:31.988
+record it as unknown. A successful project lookup tells you
+
+00:00:31.988 --> 00:00:34.176
+very little about who can deploy.
+
+00:00:35.016 --> 00:00:38.992
+Review the proposed infrastructure changes before applying them.
+
+00:00:38.992 --> 00:00:42.500
+Suppose the plan adds your private service and replaces a
+
+00:00:42.500 --> 00:00:45.482
+database another team owns. Reject the plan.
+
+00:00:45.482 --> 00:00:48.464
+Correct the resource names or state ownership.
+
+00:00:48.464 --> 00:00:52.440
+Verify that a second plan leaves existing resources untouched.
+
+00:00:52.440 --> 00:00:55.656
+Establish a cleanup owner and a spending limit.
+
+00:00:56.496 --> 00:01:00.182
+Give the build process permission to write its container image.
+
+00:01:00.182 --> 00:01:04.084
+Give a separate release identity permission to deploy that image.
+
+00:01:04.084 --> 00:01:06.686
+The running application needs neither power.
+
+00:01:06.686 --> 00:01:10.480
+Draw these as three separate identities, even when one administrator
+
+00:01:10.480 --> 00:01:13.787
+sets up the pilot. A compromised form should never be
+
+00:01:13.787 --> 00:01:15.792
+able to release its replacement.
+
+00:01:16.632 --> 00:01:20.428
+After approval, configure Google's Identity Aware Proxy for the
+
+00:01:20.428 --> 00:01:23.038
+portal. Grant the pilot group access.
+
+00:01:23.038 --> 00:01:27.071
+Verify the signed identity and intended audience on the server.
+
+00:01:27.071 --> 00:01:30.095
+Check the employee's application role as well.
+
+00:01:30.095 --> 00:01:33.713
+If the project cannot support this setup, keep the exercise
+
+00:01:33.713 --> 00:01:37.272
+local until the identity owner approves an alternative.
+
+00:01:38.112 --> 00:01:41.216
+Now open the portal as a pilot member, an excluded
+
+00:01:41.216 --> 00:01:43.418
+coworker and an anonymous visitor.
+
+00:01:43.418 --> 00:01:46.014
+Repeat through the direct service address.
+
+00:01:46.014 --> 00:01:49.401
+Only the authorized path should reveal the welcome page.
+
+00:01:49.401 --> 00:01:52.562
+Revoke the pilot grant and check again after the change
+
+00:01:52.562 --> 00:01:56.400
+takes effect. Save the results before adding an app builder.
+

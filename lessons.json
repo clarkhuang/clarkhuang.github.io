@@ -53,7 +53,7 @@
           "updated_at": "2026-11-22T07:38:31-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The problem"
             },
             {
@@ -89,7 +89,7 @@
           "published_at": "2026-11-21T21:08:41-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The trap"
             },
             {
@@ -97,7 +97,7 @@
               "title": "Why it's dangerous"
             },
             {
-              "start_seconds": 69.0,
+              "start_seconds": 69,
               "title": "The fix"
             },
             {
@@ -125,7 +125,7 @@
           "published_at": "2026-11-21T21:08:41-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The model"
             },
             {
@@ -161,7 +161,7 @@
           "published_at": "2026-11-21T21:08:41-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "What it looks like"
             },
             {
@@ -197,7 +197,7 @@
           "published_at": "2026-11-21T21:08:41-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The idea"
             },
             {
@@ -245,7 +245,7 @@
           "published_at": "2026-11-21T21:08:41-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The habit"
             },
             {
@@ -281,7 +281,7 @@
           "published_at": "2026-11-21T21:08:41-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The idea"
             },
             {
@@ -308,12 +308,12 @@
           "poster_url": "https://clarkhuang.github.io/videos/posters/ai-tips-09-claude-code-isnt-just-for-developers.jpg",
           "markdown_url": "https://clarkhuang.github.io/ai-tips/09-claude-code-isnt-just-for-developers/index.md",
           "agents_url": "https://clarkhuang.github.io/ai-tips/09-claude-code-isnt-just-for-developers/AGENTS.md",
-          "duration_seconds": 133.0,
+          "duration_seconds": 133,
           "published": "2026-11-21",
           "published_at": "2026-11-21T21:08:41-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The name"
             },
             {
@@ -325,7 +325,7 @@
               "title": "What it does"
             },
             {
-              "start_seconds": 79.0,
+              "start_seconds": 79,
               "title": "Why this one"
             },
             {
@@ -333,7 +333,7 @@
               "title": "The trade"
             },
             {
-              "start_seconds": 110.0,
+              "start_seconds": 110,
               "title": "Getting started"
             }
           ]
@@ -357,7 +357,7 @@
           "published_at": "2026-11-21T21:08:41-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "Six weeks of learnings"
             },
             {
@@ -388,12 +388,12 @@
           "poster_url": "https://clarkhuang.github.io/videos/posters/ai-tips-11-your-bot-in-the-meeting.jpg",
           "markdown_url": "https://clarkhuang.github.io/ai-tips/11-your-bot-in-the-meeting/index.md",
           "agents_url": "https://clarkhuang.github.io/ai-tips/11-your-bot-in-the-meeting/AGENTS.md",
-          "duration_seconds": 138.0,
+          "duration_seconds": 138,
           "published": "2026-11-21",
           "published_at": "2026-11-21T21:08:41-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The difference"
             },
             {
@@ -401,7 +401,7 @@
               "title": "What it adds"
             },
             {
-              "start_seconds": 59.0,
+              "start_seconds": 59,
               "title": "How to try it"
             },
             {
@@ -437,7 +437,7 @@
           "published_at": "2026-11-21T21:08:41-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The problem"
             },
             {
@@ -449,7 +449,7 @@
               "title": "Where it shows up"
             },
             {
-              "start_seconds": 51.0,
+              "start_seconds": 51,
               "title": "The tell"
             },
             {
@@ -477,7 +477,7 @@
           "published_at": "2026-11-21T21:08:41-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The problem"
             },
             {
@@ -517,7 +517,7 @@
           "published_at": "2026-11-21T21:08:41-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The problem"
             },
             {
@@ -557,7 +557,7 @@
           "published_at": "2026-11-21T21:08:41-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The problem"
             },
             {
@@ -597,7 +597,7 @@
           "published_at": "2026-11-21T21:08:41-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The problem"
             },
             {
@@ -632,12 +632,12 @@
           "poster_url": "https://clarkhuang.github.io/videos/posters/ai-tips-17-dont-paste-secrets.jpg",
           "markdown_url": "https://clarkhuang.github.io/ai-tips/17-dont-paste-secrets/index.md",
           "agents_url": "https://clarkhuang.github.io/ai-tips/17-dont-paste-secrets/AGENTS.md",
-          "duration_seconds": 93.0,
+          "duration_seconds": 93,
           "published": "2026-11-25",
           "published_at": "2026-11-25T10:12:17-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The problem"
             },
             {
@@ -679,7 +679,7 @@
           "published_at": "2026-11-27T13:47:24-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The invitation"
             },
             {
@@ -691,7 +691,7 @@
               "title": "Save the case"
             },
             {
-              "start_seconds": 40.0,
+              "start_seconds": 40,
               "title": "Try again"
             },
             {
@@ -720,7 +720,7 @@
           "published_at": "2026-11-27T13:37:53-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The list"
             },
             {
@@ -740,7 +740,7 @@
               "title": "Then the rest"
             },
             {
-              "start_seconds": 65.0,
+              "start_seconds": 65,
               "title": "The habit"
             }
           ],
@@ -760,12 +760,12 @@
           "poster_url": "https://clarkhuang.github.io/videos/posters/ai-tips-20-dont-let-it-grade-itself.jpg",
           "markdown_url": "https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/index.md",
           "agents_url": "https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/AGENTS.md",
-          "duration_seconds": 86.0,
+          "duration_seconds": 86,
           "published": "2026-12-01",
           "published_at": "2026-12-01T10:01:24-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The recipe"
             },
             {
@@ -810,7 +810,7 @@
           "published_at": "2026-12-04T09:58:02-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The long paste"
             },
             {
@@ -822,7 +822,7 @@
               "title": "What got lost"
             },
             {
-              "start_seconds": 39.0,
+              "start_seconds": 39,
               "title": "Send only what it needs"
             },
             {
@@ -850,12 +850,12 @@
           "poster_url": "https://clarkhuang.github.io/videos/posters/ai-tips-22-pick-the-model-for-the-job.jpg",
           "markdown_url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/index.md",
           "agents_url": "https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/AGENTS.md",
-          "duration_seconds": 90.0,
+          "duration_seconds": 90,
           "published": "2026-12-07",
           "published_at": "2026-12-07T10:05:00-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "Two jobs"
             },
             {
@@ -895,12 +895,12 @@
           "poster_url": "https://clarkhuang.github.io/videos/posters/ai-tips-23-chat-talks-agents-act.jpg",
           "markdown_url": "https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/index.md",
           "agents_url": "https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/AGENTS.md",
-          "duration_seconds": 87.0,
+          "duration_seconds": 87,
           "published": "2026-12-10",
           "published_at": "2026-12-10T10:05:00-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "Same box, two kinds"
             },
             {
@@ -912,7 +912,7 @@
               "title": "What a chat might say"
             },
             {
-              "start_seconds": 35.0,
+              "start_seconds": 35,
               "title": "What an agent might do"
             },
             {
@@ -958,7 +958,7 @@
           "updated_at": "2026-11-22T07:38:31-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "One shot"
             },
             {
@@ -1012,7 +1012,7 @@
           "updated_at": "2026-11-22T07:38:31-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The choice"
             },
             {
@@ -1064,11 +1064,11 @@
           "published_at": "2026-11-21T20:54:15-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "Quick question"
             },
             {
-              "start_seconds": 30.0,
+              "start_seconds": 30,
               "title": "Built it, not used it"
             },
             {
@@ -1107,12 +1107,12 @@
           "poster_url": "https://clarkhuang.github.io/videos/posters/se101-04-abstraction-ladder.jpg",
           "markdown_url": "https://clarkhuang.github.io/software-engineering-101/04-abstraction-ladder/index.md",
           "agents_url": "https://clarkhuang.github.io/software-engineering-101/04-abstraction-ladder/AGENTS.md",
-          "duration_seconds": 173.0,
+          "duration_seconds": 173,
           "published": "2026-11-21",
           "published_at": "2026-11-21T20:54:15-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The ladder"
             },
             {
@@ -1128,7 +1128,7 @@
               "title": "The skill"
             },
             {
-              "start_seconds": 121.0,
+              "start_seconds": 121,
               "title": "The rule"
             },
             {
@@ -1151,12 +1151,12 @@
           "poster_url": "https://clarkhuang.github.io/videos/posters/se101-05-understand-before-you-change.jpg",
           "markdown_url": "https://clarkhuang.github.io/software-engineering-101/05-understand-before-you-change/index.md",
           "agents_url": "https://clarkhuang.github.io/software-engineering-101/05-understand-before-you-change/AGENTS.md",
-          "duration_seconds": 134.0,
+          "duration_seconds": 134,
           "published": "2026-11-21",
           "published_at": "2026-11-21T20:54:15-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The worst fix"
             },
             {
@@ -1204,7 +1204,7 @@
           "published_at": "2026-11-21T20:54:15-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "A slow query"
             },
             {
@@ -1248,7 +1248,7 @@
           "published_at": "2026-11-21T20:54:15-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "Nothing new"
             },
             {
@@ -1288,7 +1288,7 @@
           "published_at": "2026-11-21T20:54:15-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The sprint"
             },
             {
@@ -1332,7 +1332,7 @@
           "published_at": "2026-11-21T20:54:15-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "What did this cost?"
             },
             {
@@ -1340,7 +1340,7 @@
               "title": "A new currency"
             },
             {
-              "start_seconds": 46.0,
+              "start_seconds": 46,
               "title": "Three numbers"
             },
             {
@@ -1378,7 +1378,7 @@
           "updated_at": "2026-11-23T12:10:16-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "Two lines"
             },
             {
@@ -1398,7 +1398,7 @@
               "title": "What’s next"
             },
             {
-              "start_seconds": 185.0,
+              "start_seconds": 185,
               "title": "Your turn"
             }
           ],
@@ -1435,7 +1435,7 @@
           "published_at": "2026-11-23T12:33:03-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The question"
             },
             {
@@ -1493,7 +1493,7 @@
           "published_at": "2026-11-23T12:33:03-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The question"
             },
             {
@@ -1521,7 +1521,7 @@
               "title": "The rule"
             },
             {
-              "start_seconds": 228.0,
+              "start_seconds": 228,
               "title": "Your turn"
             }
           ],
@@ -1547,7 +1547,7 @@
           "published_at": "2026-11-23T12:33:03-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The question"
             },
             {
@@ -1609,7 +1609,7 @@
           "published_at": "2026-11-23T12:33:03-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The question"
             },
             {
@@ -1621,7 +1621,7 @@
               "title": "Plan the integration first"
             },
             {
-              "start_seconds": 111.0,
+              "start_seconds": 111,
               "title": "A worked example"
             },
             {
@@ -1658,12 +1658,12 @@
           "poster_url": "https://clarkhuang.github.io/videos/posters/se201-05-governance-where-people-decide.jpg",
           "markdown_url": "https://clarkhuang.github.io/software-engineering-201/05-governance-where-people-decide/index.md",
           "agents_url": "https://clarkhuang.github.io/software-engineering-201/05-governance-where-people-decide/AGENTS.md",
-          "duration_seconds": 253.0,
+          "duration_seconds": 253,
           "published": "2026-11-23",
           "published_at": "2026-11-23T16:34:11-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The question"
             },
             {
@@ -1725,7 +1725,7 @@
           "published_at": "2026-11-23T16:34:11-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The question"
             },
             {
@@ -1737,7 +1737,7 @@
               "title": "The real check"
             },
             {
-              "start_seconds": 109.0,
+              "start_seconds": 109,
               "title": "Run it twice"
             },
             {
@@ -1757,7 +1757,7 @@
               "title": "The rule"
             },
             {
-              "start_seconds": 224.0,
+              "start_seconds": 224,
               "title": "Your turn"
             }
           ],
@@ -1783,7 +1783,7 @@
           "published_at": "2026-11-23T16:34:11-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "One job, three results"
             },
             {
@@ -1815,7 +1815,7 @@
               "title": "Recap"
             },
             {
-              "start_seconds": 201.0,
+              "start_seconds": 201,
               "title": "The rule"
             },
             {
@@ -1840,12 +1840,12 @@
           "poster_url": "https://clarkhuang.github.io/videos/posters/se201-08-routines-pipelines-and-integration.jpg",
           "markdown_url": "https://clarkhuang.github.io/software-engineering-201/08-routines-pipelines-and-integration/index.md",
           "agents_url": "https://clarkhuang.github.io/software-engineering-201/08-routines-pipelines-and-integration/AGENTS.md",
-          "duration_seconds": 254.0,
+          "duration_seconds": 254,
           "published": "2026-11-23",
           "published_at": "2026-11-23T16:34:11-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The question"
             },
             {
@@ -1899,7 +1899,7 @@
           "published_at": "2026-11-24T17:31:23-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The question"
             },
             {
@@ -1907,7 +1907,7 @@
               "title": "Four questions"
             },
             {
-              "start_seconds": 40.0,
+              "start_seconds": 40,
               "title": "Whose name?"
             },
             {
@@ -1915,7 +1915,7 @@
               "title": "What may it touch?"
             },
             {
-              "start_seconds": 100.0,
+              "start_seconds": 100,
               "title": "One night"
             },
             {
@@ -1965,7 +1965,7 @@
           "published_at": "2026-11-23T17:46:45-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The question"
             },
             {
@@ -2039,7 +2039,7 @@
           "published_at": "2026-11-26T23:00:40-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "The question"
             },
             {
@@ -2071,7 +2071,7 @@
               "title": "Replay a cancelled stream"
             },
             {
-              "start_seconds": 147.0,
+              "start_seconds": 147,
               "title": "The prompt"
             },
             {
@@ -2083,7 +2083,7 @@
               "title": "The rule"
             },
             {
-              "start_seconds": 203.0,
+              "start_seconds": 203,
               "title": "Your turn"
             },
             {
@@ -2116,7 +2116,7 @@
           "published_at": "2026-12-07T07:03:42-05:00",
           "chapters": [
             {
-              "start_seconds": 0.0,
+              "start_seconds": 0,
               "title": "Meet goose"
             },
             {
@@ -2140,7 +2140,7 @@
               "title": "Scale to a Mac Studio"
             },
             {
-              "start_seconds": 105.0,
+              "start_seconds": 105,
               "title": "What more memory buys"
             },
             {
@@ -2160,50 +2160,478 @@
       "page": "https://clarkhuang.github.io/software-engineering-401/",
       "markdown_url": "https://clarkhuang.github.io/software-engineering-401/index.md",
       "agents_url": "https://clarkhuang.github.io/software-engineering-401/AGENTS.md",
-      "status": "in development",
-      "summary": "Proposed course in building, running and handing off applications that other people rely on. Lesson 1, Build the Baseline, is available. The lab sequence is a public outline, and the shared hosting platform and provider adapters are planned, not live.",
+      "status": "available",
+      "summary": "Ten video lessons on designing an employee app platform with Google sign-in, a shared repository, isolated T3 builds and controlled data access. The hosted service and provider adapters remain proposed.",
       "lessons": [
         {
           "id": "se401/01",
           "number": 1,
-          "title": "Build the Baseline",
+          "title": "Build the platform first",
           "status": "available",
-          "summary": "Use a fictional shift log to build the first test for a member app. Try scoring the sample handoff before the answer appears.",
-          "rule": "Write a handoff you would trust, score it against the source notes, then apply the same checks to a model’s draft.",
-          "page_url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/",
-          "video_url": "https://clarkhuang.github.io/videos/se401-01-build-the-baseline.mp4",
-          "video_version": "d8513965",
-          "watched_key": "se401/01@d8513965",
-          "poster_url": "https://clarkhuang.github.io/videos/posters/se401-01-build-the-baseline.jpg",
-          "markdown_url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md",
-          "agents_url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/AGENTS.md",
-          "duration_seconds": 115.9,
-          "published": "2026-11-27",
-          "published_at": "2026-11-27T13:47:24-05:00",
+          "summary": "How does an employee turn a request into a private app that respects each viewer’s permissions?",
+          "rule": "Check the builder’s authority before accepting a change. Check each viewer’s permissions again when the app reads data. Prove both decisions with fictional records before connecting a live source.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/",
+          "video_url": "https://clarkhuang.github.io/videos/se401-01.mp4",
+          "video_version": "23e6160d",
+          "watched_key": "se401/01@23e6160d",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/se401-01.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/AGENTS.md",
+          "duration_seconds": 168.83,
+          "published": "2026-12-12",
           "chapters": [
             {
-              "start_seconds": 0.0,
-              "title": "Write the handoff first"
+              "title": "Build the platform first",
+              "start_seconds": 0
             },
             {
-              "start_seconds": 9.8,
-              "title": "The source notes"
+              "title": "Who runs what?",
+              "start_seconds": 12.44
             },
             {
-              "start_seconds": 33.3,
-              "title": "What earns a pass"
+              "title": "Read the architecture",
+              "start_seconds": 28.6
             },
             {
-              "start_seconds": 45.1,
-              "title": "The flawed draft"
+              "title": "Start with a question",
+              "start_seconds": 45.44
             },
             {
-              "start_seconds": 83.7,
-              "title": "Your turn"
+              "title": "A gift with a missing answer",
+              "start_seconds": 58.92
+            },
+            {
+              "title": "Turn the gap into a test",
+              "start_seconds": 74.08
+            },
+            {
+              "title": "What builds the app?",
+              "start_seconds": 90.24
+            },
+            {
+              "title": "One repository, many apps",
+              "start_seconds": 106.726
+            },
+            {
+              "title": "Share the app safely",
+              "start_seconds": 120.86
+            },
+            {
+              "title": "Three possible reference apps",
+              "start_seconds": 135.666
+            },
+            {
+              "title": "Your first architecture test",
+              "start_seconds": 150.472
             }
           ],
-          "captions_url": "https://clarkhuang.github.io/videos/se401-01-build-the-baseline.vtt",
-          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se401-01"
+          "captions_url": "https://clarkhuang.github.io/videos/se401-01.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se401-01/platform"
+        },
+        {
+          "id": "se401/02",
+          "number": 2,
+          "title": "Rehearse provisioning",
+          "status": "available",
+          "summary": "How do you retry a build without paying twice?",
+          "rule": "Record the owner and intent before provisioning. Reconcile an uncertain result before retrying. Reject requests that reuse an operation ID with a different owner or payload.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/",
+          "video_url": "https://clarkhuang.github.io/videos/se401-02.mp4",
+          "video_version": "e8a2882c",
+          "watched_key": "se401/02@e8a2882c",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/se401-02.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/AGENTS.md",
+          "duration_seconds": 112.08,
+          "published": "2026-12-12",
+          "chapters": [
+            {
+              "title": "The missing reply",
+              "start_seconds": 0
+            },
+            {
+              "title": "Give the request an identity",
+              "start_seconds": 16.776
+            },
+            {
+              "title": "Record before sending",
+              "start_seconds": 35.568
+            },
+            {
+              "title": "Recover the missing resource",
+              "start_seconds": 54.696
+            },
+            {
+              "title": "Run the offline exercise",
+              "start_seconds": 72.816
+            },
+            {
+              "title": "Try to take it over",
+              "start_seconds": 91.272
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se401-02.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se401-series"
+        },
+        {
+          "id": "se401/03",
+          "number": 3,
+          "title": "Organize one repository",
+          "status": "available",
+          "summary": "Which apps should a single change put at risk?",
+          "rule": "Keep the app’s spec and tests beside its code. Test every dependent of a changed package and record a separate release version for each app.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/",
+          "video_url": "https://clarkhuang.github.io/videos/se401-03.mp4",
+          "video_version": "e514b52f",
+          "watched_key": "se401/03@e514b52f",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/se401-03.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/AGENTS.md",
+          "duration_seconds": 107.04,
+          "published": "2026-12-12",
+          "chapters": [
+            {
+              "title": "One edit, three possible releases",
+              "start_seconds": 0
+            },
+            {
+              "title": "Keep intent beside the code",
+              "start_seconds": 17.448
+            },
+            {
+              "title": "Share the right pieces",
+              "start_seconds": 35.568
+            },
+            {
+              "title": "Follow the dependency graph",
+              "start_seconds": 51.672
+            },
+            {
+              "title": "Separate reading from approval",
+              "start_seconds": 71.136
+            },
+            {
+              "title": "Prove independent deployment",
+              "start_seconds": 87.576
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se401-03.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se401-series"
+        },
+        {
+          "id": "se401/04",
+          "number": 4,
+          "title": "Encode the rules",
+          "status": "available",
+          "summary": "What survives when an employee switches AI tools?",
+          "rule": "Enforce mandatory rules at the operation itself. Check the current grant on every request and test the same allow and deny cases across assistants.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/",
+          "video_url": "https://clarkhuang.github.io/videos/se401-04.mp4",
+          "video_version": "c94daec3",
+          "watched_key": "se401/04@c94daec3",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/se401-04.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/AGENTS.md",
+          "duration_seconds": 113.09,
+          "published": "2026-12-12",
+          "chapters": [
+            {
+              "title": "A policy that survives a model change",
+              "start_seconds": 0
+            },
+            {
+              "title": "Sort preferences from limits",
+              "start_seconds": 15.768
+            },
+            {
+              "title": "Resolve conflicting instructions",
+              "start_seconds": 34.896
+            },
+            {
+              "title": "Enforce at the operation",
+              "start_seconds": 57.048
+            },
+            {
+              "title": "Carry context between agents",
+              "start_seconds": 75.504
+            },
+            {
+              "title": "Test the rule in both directions",
+              "start_seconds": 92.616
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se401-04.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se401-series"
+        },
+        {
+          "id": "se401/05",
+          "number": 5,
+          "title": "Prepare Google Cloud",
+          "status": "available",
+          "summary": "Can you prove the pilot is private before loading data?",
+          "rule": "Inspect the target project and review the infrastructure plan before making changes. Prove that only authorized users can reach the private pilot before adding data.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-401/05-prepare-google-cloud/",
+          "video_url": "https://clarkhuang.github.io/videos/se401-05.mp4",
+          "video_version": "af765ea5",
+          "watched_key": "se401/05@af765ea5",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/se401-05.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-401/05-prepare-google-cloud/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-401/05-prepare-google-cloud/AGENTS.md",
+          "duration_seconds": 117.2,
+          "published": "2026-12-12",
+          "chapters": [
+            {
+              "title": "Start with an empty page",
+              "start_seconds": 0
+            },
+            {
+              "title": "Inventory the project",
+              "start_seconds": 15.432
+            },
+            {
+              "title": "Read the infrastructure plan",
+              "start_seconds": 34.896
+            },
+            {
+              "title": "Separate service identities",
+              "start_seconds": 56.376
+            },
+            {
+              "title": "Verify the Google front door",
+              "start_seconds": 76.512
+            },
+            {
+              "title": "Prove the boundary",
+              "start_seconds": 97.992
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se401-05.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se401-series"
+        },
+        {
+          "id": "se401/06",
+          "number": 6,
+          "title": "Build the employee console",
+          "status": "available",
+          "summary": "Can an employee create a preview with only a work login?",
+          "rule": "Agree on a test and cost limit before starting an isolated build. Keep credentials outside the workspace and preserve the last working preview.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/",
+          "video_url": "https://clarkhuang.github.io/videos/se401-06.mp4",
+          "video_version": "935e81e7",
+          "watched_key": "se401/06@935e81e7",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/se401-06.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/AGENTS.md",
+          "duration_seconds": 116.2,
+          "published": "2026-12-12",
+          "chapters": [
+            {
+              "title": "Start in the portal",
+              "start_seconds": 0
+            },
+            {
+              "title": "Make the request testable",
+              "start_seconds": 17.784
+            },
+            {
+              "title": "Choose an eligible model",
+              "start_seconds": 37.584
+            },
+            {
+              "title": "Keep the workspace disposable",
+              "start_seconds": 57.384
+            },
+            {
+              "title": "Show progress people can use",
+              "start_seconds": 76.848
+            },
+            {
+              "title": "Run a real acceptance test",
+              "start_seconds": 96.312
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se401-06.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se401-series"
+        },
+        {
+          "id": "se401/07",
+          "number": 7,
+          "title": "Connect a data source",
+          "status": "available",
+          "summary": "How can two people open one app and see different records?",
+          "rule": "Authorize reads, totals, exports and refreshes as the current viewer. Recheck access on cache hits and deny stale grants.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/",
+          "video_url": "https://clarkhuang.github.io/videos/se401-07.mp4",
+          "video_version": "60d54c8a",
+          "watched_key": "se401/07@60d54c8a",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/se401-07.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/AGENTS.md",
+          "duration_seconds": 121.6,
+          "published": "2026-12-12",
+          "chapters": [
+            {
+              "title": "Sharing the link",
+              "start_seconds": 0
+            },
+            {
+              "title": "Build a tiny fixture",
+              "start_seconds": 17.448
+            },
+            {
+              "title": "Calculate the expected answers",
+              "start_seconds": 36.912
+            },
+            {
+              "title": "Limit the query",
+              "start_seconds": 57.048
+            },
+            {
+              "title": "Test the cache",
+              "start_seconds": 80.232
+            },
+            {
+              "title": "Revoke while work is queued",
+              "start_seconds": 100.368
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se401-07.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se401-series"
+        },
+        {
+          "id": "se401/08",
+          "number": 8,
+          "title": "Verify a release",
+          "status": "available",
+          "summary": "Can your tests stop a believable wrong answer?",
+          "rule": "Prove that an intentionally broken build fails. Bind passing browser and permission checks to the exact artifact being released.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/",
+          "video_url": "https://clarkhuang.github.io/videos/se401-08.mp4",
+          "video_version": "3c388d22",
+          "watched_key": "se401/08@3c388d22",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/se401-08.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/AGENTS.md",
+          "duration_seconds": 110.06,
+          "published": "2026-12-12",
+          "chapters": [
+            {
+              "title": "A green test that missed the bug",
+              "start_seconds": 0
+            },
+            {
+              "title": "Write the acceptance example",
+              "start_seconds": 15.432
+            },
+            {
+              "title": "Check each fund separately",
+              "start_seconds": 33.216
+            },
+            {
+              "title": "Test in a fresh browser",
+              "start_seconds": 51.336
+            },
+            {
+              "title": "Break it deliberately",
+              "start_seconds": 70.8
+            },
+            {
+              "title": "Bind evidence to the build",
+              "start_seconds": 89.592
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se401-08.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se401-series"
+        },
+        {
+          "id": "se401/09",
+          "number": 9,
+          "title": "Operate by exception",
+          "status": "available",
+          "summary": "When should an automatic release stop?",
+          "rule": "Automate only within an approved release policy. Stop when evidence is missing or the error budget is exhausted. Test rollback with the current data schema.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/",
+          "video_url": "https://clarkhuang.github.io/videos/se401-09.mp4",
+          "video_version": "e7804978",
+          "watched_key": "se401/09@e7804978",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/se401-09.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/AGENTS.md",
+          "duration_seconds": 121.6,
+          "published": "2026-12-12",
+          "chapters": [
+            {
+              "title": "What earns an automatic release?",
+              "start_seconds": 0
+            },
+            {
+              "title": "Define a release policy",
+              "start_seconds": 18.456
+            },
+            {
+              "title": "Calculate the error budget",
+              "start_seconds": 39.6
+            },
+            {
+              "title": "Contain one bad release",
+              "start_seconds": 60.072
+            },
+            {
+              "title": "Remember the data",
+              "start_seconds": 78.528
+            },
+            {
+              "title": "Run the incident drill",
+              "start_seconds": 97.992
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se401-09.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se401-series"
+        },
+        {
+          "id": "se401/10",
+          "number": 10,
+          "title": "Hand it to another team",
+          "status": "available",
+          "summary": "Can a second department succeed without custom infrastructure?",
+          "rule": "Have a second team build, recover and retire an app with the shared controls. Verify that other teams retain access and that retired resources stop generating usage.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/",
+          "video_url": "https://clarkhuang.github.io/videos/se401-10.mp4",
+          "video_version": "34fadea5",
+          "watched_key": "se401/10@34fadea5",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/se401-10.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/AGENTS.md",
+          "duration_seconds": 123.2,
+          "published": "2026-12-12",
+          "chapters": [
+            {
+              "title": "The second team test",
+              "start_seconds": 0
+            },
+            {
+              "title": "Specify a different outcome",
+              "start_seconds": 18.792
+            },
+            {
+              "title": "Reuse the platform",
+              "start_seconds": 38.592
+            },
+            {
+              "title": "Measure the cost",
+              "start_seconds": 59.064
+            },
+            {
+              "title": "Restore before retiring",
+              "start_seconds": 79.872
+            },
+            {
+              "title": "The final handoff",
+              "start_seconds": 101.352
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se401-10.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se401-series"
         }
       ]
     }

@@ -1,6 +1,6 @@
 # Software Engineering 401 • Build it, run it, hand it off
 
-**Course in development.** This is the public design and lab outline. The Google Cloud platform and provider adapters are planned. Optional earlier video exercise — [Build the Baseline](/software-engineering-401/01-build-the-baseline/). Start today with the [SE 301 playbook](/software-engineering-301/).
+Ten narrated lessons follow an employee app from the first request through a handoff to another department. The videos use fictional data. The cloud platform and provider integrations are designs to implement.
 
 Give an administrator’s coding agent this course URL and say “Build this.” It should ask about Google Cloud, GitHub, Google sign-in and an approved model. Employees then use a private website to describe an app, try it and share it. The organization runs T3 Code behind the scenes. Employees need only their work Google account for the sample app.
 
@@ -11,6 +11,21 @@ An employee who knows a workflow should be able to improve it with AI, test the 
 ## Starting prompt
 
 > Build this for our organization from https://clarkhuang.github.io/software-engineering-401/. Read the linked build brief and platform contract first. Ask only for missing setup information. Start locally with fictional data. Get explicit approval before external changes, charges, live data access or publication. Prove the Google sign-in and isolated T3 workflow before calling the pilot ready.
+
+## Video lessons
+
+1. [Build the platform first](https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/index.md) (2:49) — How does an employee turn a request into a private app that respects each viewer’s permissions?
+2. [Rehearse provisioning](https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/index.md) (1:52) — How do you retry a build without paying twice?
+3. [Organize one repository](https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/index.md) (1:47) — Which apps should a single change put at risk?
+4. [Encode the rules](https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/index.md) (1:53) — What survives when an employee switches AI tools?
+5. [Prepare Google Cloud](https://clarkhuang.github.io/software-engineering-401/05-prepare-google-cloud/index.md) (1:57) — Can you prove the pilot is private before loading data?
+6. [Build the employee console](https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/index.md) (1:56) — Can an employee create a preview with only a work login?
+7. [Connect a data source](https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/index.md) (2:02) — How can two people open one app and see different records?
+8. [Verify a release](https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/index.md) (1:50) — Can your tests stop a believable wrong answer?
+9. [Operate by exception](https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/index.md) (2:02) — When should an automatic release stop?
+10. [Hand it to another team](https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/index.md) (2:03) — Can a second department succeed without custom infrastructure?
+
+Optional exercise · [Build the Baseline](https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md)
 
 ## Lesson 1 • Build the platform first
 
