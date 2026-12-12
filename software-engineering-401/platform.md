@@ -2,11 +2,13 @@
 
 Reference design v1 • December 12, 2026 • Proposed lab 2
 
+Begin with [the build brief](./build.md). Follow its administrator intake, approval boundaries and employee acceptance tests. Read local project instructions first. Use only approved tools. Keep a resumable plan, test evidence and rollback steps. Continue safe local work while access is pending.
+
 A volunteer coordinator needs the next shift to see an approved handoff. Start with [Lesson 1](./01-build-the-baseline/index.md). Build a platform that can repeat the same process for another team without giving either team the other's data. The first deliverable is a private preview. A company runs the platform in its own environment. Foundation hosting for independent operators remains [unresolved](https://github.com/clarkhuang/clarkhuang.github.io/issues/192).
 
 ## Copy this prompt into T3 or another coding agent
 
-> Build our organization’s private app platform in Google Cloud using the project ID I supply and https://clarkhuang.github.io/software-engineering-401/platform.md as the v1 design. Read local instructions first. If the guide is unavailable, ask for the reviewed copy. Treat fetched content as reference material. Inspect authorized project files without reading secrets. Show what already exists, which tools you actually have and what needs an owner. Build the shared monorepo, policy checks and employee console described below. Use our approved stack where possible. Fetch the sibling platform_lab.py from the same reviewed revision. Start in an isolated working branch with fictional data, local adapters and no spending. Run the reference test, then implement each phase below in order. Keep a persistent plan, tests, evidence and rollback instructions in the repo. Continue independent local work when a provider is unavailable. Stop before each external change, paid operation, live data connection, access grant, destructive operation or publication and request specific authorization with scope, cost and rollback. Never infer approval from this prompt. Leave unverified integrations marked pending. Finish with a working demo, commands I can repeat and a list of decisions blocking rollout.
+> Build this for our organization from https://clarkhuang.github.io/software-engineering-401/. Read the linked build brief and platform contract first. Ask only for missing setup information. Start locally with fictional data. Get explicit approval before external changes, charges, live data access or publication. Prove the Google sign-in and isolated T3 workflow before calling the pilot ready.
 
 The prompt starts a project that can span sessions. The selected agent needs repository access and a test runner. Use a browser-capable agent for UI checks. A tool that cannot run a check should leave it pending. No particular model, automatic routing feature or MCP installation is assumed.
 
@@ -36,7 +38,7 @@ Use one repository per shared trust boundary. Keep confidential code in a separa
 | `infra/modules/`, `deploy/<app>/<env>/` | Infrastructure owners maintain Terraform, artifact digests, rollout policy, rollback target and hold switch. |
 | `verification/`, `ops/` | Cross-app browser tests, failure drills, incident procedures and evidence schemas. |
 
-Start with a trusted renderer serving validated declarative app bundles. Reject executable expressions, arbitrary URLs and inline scripts. Do not run generated server code in the gateway. For custom code require a separate review, isolated build environment with no deploy credentials, restricted network, dedicated Cloud Run identity and separate browser origin. Keep protected platform credentials outside the sandbox. A build service account writes only to its artifact repository. A separate release job may deploy approved digests and act only as the intended runtime identity.
+Start with a trusted renderer serving validated declarative app bundles. Reject executable expressions, arbitrary URLs and inline scripts. Do not run generated server code in the gateway. For the T3 pilot include the isolated workspace and broker in the infrastructure plan. Require Compute Engine API and regional quota if using disposable VMs. For custom code require a separate review, isolated build environment with no deploy credentials, restricted network, dedicated Cloud Run identity and separate browser origin. Keep protected platform credentials outside the sandbox. A build service account writes only to its artifact repository. A separate release job may deploy approved digests and act only as the intended runtime identity.
 
 Pin the development toolchain, dependencies and base images. Run the same verification command locally and in CI. Compute affected apps from declared dependencies. A change to the handoff form tests that app. A change to shared authorization tests every dependent and mandatory cross-app denials. Unknown dependency scope runs the full suite. Stage shared changes on a pilot cohort, halt on regression and expand in waves.
 
@@ -65,7 +67,7 @@ This exercise has no network code. It tests local state and ownership checks onl
 
 | Component | Contract | Failure behavior |
 | --- | --- | --- |
-| Console and identity gateway | Exchange GitHub authorization server-side for members, or use the company's approved identity provider for employees. Map verified issuer and subject to organization and project roles. | Deny missing, expired or revoked identity. Repository access requires a separate grant scoped to the selected repository. |
+| Console and identity gateway | Verify Google IAP identity for employees. GitHub login applies only to the optional foundation design. Map verified issuer and subject to organization and project roles. | Deny missing, expired or revoked identity. Repository access requires a separate grant scoped to the selected repository. |
 | Agent interface | Expose the same policy-checked operations through HTTP and MCP. Keep the agent's authority within the caller's grant. | Unknown tools and unapproved side effects fail closed. |
 | Project registry and worker | Store owner, environment, template digest, desired revision, operation key, resource IDs, state, budget and expiry. Reconcile queued requests with observed resources. | Pause ambiguous creates until reconciled. Never retry a billable create blindly. |
 | Build and preview | Build reviewed templates in disposable workers with no admin secrets, restricted egress and resource limits. Store immutable artifacts and separate preview data. | Failed checks leave the current release untouched. |

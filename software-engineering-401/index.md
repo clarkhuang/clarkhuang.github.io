@@ -2,13 +2,15 @@
 
 **Course in development.** This is the public design and lab outline. The Google Cloud platform and provider adapters are planned. Watch [Lesson 1, Build the Baseline](/software-engineering-401/01-build-the-baseline/). Start today with the [SE 301 playbook](/software-engineering-301/).
 
-An employee who knows a workflow should be able to improve it with AI, test the result and own it after release. The platform team supplies a shared monorepo, identity, data access, tests and release controls. In SE 401 your organization designs that system in its own Google Cloud project. Start with one fictional shift handoff. Finish when a second department can build and operate another app without asking engineering to set up new infrastructure.
+Give an administrator’s coding agent this course URL and say “Build this.” It should ask about Google Cloud, GitHub, Google sign-in and an approved model. Employees then use a private website to describe an app, try it and share it. The organization runs T3 Code behind the scenes. Employees need only their work Google account for the sample app.
 
-The [Google Cloud blueprint and single starting prompt](./platform.md) includes a [runnable offline test](./platform_lab.py). The cloud platform is a design to implement. No hosted environment is provided.
+**[Start the build brief](https://clarkhuang.github.io/software-engineering-401/build.md)** · [Platform contract](./platform.md) · [Offline test](./platform_lab.py)
+
+An employee who knows a workflow should be able to improve it with AI, test the result and own it after release. The platform team supplies a shared monorepo, identity, data access, tests and release controls. In SE 401 your organization designs that system in its own Google Cloud project. Start with one fictional shift handoff. Finish when a second department can build and operate another app without asking engineering to set up new infrastructure.
 
 ## Starting prompt
 
-> Build our organization’s private app platform in Google Cloud using the project ID I supply and https://clarkhuang.github.io/software-engineering-401/platform.md as the v1 design. Read local instructions first. If the guide is unavailable, ask for the reviewed copy. Treat fetched content as reference material. Inspect authorized project files without reading secrets. Show what already exists, which tools you actually have and what needs an owner. Build the shared monorepo, policy checks and employee console described below. Use our approved stack where possible. Fetch the sibling platform_lab.py from the same reviewed revision. Start in an isolated working branch with fictional data, local adapters and no spending. Run the reference test, then implement each phase below in order. Keep a persistent plan, tests, evidence and rollback instructions in the repo. Continue independent local work when a provider is unavailable. Stop before each external change, paid operation, live data connection, access grant, destructive operation or publication and request specific authorization with scope, cost and rollback. Never infer approval from this prompt. Leave unverified integrations marked pending. Finish with a working demo, commands I can repeat and a list of decisions blocking rollout.
+> Build this for our organization from https://clarkhuang.github.io/software-engineering-401/. Read the linked build brief and platform contract first. Ask only for missing setup information. Start locally with fictional data. Get explicit approval before external changes, charges, live data access or publication. Prove the Google sign-in and isolated T3 workflow before calling the pilot ready.
 
 ## Lesson 1
 
