@@ -123,13 +123,23 @@ In a fresh No project thread, send `Use no tools, files or external context. Rep
 
 #### Grok Bot as an outside agent
 
-Grok Bot → T3 over MCP → selected coding agent. This proposed path reverses the direction of the provider picker. Grok Bot would ask T3 to inspect or start a thread. The agent selected for that thread would do the work. Grok Build remains a separate choice inside T3. We found no commitment to a native Grok Bot model entry.
+Grok Bot → T3 over MCP → selected coding agent. Grok Bot can ask T3 to launch a thread. The provider chosen for that thread answers it. Grok Build is a separate provider in T3’s picker.
 
-In Settings → Sharing & access → Use in another app (MCP), the Mac prompted for T3 Connect sign-in. Stop for the owner. For a hosted client, use the approved T3 Connect MCP address and OAuth. Keep the inference server on loopback. Even when inference runs locally, an outside client may receive thread contents. Review what it can read before granting access.
+With the owner’s approval, open Settings → Sharing & access → Use in another app (MCP) → Grok Bot → Next → Copy message and open Grok Bot. Review the destination and the requested access. Let the owner complete sign-in. Use read-only access for discovery, then supervised access for a launch test. Keep pairing links private. An outside client can receive thread contents even when inference runs locally. See [T3’s outside-agent guide](https://github.com/pingdotgg/t3code/blob/main/docs/user/outside-agents.md).
 
-Proposed check in an isolated test environment. Start with read-only access. Ask Grok Bot to list the available providers and compare the list with T3. With separate approval for supervised access, have it start a project-free thread using a named provider and a fresh marker. Match the thread ID, provider and reply in T3 and Grok Bot. Revoke access and confirm the next request fails. Record any unsupported step. No end-to-end Grok Bot test has passed yet.
+**Verified December 12, 2026.** Ask Grok Bot to list providers through T3, then launch one supervised Codex thread with No project and the prompt `No tools or files. Reply only SE301-MCP-37`. Grok Bot returned `SE301-MCP-37`. The T3 thread showed the same assistant reply, GPT-6.3-Astra and Supervised permissions. Repeat with a fresh marker. This verifies the MCP path to Codex. It leaves the local model route untested.
 
-[T3 guide to outside agents and permissions](https://github.com/pingdotgg/t3code/blob/main/docs/user/outside-agents.md)
+#### Connect an iPhone or Android phone
+
+The phone controls the T3 environment on the Mac. The agent runs on that Mac, and the selected provider determines where inference happens. A local endpoint stays on the Mac’s loopback interface. Never enter the Mac’s loopback URL on the phone.
+
+1. On the Mac, open Settings → Sharing & access. Sign in to T3 Connect and check that the tunnel is connected. Keep the Mac awake and T3 open. Closing the last desktop window can stop the server. For unattended use, follow the [remote access guide](https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md).
+2. Install T3 Code from the [iOS App Store](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=com.t3tools.t3code). The QR codes under Settings → About → Mobile app are download links. You can skip them if you already have the app.
+3. Sign in on the phone with the same T3 Connect account. The Mac should appear automatically. If the host requires new-device approval, match the short code on a trusted device before approving. Check Settings → Environments if the Mac is missing. Leave LAN access and model ports unchanged.
+4. On the Mac, check Sharing & access → T3 Connect devices. On the phone, select the correct Mac and open a known test thread. For a two-way check, start a supervised thread without a project, choose a known provider and request a fresh marker. Verify the same reply on both screens. Revoke lost devices from the host.
+5. When adding a Studio, sign it into T3 Connect separately. Select the Studio explicitly and repeat the marker check. Confirm local requests in the Studio’s model server log before retiring the laptop route.
+
+**Observed December 12, 2026.** Same-account sign-in registered an iPhone as trusted without scanning a pairing code. The host still listed it after the unused temporary code was revoked. Starting a task from the phone and pairing Android remain untested.
 
 #### Local route to test on the laptop and Studio
 
