@@ -12,6 +12,14 @@ An employee who knows a workflow should be able to improve it with AI, test the 
 
 > Build this for our organization from https://clarkhuang.github.io/software-engineering-401/. Read the linked build brief and platform contract first. Ask only for missing setup information. Start locally with fictional data. Get explicit approval before external changes, charges, live data access or publication. Prove the Google sign-in and isolated T3 workflow before calling the pilot ready.
 
+## Course goals · From prototype to continuous engineering
+
+An employee builds a prototype with AI. What happens when the team relies on it every day? Name a product owner to prioritize outcomes and an engineer to define tests, budgets and release rules. Route every change to the managed app through one control plane. It watches the queue around the clock and waits when there is no authorized work.
+
+Try a fictional support desk. A search returns the same customer twice. Staff also want subscription status in those results and a fix for dropped calls. Have one agent reproduce the duplicate while another tests call recovery in an isolated workspace. Sequence the two search edits. If the duplicate blocks staff, ship its fix as soon as it passes review. The enhancement can wait.
+
+Practice improving the system itself. Compare manual prompts, rework minutes and regressions across similar batches. If two workers repeatedly collide on a shared library, propose a scheduling rule and replay the same tickets. Keep the change only if it helps without weakening release checks.
+
 ## Video lessons
 
 1. [Build the platform first](https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/index.md) (2:49) — How does an employee turn a request into a private app that respects each viewer’s permissions?
@@ -76,11 +84,11 @@ Draw the boundary between building code and reading records. Give one reviewer a
 | 3. Organize one repository | Change a shared package and identify every app that needs testing. |
 | 4. Encode the rules | Switch agents and prove neither can override an organization restriction. |
 | 5. Prepare Google Cloud | Review the infrastructure plan and verify private access in an authorized sandbox. |
-| 6. Build the employee console | Find an existing app, request a change and open a private preview. |
+| 6. Build the employee console | Find an existing app, request a change and open a private preview. Turn the request into a prioritized ticket with an observable pass condition. |
 | 7. Connect a data source | Test two identities, a revoked grant and a stale BI refresh. |
-| 8. Verify a release | Break a button and show that browser tests block promotion. |
-| 9. Operate by exception | Simulate a scheduled release, hold one app and roll back a failed change. |
-| 10. Hand it to another team | A second department builds, measures, restores and retires a different app. |
+| 8. Verify a release | Break a button and show that browser tests block promotion. Have an independent verifier retest the combined changes against the latest shared code. |
+| 9. Operate by exception | Simulate a scheduled release, hold one app and roll back a failed change. Group related tickets into reversible releases. Restart the scheduler and show the next eligible ticket starts once without a reminder. |
+| 10. Hand it to another team | A second department builds, measures, restores and retires a different app. Have its owner replay a scheduling improvement and report the effect on rework and regressions. |
 
 ## Optional extension for independent members
 
