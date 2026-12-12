@@ -16,111 +16,111 @@ Public lesson playback saves progress on this device. Use the account player for
 
 ### AI Tips
 
-- [1. Paste First, Ask Second](/ai-tips/01-paste-first-ask-second/)
+- [1. Paste First, Ask Second](https://clarkhuang.github.io/ai-tips/01-paste-first-ask-second/index.md) (1:10)
 
-- [2. Ask for Proof, Not “Done”](/ai-tips/02-ask-for-proof/)
+- [2. Ask for Proof, Not “Done”](https://clarkhuang.github.io/ai-tips/02-ask-for-proof/index.md) (2:19)
 
-- [3. Define the Number Before You Ask for It](/ai-tips/03-define-the-number-before-you-ask-for-it/)
+- [3. Define the Number Before You Ask for It](https://clarkhuang.github.io/ai-tips/03-define-the-number-before-you-ask-for-it/index.md) (2:06)
 
-- [4. Know What the Bot Can Actually Reach](/ai-tips/04-know-what-the-bot-can-actually-reach/)
+- [4. Know What the Bot Can Actually Reach](https://clarkhuang.github.io/ai-tips/04-know-what-the-bot-can-actually-reach/index.md) (2:05)
 
-- [5. Don't Trust "I Can't"](/ai-tips/05-dont-trust-i-cant/)
+- [5. Don't Trust "I Can't"](https://clarkhuang.github.io/ai-tips/05-dont-trust-i-cant/index.md) (2:37)
 
-- [6. Teach It Once](/ai-tips/06-teach-it-once/)
+- [6. Teach It Once](https://clarkhuang.github.io/ai-tips/06-teach-it-once/index.md) (2:33)
 
-- [7. The Second Message](/ai-tips/07-the-second-message/)
+- [7. The Second Message](https://clarkhuang.github.io/ai-tips/07-the-second-message/index.md) (1:30)
 
-- [8. Stop Re-Explaining Yourself](/ai-tips/08-stop-re-explaining-yourself/)
+- [8. Stop Re-Explaining Yourself](https://clarkhuang.github.io/ai-tips/08-stop-re-explaining-yourself/index.md) (2:18)
 
-- [9. Claude Code Isn't Just for Developers](/ai-tips/09-claude-code-isnt-just-for-developers/)
+- [9. Claude Code Isn't Just for Developers](https://clarkhuang.github.io/ai-tips/09-claude-code-isnt-just-for-developers/index.md) (2:13)
 
-- [10. The Label Is Not the Definition](/ai-tips/10-the-label-is-not-the-definition/)
+- [10. The Label Is Not the Definition](https://clarkhuang.github.io/ai-tips/10-the-label-is-not-the-definition/index.md) (1:55)
 
-- [11. Your Bot in the Meeting](/ai-tips/11-your-bot-in-the-meeting/)
+- [11. Your Bot in the Meeting](https://clarkhuang.github.io/ai-tips/11-your-bot-in-the-meeting/index.md) (2:18)
 
-- [12. Brief the Next Chat](/ai-tips/12-brief-the-next-chat/)
+- [12. Brief the Next Chat](https://clarkhuang.github.io/ai-tips/12-brief-the-next-chat/index.md) (1:38)
 
-- [13. Open the Source](/ai-tips/13-open-the-source/)
+- [13. Open the Source](https://clarkhuang.github.io/ai-tips/13-open-the-source/index.md) (1:44)
 
-- [14. Ask It to Disagree](/ai-tips/14-ask-it-to-disagree/)
+- [14. Ask It to Disagree](https://clarkhuang.github.io/ai-tips/14-ask-it-to-disagree/index.md) (1:39)
 
-- [15. Treat Memory Like Notes](/ai-tips/15-treat-memory-like-notes/)
+- [15. Treat Memory Like Notes](https://clarkhuang.github.io/ai-tips/15-treat-memory-like-notes/index.md) (1:38)
 
-- [16. Don't Fire and Forget](/ai-tips/16-dont-fire-and-forget/)
+- [16. Don't Fire and Forget](https://clarkhuang.github.io/ai-tips/16-dont-fire-and-forget/index.md) (1:46)
 
-- [17. Don't Paste Secrets](/ai-tips/17-dont-paste-secrets/)
+- [17. Don't Paste Secrets](https://clarkhuang.github.io/ai-tips/17-dont-paste-secrets/index.md) (1:33)
 
-- [18. Save the Case That Failed](/ai-tips/18-save-the-case-that-failed/)
+- [18. Save the Case That Failed](https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/index.md) (1:16)
 
-- [19. One Batch First](/ai-tips/19-one-batch-first/)
+- [19. One Batch First](https://clarkhuang.github.io/ai-tips/19-one-batch-first/index.md) (1:19)
 
-- [20. Don't Let It Grade Itself](/ai-tips/20-dont-let-it-grade-itself/)
+- [20. Don't Let It Grade Itself](https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/index.md) (1:26)
 
-- [21. Don't Write a Novel](/ai-tips/21-dont-write-a-novel/)
+- [21. Don't Write a Novel](https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/index.md) (1:21)
 
-- [22. Pick the Model for the Job](/ai-tips/22-pick-the-model-for-the-job/)
+- [22. Pick the Model for the Job](https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/index.md) (1:30)
 
-- [23. Chat Talks, Agents Act](/ai-tips/23-chat-talks-agents-act/)
+- [23. Chat Talks, Agents Act](https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/index.md) (1:27)
 
 ### Software Engineering 101
 
-- [1. Plan, Build, Verify (and When to Skip It)](/software-engineering-101/01-plan-build-verify/)
+- [1. Plan, Build, Verify (and When to Skip It)](https://clarkhuang.github.io/software-engineering-101/01-plan-build-verify/index.md) (3:35)
 
-- [2. Rigor Follows Risk](/software-engineering-101/02-rigor-follows-risk/)
+- [2. Rigor Follows Risk](https://clarkhuang.github.io/software-engineering-101/02-rigor-follows-risk/index.md) (3:28)
 
-- [3. Principles Over Languages](/software-engineering-101/03-principles-over-languages/)
+- [3. Principles Over Languages](https://clarkhuang.github.io/software-engineering-101/03-principles-over-languages/index.md) (2:20)
 
-- [4. The Abstraction Ladder](/software-engineering-101/04-abstraction-ladder/)
+- [4. The Abstraction Ladder](https://clarkhuang.github.io/software-engineering-101/04-abstraction-ladder/index.md) (2:53)
 
-- [5. Understand Before You Change](/software-engineering-101/05-understand-before-you-change/)
+- [5. Understand Before You Change](https://clarkhuang.github.io/software-engineering-101/05-understand-before-you-change/index.md) (2:14)
 
-- [6. Say What, Not How](/software-engineering-101/06-say-what-not-how/)
+- [6. Say What, Not How](https://clarkhuang.github.io/software-engineering-101/06-say-what-not-how/index.md) (2:29)
 
-- [7. Old Patterns, New Clothes](/software-engineering-101/07-old-patterns-new-clothes/)
+- [7. Old Patterns, New Clothes](https://clarkhuang.github.io/software-engineering-101/07-old-patterns-new-clothes/index.md) (2:19)
 
-- [8. Agile at Agent Speed](/software-engineering-101/08-agile-at-agent-speed/)
+- [8. Agile at Agent Speed](https://clarkhuang.github.io/software-engineering-101/08-agile-at-agent-speed/index.md) (2:37)
 
-- [9. Know What It Costs](/software-engineering-101/09-know-what-it-costs/)
+- [9. Know What It Costs](https://clarkhuang.github.io/software-engineering-101/09-know-what-it-costs/index.md) (2:38)
 
-- [10. Strict About Data, Relaxed About the Perimeter](/software-engineering-101/10-strict-about-data/)
+- [10. Strict About Data, Relaxed About the Perimeter](https://clarkhuang.github.io/software-engineering-101/10-strict-about-data/index.md) (3:15)
 
 ### Software Engineering 201
 
-- [1. Four Eras of Building Systems](/software-engineering-201/01-four-eras-of-building-systems/)
+- [1. Four Eras of Building Systems](https://clarkhuang.github.io/software-engineering-201/01-four-eras-of-building-systems/index.md) (4:22)
 
-- [2. Build the Whole System, AI-Native](/software-engineering-201/02-build-the-whole-system-ai-native/)
+- [2. Build the Whole System, AI-Native](https://clarkhuang.github.io/software-engineering-201/02-build-the-whole-system-ai-native/index.md) (3:58)
 
-- [3. Decompose the System into a Graph](/software-engineering-201/03-decompose-the-system-into-a-graph/)
+- [3. Decompose the System into a Graph](https://clarkhuang.github.io/software-engineering-201/03-decompose-the-system-into-a-graph/index.md) (4:06)
 
-- [4. Parallel Agents, One Integration](/software-engineering-201/04-parallel-agents-one-integration/)
+- [4. Parallel Agents, One Integration](https://clarkhuang.github.io/software-engineering-201/04-parallel-agents-one-integration/index.md) (3:42)
 
-- [5. Governance: Where People Decide](/software-engineering-201/05-governance-where-people-decide/)
+- [5. Governance: Where People Decide](https://clarkhuang.github.io/software-engineering-201/05-governance-where-people-decide/index.md) (4:13)
 
-- [6. Quality, Feedback, and Observability](/software-engineering-201/06-quality-feedback-and-observability/)
+- [6. Quality, Feedback, and Observability](https://clarkhuang.github.io/software-engineering-201/06-quality-feedback-and-observability/index.md) (4:08)
 
-- [7. Skills as Building Blocks](/software-engineering-201/07-skills-as-building-blocks/)
+- [7. Skills as Building Blocks](https://clarkhuang.github.io/software-engineering-201/07-skills-as-building-blocks/index.md) (4:00)
 
-- [8. Routines, Pipelines, and Integration](/software-engineering-201/08-routines-pipelines-and-integration/)
+- [8. Routines, Pipelines, and Integration](https://clarkhuang.github.io/software-engineering-201/08-routines-pipelines-and-integration/index.md) (4:14)
 
-- [9. Agents That Operate Enterprise Systems](/software-engineering-201/09-agents-that-operate-enterprise-systems/)
+- [9. Agents That Operate Enterprise Systems](https://clarkhuang.github.io/software-engineering-201/09-agents-that-operate-enterprise-systems/index.md) (4:19)
 
-- [10. Capstone: One Feature, End to End](/software-engineering-201/10-capstone-one-feature-end-to-end/)
+- [10. Capstone: One Feature, End to End](https://clarkhuang.github.io/software-engineering-201/10-capstone-one-feature-end-to-end/index.md) (5:09)
 
 ### Software Engineering 301
 
-- [1. Size the model, then run the first endpoint](/software-engineering-301/01-size-the-model-run-the-first-endpoint/)
+- [1. Size the model, then run the first endpoint](https://clarkhuang.github.io/software-engineering-301/01-size-the-model-run-the-first-endpoint/index.md) (3:41)
 
-- [2. Run goose on a MacBook Pro, then scale it to a Mac Studio](/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/)
+- [2. Run goose on a MacBook Pro, then scale it to a Mac Studio](https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/index.md) (2:22)
 
 ### Software Engineering 401
 
-- [1. Build the Baseline](/software-engineering-401/01-build-the-baseline/)
+- [1. Build the Baseline](https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md) (1:55)
 
 ### Silicon Valley C Players
 
-- [Building Blocks](/book/chapters/17b-building-blocks/)
+- [Building Blocks](https://clarkhuang.github.io/book/chapters/17b-building-blocks/index.md)
 
-- [Sick, Well, Fit](/book/chapters/36-sick-well-fit/)
+- [Sick, Well, Fit](https://clarkhuang.github.io/book/chapters/36-sick-well-fit/index.md)
 
 [Book preview and audiobook](/book/) · [SE 301 playbook](/software-engineering-301/) · [SE 401 outline](/software-engineering-401/)
 
