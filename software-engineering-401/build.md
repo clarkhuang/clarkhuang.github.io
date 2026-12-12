@@ -87,6 +87,15 @@ Start with fictional rows in a read-only reporting view. Define a named operatio
 
 For [BigQuery queries](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/query) (checked December 12, 2026) use an approved user-delegated flow with the required dataset permissions and query job permission. Bind parameters, restrict the dataset and enforce a maximum bytes billed. Google sign-in alone supplies no BigQuery delegation. If consent or delegation is unavailable, stay on fixtures. Test two viewers against the source directly and through the app. Compare permitted rows, revoke access, then repeat with a warm cache and a queued refresh. Deny on stale authorization. No unrestricted SQL, shared broad service identity or owner-token fallback.
 
+## When a prototype becomes a managed app
+
+Rehearse this in a sandbox with synthetic tickets. Give each app one durable queue and one scheduling authority. Product owners rank tickets and approve outcomes. Engineers own release rules. A worker may propose changes but cannot approve its own exceptions.
+
+1. Wake on queue changes and periodically reconcile unfinished work. Claim eligible tickets atomically. Persist dependencies, attempt limits and operation IDs. Pause on ambiguity, exhausted budget or missing approval. Recover expired claims by checking existing work before retrying.
+2. Run independent tickets in isolated workspaces. Coordinate shared packages and schema changes across the monorepo. Replan if actual edits overlap. Combine related changes when they can be tested and reverted together. Let urgent fixes proceed separately.
+3. Independently test the combined revision against the current merge queue. Promote the exact tested artifact through staging under the release policy. Require separate production authorization. Observe the rollout, halt on regression and rehearse rollback.
+4. Queue two search changes and an independent call recovery fix. Restart the controller mid-task. Demonstrate parallel progress, ordered search edits, no duplicate pull request and no release of a failing batch. Show the queue goes idle without further model calls. Use the event log to propose and replay one improvement under human review.
+
 ## Definition of a working pilot
 
 Record each result with revision, environment, evidence location and date. Grade local, cloud, T3 and business-data readiness separately.

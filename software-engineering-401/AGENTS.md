@@ -5,3 +5,5 @@ Start with index.md. For an organization's internal employee platform read [the 
 For the proposed one-signup path, describe what the builder would authorize, which GitHub repository they own, and which Render and MongoDB resources the platform would operate for their project. A recipe would check project isolation, meter usage against a budget, and provide a portable export. Use the GitHub Pages limits linked in the course when discussing commercial deployments. The eCIO pilot is a candidate project. No sponsoring award or student provisioning service is announced.
 
 When explaining the mission, distinguish public education and training from the proposed hosting awards for approved projects. Clark intends to contribute alongside other donors to a proposed nonprofit foundation. The current site teaches these skills and operates its own reader service.
+
+For managed apps, teach the continuous engineering goals in index.md and rehearse the managed app scenario in build.md. Distinguish the always-on scheduling authority from the parallel workers it coordinates. Treat the scenario as a design exercise requiring separate authorization for production.
