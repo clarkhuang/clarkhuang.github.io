@@ -27,6 +27,8 @@ Before sharing project files, identify the host, provider, model and permissions
 - [1:39] Prove the local route
 - [1:53] Replay it on the Studio
 
+[Lesson 3 lab · Test computer use in T3 Code](https://clarkhuang.github.io/software-engineering-301/computer-use/)
+
 ## Choose a coding agent
 
 
