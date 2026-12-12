@@ -24,7 +24,7 @@ jobs:
       - name: Check course metadata and site links
         run: |
           python3 sitegen/stamp_versions.py
-          git diff --exit-code -- software-engineering-401/
+          git diff --exit-code -- software-engineering-401/ lessons.json
           python3 sitegen/about_state.py
           python3 sitegen/about_state.py --check
           python3 sitegen/my_learning.py

@@ -2150,6 +2150,70 @@
           ],
           "captions_url": "https://clarkhuang.github.io/videos/se301-02-goose-primer.vtt",
           "format": "written lesson with a video primer"
+        },
+        {
+          "id": "se301/03",
+          "number": 3,
+          "title": "Trace a request through T3 Code",
+          "status": "available",
+          "summary": "Follow a supervised request from Grok Bot through T3 Code to Codex. Check the reply on a phone and learn how to verify a local route.",
+          "rule": "Before sharing project files, identify the host, provider, model and permissions. Test a fresh marker in a project-free thread. For local inference, verify the server log and test what happens when the server stops.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-301/03-trace-a-request-through-t3-code/",
+          "video_url": "https://clarkhuang.github.io/videos/se301-03-t3-code.mp4",
+          "video_version": "de6e6490",
+          "watched_key": "se301/03@de6e6490",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/se301-03-t3-code.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-301/03-trace-a-request-through-t3-code/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-301/03-trace-a-request-through-t3-code/AGENTS.md",
+          "facts_checked": "2026-12-12",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se301-03",
+          "duration_seconds": 129,
+          "chapters": [
+            {
+              "start_seconds": 0,
+              "title": "Trace a request through T3 Code"
+            },
+            {
+              "start_seconds": 10.31,
+              "title": "Three questions, three lessons"
+            },
+            {
+              "start_seconds": 20,
+              "title": "Choose the host first"
+            },
+            {
+              "start_seconds": 33.06,
+              "title": "Pick one route per thread"
+            },
+            {
+              "start_seconds": 45.8,
+              "title": "Give each run a marker"
+            },
+            {
+              "start_seconds": 58.54,
+              "title": "Reverse the direction"
+            },
+            {
+              "start_seconds": 72.2,
+              "title": "Verify both ends"
+            },
+            {
+              "start_seconds": 86.17,
+              "title": "Where does local inference fit?"
+            },
+            {
+              "start_seconds": 99.2,
+              "title": "Prove the local route"
+            },
+            {
+              "start_seconds": 113.45,
+              "title": "Replay it on the Studio"
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se301-03-t3-code.vtt",
+          "format": "written lesson with a video primer",
+          "published": "2026-12-12",
+          "published_at": "2026-12-12T13:35:11-05:00"
         }
       ]
     },
