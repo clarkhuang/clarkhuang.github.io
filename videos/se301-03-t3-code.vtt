@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.313
+A task starts in Grok Bot. A few seconds later, you can read the answer on your phone.
+
+00:00:05.313 --> 00:00:10.313
+Which model actually answered? Let's trace a real request through T3 Code.
+
+00:00:10.313 --> 00:00:16.227
+Lesson one tests a local model directly. Lesson two gives goose a recipe it can run again.
+
+00:00:16.227 --> 00:00:19.999
+Here, we'll choose an agent, then check where the reply came from.
+
+00:00:19.999 --> 00:00:26.227
+Sign into T3 Connect on your Mac and phone with the same account. Keep the Mac awake and T3 open.
+
+00:00:26.227 --> 00:00:33.055
+Check the environment name on your phone. When you add a Studio, that name tells you which computer will run the agent.
+
+00:00:33.055 --> 00:00:38.656
+In a new thread, open the model picker. Choose the provider first, then a named model.
+
+00:00:38.656 --> 00:00:45.798
+For this comparison, skip Auto. It leaves the model choice to the provider, which makes the run harder to repeat.
+
+00:00:45.798 --> 00:00:51.712
+Ask each agent to reply with a different short code. Keep files and tools out of the test.
+
+00:00:51.712 --> 00:00:58.540
+All three returned their own code. Check the assistant's message. A thread title can simply echo your prompt.
+
+00:00:58.540 --> 00:01:03.540
+Grok Build was a choice inside T3. Grok Bot worked from outside it.
+
+00:01:03.540 --> 00:01:12.197
+On the Mac, open Sharing and access. Choose Use in another app, then Grok Bot. Review the permissions before connecting.
+
+00:01:12.197 --> 00:01:18.111
+We asked Grok Bot to start a supervised Codex thread with no project. We gave it a unique marker.
+
+00:01:18.111 --> 00:01:26.167
+We found the same marker in both apps. T3 showed the model and supervised mode. The tester opened that thread on an iPhone.
+
+00:01:26.167 --> 00:01:31.768
+Adding OpenCode in T3 left its entry unavailable. The command line tool was missing.
+
+00:01:31.768 --> 00:01:39.197
+Once installed, point the OpenCode model provider at the Mac's loopback endpoint. Keep hosted fallbacks off.
+
+00:01:39.197 --> 00:01:45.712
+Send a fresh marker. Match the request to the local server log. Then stop just the test server and try again.
+
+00:01:45.712 --> 00:01:53.454
+Expect a visible error. If you get another answer, investigate the route before trusting it with private work. Restart the server.
+
+00:01:53.454 --> 00:02:01.510
+On the Studio, repeat the same small test before trying a larger model. Remember, loopback points to the machine running the agent.
+
+00:02:01.510 --> 00:02:08.940
+Your assignment is to trace one request. Record the host, agent, model, permissions, and the evidence for your result.
+

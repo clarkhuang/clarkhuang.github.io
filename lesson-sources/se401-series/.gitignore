@@ -1,0 +1,7 @@
+audio/
+work/
+__pycache__/
+*.zip
+review/index.html
+review/software-engineering-401/
+review/diagrams/SE401-??.png

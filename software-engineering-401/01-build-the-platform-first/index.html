@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build the platform first — Software Engineering 401 — Clark Huang</title>
+  <meta name="description" content="How does an employee turn a request into a private app that respects each viewer’s permissions?">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Build the platform first — Software Engineering 401 — Clark Huang">
+  <meta property="og:description" content="How does an employee turn a request into a private app that respects each viewer’s permissions?">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Build the platform first — Software Engineering 401 — Clark Huang">
+  <meta name="twitter:description" content="How does an employee turn a request into a private app that respects each viewer’s permissions?">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Build the platform first — Software Engineering 401 — Clark Huang", "description": "How does an employee turn a request into a private app that respects each viewer’s permissions?", "url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/index.md"}}, {"@type": "VideoObject", "name": "Build the platform first", "description": "How does an employee turn a request into a private app that respects each viewer’s permissions?", "url": "https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/", "inLanguage": "en", "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "contentUrl": "https://clarkhuang.github.io/videos/se401-01.mp4", "thumbnailUrl": "https://clarkhuang.github.io/videos/posters/se401-01.jpg", "duration": "PT2M49S", "uploadDate": "2026-12-12", "caption": "https://clarkhuang.github.io/videos/se401-01.vtt"}]}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/" aria-current="page">SE 401</a><a href="/book/">Book</a><a href="/ask/">Ask</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+      <details class="ai-use">
+        <summary>Use this page with your AI</summary>
+        <div class="ai-use-body">
+          <p>Copy the prompt below and paste it into ChatGPT, Claude, Grok, or any other chat tool. It points the tool at this page’s Markdown twin and at the site index, so it can read the material without browsing.</p>
+          <div class="ai-prompt" data-status-scope>
+            <pre id="ai-prompt-text" tabindex="0">Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/index.md (plus https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/AGENTS.md). Summarize this page, then act as my guide to Clark Huang&#x27;s site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.</pre>
+            <p class="tools"><button type="button" class="btn ghost" data-copy="ai-prompt-text" hidden>Copy prompt</button><span class="status" role="status" data-status></span></p>
+          </div>
+          <p class="ai-use-links">Machine-readable: <a href="index.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+        </div>
+      </details>
+      <p class="crumbs"><a href="/">Home</a> / <a href="/software-engineering-401/">Software Engineering 401</a> / Lesson 1</p>
+      <h1>Build the platform first</h1>
+      <div class="player"><video id="lesson-video" controls preload="metadata" playsinline width="1280" height="720" poster="/videos/posters/se401-01.jpg" data-lesson-id="se401/01" data-video-version="23e6160d" aria-label="Lesson video: Build the platform first">
+        <source src="/videos/se401-01.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="/videos/se401-01.vtt" default>
+        Your browser can't play this video. <a href="/videos/se401-01.mp4">Download the MP4</a>.
+      </video></div>
+      <div class="lesson-meta" data-watch-id="se401/01" data-video-version="23e6160d" data-status-scope><span><time datetime="PT2M49S">2:49</time></span><span aria-hidden="true">·</span><span class="dates" data-published="2026-12-12" data-new-at="2026-12-12T00:00:00-05:00"><span class="pub-date">Published <time datetime="2026-12-12">Dec 12, 2026</time></span><span class="badge new" data-new hidden>New</span></span><span aria-hidden="true">·</span><span>Narrated in Clark's AI voice</span><span aria-hidden="true">·</span><a href="/videos/se401-01.mp4" download>Download MP4</a><span aria-hidden="true">·</span><a href="/videos/se401-01.vtt">Captions (VTT)</a><span class="watch-state"><span class="badge dim unwatched-badge">Not watched</span><span class="badge watched-badge"><span class="check" aria-hidden="true">✓</span>Watched</span><button type="button" class="linkish" data-toggle-watched="se401/01" data-video-version="23e6160d" aria-pressed="false" hidden>Mark as watched</button></span><span class="status" role="status" data-status></span></div>
+      <p class="resume" data-resume="lesson-video" hidden><button type="button" class="btn" data-go>Resume</button><button type="button" class="linkish" data-dismiss>Start from the beginning</button></p>
+      
+      <div class="grid2">
+        <section>
+          <h2 class="label">The lesson</h2>
+          <p>How does an employee turn a request into a private app that respects each viewer’s permissions?</p>
+          <div class="rulecard" data-status-scope><p class="label">The rule · for your agents</p><p id="rule-se401-01">Check the builder’s authority before accepting a change. Check each viewer’s permissions again when the app reads data. Prove both decisions with fictional records before connecting a live source.</p><p class="tools"><button type="button" class="btn ghost" data-copy="rule-se401-01" hidden>Copy rule</button><span class="status" role="status" data-status></span></p></div>
+        </section>
+        <aside><h2 class="label">Chapters</h2><ol class="chapters"><li><a href="/videos/se401-01.mp4#t=0" data-seek="0" data-target="lesson-video"><span class="ts">0:00</span><span>Build the platform first</span></a></li><li><a href="/videos/se401-01.mp4#t=12.44" data-seek="12.44" data-target="lesson-video"><span class="ts">0:12</span><span>Who runs what?</span></a></li><li><a href="/videos/se401-01.mp4#t=28.6" data-seek="28.6" data-target="lesson-video"><span class="ts">0:28</span><span>Read the architecture</span></a></li><li><a href="/videos/se401-01.mp4#t=45.44" data-seek="45.44" data-target="lesson-video"><span class="ts">0:45</span><span>Start with a question</span></a></li><li><a href="/videos/se401-01.mp4#t=58.92" data-seek="58.92" data-target="lesson-video"><span class="ts">0:58</span><span>A gift with a missing answer</span></a></li><li><a href="/videos/se401-01.mp4#t=74.08" data-seek="74.08" data-target="lesson-video"><span class="ts">1:14</span><span>Turn the gap into a test</span></a></li><li><a href="/videos/se401-01.mp4#t=90.24" data-seek="90.24" data-target="lesson-video"><span class="ts">1:30</span><span>What builds the app?</span></a></li><li><a href="/videos/se401-01.mp4#t=106.726" data-seek="106.726" data-target="lesson-video"><span class="ts">1:46</span><span>One repository, many apps</span></a></li><li><a href="/videos/se401-01.mp4#t=120.86" data-seek="120.86" data-target="lesson-video"><span class="ts">2:00</span><span>Share the app safely</span></a></li><li><a href="/videos/se401-01.mp4#t=135.666" data-seek="135.666" data-target="lesson-video"><span class="ts">2:15</span><span>Three possible reference apps</span></a></li><li><a href="/videos/se401-01.mp4#t=150.472" data-seek="150.472" data-target="lesson-video"><span class="ts">2:30</span><span>Your first architecture test</span></a></li></ol><p class="chapter-hint">Select a chapter to jump there in the video.</p></aside>
+      </div>
+      <section><h2>Architecture</h2><a href="/software-engineering-401/architecture.png"><img style="max-width:100%;height:auto" loading="lazy" src="/software-engineering-401/architecture.png" alt="Build the platform first architecture diagram"></a><p><a href="/software-engineering-401/architecture.png">Full-size diagram</a> · <a href="index.md">Markdown transcript</a></p></section>
+<details><summary>Read the transcript</summary><h3>Build the platform first</h3><p>Imagine you work at a nonprofit. A gift arrived this morning, and two funds could receive it. You want a tool that flags missing instructions. What would your organization need to put that tool in your hands?</p><h3>Who runs what?</h3><p>An administrator connects Google Cloud and a private GitHub repository. The platform team sets budgets, models and access rules. Employees use a website. They can build and test an app with their work account, without handling provider keys.</p><h3>Read the architecture</h3><p>Look at the top row. Google checks who signed in. The portal checks the request and reserves a budget before it queues a build. In the middle, an isolated coding agent proposes a change. At the bottom, the running app asks what the current viewer may see.</p><h3>Start with a question</h3><p>You type, show me gifts that need a second look. The portal checks for a tool your team already uses. If one exists, propose a change. Otherwise, agree on an example that the new app must handle.</p><h3>A gift with a missing answer</h3><p>A fictional gift totals one thousand dollars. The instructions assign six hundred to Fund A. That leaves four hundred. Should the app send the rest to Fund B? Pause here. What evidence would authorize that decision?</p><h3>Turn the gap into a test</h3><p>The app can calculate the difference. It cannot infer the donor's intent. Flag the missing instruction and leave the ledger alone. Save that example as a test. If an update silently fills in Fund B, the platform should reject the change.</p><h3>What builds the app?</h3><p>Behind the portal, a worker starts an isolated T3 session. The platform selects a coding model approved for this task. The model gets fictional records and a schema. A separate service submits the proposed change to the organization's GitHub repository.</p><h3>One repository, many apps</h3><p>A second team builds a follow-up queue. Both apps use the same permission checks. Each has its own release history. Change a label and test the form. Change a shared permission check and test every app that depends on it.</p><h3>Share the app safely</h3><p>One reviewer can see both funds. A colleague can see only Fund A. Both open the same app. The gateway checks each viewer's permissions. The colleague must learn nothing about restricted gifts, even from totals or exports.</p><h3>Three possible reference apps</h3><p>Try three reference apps. One flags missing instructions. Another compares a proposed split with a sample accounting entry. A third tracks follow-up questions. Test all three with fictional records, without connecting a live donor account.</p><h3>Your first architecture test</h3><p>Sketch the path from sign-in to preview. Mark where the platform checks identity, approves a tool and limits data access. Now revoke one user's access and refresh. If the old preview still reveals a gift, you have found a failed test.</p></details>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="/software-engineering-401/"><small>Back</small>All lessons</a><a class="next" href="/software-engineering-401/02-rehearse-provisioning/"><small>Next</small>Rehearse provisioning</a></nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/contribute/">Contribute with your AI</a><a href="/copy-this/">Copy this for yourself</a><a href="/ask/">Ask the Book</a><a href="/contributors/">Contributors</a><a href="/book/">Book preview</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -70,6 +70,12 @@ def main(site):
         html = open(os.path.join(site, rel), encoding="utf-8").read()
         if old_privacy in html:
             print(f"ERROR {rel}: footer still says there is no analytics"); errors += 1
+        if rel == "software-engineering-301/computer-use/practice.html":
+            # Keep the synthetic exercise isolated from analytics and remote scripts.
+            policy = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"
+            if f'http-equiv="Content-Security-Policy" content="{policy}"' not in html or ga_id in html:
+                print(f"ERROR {rel}: practice page must stay offline after loading"); errors += 1
+            continue
         if ga_id not in html or 'pathname.indexOf("/staging/")' not in html:
             print(f"ERROR {rel}: missing production GA4 tag or /staging/ skip"); errors += 1
         if "allow_ad_personalization_signals: false" not in html or "allow_google_signals: false" not in html:

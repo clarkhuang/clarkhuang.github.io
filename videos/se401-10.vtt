@@ -1,0 +1,113 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.952
+Your donor services team has a working preview.
+
+00:00:02.952 --> 00:00:05.142
+Now hand the platform to facilities.
+
+00:00:05.142 --> 00:00:07.333
+They need a supply request tracker.
+
+00:00:07.333 --> 00:00:10.378
+Give them the portal address and the operating guide.
+
+00:00:10.378 --> 00:00:12.035
+Watch where they get stuck.
+
+00:00:12.035 --> 00:00:15.507
+Every step that requires the original engineer is something the
+
+00:00:15.507 --> 00:00:18.072
+platform still needs to teach or automate.
+
+00:00:18.912 --> 00:00:22.549
+Facilities requests twelve boxes. Seven are available.
+
+00:00:22.549 --> 00:00:25.530
+The app should show a shortage of five and ask
+
+00:00:25.530 --> 00:00:27.557
+a coordinator to review it.
+
+00:00:27.557 --> 00:00:29.644
+It must never place an order.
+
+00:00:29.644 --> 00:00:33.698
+Import request seventeen twice. You still expect one request and
+
+00:00:33.698 --> 00:00:37.872
+one shortage. This is the retry lesson in another department.
+
+00:00:38.712 --> 00:00:42.697
+Create a new application folder with its own specification, roles
+
+00:00:42.697 --> 00:00:46.565
+and examples. Reuse sign-in, the isolated build worker and the
+
+00:00:46.565 --> 00:00:50.901
+release checks. Confirm that the facilities coordinator can see supply
+
+00:00:50.901 --> 00:00:53.656
+requests but cannot open the gift register.
+
+00:00:53.656 --> 00:00:56.527
+Sharing a platform should never create a new
+
+00:00:56.527 --> 00:00:58.344
+path to donor information.
+
+00:00:59.184 --> 00:01:03.178
+Suppose forty builds cost twelve dollars in our fictional pilot.
+
+00:01:03.178 --> 00:01:05.840
+That's thirty cents per build on average.
+
+00:01:05.840 --> 00:01:09.834
+A fifteen dollar allowance leaves three dollars before outstanding
+
+00:01:09.834 --> 00:01:13.480
+reservations. If a new job could cost four dollars, stop
+
+00:01:13.480 --> 00:01:17.474
+it before starting. Use the estimate for admission and reconcile
+
+00:01:17.474 --> 00:01:19.152
+actual charges afterward.
+
+00:01:19.992 --> 00:01:24.193
+Export the schema, request identifiers and permitted records without
+
+00:01:24.193 --> 00:01:28.151
+credentials. Restore them into a clean test environment.
+
+00:01:28.151 --> 00:01:30.769
+Reapply access rules before opening it.
+
+00:01:30.769 --> 00:01:34.178
+Compare the record count, the shortage of five and the
+
+00:01:34.178 --> 00:01:38.623
+duplicate import behavior. Have the backup owner perform the recovery
+
+00:01:38.623 --> 00:01:40.632
+using only the written guide.
+
+00:01:41.472 --> 00:01:45.450
+Suspend the supply app. Stop scheduled work, revoke its grants
+
+00:01:45.450 --> 00:01:48.826
+and retire its resources under the retention policy.
+
+00:01:48.826 --> 00:01:52.201
+Verify that no new usage appears and gift review still
+
+00:01:52.201 --> 00:01:56.782
+works. Your final demonstration is a second team building, operating,
+
+00:01:56.782 --> 00:01:59.675
+recovering and retiring its own application.
+
+00:01:59.675 --> 00:02:02.448
+That's the platform you set out to build.
+
