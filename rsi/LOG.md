@@ -140,3 +140,9 @@ Staging deploy run [46418197077](https://github.com/clarkhuang/clarkhuang.github
 - The book page, for a real contrast check rather than the detector’s player false positives.
 - Open issues that need Clark (`#65`, `#66`, `#192`) were not touched.
 - Do not run a full `gen.py` to finish the catalog. See the lesson in `rsi/PLAYBOOK.md`.
+
+## 2026-12-12 — GA4-guided learner navigation review
+
+GA4 Home, Last 7 days as displayed on December 12, showed 48 active users and 65 views across the property. About had 16 views and Chat Talks, Agents Act had 11. These title-level counts guided page selection. They do not measure movement between the two pages. The About introduction mentioned a free lesson without linking to one. The proposed edit gives new readers a direct route to the potluck exercise. Check About and lesson views after the first full week in production. Verify the link directly while traffic remains small.
+
+At 390px and 1440px, Chrome opened the lesson from the revised About link. The home, About, Ask, AI Tips and lesson pages fit both viewports. Keyboard activation of a chapter sought and played the video at both widths. The chapter row already measured 44.75px high; its selected styling shifted the timestamp and title sideways. The CSS change removes that shift.

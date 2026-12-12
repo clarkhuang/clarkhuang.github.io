@@ -8,7 +8,7 @@ The proposed foundation would support two kinds of work. It would help produce a
 
 An individual learning AI engineering can ask an agent to fix one bug and prove the fix works. A nonprofit with a small staff might tackle a weekly delivery list. A sole proprietor might turn a customer request into a draft estimate they can check. A small business might help its team catch duplicate orders before they ship. Each builder brings a problem they know firsthand and a way to tell whether the software helped.
 
-Pick one case to work through. If a customer submits the same order twice, what should staff see? Write that down, give the example to your agent and test the result. A laptop and a free lesson are enough to start. The proposed SE 401 platform would help when you want someone else to use what you built.
+Pick one case to work through. If a customer submits the same order twice, what should staff see? Write that down, give the example to your agent and test the result. New to agents? In [Chat Talks, Agents Act](/ai-tips/23-chat-talks-agents-act/), a potluck example shows when to ask for advice and when to ask the agent to act. The proposed SE 401 platform would help when you want someone else to use what you built.
 
 <!-- BEGIN generated project state -->
 ## What you can use today

@@ -1,7 +1,7 @@
 {
   "release_note": {
-    "summary": "The release notes now link the four-video production release to the daily, weekly, monthly and archive entries.",
-    "technical_summary": "The generated About state and editorial day, week and month summaries were reconciled against production through release #202. Current lessons remain separate from proposed foundation hosting, provider adapters and sponsored member applications."
+    "summary": "About now links directly to Chat Talks, Agents Act, where a potluck example teaches when to ask AI for advice and when to ask it to act. Video chapter titles stay aligned as playback advances. Weekly site reviews now use aggregate GA4 traffic to choose a reader task and revisit it after release.",
+    "technical_summary": "The About HTML and Markdown include the same lesson link. The chapter stylesheet retains the active highlight and minimum tap area. The weekly review playbook records reporting periods, comparison limits and follow-up checks."
   },
   "releases": {
     "5ecfa32": "AI Tips 18 and 19 show how to catch a missing detail and review one example before expanding a job. SE 301 Video 1 tests a local model endpoint. SE 401 Video 1 uses a shift handoff to show how to check a model’s work.",
