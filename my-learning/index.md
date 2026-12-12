@@ -116,7 +116,16 @@ Public lesson playback saves progress on this device. Use the account player for
 
 ### Software Engineering 401
 
-- [1. Build the Baseline](https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md) (1:55)
+- [1. Build the platform first](https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/index.md) (2:49)
+- [2. Rehearse provisioning](https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/index.md) (1:52)
+- [3. Organize one repository](https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/index.md) (1:47)
+- [4. Encode the rules](https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/index.md) (1:53)
+- [5. Prepare Google Cloud](https://clarkhuang.github.io/software-engineering-401/05-prepare-google-cloud/index.md) (1:57)
+- [6. Build the employee console](https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/index.md) (1:56)
+- [7. Connect a data source](https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/index.md) (2:02)
+- [8. Verify a release](https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/index.md) (1:50)
+- [9. Operate by exception](https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/index.md) (2:02)
+- [10. Hand it to another team](https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/index.md) (2:03)
 
 ### Silicon Valley C Players
 
@@ -124,7 +133,7 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [Sick, Well, Fit](https://clarkhuang.github.io/book/chapters/36-sick-well-fit/index.md)
 
-[Book preview and audiobook](/book/) · [SE 301 playbook](/software-engineering-301/) · [SE 401 outline](/software-engineering-401/)
+[Book preview and audiobook](/book/) · [SE 301 playbook](/software-engineering-301/) · [SE 401 lessons](/software-engineering-401/)
 
 ## For agents
 

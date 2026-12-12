@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organize one repository — Software Engineering 401 — Clark Huang</title>
+  <meta name="description" content="Which apps should a single change put at risk?">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Organize one repository — Software Engineering 401 — Clark Huang">
+  <meta property="og:description" content="Which apps should a single change put at risk?">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Organize one repository — Software Engineering 401 — Clark Huang">
+  <meta name="twitter:description" content="Which apps should a single change put at risk?">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Organize one repository — Software Engineering 401 — Clark Huang", "description": "Which apps should a single change put at risk?", "url": "https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/index.md"}}, {"@type": "VideoObject", "name": "Organize one repository", "description": "Which apps should a single change put at risk?", "url": "https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/", "inLanguage": "en", "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "contentUrl": "https://clarkhuang.github.io/videos/se401-03.mp4", "thumbnailUrl": "https://clarkhuang.github.io/videos/posters/se401-03.jpg", "duration": "PT1M47S", "uploadDate": "2026-12-12", "caption": "https://clarkhuang.github.io/videos/se401-03.vtt"}]}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/" aria-current="page">SE 401</a><a href="/book/">Book</a><a href="/ask/">Ask</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+      <details class="ai-use">
+        <summary>Use this page with your AI</summary>
+        <div class="ai-use-body">
+          <p>Copy the prompt below and paste it into ChatGPT, Claude, Grok, or any other chat tool. It points the tool at this page’s Markdown twin and at the site index, so it can read the material without browsing.</p>
+          <div class="ai-prompt" data-status-scope>
+            <pre id="ai-prompt-text" tabindex="0">Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/index.md (plus https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/AGENTS.md). Summarize this page, then act as my guide to Clark Huang&#x27;s site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.</pre>
+            <p class="tools"><button type="button" class="btn ghost" data-copy="ai-prompt-text" hidden>Copy prompt</button><span class="status" role="status" data-status></span></p>
+          </div>
+          <p class="ai-use-links">Machine-readable: <a href="index.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+        </div>
+      </details>
+      <p class="crumbs"><a href="/">Home</a> / <a href="/software-engineering-401/">Software Engineering 401</a> / Lesson 3</p>
+      <h1>Organize one repository</h1>
+      <div class="player"><video id="lesson-video" controls preload="metadata" playsinline width="1280" height="720" poster="/videos/posters/se401-03.jpg" data-lesson-id="se401/03" data-video-version="e514b52f" aria-label="Lesson video: Organize one repository">
+        <source src="/videos/se401-03.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="/videos/se401-03.vtt" default>
+        Your browser can't play this video. <a href="/videos/se401-03.mp4">Download the MP4</a>.
+      </video></div>
+      <div class="lesson-meta" data-watch-id="se401/03" data-video-version="e514b52f" data-status-scope><span><time datetime="PT1M47S">1:47</time></span><span aria-hidden="true">·</span><span class="dates" data-published="2026-12-12" data-new-at="2026-12-12T00:00:00-05:00"><span class="pub-date">Published <time datetime="2026-12-12">Dec 12, 2026</time></span><span class="badge new" data-new hidden>New</span></span><span aria-hidden="true">·</span><span>Narrated in Clark's AI voice</span><span aria-hidden="true">·</span><a href="/videos/se401-03.mp4" download>Download MP4</a><span aria-hidden="true">·</span><a href="/videos/se401-03.vtt">Captions (VTT)</a><span class="watch-state"><span class="badge dim unwatched-badge">Not watched</span><span class="badge watched-badge"><span class="check" aria-hidden="true">✓</span>Watched</span><button type="button" class="linkish" data-toggle-watched="se401/03" data-video-version="e514b52f" aria-pressed="false" hidden>Mark as watched</button></span><span class="status" role="status" data-status></span></div>
+      <p class="resume" data-resume="lesson-video" hidden><button type="button" class="btn" data-go>Resume</button><button type="button" class="linkish" data-dismiss>Start from the beginning</button></p>
+      
+      <div class="grid2">
+        <section>
+          <h2 class="label">The lesson</h2>
+          <p>Which apps should a single change put at risk?</p>
+          <div class="rulecard" data-status-scope><p class="label">The rule · for your agents</p><p id="rule-se401-03">Keep the app’s spec and tests beside its code. Test every dependent of a changed package and record a separate release version for each app.</p><p class="tools"><button type="button" class="btn ghost" data-copy="rule-se401-03" hidden>Copy rule</button><span class="status" role="status" data-status></span></p></div>
+        </section>
+        <aside><h2 class="label">Chapters</h2><ol class="chapters"><li><a href="/videos/se401-03.mp4#t=0" data-seek="0" data-target="lesson-video"><span class="ts">0:00</span><span>One edit, three possible releases</span></a></li><li><a href="/videos/se401-03.mp4#t=17.448" data-seek="17.448" data-target="lesson-video"><span class="ts">0:17</span><span>Keep intent beside the code</span></a></li><li><a href="/videos/se401-03.mp4#t=35.568" data-seek="35.568" data-target="lesson-video"><span class="ts">0:35</span><span>Share the right pieces</span></a></li><li><a href="/videos/se401-03.mp4#t=51.672" data-seek="51.672" data-target="lesson-video"><span class="ts">0:51</span><span>Follow the dependency graph</span></a></li><li><a href="/videos/se401-03.mp4#t=71.136" data-seek="71.136" data-target="lesson-video"><span class="ts">1:11</span><span>Separate reading from approval</span></a></li><li><a href="/videos/se401-03.mp4#t=87.576" data-seek="87.576" data-target="lesson-video"><span class="ts">1:27</span><span>Prove independent deployment</span></a></li></ol><p class="chapter-hint">Select a chapter to jump there in the video.</p></aside>
+      </div>
+      <section><h2>Architecture</h2><a href="/lesson-sources/se401-series/review/diagrams/SE401-03-architecture.png"><img style="max-width:100%;height:auto" loading="lazy" src="/lesson-sources/se401-series/review/diagrams/SE401-03-architecture.png" alt="Organize one repository architecture diagram"></a><p><a href="/lesson-sources/se401-series/review/diagrams/SE401-03-architecture.png">Full-size diagram</a> · <a href="index.md">Markdown transcript</a></p></section>
+<details><summary>Read the transcript</summary><h3>One edit, three possible releases</h3><p>A reviewer changes the words Missing instructions to Needs follow-up. Should every application in the company rebuild? Now imagine the change is in the permission check both apps use. The difference between those edits tells you how to organize a shared repository.</p><h3>Keep intent beside the code</h3><p>Create a folder for gift review. Put the business example, the form, its tests and its operating instructions together. Write down what happens when a thousand dollar gift has instructions for only six hundred. Anyone changing that form can see why the remaining four hundred must stay open.</p><h3>Share the right pieces</h3><p>The follow-up queue also needs to know who may see a gift. Move that check into a shared package. Keep the rule for assigning a follow-up owner inside the queue. Otherwise, a change to one team's workflow can quietly change another team's behavior.</p><h3>Follow the dependency graph</h3><p>Draw an arrow from each application to the package it imports. To plan a change, follow those arrows backwards. Editing the shared access package reaches both applications. Include indirect users too. When the dependency list is incomplete, run the full suite until you repair it.</p><h3>Separate reading from approval</h3><p>A reviewer list tells you who should approve a file. It doesn't hide the file from somebody who can read the repository. Keep restricted source in a separate trust boundary. Give the build agent only the permitted snapshot, then have a broker check every changed path.</p><h3>Prove independent deployment</h3><p>Try two edits on separate branches. Change the label, then change the shared permission check. Record which tests ran for each. Release the tested gift preview while keeping the queue on its previous version. If you can identify both running versions, you've separated shared source from release timing.</p></details>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="/software-engineering-401/02-rehearse-provisioning/"><small>Back</small>Rehearse provisioning</a><a class="next" href="/software-engineering-401/04-encode-the-rules/"><small>Next</small>Encode the rules</a></nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/contribute/">Contribute with your AI</a><a href="/copy-this/">Copy this for yourself</a><a href="/ask/">Ask the Book</a><a href="/contributors/">Contributors</a><a href="/book/">Book preview</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

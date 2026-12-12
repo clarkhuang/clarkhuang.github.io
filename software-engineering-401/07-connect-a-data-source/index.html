@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect a data source — Software Engineering 401 — Clark Huang</title>
+  <meta name="description" content="How can two people open one app and see different records?">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Connect a data source — Software Engineering 401 — Clark Huang">
+  <meta property="og:description" content="How can two people open one app and see different records?">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Connect a data source — Software Engineering 401 — Clark Huang">
+  <meta name="twitter:description" content="How can two people open one app and see different records?">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Connect a data source — Software Engineering 401 — Clark Huang", "description": "How can two people open one app and see different records?", "url": "https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/index.md"}}, {"@type": "VideoObject", "name": "Connect a data source", "description": "How can two people open one app and see different records?", "url": "https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/", "inLanguage": "en", "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "contentUrl": "https://clarkhuang.github.io/videos/se401-07.mp4", "thumbnailUrl": "https://clarkhuang.github.io/videos/posters/se401-07.jpg", "duration": "PT2M2S", "uploadDate": "2026-12-12", "caption": "https://clarkhuang.github.io/videos/se401-07.vtt"}]}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/" aria-current="page">SE 401</a><a href="/book/">Book</a><a href="/ask/">Ask</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+      <details class="ai-use">
+        <summary>Use this page with your AI</summary>
+        <div class="ai-use-body">
+          <p>Copy the prompt below and paste it into ChatGPT, Claude, Grok, or any other chat tool. It points the tool at this page’s Markdown twin and at the site index, so it can read the material without browsing.</p>
+          <div class="ai-prompt" data-status-scope>
+            <pre id="ai-prompt-text" tabindex="0">Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/index.md (plus https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/AGENTS.md). Summarize this page, then act as my guide to Clark Huang&#x27;s site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.</pre>
+            <p class="tools"><button type="button" class="btn ghost" data-copy="ai-prompt-text" hidden>Copy prompt</button><span class="status" role="status" data-status></span></p>
+          </div>
+          <p class="ai-use-links">Machine-readable: <a href="index.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+        </div>
+      </details>
+      <p class="crumbs"><a href="/">Home</a> / <a href="/software-engineering-401/">Software Engineering 401</a> / Lesson 7</p>
+      <h1>Connect a data source</h1>
+      <div class="player"><video id="lesson-video" controls preload="metadata" playsinline width="1280" height="720" poster="/videos/posters/se401-07.jpg" data-lesson-id="se401/07" data-video-version="60d54c8a" aria-label="Lesson video: Connect a data source">
+        <source src="/videos/se401-07.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="/videos/se401-07.vtt" default>
+        Your browser can't play this video. <a href="/videos/se401-07.mp4">Download the MP4</a>.
+      </video></div>
+      <div class="lesson-meta" data-watch-id="se401/07" data-video-version="60d54c8a" data-status-scope><span><time datetime="PT2M2S">2:02</time></span><span aria-hidden="true">·</span><span class="dates" data-published="2026-12-12" data-new-at="2026-12-12T00:00:00-05:00"><span class="pub-date">Published <time datetime="2026-12-12">Dec 12, 2026</time></span><span class="badge new" data-new hidden>New</span></span><span aria-hidden="true">·</span><span>Narrated in Clark's AI voice</span><span aria-hidden="true">·</span><a href="/videos/se401-07.mp4" download>Download MP4</a><span aria-hidden="true">·</span><a href="/videos/se401-07.vtt">Captions (VTT)</a><span class="watch-state"><span class="badge dim unwatched-badge">Not watched</span><span class="badge watched-badge"><span class="check" aria-hidden="true">✓</span>Watched</span><button type="button" class="linkish" data-toggle-watched="se401/07" data-video-version="60d54c8a" aria-pressed="false" hidden>Mark as watched</button></span><span class="status" role="status" data-status></span></div>
+      <p class="resume" data-resume="lesson-video" hidden><button type="button" class="btn" data-go>Resume</button><button type="button" class="linkish" data-dismiss>Start from the beginning</button></p>
+      
+      <div class="grid2">
+        <section>
+          <h2 class="label">The lesson</h2>
+          <p>How can two people open one app and see different records?</p>
+          <div class="rulecard" data-status-scope><p class="label">The rule · for your agents</p><p id="rule-se401-07">Authorize reads, totals, exports and refreshes as the current viewer. Recheck access on cache hits and deny stale grants.</p><p class="tools"><button type="button" class="btn ghost" data-copy="rule-se401-07" hidden>Copy rule</button><span class="status" role="status" data-status></span></p></div>
+        </section>
+        <aside><h2 class="label">Chapters</h2><ol class="chapters"><li><a href="/videos/se401-07.mp4#t=0" data-seek="0" data-target="lesson-video"><span class="ts">0:00</span><span>Sharing the link</span></a></li><li><a href="/videos/se401-07.mp4#t=17.448" data-seek="17.448" data-target="lesson-video"><span class="ts">0:17</span><span>Build a tiny fixture</span></a></li><li><a href="/videos/se401-07.mp4#t=36.912" data-seek="36.912" data-target="lesson-video"><span class="ts">0:36</span><span>Calculate the expected answers</span></a></li><li><a href="/videos/se401-07.mp4#t=57.048" data-seek="57.048" data-target="lesson-video"><span class="ts">0:57</span><span>Limit the query</span></a></li><li><a href="/videos/se401-07.mp4#t=80.232" data-seek="80.232" data-target="lesson-video"><span class="ts">1:20</span><span>Test the cache</span></a></li><li><a href="/videos/se401-07.mp4#t=100.368" data-seek="100.368" data-target="lesson-video"><span class="ts">1:40</span><span>Revoke while work is queued</span></a></li></ol><p class="chapter-hint">Select a chapter to jump there in the video.</p></aside>
+      </div>
+      <section><h2>Architecture</h2><a href="/lesson-sources/se401-series/review/diagrams/SE401-07-architecture.png"><img style="max-width:100%;height:auto" loading="lazy" src="/lesson-sources/se401-series/review/diagrams/SE401-07-architecture.png" alt="Connect a data source architecture diagram"></a><p><a href="/lesson-sources/se401-series/review/diagrams/SE401-07-architecture.png">Full-size diagram</a> · <a href="index.md">Markdown transcript</a></p></section>
+<details><summary>Read the transcript</summary><h3>Sharing the link</h3><p>Two employees open the same gift review page. One works across both funds. The other can see only Fund A. If the application runs every query as its creator, a perfectly ordinary shared link can disclose records the second employee should never see.</p><h3>Build a tiny fixture</h3><p>Create three fictional gifts. The first belongs to Fund A and totals sixty dollars. The second belongs to Fund B and totals forty. The third spans both funds and totals a hundred. For this exercise, a viewer must have access to every fund in a gift to see that record.</p><h3>Calculate the expected answers</h3><p>Work out the answers before writing the query. The first reviewer sees three gifts totaling two hundred dollars. The second sees one gift worth sixty. Hide the mixed gift entirely. Even a summary showing two hidden rows could disclose information, so calculate counts and totals after permission checks.</p><h3>Limit the query</h3><p>Offer one named operation with typed inputs instead of arbitrary query text. Verify the viewer, limit the returned columns and cap the query cost. Google sign-in establishes identity. Reading BigQuery needs separate authorization. If the organization hasn't approved delegated access, stay with your fictional records.</p><h3>Test the cache</h3><p>Load the page as the first reviewer. Without clearing the cache, open it as the second. If both see two hundred dollars, investigate how results are stored. Include the viewer, current grant version and query in the cache key. Recheck authorization before returning anything, even on a cache hit.</p><h3>Revoke while work is queued</h3><p>Schedule a test refresh for the first reviewer. Remove Fund B access before the job runs. A report prepared under the old grant must never be delivered. Recompute with current permissions or stop the job. Compare the page, export and scheduled result against the source. They should all respect the same boundary.</p></details>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="/software-engineering-401/06-build-the-employee-console/"><small>Back</small>Build the employee console</a><a class="next" href="/software-engineering-401/08-verify-a-release/"><small>Next</small>Verify a release</a></nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/contribute/">Contribute with your AI</a><a href="/copy-this/">Copy this for yourself</a><a href="/ask/">Ask the Book</a><a href="/contributors/">Contributors</a><a href="/book/">Book preview</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

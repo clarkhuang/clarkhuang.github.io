@@ -84,8 +84,17 @@ Optional: start with [https://clarkhuang.github.io/AGENTS.md](https://clarkhuang
 - [SE 301 Lesson 2: Run goose on a MacBook Pro, then scale it to a Mac Studio](https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/index.md): Video primer (2:22) plus a written lesson. The open-source goose agent with built-in local inference on a MacBook Pro (memory-tier model choices that call tools natively), this site's read-only MCP server as the first extension, a rerunnable recipe (https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/se301-site-study-note.yaml), then a Mac Studio plan: larger models, parallel subagents, goose serve over a private TLS connection, and a cloud fallback only for chosen steps. Studio rows are plans, not measurements.
 - [SE 301 Lesson 3: Trace a request through T3 Code](https://clarkhuang.github.io/software-engineering-301/03-trace-a-request-through-t3-code/index.md) · Provider tests, iPhone access, and local verification.
 
-- [SE 401 goals and lab outline](https://clarkhuang.github.io/software-engineering-401/index.md): Proposed course in building, running and handing off applications.
-- [SE 401 Lesson 1: Build the Baseline](https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md): Video lesson (1:55). Use a fictional shift log to build the first test for a member app: write a handoff you would trust, score it against the source notes, then apply the same checks to a model’s draft.
+- [SE 401 · Employee app platform](https://clarkhuang.github.io/software-engineering-401/index.md) · ten video lessons
+- [SE 401 Lesson 1: Build the platform first](https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/index.md) (2:49). How does an employee turn a request into a private app that respects each viewer’s permissions?
+- [SE 401 Lesson 2: Rehearse provisioning](https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/index.md) (1:52). How do you retry a build without paying twice?
+- [SE 401 Lesson 3: Organize one repository](https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/index.md) (1:47). Which apps should a single change put at risk?
+- [SE 401 Lesson 4: Encode the rules](https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/index.md) (1:53). What survives when an employee switches AI tools?
+- [SE 401 Lesson 5: Prepare Google Cloud](https://clarkhuang.github.io/software-engineering-401/05-prepare-google-cloud/index.md) (1:57). Can you prove the pilot is private before loading data?
+- [SE 401 Lesson 6: Build the employee console](https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/index.md) (1:56). Can an employee create a preview with only a work login?
+- [SE 401 Lesson 7: Connect a data source](https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/index.md) (2:02). How can two people open one app and see different records?
+- [SE 401 Lesson 8: Verify a release](https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/index.md) (1:50). Can your tests stop a believable wrong answer?
+- [SE 401 Lesson 9: Operate by exception](https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/index.md) (2:02). When should an automatic release stop?
+- [SE 401 Lesson 10: Hand it to another team](https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/index.md) (2:03). Can a second department succeed without custom infrastructure?
 
 ## Book
 

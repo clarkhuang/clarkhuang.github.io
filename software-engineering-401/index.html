@@ -63,131 +63,72 @@
   <main id="main"><article class="container"><a href="/">Home</a> / Software Engineering 401
 <h1 id="software-engineering-401--build-it-run-it-hand-it-off">Software
 Engineering 401 • Build it, run it, hand it off</h1>
-<p><strong>Course in development.</strong> This is the public design and
-lab outline. The shared hosting platform and provider adapters are planned. Watch <a href="/software-engineering-401/01-build-the-baseline/">Lesson 1, Build the Baseline</a>. Start today with the <a
-href="/software-engineering-301/">SE 301 playbook</a>.</p>
-<p>The aim of SE 401 is to teach people how to build an application others can rely on, then give approved projects a way to keep it running. The proposed foundation would help fund both the public labs and a shared hosting service. Anyone could study the recipes and take the code to a host of their choice.</p>
-<p>Choose someone with a weekly task. A sole proprietor might turn a customer inquiry into a draft estimate. A nonprofit coordinator might plan tomorrow’s deliveries. An individual learning to code can take either example through the labs. A small business can bring a workflow of its own and judge the result with its staff.</p>
-<p>The proposed platform would give those builders a Vercel-style experience through an agent. Start with a GitHub account, give your agent the SE 401 URL and review its plan. With your authorization, it would publish the lab frontend under your own github.io address and request an isolated Render backend and MongoDB database from the shared platform. The platform operator would hold the provider accounts and keep each project’s credentials and data separate. The builder would sign up only with GitHub.</p>
-<p>The project’s own reader service gives the class a working example to study. A useful acceptance test is whether one reader can stop a lesson on a laptop and resume on a phone while a second reader’s bookmarks stay private. The shared provisioning service for student projects is a future build.</p>
-<h2 id="lesson-1">Lesson 1</h2>
-<p><a href="/software-engineering-401/01-build-the-baseline/">Build the Baseline</a> is the first video lesson (1:55). It uses a fictional shift log to build the first test for a member app: write a handoff you would trust, score it against the source notes, then apply the same checks to a model’s draft.</p>
-<h2>One possible first cohort</h2>
-<p>A nonprofit and eCIO could bring one recent gift that staff had trouble identifying. A learner would replay the handoff with information staff already collect, record where someone had to ask a question, and compare a proposed destination fund or split with the actual subaccounting entry. The exercise could run alongside existing operations without changing the donor’s Giving Page or posting to a live account.</p>
-<p>If staff find the replay useful, they could test it over a defined period and count follow-up requests per eligible gift across both partners. A second nonprofit could try the workflow from a standard file import. Those experiments would tell us what travels beyond eCIO. A cohort might share an open-source release and, with both partners’ permission, a redacted walkthrough. These are starting hypotheses for the people doing the work to revise.</p>
-<h2 id="what-a-learner-should-be-able-to-do">What a learner should be
-able to do</h2>
-<div class="course-table" role="region" aria-labelledby="what-a-learner-should-be-able-to-do" tabindex="0"><table>
-<thead>
-<tr class="header">
-<th>Goal</th>
-<th>Evidence we want to see</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Start with a GitHub account and a course URL</td>
-<td>A fresh agent discovers a versioned recipe, explains its resource
-plan and identifies every step requiring the owner.</td>
-</tr>
-<tr class="even">
-<td>Ship a useful first feature</td>
-<td>The product owner names a user and an observable outcome. The user
-can try it at a preview URL.</td>
-</tr>
-<tr class="odd">
-<td>Give people and agents appropriate access</td>
-<td>Two users can save their own data. An agent with a read grant can
-retrieve approved data, and revoking its grant ends access.</td>
-</tr>
-<tr class="even">
-<td>Keep the service affordable</td>
-<td>The team publishes a unit cost, a free allowance, and the behavior
-when that allowance runs out.</td>
-</tr>
-<tr class="odd">
-<td>Hand the application to another team</td>
-<td>A second team can deploy, recover, export and retire it using the
-repository and its own accounts.</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="proposed-lab-sequence">Proposed lab sequence</h2>
+<p>Ten narrated lessons follow an employee app from the first request through a handoff to another department. The videos use fictional data. The cloud platform and provider integrations are designs to implement.</p>
+<p><a class="btn" href="/software-engineering-401/01-build-the-platform-first/">Watch Lesson 1</a> · <a href="#video-lessons">Browse all ten videos</a> · <a href="./build.md">Start the build</a></p>
+<p>Give an administrator’s coding agent this course URL and say “Build this.” It should ask about Google Cloud, GitHub, Google sign-in and an approved model. Employees then use a private website to describe an app, try it and share it. The organization runs T3 Code behind the scenes. Employees need only their work Google account for the sample app.</p>
+<p><strong><a href="./build.md">Start the build brief</a></strong> · <a href="./platform.md">Platform contract</a> · <a href="./platform_lab.py">Offline test</a></p>
+<p>An employee who knows a workflow should be able to improve it with AI, test the result and own it after release. The platform team supplies a shared monorepo, identity, data access, tests and release controls. In SE 401 your organization designs that system in its own Google Cloud project. Start with one fictional gift review. Finish when a second department can build and operate another app without asking engineering to set up new infrastructure.</p>
+<details><summary>Copy the starting prompt for your coding agent</summary>
+<p>Use the prompt once to set up your organization’s portal. Leave credentials in your organization’s approved tools.</p>
+<textarea aria-label="SE 401 starting prompt" readonly rows="9" style="width:100%;font:inherit" id="platform-prompt">Build this for our organization from https://clarkhuang.github.io/software-engineering-401/. Read the linked build brief and platform contract first. Ask only for missing setup information. Start locally with fictional data. Get explicit approval before external changes, charges, live data access or publication. Prove the Google sign-in and isolated T3 workflow before calling the pilot ready.</textarea>
+<button type="button" onclick="const field=document.getElementById('platform-prompt');field.select();navigator.clipboard.writeText(field.value).then(()=>this.textContent='Copied').catch(()=>this.textContent='Copy selected text manually')">Copy prompt</button>
+</details>
+<h2 id="video-lessons">Video lessons</h2>
+<ol style="padding-left:1.6rem"><li style="margin-bottom:1.1rem"><strong><a href="/software-engineering-401/01-build-the-platform-first/">Build the platform first</a></strong> (2:49) · <a href="/software-engineering-401/01-build-the-platform-first/index.md">Transcript</a><br>How does an employee turn a request into a private app that respects each viewer’s permissions?</li>
+<li style="margin-bottom:1.1rem"><strong><a href="/software-engineering-401/02-rehearse-provisioning/">Rehearse provisioning</a></strong> (1:52) · <a href="/software-engineering-401/02-rehearse-provisioning/index.md">Transcript</a><br>How do you retry a build without paying twice?</li>
+<li style="margin-bottom:1.1rem"><strong><a href="/software-engineering-401/03-organize-one-repository/">Organize one repository</a></strong> (1:47) · <a href="/software-engineering-401/03-organize-one-repository/index.md">Transcript</a><br>Which apps should a single change put at risk?</li>
+<li style="margin-bottom:1.1rem"><strong><a href="/software-engineering-401/04-encode-the-rules/">Encode the rules</a></strong> (1:53) · <a href="/software-engineering-401/04-encode-the-rules/index.md">Transcript</a><br>What survives when an employee switches AI tools?</li>
+<li style="margin-bottom:1.1rem"><strong><a href="/software-engineering-401/05-prepare-google-cloud/">Prepare Google Cloud</a></strong> (1:57) · <a href="/software-engineering-401/05-prepare-google-cloud/index.md">Transcript</a><br>Can you prove the pilot is private before loading data?</li>
+<li style="margin-bottom:1.1rem"><strong><a href="/software-engineering-401/06-build-the-employee-console/">Build the employee console</a></strong> (1:56) · <a href="/software-engineering-401/06-build-the-employee-console/index.md">Transcript</a><br>Can an employee create a preview with only a work login?</li>
+<li style="margin-bottom:1.1rem"><strong><a href="/software-engineering-401/07-connect-a-data-source/">Connect a data source</a></strong> (2:02) · <a href="/software-engineering-401/07-connect-a-data-source/index.md">Transcript</a><br>How can two people open one app and see different records?</li>
+<li style="margin-bottom:1.1rem"><strong><a href="/software-engineering-401/08-verify-a-release/">Verify a release</a></strong> (1:50) · <a href="/software-engineering-401/08-verify-a-release/index.md">Transcript</a><br>Can your tests stop a believable wrong answer?</li>
+<li style="margin-bottom:1.1rem"><strong><a href="/software-engineering-401/09-operate-by-exception/">Operate by exception</a></strong> (2:02) · <a href="/software-engineering-401/09-operate-by-exception/index.md">Transcript</a><br>When should an automatic release stop?</li>
+<li style="margin-bottom:1.1rem"><strong><a href="/software-engineering-401/10-hand-it-to-another-team/">Hand it to another team</a></strong> (2:03) · <a href="/software-engineering-401/10-hand-it-to-another-team/index.md">Transcript</a><br>Can a second department succeed without custom infrastructure?</li></ol>
+<p>Optional exercise · <a href="/software-engineering-401/01-build-the-baseline/">Build the Baseline</a> uses a shift log to test model output.</p>
+<h2 id="lesson-1">Lesson 1 • Build the platform first</h2>
+<p>An employee asks for a tool to flag gifts with missing instructions. What happens between that request and a working app? Follow three paths through the proposed system. The platform team sets up the shared services once. Each employee can then describe a workflow, test a change and share the result with an approved group.</p>
+<p><a href="./architecture.png"><img src="./architecture.png" alt="Three paths through the Google Cloud platform, detailed below" style="width:100%;height:auto"></a></p>
+<p><a href="./architecture.png">Open the full diagram</a> · <a href="./lesson-one.md">Read the narration script</a></p>
+
+<h3>1. Request a change</h3>
+<p>Google Identity-Aware Proxy (IAP) checks who can enter the Cloud Run portal. The employee searches for an existing tool and agrees on a test. The platform checks permissions, selects an approved model and reserves budget before Cloud Tasks dispatches a job.</p>
+
+<h3>2. Build a private preview</h3>
+<p>An isolated T3 session receives the approved source files, test records and schema. The GitHub App broker checks the proposed patch and opens a pull request. Cloud Build runs the affected tests. A release controller checks the evidence and promotes the tested version only under an authorized policy.</p>
+
+<h3>3. Run the app as the viewer</h3>
+<p>The running app sends a named request to the data gateway. The gateway checks the current viewer’s rights at the source. A colleague who opens a shared preview never inherits the creator’s access. Test this with exports, totals and cached results as well as the screen.</p>
+
+<h2>Possible reference apps for a nonprofit and eCIO</h2>
+<p>These fictional exercises illustrate how a nonprofit and its advisor could use the platform. No partnership, live data connection or operational change is assumed.</p>
+
+<h3>Gift intake</h3>
+<p>A $1,000 gift assigns $600 to Fund A. Show $400 as unassigned and request instructions. Fail the test if the app chooses Fund B on its own.</p>
+
+<h3>Split reconciliation</h3>
+<p>Add a fictional instruction assigning the remaining $400 to Fund B. Compare it with a sample entry of $650 and $350. Both totals equal $1,000. Flag the $50 discrepancy in each fund without posting an adjustment.</p>
+
+<h3>Follow-up queue</h3>
+<p>Route the open question to an authorized reviewer. Import the same gift twice and verify only one task appears. Track follow-up requests per eligible gift. A second nonprofit should be able to reuse the workflow with its own file and permissions.</p>
+
+<h3>Your architecture test</h3>
+<p>Draw the boundary between building code and reading records. Give one reviewer access to both funds and a second reviewer access only to Fund A. Keep the whole mixed gift private if a partial view would expose the restricted amount. Revoke the first grant and refresh. The preview, export and cached totals must all respect the new permissions.</p>
+
+<h2 id="proposed-lab-sequence">Employee app platform labs</h2>
 <div class="course-table" role="region" aria-labelledby="proposed-lab-sequence" tabindex="0"><table>
-<thead>
-<tr class="header">
-<th>Lab</th>
-<th>What the team builds</th>
-<th>How it earns a pass</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1. Find the first user</td>
-<td>A one-page brief, a real constraint and an acceptance test</td>
-<td>The user can say what would make the feature worth keeping.</td>
-</tr>
-<tr class="even">
-<td>2. Teach an agent to provision</td>
-<td>A discoverable recipe with prerequisites, versions and owner
-prompts</td>
-<td>Interrupt setup and rerun it without duplicating paid or free
-resources.</td>
-</tr>
-<tr class="odd">
-<td>3. Put a preview behind a pull request</td>
-<td>A static frontend and an optional free-tier app runtime</td>
-<td>Follow the preview link on a phone and roll back one change.</td>
-</tr>
-<tr class="even">
-<td>4. Own the data model</td>
-<td>A Postgres or MongoDB implementation and an export format</td>
-<td>Restore a clean copy and explain which records each user may
-access.</td>
-</tr>
-<tr class="odd">
-<td>5. Give an agent one useful tool</td>
-<td>A narrowly scoped MCP tool</td>
-<td>Demonstrate authorization, isolation and revocation using two test
-identities.</td>
-</tr>
-<tr class="even">
-<td>6. Evaluate search</td>
-<td>A small benchmark for keyword and vector retrieval</td>
-<td>Publish which approach answered real questions accurately enough for
-the app.</td>
-</tr>
-<tr class="odd">
-<td>7. Handle an email end to end</td>
-<td>An inbound address on a teaching subdomain and a SendGrid test
-reply</td>
-<td>Replaying a delivery event creates one reply. A failed delivery is
-visible.</td>
-</tr>
-<tr class="even">
-<td>8. Add a communication channel</td>
-<td>One opt-in voice, SMS or WhatsApp use case through Twilio.
-Instagram, LinkedIn and Facebook are optional extensions subject to
-provider access.</td>
-<td>Demonstrate consent, opt-out and a spending limit with test
-users.</td>
-</tr>
-<tr class="odd">
-<td>9. Operate a shared lab</td>
-<td>Project ownership, quotas, recovery instructions and cost
-reporting</td>
-<td>One team reaching its limit leaves another team’s work
-available.</td>
-</tr>
-<tr class="even">
-<td>10. Hand it off</td>
-<td>A live app, an operating record and an agent-readable rebuild
-recipe</td>
-<td>A second team reproduces the app without the original chat and
-reports the steps that failed.</td>
-</tr>
-</tbody>
-</table></div>
+<thead><tr><th>Lab</th><th>How to pass</th></tr></thead>
+<tbody><tr><td>1. Map the platform</td><td>Trace a request through a build and show where a revoked grant stops access.</td></tr>
+<tr><td>2. Rehearse provisioning</td><td>Interrupt setup and retry without duplicates. Deny a second owner access.</td></tr>
+<tr><td>3. Organize one repository</td><td>Change a shared package and identify every app that needs testing.</td></tr>
+<tr><td>4. Encode the rules</td><td>Switch agents and prove neither can override an organization restriction.</td></tr>
+<tr><td>5. Prepare Google Cloud</td><td>Review the infrastructure plan and verify private access in an authorized sandbox.</td></tr>
+<tr><td>6. Build the employee console</td><td>Find an existing app, request a change and open a private preview.</td></tr>
+<tr><td>7. Connect a data source</td><td>Test two identities, a revoked grant and a stale BI refresh.</td></tr>
+<tr><td>8. Verify a release</td><td>Break a button and show that browser tests block promotion.</td></tr>
+<tr><td>9. Operate by exception</td><td>Simulate a scheduled release, hold one app and roll back a failed change.</td></tr>
+<tr><td>10. Hand it to another team</td><td>A second department builds, measures, restores and retires a different app.</td></tr></tbody></table></div>
+<h2 id="what-a-learner-should-be-able-to-do">Optional extension for independent members</h2>
+<p>The proposed foundation service has a different operator and a separate <a href="https://github.com/clarkhuang/clarkhuang.github.io/issues/192">hosting decision</a>. It is optional for the internal course.</p>
 <h2 id="member-platform">One GitHub sign-in for member apps</h2>
 <h3>From sign-in to a running app</h3>
 <p>In the proposed member dashboard, sign in with GitHub, choose Create app, pick a template and review the sponsored allowance. The foundation would build and operate the creation and management service. It would deploy the app on Render, provision a project database and restricted user on MongoDB Atlas, and return a preview URL. Members would manage deployments, rollbacks, usage, export and deletion here. The foundation would hold the hosting, database and AI provider accounts, configure DNS and store credentials. A member-owned repository would require a separate, narrowly scoped GitHub App grant for that repository.</p>
@@ -206,17 +147,17 @@ reports the steps that failed.</td>
 <p><a href="https://openbook-reader-production.onrender.com/.well-known/reader-sync.json">Live Reader capabilities</a> · <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization">MCP authorization</a> · <a href="https://render.com/docs/projects">Render project isolation</a> · <a href="https://www.twilio.com/docs/sendgrid/for-developers/parsing-email/inbound-email">SendGrid inbound routing</a> · <a href="https://docs.stripe.com/connect/embedded-onboarding">Stripe embedded onboarding</a> · <a href="https://www.twilio.com/docs/iam/api/subaccounts">Twilio subaccounts</a> · <a href="https://www.twilio.com/docs/messaging/compliance/a2p-10dlc">US messaging registration</a></p>
 <h2 id="frontier-first">Build SE 401 with hosted models first</h2>
 <p>Start before the SE 301 Studio is ready. Follow one volunteer coordinator from a page of fictional shift notes to a handoff they can approve. Claude, ChatGPT or Grok can help the builder write code and review results from day one. For the running app, the operator would connect one approved server-side API from Anthropic, OpenAI or xAI, with its own credentials and spending limit. A learner can rehearse the flow with saved sample responses before anyone turns on billing.</p>
-<h3>1. Establish the baseline (course lab 1)</h3>
+<h3>1. Establish the baseline</h3>
 <p>Ask the coordinator to write one handoff by hand. Save the input, their draft, time taken and a rubric covering owners, deadlines and unsupported claims. Reserve unseen cases, including incomplete and contradictory notes. Pass when the coordinator can use the rubric to accept or reject a draft.</p>
-<h3>2. Deploy a thin slice (labs 2–4)</h3>
+<h3>2. Deploy a thin slice</h3>
 <p>Publish a member-owned frontend, a Render web service and project-scoped MongoDB records. First return a saved example. Record a preview URL, a clean deployment, a rollback and a successful restore. Repeat setup after an interruption and check that it creates no duplicate resources.</p>
-<h3>3. Run one real model job (labs 4–5)</h3>
+<h3>3. Run one real model job</h3>
 <p>Send a job ID, project ID, task version and approved input to a queue. A worker uses one hosted provider to return a structured draft with links to the supporting notes. Record provider, model version, usage, elapsed time and errors. The coordinator approves or edits the draft. Pass when a timeout and retry produce one saved handoff and one member charge; record any duplicate provider cost separately.</p>
 <h3>4. Compare with evidence (lab 6)</h3>
 <p>Replay the same redacted cases through a second available provider. Keep the rubric, inputs and output budget fixed. Have the coordinator score drafts without seeing model names. Publish acceptance rate, unsupported claims, time to approved handoff and cost per accepted result. Keep the simplest provider that meets the agreed threshold, and document one case it missed.</p>
-<h3>5. Operate two member apps (labs 7–9)</h3>
+<h3>5. Operate two member apps</h3>
 <p>Give a second team a separate app, credentials and allowance. Deliver an approved handoff through one opt-in test channel. Exhaust one project’s quota, replay a delivery and interrupt a worker. Verify the other team can still work, each sees only its own jobs, and one approval produces one delivery. Save the usage ledger and recovery times.</p>
-<h3>6. Rehearse site improvement (labs 6 and 9)</h3>
+<h3>6. Rehearse site improvement</h3>
 <p>Use a hosted model to propose one improvement to the foundation site’s lesson-link answers. Compare the current version and the proposed change on held-out questions. Record regressions as well as gains. A maintainer reviews the diff and staging results, then accepts or rejects the PR. Keep this experiment on a separate budget from member requests.</p>
 <h3>7. Swap in the Studio and hand it off (SE 301 and lab 10)</h3>
 <p>Once SE 301 can serve a pinned local model, have the Studio claim the same job format over an authenticated outbound connection. Replay the hosted baseline alongside a site-improvement run. Measure queue wait, 95th-percentile completion time, quality and cost per accepted result, including local operating costs. Disconnect and reconnect the Studio. Pass when queued jobs recover and a second team can reproduce the comparison and switch back using the written recipe.</p>

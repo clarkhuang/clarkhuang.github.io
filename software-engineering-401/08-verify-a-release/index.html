@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify a release — Software Engineering 401 — Clark Huang</title>
+  <meta name="description" content="Can your tests stop a believable wrong answer?">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Verify a release — Software Engineering 401 — Clark Huang">
+  <meta property="og:description" content="Can your tests stop a believable wrong answer?">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Verify a release — Software Engineering 401 — Clark Huang">
+  <meta name="twitter:description" content="Can your tests stop a believable wrong answer?">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Verify a release — Software Engineering 401 — Clark Huang", "description": "Can your tests stop a believable wrong answer?", "url": "https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/index.md"}}, {"@type": "VideoObject", "name": "Verify a release", "description": "Can your tests stop a believable wrong answer?", "url": "https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/", "inLanguage": "en", "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "contentUrl": "https://clarkhuang.github.io/videos/se401-08.mp4", "thumbnailUrl": "https://clarkhuang.github.io/videos/posters/se401-08.jpg", "duration": "PT1M50S", "uploadDate": "2026-12-12", "caption": "https://clarkhuang.github.io/videos/se401-08.vtt"}]}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/" aria-current="page">SE 401</a><a href="/book/">Book</a><a href="/ask/">Ask</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+      <details class="ai-use">
+        <summary>Use this page with your AI</summary>
+        <div class="ai-use-body">
+          <p>Copy the prompt below and paste it into ChatGPT, Claude, Grok, or any other chat tool. It points the tool at this page’s Markdown twin and at the site index, so it can read the material without browsing.</p>
+          <div class="ai-prompt" data-status-scope>
+            <pre id="ai-prompt-text" tabindex="0">Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/index.md (plus https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/AGENTS.md). Summarize this page, then act as my guide to Clark Huang&#x27;s site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.</pre>
+            <p class="tools"><button type="button" class="btn ghost" data-copy="ai-prompt-text" hidden>Copy prompt</button><span class="status" role="status" data-status></span></p>
+          </div>
+          <p class="ai-use-links">Machine-readable: <a href="index.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+        </div>
+      </details>
+      <p class="crumbs"><a href="/">Home</a> / <a href="/software-engineering-401/">Software Engineering 401</a> / Lesson 8</p>
+      <h1>Verify a release</h1>
+      <div class="player"><video id="lesson-video" controls preload="metadata" playsinline width="1280" height="720" poster="/videos/posters/se401-08.jpg" data-lesson-id="se401/08" data-video-version="3c388d22" aria-label="Lesson video: Verify a release">
+        <source src="/videos/se401-08.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="/videos/se401-08.vtt" default>
+        Your browser can't play this video. <a href="/videos/se401-08.mp4">Download the MP4</a>.
+      </video></div>
+      <div class="lesson-meta" data-watch-id="se401/08" data-video-version="3c388d22" data-status-scope><span><time datetime="PT1M50S">1:50</time></span><span aria-hidden="true">·</span><span class="dates" data-published="2026-12-12" data-new-at="2026-12-12T00:00:00-05:00"><span class="pub-date">Published <time datetime="2026-12-12">Dec 12, 2026</time></span><span class="badge new" data-new hidden>New</span></span><span aria-hidden="true">·</span><span>Narrated in Clark's AI voice</span><span aria-hidden="true">·</span><a href="/videos/se401-08.mp4" download>Download MP4</a><span aria-hidden="true">·</span><a href="/videos/se401-08.vtt">Captions (VTT)</a><span class="watch-state"><span class="badge dim unwatched-badge">Not watched</span><span class="badge watched-badge"><span class="check" aria-hidden="true">✓</span>Watched</span><button type="button" class="linkish" data-toggle-watched="se401/08" data-video-version="3c388d22" aria-pressed="false" hidden>Mark as watched</button></span><span class="status" role="status" data-status></span></div>
+      <p class="resume" data-resume="lesson-video" hidden><button type="button" class="btn" data-go>Resume</button><button type="button" class="linkish" data-dismiss>Start from the beginning</button></p>
+      
+      <div class="grid2">
+        <section>
+          <h2 class="label">The lesson</h2>
+          <p>Can your tests stop a believable wrong answer?</p>
+          <div class="rulecard" data-status-scope><p class="label">The rule · for your agents</p><p id="rule-se401-08">Prove that an intentionally broken build fails. Bind passing browser and permission checks to the exact artifact being released.</p><p class="tools"><button type="button" class="btn ghost" data-copy="rule-se401-08" hidden>Copy rule</button><span class="status" role="status" data-status></span></p></div>
+        </section>
+        <aside><h2 class="label">Chapters</h2><ol class="chapters"><li><a href="/videos/se401-08.mp4#t=0" data-seek="0" data-target="lesson-video"><span class="ts">0:00</span><span>A green test that missed the bug</span></a></li><li><a href="/videos/se401-08.mp4#t=15.432" data-seek="15.432" data-target="lesson-video"><span class="ts">0:15</span><span>Write the acceptance example</span></a></li><li><a href="/videos/se401-08.mp4#t=33.216" data-seek="33.216" data-target="lesson-video"><span class="ts">0:33</span><span>Check each fund separately</span></a></li><li><a href="/videos/se401-08.mp4#t=51.336" data-seek="51.336" data-target="lesson-video"><span class="ts">0:51</span><span>Test in a fresh browser</span></a></li><li><a href="/videos/se401-08.mp4#t=70.8" data-seek="70.8" data-target="lesson-video"><span class="ts">1:10</span><span>Break it deliberately</span></a></li><li><a href="/videos/se401-08.mp4#t=89.592" data-seek="89.592" data-target="lesson-video"><span class="ts">1:29</span><span>Bind evidence to the build</span></a></li></ol><p class="chapter-hint">Select a chapter to jump there in the video.</p></aside>
+      </div>
+      <section><h2>Architecture</h2><a href="/lesson-sources/se401-series/review/diagrams/SE401-08-architecture.png"><img style="max-width:100%;height:auto" loading="lazy" src="/lesson-sources/se401-series/review/diagrams/SE401-08-architecture.png" alt="Verify a release architecture diagram"></a><p><a href="/lesson-sources/se401-series/review/diagrams/SE401-08-architecture.png">Full-size diagram</a> · <a href="index.md">Markdown transcript</a></p></section>
+<details><summary>Read the transcript</summary><h3>A green test that missed the bug</h3><p>The page says draft saved. The test sees that message and passes. Tomorrow morning the reviewer returns and finds an empty form. Your automated check proved the message appeared. What would it take to prove the employee's work actually survived?</p><h3>Write the acceptance example</h3><p>Start with a gift that now has complete instructions. Six hundred dollars belongs to Fund A and four hundred to Fund B. The test entry shows six hundred fifty and three hundred fifty. Both totals are correct. A test that checks only the total will miss the error.</p><h3>Check each fund separately</h3><p>Subtract the expected amount from the test entry for each fund. Fund A is fifty dollars over. Fund B is fifty under. Require both differences to appear. Then try a matching entry and expect no alert. The second example catches an app that flags every record.</p><h3>Test in a fresh browser</h3><p>Use browser automation to open the preview, enter an explanation and save it. Open a fresh session as the same reviewer. Find the gift again and compare the saved text. Now sign in as a reviewer without access. That same direct link must reveal no private explanation.</p><h3>Break it deliberately</h3><p>In a disposable test branch, make the save button display success without storing the draft. Run the suite again. If the build stays green, repair the test before restoring the button. A deliberately broken example tells you whether the release check can detect the failure you care about.</p><h3>Bind evidence to the build</h3><p>Restore the real save behavior and rerun the tests. Attach the report to the exact artifact digest, a fingerprint of the built version. Try replacing that version after testing. The release controller should refuse it. Your evidence now answers two questions. What passed, and which build did you actually test?</p></details>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="/software-engineering-401/07-connect-a-data-source/"><small>Back</small>Connect a data source</a><a class="next" href="/software-engineering-401/09-operate-by-exception/"><small>Next</small>Operate by exception</a></nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/contribute/">Contribute with your AI</a><a href="/copy-this/">Copy this for yourself</a><a href="/ask/">Ask the Book</a><a href="/contributors/">Contributors</a><a href="/book/">Book preview</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

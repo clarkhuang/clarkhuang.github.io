@@ -62,7 +62,7 @@ python3 book-source/cover/render_cover.py
 # Preview narration, loudnorm, videobook: see book-source/preview/REBUILD.md
 ```
 
-The xAI API key, if needed for narration, stays in the environment as `XAI_API_KEY` and is never written to a file.
+The xAI API key, if needed for narration, stays in the environment as `XAI_API_KEY` and is never written to a file. In GitHub Actions, use the project secret `GROKBOT_CLARKBOT_XAI_KEY` for approved lesson narration. Map it to `XAI_API_KEY` only on the trusted speech step. Never supply it to pull request code or print it. The SE 401 review workflow pins the source revision and returns a review artifact. Check the pinned revision before a new run. Each narration run can spend xAI credits. Publishing requires separate approval.
 
 ### Compose production + staging locally (as the workflow does)
 

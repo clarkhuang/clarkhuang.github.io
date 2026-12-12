@@ -1,0 +1,175 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.569
+Imagine you work at a nonprofit. A gift
+
+00:00:02.569 --> 00:00:05.137
+arrived this morning, and two funds could receive
+
+00:00:05.137 --> 00:00:07.706
+it. You want a tool that flags missing
+
+00:00:07.706 --> 00:00:10.275
+instructions. What would your organization need to put
+
+00:00:10.275 --> 00:00:11.880
+that tool in your hands?
+
+00:00:12.440 --> 00:00:15.724
+An administrator connects Google Cloud and a private
+
+00:00:15.724 --> 00:00:19.008
+GitHub repository. The platform team sets budgets, models
+
+00:00:19.008 --> 00:00:22.293
+and access rules. Employees use a website. They
+
+00:00:22.293 --> 00:00:25.577
+can build and test an app with their
+
+00:00:25.577 --> 00:00:28.040
+work account, without handling provider keys.
+
+00:00:28.600 --> 00:00:31.370
+Look at the top row. Google checks who
+
+00:00:31.370 --> 00:00:34.139
+signed in. The portal checks the request and
+
+00:00:34.139 --> 00:00:36.909
+reserves a budget before it queues a build.
+
+00:00:36.909 --> 00:00:39.679
+In the middle, an isolated coding agent proposes
+
+00:00:39.679 --> 00:00:42.449
+a change. At the bottom, the running app
+
+00:00:42.449 --> 00:00:44.872
+asks what the current viewer may see.
+
+00:00:45.440 --> 00:00:48.232
+You type, show me gifts that need a
+
+00:00:48.232 --> 00:00:51.024
+second look. The portal checks for a tool
+
+00:00:51.024 --> 00:00:53.815
+your team already uses. If one exists, propose
+
+00:00:53.815 --> 00:00:56.607
+a change. Otherwise, agree on an example that
+
+00:00:56.607 --> 00:00:58.352
+the new app must handle.
+
+00:00:58.920 --> 00:01:02.163
+A fictional gift totals one thousand dollars. The
+
+00:01:02.163 --> 00:01:05.405
+instructions assign six hundred to Fund A. That
+
+00:01:05.405 --> 00:01:08.648
+leaves four hundred. Should the app send the
+
+00:01:08.648 --> 00:01:11.891
+rest to Fund B? Pause here. What evidence
+
+00:01:11.891 --> 00:01:13.512
+would authorize that decision?
+
+00:01:14.080 --> 00:01:17.124
+The app can calculate the difference. It cannot
+
+00:01:17.124 --> 00:01:20.168
+infer the donor's intent. Flag the missing instruction
+
+00:01:20.168 --> 00:01:23.212
+and leave the ledger alone. Save that example
+
+00:01:23.212 --> 00:01:26.256
+as a test. If an update silently fills
+
+00:01:26.256 --> 00:01:29.300
+in Fund B, the platform should reject the
+
+00:01:29.300 --> 00:01:29.680
+change.
+
+00:01:30.240 --> 00:01:33.427
+Behind the portal, a worker starts an isolated
+
+00:01:33.427 --> 00:01:36.614
+T3 session. The platform selects a coding model
+
+00:01:36.614 --> 00:01:39.802
+approved for this task. The model gets fictional
+
+00:01:39.802 --> 00:01:42.989
+records and a schema. A separate service submits
+
+00:01:42.989 --> 00:01:46.176
+the proposed change to the organization's GitHub repository.
+
+00:01:46.726 --> 00:01:49.443
+A second team builds a follow-up queue. Both
+
+00:01:49.443 --> 00:01:52.160
+apps use the same permission checks. Each has
+
+00:01:52.160 --> 00:01:54.876
+its own release history. Change a label and
+
+00:01:54.876 --> 00:01:57.593
+test the form. Change a shared permission check
+
+00:01:57.593 --> 00:02:00.310
+and test every app that depends on it.
+
+00:02:00.860 --> 00:02:03.942
+One reviewer can see both funds. A colleague
+
+00:02:03.942 --> 00:02:07.025
+can see only Fund A. Both open the
+
+00:02:07.025 --> 00:02:10.107
+same app. The gateway checks each viewer's permissions.
+
+00:02:10.107 --> 00:02:13.190
+The colleague must learn nothing about restricted gifts,
+
+00:02:13.190 --> 00:02:15.116
+even from totals or exports.
+
+00:02:15.666 --> 00:02:18.925
+Try three reference apps. One flags missing instructions.
+
+00:02:18.925 --> 00:02:22.183
+Another compares a proposed split with a sample
+
+00:02:22.183 --> 00:02:25.442
+accounting entry. A third tracks follow-up questions. Test
+
+00:02:25.442 --> 00:02:28.700
+all three with fictional records, without connecting a
+
+00:02:28.700 --> 00:02:29.922
+live donor account.
+
+00:02:30.472 --> 00:02:33.581
+Sketch the path from sign-in to preview. Mark
+
+00:02:33.581 --> 00:02:36.691
+where the platform checks identity, approves a tool
+
+00:02:36.691 --> 00:02:39.800
+and limits data access. Now revoke one user's
+
+00:02:39.800 --> 00:02:42.910
+access and refresh. If the old preview still
+
+00:02:42.910 --> 00:02:46.019
+reveals a gift, you have found a failed
+
+00:02:46.019 --> 00:02:46.408
+test.

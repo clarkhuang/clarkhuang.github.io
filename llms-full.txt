@@ -1124,50 +1124,91 @@ Source: https://clarkhuang.github.io/software-engineering-401/index.md
 
 # Software Engineering 401 • Build it, run it, hand it off
 
-**Course in development.** This is the public design and lab outline. The shared hosting platform, provider adapters and lab videos are planned. Start today with the [SE 301 playbook](/software-engineering-301/).
+Ten narrated lessons follow an employee app from the first request through a handoff to another department. The videos use fictional data. The cloud platform and provider integrations are designs to implement.
 
-The aim of SE 401 is to teach people how to build an application others can rely on, then give approved projects a way to keep it running. The proposed foundation would help fund both the public labs and a shared hosting service. Anyone could study the recipes and take the code to a host of their choice.
+Give an administrator’s coding agent this course URL and say “Build this.” It should ask about Google Cloud, GitHub, Google sign-in and an approved model. Employees then use a private website to describe an app, try it and share it. The organization runs T3 Code behind the scenes. Employees need only their work Google account for the sample app.
 
-Choose someone with a weekly task. A sole proprietor might turn a customer inquiry into a draft estimate. A nonprofit coordinator might plan tomorrow’s deliveries. An individual learning to code can take either example through the labs. A small business can bring a workflow of its own and judge the result with its staff.
+**[Start the build brief](https://clarkhuang.github.io/software-engineering-401/build.md)** · [Platform contract](./platform.md) · [Offline test](./platform_lab.py)
 
-The proposed platform would give those builders a Vercel-style experience through an agent. Start with a GitHub account, give your agent the SE 401 URL and review its plan. With your authorization, it would publish the lab frontend under your own github.io address and request an isolated Render backend and MongoDB database from the shared platform. The platform operator would hold the provider accounts and keep each project’s credentials and data separate. The builder would sign up only with GitHub.
+An employee who knows a workflow should be able to improve it with AI, test the result and own it after release. The platform team supplies a shared monorepo, identity, data access, tests and release controls. In SE 401 your organization designs that system in its own Google Cloud project. Start with one fictional gift review. Finish when a second department can build and operate another app without asking engineering to set up new infrastructure.
 
-The project’s own reader service gives the class a working example to study. A useful acceptance test is whether one reader can stop a lesson on a laptop and resume on a phone while a second reader’s bookmarks stay private. The shared provisioning service for student projects is a future build.
+## Starting prompt
 
-## Lesson 1
+> Build this for our organization from https://clarkhuang.github.io/software-engineering-401/. Read the linked build brief and platform contract first. Ask only for missing setup information. Start locally with fictional data. Get explicit approval before external changes, charges, live data access or publication. Prove the Google sign-in and isolated T3 workflow before calling the pilot ready.
 
-[Build the Baseline](https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md) is the first video lesson (1:55). It uses a fictional shift log to build the first test for a member app: write a handoff you would trust, score it against the source notes, then apply the same checks to a model’s draft.
+## Video lessons
 
-## One possible first cohort
+1. [Build the platform first](https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/index.md) (2:49) — How does an employee turn a request into a private app that respects each viewer’s permissions?
+2. [Rehearse provisioning](https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/index.md) (1:52) — How do you retry a build without paying twice?
+3. [Organize one repository](https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/index.md) (1:47) — Which apps should a single change put at risk?
+4. [Encode the rules](https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/index.md) (1:53) — What survives when an employee switches AI tools?
+5. [Prepare Google Cloud](https://clarkhuang.github.io/software-engineering-401/05-prepare-google-cloud/index.md) (1:57) — Can you prove the pilot is private before loading data?
+6. [Build the employee console](https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/index.md) (1:56) — Can an employee create a preview with only a work login?
+7. [Connect a data source](https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/index.md) (2:02) — How can two people open one app and see different records?
+8. [Verify a release](https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/index.md) (1:50) — Can your tests stop a believable wrong answer?
+9. [Operate by exception](https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/index.md) (2:02) — When should an automatic release stop?
+10. [Hand it to another team](https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/index.md) (2:03) — Can a second department succeed without custom infrastructure?
 
-A nonprofit and eCIO could bring one recent gift that staff had trouble identifying. A learner would replay the handoff with information staff already collect, record where someone had to ask a question, and compare a proposed destination fund or split with the actual subaccounting entry. The exercise could run alongside existing operations without changing the donor’s Giving Page or posting to a live account.
+Optional exercise · [Build the Baseline](https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md)
 
-If staff find the replay useful, they could test it over a defined period and count follow-up requests per eligible gift across both partners. A second nonprofit could try the workflow from a standard file import. Those experiments would tell us what travels beyond eCIO. A cohort might share an open-source release and, with both partners’ permission, a redacted walkthrough. These are starting hypotheses for the people doing the work to revise.
+## Lesson 1 • Build the platform first
 
-## What a learner should be able to do
+An employee asks for a tool to flag gifts with missing instructions. What happens between that request and a working app? Follow three paths through the proposed system. The platform team sets up the shared services once. Each employee can then describe a workflow, test a change and share the result with an approved group.
 
-| Goal | Evidence we want to see |
-|---|---|
-| Start with a GitHub account and a course URL | A fresh agent discovers a versioned recipe, explains its resource plan and identifies every step requiring the owner. |
-| Ship a useful first feature | The product owner names a user and an observable outcome. The user can try it at a preview URL. |
-| Give people and agents appropriate access | Two users can save their own data. An agent with a read grant can retrieve approved data, and revoking its grant ends access. |
-| Keep the service affordable | The team publishes a unit cost, a free allowance, and the behavior when that allowance runs out. |
-| Hand the application to another team | A second team can deploy, recover, export and retire it using the repository and its own accounts. |
+![Google Cloud architecture](./architecture.png)
 
-## Proposed lab sequence
+[Read the narration script](./lesson-one.md)
 
-| Lab | What the team builds | How it earns a pass |
-|---|---|---|
-| 1. Find the first user | A one-page brief, a real constraint and an acceptance test | The user can say what would make the feature worth keeping. |
-| 2. Teach an agent to provision | A discoverable recipe with prerequisites, versions and owner prompts | Interrupt setup and rerun it without duplicating paid or free resources. |
-| 3. Put a preview behind a pull request | A static frontend and an optional free-tier app runtime | Follow the preview link on a phone and roll back one change. |
-| 4. Own the data model | A Postgres or MongoDB implementation and an export format | Restore a clean copy and explain which records each user may access. |
-| 5. Give an agent one useful tool | A narrowly scoped MCP tool | Demonstrate authorization, isolation and revocation using two test identities. |
-| 6. Evaluate search | A small benchmark for keyword and vector retrieval | Publish which approach answered real questions accurately enough for the app. |
-| 7. Handle an email end to end | An inbound address on a teaching subdomain and a SendGrid test reply | Replaying a delivery event creates one reply. A failed delivery is visible. |
-| 8. Add a communication channel | One opt-in voice, SMS or WhatsApp use case through Twilio. Instagram, LinkedIn and Facebook are optional extensions subject to provider access. | Demonstrate consent, opt-out and a spending limit with test users. |
-| 9. Operate a shared lab | Project ownership, quotas, recovery instructions and cost reporting | One team reaching its limit leaves another team’s work available. |
-| 10. Hand it off | A live app, an operating record and an agent-readable rebuild recipe | A second team reproduces the app without the original chat and reports the steps that failed. |
+### 1. Request a change
+
+Google Identity-Aware Proxy (IAP) checks who can enter the Cloud Run portal. The employee searches for an existing tool and agrees on a test. The platform checks permissions, selects an approved model and reserves budget before Cloud Tasks dispatches a job.
+
+### 2. Build a private preview
+
+An isolated T3 session receives the approved source files, test records and schema. The GitHub App broker checks the proposed patch and opens a pull request. Cloud Build runs the affected tests. A release controller checks the evidence and promotes the tested version only under an authorized policy.
+
+### 3. Run the app as the viewer
+
+The running app sends a named request to the data gateway. The gateway checks the current viewer’s rights at the source. A colleague who opens a shared preview never inherits the creator’s access. Test this with exports, totals and cached results as well as the screen.
+
+## Possible reference apps for a nonprofit and eCIO
+
+These fictional exercises illustrate how a nonprofit and its advisor could use the platform. No partnership, live data connection or operational change is assumed.
+
+### Gift intake
+
+A $1,000 gift assigns $600 to Fund A. Show $400 as unassigned and request instructions. Fail the test if the app chooses Fund B on its own.
+
+### Split reconciliation
+
+Add a fictional instruction assigning the remaining $400 to Fund B. Compare it with a sample entry of $650 and $350. Both totals equal $1,000. Flag the $50 discrepancy in each fund without posting an adjustment.
+
+### Follow-up queue
+
+Route the open question to an authorized reviewer. Import the same gift twice and verify only one task appears. Track follow-up requests per eligible gift. A second nonprofit should be able to reuse the workflow with its own file and permissions.
+
+### Your architecture test
+
+Draw the boundary between building code and reading records. Give one reviewer access to both funds and a second reviewer access only to Fund A. Keep the whole mixed gift private if a partial view would expose the restricted amount. Revoke the first grant and refresh. The preview, export and cached totals must all respect the new permissions.
+
+## Employee app platform labs
+
+| Lab | How to pass |
+| --- | --- |
+| 1. Map the platform | Trace a request through a build and show where a revoked grant stops access. |
+| 2. Rehearse provisioning | Interrupt setup and retry without duplicates. Deny a second owner access. |
+| 3. Organize one repository | Change a shared package and identify every app that needs testing. |
+| 4. Encode the rules | Switch agents and prove neither can override an organization restriction. |
+| 5. Prepare Google Cloud | Review the infrastructure plan and verify private access in an authorized sandbox. |
+| 6. Build the employee console | Find an existing app, request a change and open a private preview. |
+| 7. Connect a data source | Test two identities, a revoked grant and a stale BI refresh. |
+| 8. Verify a release | Break a button and show that browser tests block promotion. |
+| 9. Operate by exception | Simulate a scheduled release, hold one app and roll back a failed change. |
+| 10. Hand it to another team | A second department builds, measures, restores and retires a different app. |
+
+## Optional extension for independent members
+
+The proposed foundation service has a different operator and a separate [hosting decision](https://github.com/clarkhuang/clarkhuang.github.io/issues/192). It is optional for the internal course.
 
 ## One GitHub sign-in for member apps
 
@@ -1205,15 +1246,15 @@ Each integration would declare its permissions, provider eligibility, test mode,
 
 Start before the SE 301 Studio is ready. Follow one volunteer coordinator from a page of fictional shift notes to a handoff they can approve. Claude, ChatGPT or Grok can help the builder write code and review results from day one. For the running app, the operator would connect one approved server-side API from Anthropic, OpenAI or xAI, with its own credentials and spending limit. A learner can rehearse the flow with saved sample responses before anyone turns on billing.
 
-### 1. Establish the baseline (course lab 1)
+### 1. Establish the baseline
 
 Ask the coordinator to write one handoff by hand. Save the input, their draft, time taken and a rubric covering owners, deadlines and unsupported claims. Reserve unseen cases, including incomplete and contradictory notes. Pass when the coordinator can use the rubric to accept or reject a draft.
 
-### 2. Deploy a thin slice (labs 2–4)
+### 2. Deploy a thin slice
 
 Publish a member-owned frontend, a Render web service and project-scoped MongoDB records. First return a saved example. Record a preview URL, a clean deployment, a rollback and a successful restore. Repeat setup after an interruption and check that it creates no duplicate resources.
 
-### 3. Run one real model job (labs 4–5)
+### 3. Run one real model job
 
 Send a job ID, project ID, task version and approved input to a queue. A worker uses one hosted provider to return a structured draft with links to the supporting notes. Record provider, model version, usage, elapsed time and errors. The coordinator approves or edits the draft. Pass when a timeout and retry produce one saved handoff and one member charge; record any duplicate provider cost separately.
 
@@ -1221,11 +1262,11 @@ Send a job ID, project ID, task version and approved input to a queue. A worker 
 
 Replay the same redacted cases through a second available provider. Keep the rubric, inputs and output budget fixed. Have the coordinator score drafts without seeing model names. Publish acceptance rate, unsupported claims, time to approved handoff and cost per accepted result. Keep the simplest provider that meets the agreed threshold, and document one case it missed.
 
-### 5. Operate two member apps (labs 7–9)
+### 5. Operate two member apps
 
 Give a second team a separate app, credentials and allowance. Deliver an approved handoff through one opt-in test channel. Exhaust one project’s quota, replay a delivery and interrupt a worker. Verify the other team can still work, each sees only its own jobs, and one approval produces one delivery. Save the usage ledger and recovery times.
 
-### 6. Rehearse site improvement (labs 6 and 9)
+### 6. Rehearse site improvement
 
 Use a hosted model to propose one improvement to the foundation site’s lesson-link answers. Compare the current version and the proposed change on held-out questions. Record regressions as well as gains. A maintainer reviews the diff and staging results, then accepts or rejects the PR. Keep this experiment on a separate budget from member requests.
 
@@ -1258,6 +1299,632 @@ Clark’s courses, book and public playbooks stay on clarkhuang.github.io. For a
 A proposed nonprofit foundation, funded by Clark alongside other donors, would support course production, hands-on training and mentorship. Hosting would be a separate award with a project budget. Builders could see their Render, MongoDB and integration usage, check how much credit remains and export the app. If a project outgrows the award, its owner could move it or opt into a published cost-recovery arrangement. The [About page](/about/) explains the funding proposal and eCIO’s possible role.
 
 Have you already built a shared teaching environment? [Contribute an experience](/contribute/): tell us who used it, what they built, the actual cost, and one thing the next cohort should do differently.
+
+
+# Build the platform first
+
+_Software Engineering 401 · Lesson 1_
+
+HTML page: https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/index.md (plus https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [Software Engineering 401](https://clarkhuang.github.io/software-engineering-401/index.md)
+- Series agents file: [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/se401-01.mp4
+- Duration: 2:49 (168.83 seconds)
+- Published: Dec 12, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/se401-01.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/se401-01.vtt
+
+## Chapters
+
+- [0:00] Build the platform first
+- [0:12] Who runs what?
+- [0:28] Read the architecture
+- [0:45] Start with a question
+- [0:58] A gift with a missing answer
+- [1:14] Turn the gap into a test
+- [1:30] What builds the app?
+- [1:46] One repository, many apps
+- [2:00] Share the app safely
+- [2:15] Three possible reference apps
+- [2:30] Your first architecture test
+
+[Architecture diagram](https://clarkhuang.github.io/software-engineering-401/architecture.png)
+
+## The lesson
+
+How does an employee turn a request into a private app that respects each viewer’s permissions?
+
+## The rule
+
+Check the builder’s authority before accepting a change. Check each viewer’s permissions again when the app reads data. Prove both decisions with fictional records before connecting a live source.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+Imagine you work at a nonprofit. A gift arrived this morning, and two funds could receive it. You want a tool that flags missing instructions. What would your organization need to put that tool in your hands?
+
+An administrator connects Google Cloud and a private GitHub repository. The platform team sets budgets, models and access rules. Employees use a website. They can build and test an app with their work account, without handling provider keys.
+
+Look at the top row. Google checks who signed in. The portal checks the request and reserves a budget before it queues a build. In the middle, an isolated coding agent proposes a change. At the bottom, the running app asks what the current viewer may see.
+
+You type, show me gifts that need a second look. The portal checks for a tool your team already uses. If one exists, propose a change. Otherwise, agree on an example that the new app must handle.
+
+A fictional gift totals one thousand dollars. The instructions assign six hundred to Fund A. That leaves four hundred. Should the app send the rest to Fund B? Pause here. What evidence would authorize that decision?
+
+The app can calculate the difference. It cannot infer the donor's intent. Flag the missing instruction and leave the ledger alone. Save that example as a test. If an update silently fills in Fund B, the platform should reject the change.
+
+Behind the portal, a worker starts an isolated T3 session. The platform selects a coding model approved for this task. The model gets fictional records and a schema. A separate service submits the proposed change to the organization's GitHub repository.
+
+A second team builds a follow-up queue. Both apps use the same permission checks. Each has its own release history. Change a label and test the form. Change a shared permission check and test every app that depends on it.
+
+One reviewer can see both funds. A colleague can see only Fund A. Both open the same app. The gateway checks each viewer's permissions. The colleague must learn nothing about restricted gifts, even from totals or exports.
+
+Try three reference apps. One flags missing instructions. Another compares a proposed split with a sample accounting entry. A third tracks follow-up questions. Test all three with fictional records, without connecting a live donor account.
+
+Sketch the path from sign-in to preview. Mark where the platform checks identity, approves a tool and limits data access. Now revoke one user's access and refresh. If the old preview still reveals a gift, you have found a failed test.
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/AGENTS.md) in this folder, [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.
+
+
+# Rehearse provisioning
+
+_Software Engineering 401 · Lesson 2_
+
+HTML page: https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/index.md (plus https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [Software Engineering 401](https://clarkhuang.github.io/software-engineering-401/index.md)
+- Series agents file: [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/se401-02.mp4
+- Duration: 1:52 (112.08 seconds)
+- Published: Dec 12, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/se401-02.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/se401-02.vtt
+
+## Chapters
+
+- [0:00] The missing reply
+- [0:16] Give the request an identity
+- [0:35] Record before sending
+- [0:54] Recover the missing resource
+- [1:12] Run the offline exercise
+- [1:31] Try to take it over
+
+[Architecture diagram](https://clarkhuang.github.io/lesson-sources/se401-series/review/diagrams/SE401-02-architecture.png)
+
+## The lesson
+
+How do you retry a build without paying twice?
+
+## The rule
+
+Record the owner and intent before provisioning. Reconcile an uncertain result before retrying. Reject requests that reuse an operation ID with a different owner or payload.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+You click Create preview. The spinner stops, and the portal says the request timed out. Should you click again? Imagine the cloud provider already created the service, but the reply never reached your worker. A second click could leave you paying for two previews.
+
+Give this request a stable name. We'll call it build forty two. Save the owner, environment, requested version and cost limit together. If the same request arrives again, return its status. If somebody changes the version while reusing the name, reject the mismatch.
+
+Here's another place a crash matters. The database saves the job, then the worker stops before sending a message. Write a pending message in the same transaction. A dispatcher can find it later. This pattern is called an outbox. A duplicate delivery still needs a safe handler.
+
+On restart, look up the provider's existing service by a stable identifier. Check its owner and configuration. If it matches, record the service and continue with storage. If the provider can't tell you whether creation succeeded, pause and investigate before spending again.
+
+Open the course repository. Run the Python exercise shown here. It closes a temporary database after the simulated service appears. Then it reopens the database and retries twice. Count the rows. You should find one service and one database for the first project.
+
+Now try the same project as a second owner. Both reading and claiming it should fail. The local exercise proves those checks and the retry count. It cannot prove how a real provider handles lost replies. Save that case for your adapter tests. Next, we'll decide where those tests belong.
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/AGENTS.md) in this folder, [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.
+
+
+# Organize one repository
+
+_Software Engineering 401 · Lesson 3_
+
+HTML page: https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/index.md (plus https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [Software Engineering 401](https://clarkhuang.github.io/software-engineering-401/index.md)
+- Series agents file: [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/se401-03.mp4
+- Duration: 1:47 (107.04 seconds)
+- Published: Dec 12, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/se401-03.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/se401-03.vtt
+
+## Chapters
+
+- [0:00] One edit, three possible releases
+- [0:17] Keep intent beside the code
+- [0:35] Share the right pieces
+- [0:51] Follow the dependency graph
+- [1:11] Separate reading from approval
+- [1:27] Prove independent deployment
+
+[Architecture diagram](https://clarkhuang.github.io/lesson-sources/se401-series/review/diagrams/SE401-03-architecture.png)
+
+## The lesson
+
+Which apps should a single change put at risk?
+
+## The rule
+
+Keep the app’s spec and tests beside its code. Test every dependent of a changed package and record a separate release version for each app.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+A reviewer changes the words Missing instructions to Needs follow-up. Should every application in the company rebuild? Now imagine the change is in the permission check both apps use. The difference between those edits tells you how to organize a shared repository.
+
+Create a folder for gift review. Put the business example, the form, its tests and its operating instructions together. Write down what happens when a thousand dollar gift has instructions for only six hundred. Anyone changing that form can see why the remaining four hundred must stay open.
+
+The follow-up queue also needs to know who may see a gift. Move that check into a shared package. Keep the rule for assigning a follow-up owner inside the queue. Otherwise, a change to one team's workflow can quietly change another team's behavior.
+
+Draw an arrow from each application to the package it imports. To plan a change, follow those arrows backwards. Editing the shared access package reaches both applications. Include indirect users too. When the dependency list is incomplete, run the full suite until you repair it.
+
+A reviewer list tells you who should approve a file. It doesn't hide the file from somebody who can read the repository. Keep restricted source in a separate trust boundary. Give the build agent only the permitted snapshot, then have a broker check every changed path.
+
+Try two edits on separate branches. Change the label, then change the shared permission check. Record which tests ran for each. Release the tested gift preview while keeping the queue on its previous version. If you can identify both running versions, you've separated shared source from release timing.
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/AGENTS.md) in this folder, [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.
+
+
+# Encode the rules
+
+_Software Engineering 401 · Lesson 4_
+
+HTML page: https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/index.md (plus https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [Software Engineering 401](https://clarkhuang.github.io/software-engineering-401/index.md)
+- Series agents file: [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/se401-04.mp4
+- Duration: 1:53 (113.09 seconds)
+- Published: Dec 12, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/se401-04.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/se401-04.vtt
+
+## Chapters
+
+- [0:00] A policy that survives a model change
+- [0:15] Sort preferences from limits
+- [0:34] Resolve conflicting instructions
+- [0:57] Enforce at the operation
+- [1:15] Carry context between agents
+- [1:32] Test the rule in both directions
+
+[Architecture diagram](https://clarkhuang.github.io/lesson-sources/se401-series/review/diagrams/SE401-04-architecture.png)
+
+## The lesson
+
+What survives when an employee switches AI tools?
+
+## The rule
+
+Enforce mandatory rules at the operation itself. Check the current grant on every request and test the same allow and deny cases across assistants.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+An employee asks an assistant to export every gift to a spreadsheet. The assistant refuses. Then the employee switches coding tools and asks again. Where does the organization keep the rule that makes both requests reach the same decision?
+
+Start with two rules. The team likes the newest records first. The organization forbids exporting restricted gifts. A user can change the sort order. Nobody can relax the export restriction by writing an instruction in a project file. Label which settings are preferences and which are mandatory.
+
+Imagine somebody belongs to finance and outreach. A finance grant allows reading assigned gifts. An outreach rule excludes donor details from exports. These are different operations. Resolve the actor, resource and requested action together. Where a mandatory restriction applies, it wins. Missing authority means stop.
+
+Write a test that calls the export operation directly, without asking a model. Send the same request from the console and through an agent tool. The data gateway must reject both. Save the decision, policy version and request identifier without copying the donor record into the log.
+
+Now switch assistants halfway through the work. The new session should find the issue, the approved scope and the failing test in the repository. It should fetch current grants again. A sentence in yesterday's conversation saying somebody approved access is never enough to grant it today.
+
+Run three checks. Read one permitted gift. Try exporting a restricted one. Revoke the original read grant and repeat the first request in both sessions. If you deny everything, the first test fails. If an old session keeps its access, the last test fails. Keep all three as release checks.
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/AGENTS.md) in this folder, [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.
+
+
+# Prepare Google Cloud
+
+_Software Engineering 401 · Lesson 5_
+
+HTML page: https://clarkhuang.github.io/software-engineering-401/05-prepare-google-cloud/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/05-prepare-google-cloud/index.md (plus https://clarkhuang.github.io/software-engineering-401/05-prepare-google-cloud/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [Software Engineering 401](https://clarkhuang.github.io/software-engineering-401/index.md)
+- Series agents file: [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/software-engineering-401/05-prepare-google-cloud/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/05-prepare-google-cloud/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/se401-05.mp4
+- Duration: 1:57 (117.2 seconds)
+- Published: Dec 12, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/se401-05.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/se401-05.vtt
+
+## Chapters
+
+- [0:00] Start with an empty page
+- [0:15] Inventory the project
+- [0:34] Read the infrastructure plan
+- [0:56] Separate service identities
+- [1:16] Verify the Google front door
+- [1:37] Prove the boundary
+
+[Architecture diagram](https://clarkhuang.github.io/lesson-sources/se401-series/review/diagrams/SE401-05-architecture.png)
+
+## The lesson
+
+Can you prove the pilot is private before loading data?
+
+## The rule
+
+Inspect the target project and review the infrastructure plan before making changes. Prove that only authorized users can reach the private pilot before adding data.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+Your first cloud deployment should display a single sentence. Welcome to the pilot. If an employee outside the pilot can see it, stop there. You have learned something important before uploading a single gift record or paying for a model call.
+
+Ask the administrator for the project identifier, approved region and pilot group. Check billing, enabled services and organization restrictions using read-only access. If you cannot inspect a setting, record it as unknown. A successful project lookup tells you very little about who can deploy.
+
+Review the proposed infrastructure changes before applying them. Suppose the plan adds your private service and replaces a database another team owns. Reject the plan. Correct the resource names or state ownership. Verify that a second plan leaves existing resources untouched. Establish a cleanup owner and a spending limit.
+
+Give the build process permission to write its container image. Give a separate release identity permission to deploy that image. The running application needs neither power. Draw these as three separate identities, even when one administrator sets up the pilot. A compromised form should never be able to release its replacement.
+
+After approval, configure Google's Identity Aware Proxy for the portal. Grant the pilot group access. Verify the signed identity and intended audience on the server. Check the employee's application role as well. If the project cannot support this setup, keep the exercise local until the identity owner approves an alternative.
+
+Now open the portal as a pilot member, an excluded coworker and an anonymous visitor. Repeat through the direct service address. Only the authorized path should reveal the welcome page. Revoke the pilot grant and check again after the change takes effect. Save the results before adding an app builder.
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/software-engineering-401/05-prepare-google-cloud/AGENTS.md) in this folder, [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.
+
+
+# Build the employee console
+
+_Software Engineering 401 · Lesson 6_
+
+HTML page: https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/index.md (plus https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [Software Engineering 401](https://clarkhuang.github.io/software-engineering-401/index.md)
+- Series agents file: [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/se401-06.mp4
+- Duration: 1:56 (116.2 seconds)
+- Published: Dec 12, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/se401-06.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/se401-06.vtt
+
+## Chapters
+
+- [0:00] Start in the portal
+- [0:17] Make the request testable
+- [0:37] Choose an eligible model
+- [0:57] Keep the workspace disposable
+- [1:16] Show progress people can use
+- [1:36] Run a real acceptance test
+
+[Architecture diagram](https://clarkhuang.github.io/lesson-sources/se401-series/review/diagrams/SE401-06-architecture.png)
+
+## The lesson
+
+Can an employee create a preview with only a work login?
+
+## The rule
+
+Agree on a test and cost limit before starting an isolated build. Keep credentials outside the workspace and preserve the last working preview.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+Imagine you work in donor services. You open the company portal and type, show me gifts that need a second look. Before creating a new application, the portal searches the tools you're allowed to see. It finds a gift register. Would a new review tab solve your problem?
+
+Ask one question. What should the new tab do when the instructions are incomplete? The employee supplies the thousand dollar example. Show an editable specification with the expected four hundred dollar gap, the proposed audience and a cost limit. Approving this screen authorizes a private preview.
+
+The platform checks which coding providers may handle this work. Compare only the approved models that passed the task tests and fit the remaining allowance. Start an isolated T3 session with the selected provider. If none qualify, explain the constraint instead of quietly sending the request elsewhere.
+
+Give the worker a fresh workspace, a limited copy of the source and fictional examples. Keep repository credentials in a separate broker. When the agent proposes a patch, the broker checks changed paths. Reject an attempted edit to the release workflow even if the requested form also works.
+
+Show the employee what happened in plain language. For example, the draft disappeared after refresh, so your previous preview is still available. Offer a retry, a comparison and a cancel button. Each should refer to the same recorded job. Closing the browser should never start a second build.
+
+Ask a colleague to rename the review tab, compare both versions and restore the first. Then cancel a second build and verify that tool calls stop. A saved response can demonstrate the interface. Claim a working T3 integration only after an actual isolated session produces the tested patch.
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/AGENTS.md) in this folder, [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.
+
+
+# Connect a data source
+
+_Software Engineering 401 · Lesson 7_
+
+HTML page: https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/index.md (plus https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [Software Engineering 401](https://clarkhuang.github.io/software-engineering-401/index.md)
+- Series agents file: [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/se401-07.mp4
+- Duration: 2:02 (121.6 seconds)
+- Published: Dec 12, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/se401-07.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/se401-07.vtt
+
+## Chapters
+
+- [0:00] Sharing the link
+- [0:17] Build a tiny fixture
+- [0:36] Calculate the expected answers
+- [0:57] Limit the query
+- [1:20] Test the cache
+- [1:40] Revoke while work is queued
+
+[Architecture diagram](https://clarkhuang.github.io/lesson-sources/se401-series/review/diagrams/SE401-07-architecture.png)
+
+## The lesson
+
+How can two people open one app and see different records?
+
+## The rule
+
+Authorize reads, totals, exports and refreshes as the current viewer. Recheck access on cache hits and deny stale grants.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+Two employees open the same gift review page. One works across both funds. The other can see only Fund A. If the application runs every query as its creator, a perfectly ordinary shared link can disclose records the second employee should never see.
+
+Create three fictional gifts. The first belongs to Fund A and totals sixty dollars. The second belongs to Fund B and totals forty. The third spans both funds and totals a hundred. For this exercise, a viewer must have access to every fund in a gift to see that record.
+
+Work out the answers before writing the query. The first reviewer sees three gifts totaling two hundred dollars. The second sees one gift worth sixty. Hide the mixed gift entirely. Even a summary showing two hidden rows could disclose information, so calculate counts and totals after permission checks.
+
+Offer one named operation with typed inputs instead of arbitrary query text. Verify the viewer, limit the returned columns and cap the query cost. Google sign-in establishes identity. Reading BigQuery needs separate authorization. If the organization hasn't approved delegated access, stay with your fictional records.
+
+Load the page as the first reviewer. Without clearing the cache, open it as the second. If both see two hundred dollars, investigate how results are stored. Include the viewer, current grant version and query in the cache key. Recheck authorization before returning anything, even on a cache hit.
+
+Schedule a test refresh for the first reviewer. Remove Fund B access before the job runs. A report prepared under the old grant must never be delivered. Recompute with current permissions or stop the job. Compare the page, export and scheduled result against the source. They should all respect the same boundary.
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/AGENTS.md) in this folder, [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.
+
+
+# Verify a release
+
+_Software Engineering 401 · Lesson 8_
+
+HTML page: https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/index.md (plus https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [Software Engineering 401](https://clarkhuang.github.io/software-engineering-401/index.md)
+- Series agents file: [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/se401-08.mp4
+- Duration: 1:50 (110.06 seconds)
+- Published: Dec 12, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/se401-08.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/se401-08.vtt
+
+## Chapters
+
+- [0:00] A green test that missed the bug
+- [0:15] Write the acceptance example
+- [0:33] Check each fund separately
+- [0:51] Test in a fresh browser
+- [1:10] Break it deliberately
+- [1:29] Bind evidence to the build
+
+[Architecture diagram](https://clarkhuang.github.io/lesson-sources/se401-series/review/diagrams/SE401-08-architecture.png)
+
+## The lesson
+
+Can your tests stop a believable wrong answer?
+
+## The rule
+
+Prove that an intentionally broken build fails. Bind passing browser and permission checks to the exact artifact being released.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+The page says draft saved. The test sees that message and passes. Tomorrow morning the reviewer returns and finds an empty form. Your automated check proved the message appeared. What would it take to prove the employee's work actually survived?
+
+Start with a gift that now has complete instructions. Six hundred dollars belongs to Fund A and four hundred to Fund B. The test entry shows six hundred fifty and three hundred fifty. Both totals are correct. A test that checks only the total will miss the error.
+
+Subtract the expected amount from the test entry for each fund. Fund A is fifty dollars over. Fund B is fifty under. Require both differences to appear. Then try a matching entry and expect no alert. The second example catches an app that flags every record.
+
+Use browser automation to open the preview, enter an explanation and save it. Open a fresh session as the same reviewer. Find the gift again and compare the saved text. Now sign in as a reviewer without access. That same direct link must reveal no private explanation.
+
+In a disposable test branch, make the save button display success without storing the draft. Run the suite again. If the build stays green, repair the test before restoring the button. A deliberately broken example tells you whether the release check can detect the failure you care about.
+
+Restore the real save behavior and rerun the tests. Attach the report to the exact artifact digest, a fingerprint of the built version. Try replacing that version after testing. The release controller should refuse it. Your evidence now answers two questions. What passed, and which build did you actually test?
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/AGENTS.md) in this folder, [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.
+
+
+# Operate by exception
+
+_Software Engineering 401 · Lesson 9_
+
+HTML page: https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/index.md (plus https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [Software Engineering 401](https://clarkhuang.github.io/software-engineering-401/index.md)
+- Series agents file: [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/se401-09.mp4
+- Duration: 2:02 (121.6 seconds)
+- Published: Dec 12, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/se401-09.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/se401-09.vtt
+
+## Chapters
+
+- [0:00] What earns an automatic release?
+- [0:18] Define a release policy
+- [0:39] Calculate the error budget
+- [1:00] Contain one bad release
+- [1:18] Remember the data
+- [1:37] Run the incident drill
+
+[Architecture diagram](https://clarkhuang.github.io/lesson-sources/se401-series/review/diagrams/SE401-09-architecture.png)
+
+## The lesson
+
+When should an automatic release stop?
+
+## The rule
+
+Automate only within an approved release policy. Stop when evidence is missing or the error budget is exhausted. Test rollback with the current data schema.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+A spelling fix and a request for access to another fund arrive together. Should they travel through the same release process? Separate them. A reversible wording change may qualify for an automatic release. A new data permission needs a decision from the person responsible for that data.
+
+For this simulation, let the organization preapprove a narrow class of changes. Require a tested artifact, a healthy observation period in staging and a scheduled release window. A missing report or an active hold blocks promotion. An agent cannot grant itself an exception by changing its own instructions.
+
+Here is a simplified reliability budget. In a fixed sample of a thousand requests, the target is ninety nine percent success. That permits ten failures. Eight have already occurred. You have two left. If two more fail, the allowance is exhausted. Pause the next routine promotion under this example policy.
+
+Suppose version four stops saving explanations. Place gift review on hold and restore the previous tested artifact. Leave the follow-up queue running if it is unaffected. If the error comes from a shared service, check the other consumers before deciding how wide the hold should be.
+
+Before switching versions, ask whether the old application can still read today's data. An optional field might be harmless. Removing a field the old version requires can make rollback fail. Rehearse recovery from a clean copy. Restoring the program alone cannot undo a bad data change.
+
+Run the release twice in simulation. First, remove the evidence and verify the release stops. Then supply valid evidence, simulate the failure and time the recovery. Verify a saved explanation survives. Keep the issue, agent session, release fingerprint and recovery result together so another operator can reconstruct the incident.
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/AGENTS.md) in this folder, [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.
+
+
+# Hand it to another team
+
+_Software Engineering 401 · Lesson 10_
+
+HTML page: https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/index.md (plus https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [Software Engineering 401](https://clarkhuang.github.io/software-engineering-401/index.md)
+- Series agents file: [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/se401-10.mp4
+- Duration: 2:03 (123.2 seconds)
+- Published: Dec 12, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/se401-10.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/se401-10.vtt
+
+## Chapters
+
+- [0:00] The second team test
+- [0:18] Specify a different outcome
+- [0:38] Reuse the platform
+- [0:59] Measure the cost
+- [1:19] Restore before retiring
+- [1:41] The final handoff
+
+[Architecture diagram](https://clarkhuang.github.io/lesson-sources/se401-series/review/diagrams/SE401-10-architecture.png)
+
+## The lesson
+
+Can a second department succeed without custom infrastructure?
+
+## The rule
+
+Have a second team build, recover and retire an app with the shared controls. Verify that other teams retain access and that retired resources stop generating usage.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+Your donor services team has a working preview. Now hand the platform to facilities. They need a supply request tracker. Give them the portal address and the operating guide. Watch where they get stuck. Every step that requires the original engineer is something the platform still needs to teach or automate.
+
+Facilities requests twelve boxes. Seven are available. The app should show a shortage of five and ask a coordinator to review it. It must never place an order. Import request seventeen twice. You still expect one request and one shortage. This is the retry lesson in another department.
+
+Create a new application folder with its own specification, roles and examples. Reuse sign-in, the isolated build worker and the release checks. Confirm that the facilities coordinator can see supply requests but cannot open the gift register. Sharing a platform should never create a new path to donor information.
+
+Suppose forty builds cost twelve dollars in our fictional pilot. That's thirty cents per build on average. A fifteen dollar allowance leaves three dollars before outstanding reservations. If a new job could cost four dollars, stop it before starting. Use the estimate for admission and reconcile actual charges afterward.
+
+Export the schema, request identifiers and permitted records without credentials. Restore them into a clean test environment. Reapply access rules before opening it. Compare the record count, the shortage of five and the duplicate import behavior. Have the backup owner perform the recovery using only the written guide.
+
+Suspend the supply app. Stop scheduled work, revoke its grants and retire its resources under the retention policy. Verify that no new usage appears and gift review still works. Your final demonstration is a second team building, operating, recovering and retiring its own application. That's the platform you set out to build.
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/AGENTS.md) in this folder, [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.
+
 
 Source: https://clarkhuang.github.io/about/index.md
 

@@ -68,9 +68,9 @@ def render():
                         f' data-local-label="{escape(title, quote=True)}"></span>')
     html.append('<p><a href="/book/">Book preview and audiobook</a> · '
                 '<a href="/software-engineering-301/">SE 301 local-compute playbook</a> · '
-                '<a href="/software-engineering-401/">SE 401 outline</a></p>')
+                '<a href="/software-engineering-401/">SE 401 lessons</a></p>')
     md.append('[Book preview and audiobook](/book/) · [SE 301 playbook](/software-engineering-301/) · '
-              '[SE 401 outline](/software-engineering-401/)')
+              '[SE 401 lessons](/software-engineering-401/)')
     gen.page("my-learning/index.html", "My learning — Clark Huang", desc, "\n".join(html), current="my-learning")
     ai_friendly.write_prose_twins(str(ROOT), "my-learning/index.html", "My learning", "\n\n".join(md), desc)
 
