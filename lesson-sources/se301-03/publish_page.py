@@ -47,7 +47,7 @@ body=f"""<p class="crumbs"><a href="/">Home</a> / <a href="/software-engineering
 <p class="resume" data-resume="lesson-video" hidden><button type="button" class="btn" data-go>Resume</button><button type="button" class="linkish" data-dismiss>Start from the beginning</button></p>
 <div class="grid2"><section><h2>The lesson</h2><p>{summary}</p><div class="rulecard" data-status-scope><p class="label">The rule · for your agents</p><p id="rule-se301-03">{rule}</p><button data-copy="rule-se301-03" hidden>Copy rule</button><span data-status role="status"></span></div><p><a href="#t3-mobile">Connect your phone</a></p></section>
 <aside><h2 class="label">Chapters</h2><ol class="chapters">{links}</ol></aside></div>
-<p><a href="/software-engineering-301/computer-use/">Lesson 3 lab · Test computer use in T3 Code</a></p>
+<p><a href="/software-engineering-301/computer-use/">Lesson 3 lab · Test T3 preview, native Chrome and session approvals</a></p>
 <h2>Choose a coding agent</h2>{text}
 <h2 id="transcript">Transcript</h2>{transcript}
 <nav class="pager"><a class="prev" href="/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/">Previous · Run goose</a><a class="next" href="/software-engineering-301/">Back to SE 301</a></nav>"""
@@ -68,7 +68,7 @@ Software Engineering 301 · Lesson 3 · [Video]({base+video}) · {gen.mmss(dur)}
 ## Chapters
 
 {mdchap}
-[Lesson 3 lab · Test computer use in T3 Code](https://clarkhuang.github.io/software-engineering-301/computer-use/)
+[Lesson 3 lab · Test T3 preview, native Chrome and session approvals](https://clarkhuang.github.io/software-engineering-301/computer-use/)
 
 ## Choose a coding agent
 {md}

@@ -57,6 +57,35 @@ Recovery drill. Stop the stalled action. In a fresh supervised thread, ask for o
 
 Verdict. Native input and readback passed with operator assistance across two threads. This leaves the original window error unexplained. Keep approvals scoped to the test app and stop if the state is ambiguous.
 
+## Run without repeated approvals
+
+**What passed on December 12, 2026.** After one app-specific approval per session, GPT-6.3-Astra through Codex completed a second Calculator task and a Chrome booking exercise without someone approving each click. The Mac was signed in and awake. We supplied each task. We did not test scheduled starts, a locked display, a reboot or a new thread inheriting consent.
+
+1. Start a **No project** thread in T3. Choose **Codex → GPT-6.3-Astra** and **Supervised** before sending the first message. Use an empty Calculator window.
+2. Ask the agent to use native Calculator buttons to enter **7 × 8 =** and read the display. Stop if the window contains someone else's work.
+3. On **Allow Computer Use to use “Calculator”?**, check the app name. Open **More approval options → Always allow this session**. The plain Approve button led to repeated prompts in our earlier trial. Leave the permanent Always allow choice alone.
+4. Once the display reads **56**, send the following in the same thread. Count any new approval cards.
+
+> Use only native Calculator controls. If the display still reads 56, click + then 9 then = and report the observed display. Stop if the initial value differs. No other apps, shell, scripts or independent calculation.
+
+Our second task returned **65 with zero new approvals**. A result of 65 after a manual click counts as assisted. If the app changes or a prompt asks for broader access, stop and review it. For a shared Studio, use a separate test account with an empty browser profile. End the session when finished.
+
+## Drive Google Chrome through the desktop
+
+**Two routes gave different results.** The Chrome extension worked from a separate client and produced Friday morning code 5DCB4037. In T3, requesting a new tab through the browser bridge returned “The browser access host is unavailable.” Native macOS control of Chrome succeeded. It can operate the visible window even when the bridge cannot enumerate tabs.
+
+Copy the [practice desk](practice.html) URL. Start a fresh supervised Astra thread. Replace the bracketed URL in this prompt. Use a clean profile because the permission covers the Chrome application and can expose more than one tab.
+
+> Use only native macOS desktop controls for Google Chrome. Observe Chrome first. Open a new window with Command+N and type [desk URL] in the address bar. Verify the address and the Volunteer orientation heading. Choose Tuesday morning and click Preview booking once. Read the visible code and leave the window open. Do not inspect other tabs or use the browser bridge, T3 preview, shell, scripts or clipboard. Stop on an unexpected page.
+
+When T3 names **Google Chrome**, use the same session-only option if you trust that browser environment. Compare the code in the new window with the agent's response. Our test showed **Tuesday morning · Preview 0FE1C97C** in both places. Expect your own code to differ.
+
+- **Wrong active tab.** Our first attempt stopped here. Let the agent open a new window and check the heading before acting. Do not search through personal tabs.
+- **Computer Use is not active.** Request a fresh observation of Chrome with get_app_state before the next click. Our retry recovered. If the button may already have been clicked, check for an existing code first.
+- **Browser access host unavailable.** Record this as a bridge failure. Compare the same page through a separate client before reinstalling extensions. Desktop control verifies visible interactions only. For tab enumeration, retest the bridge with a disposable profile after an update.
+
+[T3 permission modes](https://github.com/pingdotgg/t3code/blob/main/docs/user/permission-modes.md) · [Chrome host troubleshooting discussion](https://github.com/pingdotgg/t3code/discussions/31339)
+
 ## Choose a model for the job
 
 - **Paid desktop options.** For an OpenAI workflow, test [Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) with [Codex computer use](https://developers.openai.com/codex/app/computer-use/). For a Mac terminal workflow, try Opus 5.5 in an [interactive Claude Code session](https://code.claude.com/docs/en/computer-use). Its native controls have session requirements. Repeat the test inside T3 before claiming equivalent access. For a custom browser or device controller, compare [Gemini 4 Carbon and Argon](https://ai.google.dev/gemini-api/docs/generate-content/computer-use) on task completion and cost. The controller executes the proposed actions.

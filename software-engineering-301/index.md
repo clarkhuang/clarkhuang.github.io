@@ -26,7 +26,7 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 [Watch Lesson 3 · Trace a request through T3 Code (2:09)](https://clarkhuang.github.io/software-engineering-301/03-trace-a-request-through-t3-code/index.md)
 
-[Lesson 3 lab · Test computer use in T3 Code](https://clarkhuang.github.io/software-engineering-301/computer-use/)
+[Lesson 3 lab · Test T3 preview, native Chrome and session approvals](https://clarkhuang.github.io/software-engineering-301/computer-use/)
 
 Keep the endpoint from Lesson 1 as a control. Lesson 2 uses goose for a job you can repeat from a recipe. Use T3 when you want to choose an agent interactively and compare results across threads. These are parallel paths. You can try either without installing the other. If goose already has a model loaded, check memory before starting another runtime.
 
