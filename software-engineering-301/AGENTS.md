@@ -15,4 +15,4 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 The lab’s own copy-paste prompt is on the playbook page under “Copy-paste prompt.” It stops before an install, a firewall change, or a live gateway call.
 
-Lesson 3 is a [written T3 Code routing lab](https://clarkhuang.github.io/software-engineering-301/#t3-code). Keep goose as a parallel recipe path. Distinguish the three hosted marker checks from the proposed local and outside-agent tests. Grok Bot would call T3 over MCP. Grok Build is a selectable provider. Stop before sign-in or granting external access.
+Lesson 3 is a [written T3 Code routing lab](https://clarkhuang.github.io/software-engineering-301/#t3-code). Keep goose as a parallel recipe path. Three hosted markers and a supervised Grok Bot → MCP → T3 → Codex marker passed. Same-account iOS registration was observed. Android, phone-originated tasks and local inference remain untested. See [mobile setup](https://clarkhuang.github.io/software-engineering-301/#t3-mobile). Grok Build is a selectable provider. Stop before sign-in or granting external access.
