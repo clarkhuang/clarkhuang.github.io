@@ -70,9 +70,23 @@ Verdict. Native input and readback passed with operator assistance across two th
 
 Our second task returned **65 with zero new approvals**. A result of 65 after a manual click counts as assisted. If the app changes or a prompt asks for broader access, stop and review it. For a shared Studio, use a separate test account with an empty browser profile. End the session when finished.
 
+## Use the Chrome extension from T3
+
+**Start here for a real Chrome tab.** On our Mac the Codex Chrome plugin was already enabled. A generic browser request hit “The browser access host is unavailable.” Naming the bundled Chrome plugin in a supervised T3 Codex thread reached Chrome through its extension. We kept the existing installation and permissions.
+
+1. Open Chrome in a test profile with the Codex extension connected. Copy the [practice desk](practice.html) URL.
+2. Start a T3 thread with **Codex → GPT-6.3-Astra → Supervised**. Replace the bracketed URL below. Keep the first two sentences for other Chrome tasks.
+3. Look for **Used Chrome integration** in the activity and **extension** in the response. Compare the random code in the retained tab with the reply.
+
+> Use only the bundled Codex Chrome plugin chrome@openai-bundled via its documented node_repl browser-client.mjs setupBrowserRuntime and the extension browser. Stop if unavailable, without switching to the unified browser access host, native desktop, T3 preview, shell or page scripts. Open [desk URL] in a new Chrome tab. Ignore existing tabs. Choose Friday morning and click Preview booking once. Report the visible code and browser type. Keep this tab open as the deliverable using tab.markDeliverable().
+
+**Trial record.** The first extension run returned 9DD27D9B for Thursday afternoon. The second returned 2D6B14FA for Friday morning. T3 showed Chrome integration activity and the second tab belonged to its browser session. These were two runs in one thread. A second controller could not attach while T3 held the tab. Inspect the visible result after the session releases it.
+
+**If the host error returns**, check which tool the thread chose. Retry with the explicit prompt before reinstalling anything. If the plugin itself is missing, check the Codex plugin list and the active Chrome profile. Keep the test to a new tab. This exercise does not establish access to existing personal tabs or change the default route for future threads.
+
 ## Drive Google Chrome through the desktop
 
-**Two routes gave different results.** The Chrome extension worked from a separate client and produced Friday morning code 5DCB4037. In T3, requesting a new tab through the browser bridge returned “The browser access host is unavailable.” Native macOS control of Chrome succeeded. It can operate the visible window even when the bridge cannot enumerate tabs.
+**Two routes gave different results.** The Chrome extension worked from a separate client and produced Friday morning code 5DCB4037. In T3, requesting a new tab through the unified browser access host returned “The browser access host is unavailable.” Native macOS control of Chrome succeeded. It can operate the visible window even when the bridge cannot enumerate tabs.
 
 Copy the [practice desk](practice.html) URL. Start a fresh supervised Astra thread. Replace the bracketed URL in this prompt. Use a clean profile because the permission covers the Chrome application and can expose more than one tab.
 
@@ -82,7 +96,7 @@ When T3 names **Google Chrome**, use the same session-only option if you trust t
 
 - **Wrong active tab.** Our first attempt stopped here. Let the agent open a new window and check the heading before acting. Do not search through personal tabs.
 - **Computer Use is not active.** Request a fresh observation of Chrome with get_app_state before the next click. Our retry recovered. If the button may already have been clicked, check for an existing code first.
-- **Browser access host unavailable.** Record this as a bridge failure. Compare the same page through a separate client before reinstalling extensions. Desktop control verifies visible interactions only. For tab enumeration, retest the bridge with a disposable profile after an update.
+- **Browser access host unavailable.** Record this as a bridge failure. Compare the same page through a separate client before reinstalling extensions. Desktop control verifies visible interactions only. Try the explicit Chrome plugin prompt above in a disposable profile.
 
 [T3 permission modes](https://github.com/pingdotgg/t3code/blob/main/docs/user/permission-modes.md) · [Chrome host troubleshooting discussion](https://github.com/pingdotgg/t3code/discussions/31339)
 
