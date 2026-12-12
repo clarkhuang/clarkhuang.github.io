@@ -139,7 +139,7 @@ The phone controls the T3 environment on the Mac. The agent runs on that Mac, an
 4. On the Mac, check Sharing & access → T3 Connect devices. On the phone, select the correct Mac and open a known test thread. For a two-way check, start a supervised thread without a project, choose a known provider and request a fresh marker. Verify the same reply on both screens. Revoke lost devices from the host.
 5. When adding a Studio, sign it into T3 Connect separately. Select the Studio explicitly and repeat the marker check. Confirm local requests in the Studio’s model server log before retiring the laptop route.
 
-**Observed December 12, 2026.** Same-account sign-in registered an iPhone as trusted without scanning a pairing code. The host still listed it after the unused temporary code was revoked. Starting a task from the phone and pairing Android remain untested.
+**Observed December 12, 2026.** Same-account sign-in registered an iPhone as trusted without scanning a pairing code. The tester confirmed that the Grok Bot–created “SE301 connectivity check” thread opened on the iPhone. Starting a task from the phone and pairing Android remain untested.
 
 #### Local route to test on the laptop and Studio
 
