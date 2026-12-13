@@ -74,6 +74,12 @@
       timer = setTimeout(draw,75);
     });
     input.addEventListener('focus',()=>{ if (input.value.trim()) draw(); });
+    more.addEventListener('click',event=>{
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+          location.pathname !== destination().pathname) return;
+      event.preventDefault();
+      form.requestSubmit();
+    });
     form.addEventListener('submit',event=>{
       event.preventDefault();
       if (!input.value.trim()) return input.focus();
@@ -82,6 +88,7 @@
         const field = document.querySelector('[data-ask-q]');
         if (field) {
           close();
+          history.replaceState(history.state, "", target.href);
           field.value = input.value.trim();
           field.dispatchEvent(new Event('input'));
           field.focus();
