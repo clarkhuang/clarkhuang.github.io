@@ -42,6 +42,8 @@ def now_et() -> str:
 
 def page_url(rel: Path) -> str:
     posix = rel.as_posix()
+    if posix == "index.md":
+        return f"{SITE}/"
     if posix.endswith("/index.md"):
         posix = posix[: -len("index.md")]
     return f"{SITE}/{posix}"
@@ -402,7 +404,14 @@ def extra_pages() -> list[dict]:
     pages = []
     for rel in (
         Path("index.md"),
+        Path("ai-tips/index.md"),
+        Path("software-engineering-101/index.md"),
+        Path("software-engineering-201/index.md"),
         Path("software-engineering-401/index.md"),
+        Path("software-engineering-501/index.md"),
+        *(page.relative_to(ROOT).with_suffix(".md")
+          for page in sorted((ROOT / "software-engineering-501").glob("*.html"))
+          if page.name != "index.html"),
         Path("about/index.md"),
         Path("ask/index.md"),
         Path("credits/index.md"),
@@ -427,7 +436,9 @@ def extra_pages() -> list[dict]:
                 "type": "page",
                 "title": title,
                 "series": "Site",
-                "url": page_url(rel) if rel.name == "index.md" else md_url(rel),
+                "url": (page_url(rel) if rel.name == "index.md" else
+                        page_url(rel.with_suffix(".html")) if path.with_suffix(".html").is_file()
+                        else md_url(rel)),
                 "markdown_url": md_url(rel),
                 "summary": strip_md(raw)[:240],
                 "text": strip_md(raw),
