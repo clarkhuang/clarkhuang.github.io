@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:03.010
+Walk into a dark room and press the switch.
+
+00:00:03.010 --> 00:00:06.164
+How many servers should have to agree before the light
+
+00:00:06.164 --> 00:00:09.037
+comes on? For this lab, the answer is zero.
+
+00:00:09.037 --> 00:00:10.952
+Start with a simulated lamp.
+
+00:00:10.952 --> 00:00:14.556
+We’ll add intelligence without taking away the simplest way to
+
+00:00:14.556 --> 00:00:15.514
+use the room.
+
+00:00:16.417 --> 00:00:19.073
+A coordinator discovers a nearby radio.
+
+00:00:19.073 --> 00:00:22.691
+During a short enrollment window, confirm the device and give
+
+00:00:22.691 --> 00:00:27.156
+it a stable identity. Record its location, capabilities and firmware.
+
+00:00:27.156 --> 00:00:30.773
+If the network address changes tomorrow, the lamp should still
+
+00:00:30.773 --> 00:00:32.017
+be the same lamp.
+
+00:00:32.917 --> 00:00:35.410
+Ask a simple on and off plug to dim to
+
+00:00:35.410 --> 00:00:39.320
+thirty percent. It can’t. That’s a successful test if your
+
+00:00:39.320 --> 00:00:43.400
+controller reports unsupported. Silently turning it fully on would
+
+00:00:43.400 --> 00:00:45.610
+change the meaning of the request.
+
+00:00:45.610 --> 00:00:49.861
+Try again with a simulated dimmer that advertises brightness control.
+
+00:00:50.750 --> 00:00:54.427
+Keep two values. Desired brightness is thirty percent.
+
+00:00:54.427 --> 00:00:58.520
+Observed brightness is still zero until the device reports back.
+
+00:00:58.520 --> 00:01:01.604
+In the interface, show pending during that gap.
+
+00:01:01.604 --> 00:01:04.688
+Remove the report and the state becomes unknown.
+
+00:01:04.688 --> 00:01:08.662
+An acknowledgement from a message broker doesn’t prove the lamp
+
+00:01:08.662 --> 00:01:09.374
+changed.
+
+00:01:10.250 --> 00:01:12.636
+Now someone switches the light off.
+
+00:01:12.636 --> 00:01:16.306
+An automation sees an unexpected value and turns it back
+
+00:01:16.306 --> 00:01:19.976
+on. That’s a fight between a person and a rule.
+
+00:01:19.976 --> 00:01:23.768
+Add a manual override with an explicit duration, then make
+
+00:01:23.768 --> 00:01:27.866
+every automatic scene check it before issuing another command.
+
+00:01:28.750 --> 00:01:32.716
+Disconnect the simulated internet. Then stop the central host.
+
+00:01:32.716 --> 00:01:35.993
+A small controller with its own radio and rules should
+
+00:01:35.993 --> 00:01:37.717
+still run the local scene.
+
+00:01:37.717 --> 00:01:40.304
+Stop the controller too. What remains?
+
+00:01:40.304 --> 00:01:42.833
+Document the physical switch separately.
+
+00:01:42.833 --> 00:01:46.224
+That final test reveals which parts of your design really
+
+00:01:46.224 --> 00:01:47.374
+are independent.

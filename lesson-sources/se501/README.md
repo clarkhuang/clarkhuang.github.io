@@ -10,4 +10,4 @@ Edit figures.py for diagram content, equipment.py for prices and quantities, and
 
 Edit reference.md, identity.md, phone.md and migration.md in software-engineering-501 directly. Keep project.json synchronized with the teaching contract. The v2 reference table supersedes the single-host hardware exercise for this variant only. Recalculate quantities times price after edits. The four chapters use simulated examples and share the existing renderer. Keep private inventories and operational details out of this repository.
 
-The network worksheet and CSV come from network.py. Edit its prices there. Use simulated exercises only. The ten video storyboards are preproduction material.
+The network worksheet and CSV come from network.py. Edit its prices there. Use simulated exercises only. The ten films use the scenes in films/lessons.json. With Pillow, Avenir Next and ffmpeg on macOS, run `python3 lesson-sources/se501/films/render.py /path/to/clips` from the repo root with six numbered narration clips per lesson (01-1.mp3 through 10-6.mp3). Then run publish_page.py as above. Check caption timing, media playback and the course index before publishing.

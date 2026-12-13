@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:03.158
+A camera can show an entire room and still miss
+
+00:00:03.158 --> 00:00:04.869
+the detail you care about.
+
+00:00:04.869 --> 00:00:08.290
+For this exercise, use a printed chart, or a synthetic
+
+00:00:08.290 --> 00:00:11.427
+image. Put the same letters at the center and edge
+
+00:00:11.427 --> 00:00:14.506
+of the view. Which ones can you actually read?
+
+00:00:15.417 --> 00:00:18.811
+A ceiling fisheye maps a wide scene into a circular
+
+00:00:18.811 --> 00:00:22.556
+image. Software can unwrap it into a panorama or several
+
+00:00:22.556 --> 00:00:26.243
+views. Stretching the edge cannot create missing detail.
+
+00:00:26.243 --> 00:00:29.227
+Check the recorded stream in the local player.
+
+00:00:29.227 --> 00:00:33.265
+The manufacturer’s app may be applying a correction your recorder
+
+00:00:33.265 --> 00:00:34.377
+never receives.
+
+00:00:35.250 --> 00:00:38.460
+The Reolink F E W is an indoor fisheye that
+
+00:00:38.460 --> 00:00:41.917
+needs twelve volts. The Tapo C one twenty uses U
+
+00:00:41.917 --> 00:00:45.189
+S B C and gives a conventional wide view.
+
+00:00:45.189 --> 00:00:48.523
+The Aqara G one hundred is another wide option.
+
+00:00:48.523 --> 00:00:51.919
+A diagonal field of view and a full circle around
+
+00:00:51.919 --> 00:00:54.882
+a ceiling mount describe different things.
+
+00:00:55.750 --> 00:00:58.372
+Cut simulated power to the camera outlet.
+
+00:00:58.372 --> 00:01:01.449
+The access point is still on battery, but the video
+
+00:01:01.449 --> 00:01:05.609
+disappears. Compare that with a camera powered through its Ethernet
+
+00:01:05.609 --> 00:01:07.718
+cable from a backed up switch.
+
+00:01:07.718 --> 00:01:10.738
+Test the entire chain. Show the time of the last
+
+00:01:10.738 --> 00:01:13.702
+frame so nobody mistakes it for a live view.
+
+00:01:14.583 --> 00:01:16.995
+Start with four megabits per second.
+
+00:01:16.995 --> 00:01:20.493
+Divide by eight to get half a megabyte per second.
+
+00:01:20.493 --> 00:01:24.473
+Multiply by eighty six thousand four hundred seconds per day.
+
+00:01:24.473 --> 00:01:28.271
+That’s forty three point two gigabytes a day, per camera.
+
+00:01:28.271 --> 00:01:32.312
+Measure actual rates and leave room for peaks, filesystem overhead
+
+00:01:32.312 --> 00:01:33.879
+and retention cleanup.
+
+00:01:34.750 --> 00:01:38.267
+Disable internet access in the lab, reboot the camera and
+
+00:01:38.267 --> 00:01:41.366
+open a new recording. Verify the timestamp.
+
+00:01:41.366 --> 00:01:44.406
+Check that the file has no audio track when audio
+
+00:01:44.406 --> 00:01:48.877
+is disabled. Test any microphone separately using synthetic speech.
+
+00:01:48.877 --> 00:01:51.917
+Finally, show a visitor with an appointment.
+
+00:01:51.917 --> 00:01:54.718
+The appointment must never unlock a door.

@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:03.227
+It’s easy to draw a second internet connection.
+
+00:00:03.227 --> 00:00:06.644
+The difficult question is how long a person actually loses
+
+00:00:06.644 --> 00:00:08.684
+service when the first one fails.
+
+00:00:08.684 --> 00:00:11.881
+Start a clock, make a test request and disconnect the
+
+00:00:11.881 --> 00:00:15.850
+simulated primary link. Keep the failed request in your results.
+
+00:00:16.750 --> 00:00:21.043
+A UniFi Cloud Gateway Fiber can use multiple internet connections.
+
+00:00:21.043 --> 00:00:23.428
+In this example, fiber comes first.
+
+00:00:23.428 --> 00:00:27.363
+Cable is an optional second terrestrial link, and satellite is
+
+00:00:27.363 --> 00:00:30.881
+the last resort. Check the modem or fiber terminal and
+
+00:00:30.881 --> 00:00:32.848
+the handoff for each service.
+
+00:00:32.848 --> 00:00:35.710
+Reserve a local connection to the switch.
+
+00:00:36.583 --> 00:00:40.010
+Priority failover selects the next healthy connection.
+
+00:00:40.010 --> 00:00:44.086
+Load balancing spreads new sessions across available connections.
+
+00:00:44.086 --> 00:00:47.985
+It doesn’t turn one call into a faster combined connection.
+
+00:00:47.985 --> 00:00:52.061
+An existing session can break when the external address changes.
+
+00:00:52.061 --> 00:00:55.074
+Compare the time to a new request with the fate
+
+00:00:55.074 --> 00:00:56.551
+of the original one.
+
+00:00:57.417 --> 00:01:01.031
+Open a new private session over Tailscale, then a visitor
+
+00:01:01.031 --> 00:01:05.170
+page through Cloudflare. Record how long each takes to recover.
+
+00:01:05.170 --> 00:01:09.484
+A tunnel reconnecting through the backup provider shouldn’t require a
+
+00:01:09.484 --> 00:01:13.681
+manual public address update. Repeat the expired invitation test.
+
+00:01:13.681 --> 00:01:16.713
+Changing networks must not change authorization.
+
+00:01:17.583 --> 00:01:21.200
+Three access points can offer the same wireless network while
+
+00:01:21.200 --> 00:01:23.708
+each has a cable back to the switch.
+
+00:01:23.708 --> 00:01:27.500
+That’s our starting point. If one location cannot be wired,
+
+00:01:27.500 --> 00:01:31.233
+compare a wireless uplink. It still needs local power.
+
+00:01:31.233 --> 00:01:34.616
+Repeat the test with camera traffic and measure the extra
+
+00:01:34.616 --> 00:01:35.199
+delay.
+
+00:01:36.083 --> 00:01:38.407
+Now disconnect every internet link.
+
+00:01:38.407 --> 00:01:41.983
+The local switch and independent alarms should continue.
+
+00:01:41.983 --> 00:01:45.975
+Store events locally. When connectivity returns, reconcile what
+
+00:01:45.975 --> 00:01:49.015
+actually happened and discard expired commands.
+
+00:01:49.015 --> 00:01:52.352
+A reconnect is a good reason to refresh the state
+
+00:01:52.352 --> 00:01:55.510
+of a door. It is never a reason to replay
+
+00:01:55.510 --> 00:01:57.059
+an old entry request.

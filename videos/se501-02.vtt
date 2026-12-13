@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:04.173
+A technician asks whether the dishwasher is still under warranty.
+
+00:00:04.173 --> 00:00:06.679
+Your assistant can see the service ticket.
+
+00:00:06.679 --> 00:00:09.403
+The purchase receipt lives with your finances.
+
+00:00:09.403 --> 00:00:12.999
+Should a repair question give the property assistant access to
+
+00:00:12.999 --> 00:00:17.194
+your entire financial history? Let’s design a much smaller exchange.
+
+00:00:18.083 --> 00:00:21.133
+Draw nine boxes. Personal handles the inbox.
+
+00:00:21.133 --> 00:00:24.781
+Property manages equipment. Travel tracks itineraries.
+
+00:00:24.781 --> 00:00:27.652
+Finance and tax each keep their own records.
+
+00:00:27.652 --> 00:00:30.582
+Health and a private journal stay separate.
+
+00:00:30.582 --> 00:00:32.377
+Work has its own boundary.
+
+00:00:32.377 --> 00:00:35.367
+The ninth role manages writing and publishing.
+
+00:00:35.367 --> 00:00:39.553
+These are responsibilities. You don’t need nine models running at
+
+00:00:39.553 --> 00:00:40.091
+once.
+
+00:00:41.000 --> 00:00:44.157
+Give the dishwasher a fictional asset identifier.
+
+00:00:44.157 --> 00:00:48.004
+Property sends that identifier to an approved lookup service.
+
+00:00:48.004 --> 00:00:51.678
+Finance returns a purchase date, a source reference and the
+
+00:00:51.678 --> 00:00:55.352
+date it was checked. The account number, payment method and
+
+00:00:55.352 --> 00:00:58.280
+everything else on that statement stay behind.
+
+00:00:59.167 --> 00:01:00.962
+Now make the example harder.
+
+00:01:00.962 --> 00:01:04.272
+The receipt says one date and the installation record says
+
+00:01:04.272 --> 00:01:06.629
+another. Which starts the warranty?
+
+00:01:06.629 --> 00:01:10.107
+Read the terms. If they’re missing, the honest answer is
+
+00:01:10.107 --> 00:01:13.979
+that coverage is unknown. A useful assistant can still prepare
+
+00:01:13.979 --> 00:01:16.111
+a question for the manufacturer.
+
+00:01:17.000 --> 00:01:21.105
+When replacing an existing assistant, distinguish a paused task from
+
+00:01:21.105 --> 00:01:25.038
+a failed one. Preserve paused tasks without creating timers.
+
+00:01:25.038 --> 00:01:27.490
+Record the last error on failed tasks.
+
+00:01:27.490 --> 00:01:30.511
+Rehearse the weekly schedule with a fake clock.
+
+00:01:30.511 --> 00:01:33.932
+A successful migration should never wake up an old bill
+
+00:01:33.932 --> 00:01:34.616
+payment.
+
+00:01:35.500 --> 00:01:39.113
+Repeat the warranty request with a different household’s asset
+
+00:01:39.113 --> 00:01:43.004
+identifier. Expect a denial. Then ask the private journal for
+
+00:01:43.004 --> 00:01:46.840
+a household briefing. Expect no journal content to appear.
+
+00:01:46.840 --> 00:01:50.397
+Submit those negative tests alongside the successful lookup.
+
+00:01:50.397 --> 00:01:53.788
+They tell you exactly where each specialist has to stop.

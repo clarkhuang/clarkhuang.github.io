@@ -2743,6 +2743,468 @@
           "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se401-series"
         }
       ]
+    },
+    {
+      "id": "se501",
+      "title": "Software Engineering 501",
+      "subtitle": "Personal assistants and home automation",
+      "page": "https://clarkhuang.github.io/software-engineering-501/",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-501/index.md",
+      "agents_url": "https://clarkhuang.github.io/software-engineering-501/AGENTS.md",
+      "status": "available",
+      "summary": "Build and test a voice-first personal assistant using synthetic events, local models and independent controls.",
+      "lessons": [
+        {
+          "id": "se501/01",
+          "number": 1,
+          "title": "Prove the model is local",
+          "status": "available",
+          "summary": "Where did the request actually go?",
+          "rule": "Save the provider settings without credentials, the model digest, the network observations and the test result. Repeat the experiment with the finished application. Building with local inference and operating with local inference are two different claims. By the end of this course, you should have evidence for both.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-501/01/",
+          "video_url": "https://clarkhuang.github.io/videos/se501-01.mp4",
+          "video_version": "affcb9de",
+          "watched_key": "se501/01@affcb9de",
+          "poster_url": "https://clarkhuang.github.io/videos/se501-01.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-501/01/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-501/01/AGENTS.md",
+          "duration_seconds": 112.67,
+          "published": "2026-12-13",
+          "chapters": [
+            {
+              "title": "Follow one request",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Pick the route",
+              "start_seconds": 18.5
+            },
+            {
+              "title": "Leave a fingerprint",
+              "start_seconds": 35.667
+            },
+            {
+              "title": "Break the route",
+              "start_seconds": 55.833
+            },
+            {
+              "title": "Make room for speech",
+              "start_seconds": 75.333
+            },
+            {
+              "title": "Prove two claims",
+              "start_seconds": 93.5
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se501-01.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se501/films"
+        },
+        {
+          "id": "se501/02",
+          "number": 2,
+          "title": "Give each specialist a limited job",
+          "status": "available",
+          "summary": "How much should a repair assistant know?",
+          "rule": "Repeat the warranty request with a different household’s asset identifier. Expect a denial. Then ask the private journal for a household briefing. Expect no journal content to appear. Submit those negative tests alongside the successful lookup. They tell you exactly where each specialist has to stop.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-501/02/",
+          "video_url": "https://clarkhuang.github.io/videos/se501-02.mp4",
+          "video_version": "663ee6cc",
+          "watched_key": "se501/02@663ee6cc",
+          "poster_url": "https://clarkhuang.github.io/videos/se501-02.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-501/02/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-501/02/AGENTS.md",
+          "duration_seconds": 114.42,
+          "published": "2026-12-13",
+          "chapters": [
+            {
+              "title": "The receipt problem",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Separate the roles",
+              "start_seconds": 17.833
+            },
+            {
+              "title": "Make a narrow request",
+              "start_seconds": 40.75
+            },
+            {
+              "title": "Preserve the unknown",
+              "start_seconds": 58.917
+            },
+            {
+              "title": "Protect paused work",
+              "start_seconds": 76.75
+            },
+            {
+              "title": "Test the boundary",
+              "start_seconds": 95.25
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se501-02.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se501/films"
+        },
+        {
+          "id": "se501/03",
+          "number": 3,
+          "title": "Answer a call without moving a number",
+          "status": "available",
+          "summary": "Can the assistant listen and still be interrupted?",
+          "rule": "Disconnect the simulated stream. The caller should hear a fixed fallback if the provider is still reachable. Test a failed initial webhook separately. A call that never reached your software needs a provider-side fallback. Leave the callback pending. In the next lesson, we’ll give that pending request a safe path forward.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-501/03/",
+          "video_url": "https://clarkhuang.github.io/videos/se501-03.mp4",
+          "video_version": "e70437a2",
+          "watched_key": "se501/03@e70437a2",
+          "poster_url": "https://clarkhuang.github.io/videos/se501-03.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-501/03/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-501/03/AGENTS.md",
+          "duration_seconds": 119.0,
+          "published": "2026-12-13",
+          "chapters": [
+            {
+              "title": "A second line",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Trace the connection",
+              "start_seconds": 17.167
+            },
+            {
+              "title": "Decode the audio",
+              "start_seconds": 39.0
+            },
+            {
+              "title": "Handle an interruption",
+              "start_seconds": 60.5
+            },
+            {
+              "title": "Keep messages separate",
+              "start_seconds": 78.0
+            },
+            {
+              "title": "Drop the connection",
+              "start_seconds": 98.5
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se501-03.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se501/films"
+        },
+        {
+          "id": "se501/04",
+          "number": 4,
+          "title": "Turn a message into one task",
+          "status": "available",
+          "summary": "Why did one call produce two appointments?",
+          "rule": "Run the original pair of events again. Expect one draft and zero outgoing calls. Then simulate a timeout after a provider accepted a request. Check its receipt before trying again. A missing response tells you what your application knows. It doesn’t tell you what the provider did.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-501/04/",
+          "video_url": "https://clarkhuang.github.io/videos/se501-04.mp4",
+          "video_version": "b0dc46a6",
+          "watched_key": "se501/04@b0dc46a6",
+          "poster_url": "https://clarkhuang.github.io/videos/se501-04.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-501/04/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-501/04/AGENTS.md",
+          "duration_seconds": 105.67,
+          "published": "2026-12-13",
+          "chapters": [
+            {
+              "title": "One caller, two events",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Name the occurrence",
+              "start_seconds": 16.5
+            },
+            {
+              "title": "Survive a crash",
+              "start_seconds": 35.0
+            },
+            {
+              "title": "Resolve the date",
+              "start_seconds": 53.167
+            },
+            {
+              "title": "Review the action",
+              "start_seconds": 68.667
+            },
+            {
+              "title": "Replay the failure",
+              "start_seconds": 87.5
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se501-04.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se501/films"
+        },
+        {
+          "id": "se501/05",
+          "number": 5,
+          "title": "Build the local controller",
+          "status": "available",
+          "summary": "What still works when the Studio stops?",
+          "rule": "Disconnect the simulated internet. Then stop the central host. A small controller with its own radio and rules should still run the local scene. Stop the controller too. What remains? Document the physical switch separately. That final test reveals which parts of your design really are independent.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-501/05/",
+          "video_url": "https://clarkhuang.github.io/videos/se501-05.mp4",
+          "video_version": "f8606719",
+          "watched_key": "se501/05@f8606719",
+          "poster_url": "https://clarkhuang.github.io/videos/se501-05.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-501/05/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-501/05/AGENTS.md",
+          "duration_seconds": 108.0,
+          "published": "2026-12-13",
+          "chapters": [
+            {
+              "title": "Start with a switch",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Give it an identity",
+              "start_seconds": 16.167
+            },
+            {
+              "title": "Reject the wrong command",
+              "start_seconds": 32.667
+            },
+            {
+              "title": "Wait for readback",
+              "start_seconds": 50.5
+            },
+            {
+              "title": "Respect the person",
+              "start_seconds": 70.0
+            },
+            {
+              "title": "Test independent failure",
+              "start_seconds": 88.5
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se501-05.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se501/films"
+        },
+        {
+          "id": "se501/06",
+          "number": 6,
+          "title": "Connect the web console and mobile app",
+          "status": "available",
+          "summary": "Can a visitor use one room and nothing else?",
+          "rule": "Queue the request at ten fifty nine. Before the controller receives it, advance the clock to eleven. The grant has expired. Deny the request, even if the screen still shows a green button. Run that exercise in both the browser and the phone simulator and compare the receipts.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-501/06/",
+          "video_url": "https://clarkhuang.github.io/videos/se501-06.mp4",
+          "video_version": "29c8b651",
+          "watched_key": "se501/06@29c8b651",
+          "poster_url": "https://clarkhuang.github.io/videos/se501-06.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-501/06/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-501/06/AGENTS.md",
+          "duration_seconds": 109.33,
+          "published": "2026-12-13",
+          "chapters": [
+            {
+              "title": "Different screens, one decision",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Private access",
+              "start_seconds": 17.5
+            },
+            {
+              "title": "Visitor access",
+              "start_seconds": 36.333
+            },
+            {
+              "title": "Invite one person",
+              "start_seconds": 54.833
+            },
+            {
+              "title": "Approve a sensitive action",
+              "start_seconds": 73.0
+            },
+            {
+              "title": "Expire it in flight",
+              "start_seconds": 90.833
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se501-06.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se501/films"
+        },
+        {
+          "id": "se501/07",
+          "number": 7,
+          "title": "Build a voice-first interface",
+          "status": "available",
+          "summary": "What should happen when a television speaks?",
+          "rule": "Try a live request, a replay and an unknown visitor using the same sentence. Then revoke enrollment and try again. Include a text alternative for anyone who cannot or prefers not to speak. The goal is a natural conversation that stays useful even when recognition is uncertain.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-501/07/",
+          "video_url": "https://clarkhuang.github.io/videos/se501-07.mp4",
+          "video_version": "f69df14d",
+          "watched_key": "se501/07@f69df14d",
+          "poster_url": "https://clarkhuang.github.io/videos/se501-07.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-501/07/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-501/07/AGENTS.md",
+          "duration_seconds": 111.67,
+          "published": "2026-12-13",
+          "chapters": [
+            {
+              "title": "A familiar voice",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Capture less audio",
+              "start_seconds": 19.5
+            },
+            {
+              "title": "Separate the signals",
+              "start_seconds": 37.333
+            },
+            {
+              "title": "Choose where to reply",
+              "start_seconds": 56.167
+            },
+            {
+              "title": "Measure a real conversation",
+              "start_seconds": 75.0
+            },
+            {
+              "title": "Repeat with a replay",
+              "start_seconds": 93.167
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se501-07.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se501/films"
+        },
+        {
+          "id": "se501/08",
+          "number": 8,
+          "title": "Choose the right camera view",
+          "status": "available",
+          "summary": "Can you read the chart at the edge?",
+          "rule": "Disable internet access in the lab, reboot the camera and open a new recording. Verify the timestamp. Check that the file has no audio track when audio is disabled. Test any microphone separately using synthetic speech. Finally, show a visitor with an appointment. The appointment must never unlock a door.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-501/08/",
+          "video_url": "https://clarkhuang.github.io/videos/se501-08.mp4",
+          "video_version": "f1ae9d9d",
+          "watched_key": "se501/08@f1ae9d9d",
+          "poster_url": "https://clarkhuang.github.io/videos/se501-08.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-501/08/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-501/08/AGENTS.md",
+          "duration_seconds": 115.33,
+          "published": "2026-12-13",
+          "chapters": [
+            {
+              "title": "One chart, two views",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Unwrap the image",
+              "start_seconds": 15.167
+            },
+            {
+              "title": "Compare the hardware",
+              "start_seconds": 35.0
+            },
+            {
+              "title": "Trace the power path",
+              "start_seconds": 55.5
+            },
+            {
+              "title": "Calculate the disk budget",
+              "start_seconds": 74.333
+            },
+            {
+              "title": "Prove local playback",
+              "start_seconds": 94.5
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se501-08.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se501/films"
+        },
+        {
+          "id": "se501/09",
+          "number": 9,
+          "title": "Rehearse an internet outage",
+          "status": "available",
+          "summary": "What survives a change of provider?",
+          "rule": "Now disconnect every internet link. The local switch and independent alarms should continue. Store events locally. When connectivity returns, reconcile what actually happened and discard expired commands. A reconnect is a good reason to refresh the state of a door. It is never a reason to replay an old entry request.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-501/09/",
+          "video_url": "https://clarkhuang.github.io/videos/se501-09.mp4",
+          "video_version": "250a60b3",
+          "watched_key": "se501/09@250a60b3",
+          "poster_url": "https://clarkhuang.github.io/videos/se501-09.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-501/09/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-501/09/AGENTS.md",
+          "duration_seconds": 117.67,
+          "published": "2026-12-13",
+          "chapters": [
+            {
+              "title": "Break one link",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Choose the uplinks",
+              "start_seconds": 16.5
+            },
+            {
+              "title": "Decide what moves",
+              "start_seconds": 36.333
+            },
+            {
+              "title": "Test both remote paths",
+              "start_seconds": 57.167
+            },
+            {
+              "title": "Check the radio path",
+              "start_seconds": 77.333
+            },
+            {
+              "title": "Remove every WAN",
+              "start_seconds": 95.833
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se501-09.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se501/films"
+        },
+        {
+          "id": "se501/10",
+          "number": 10,
+          "title": "Repair a failure without expanding authority",
+          "status": "available",
+          "summary": "What should the engineering agent be allowed to change?",
+          "rule": "Deliberately stage a slow version. Stop the rollout, restore the known good release and run the original scenario again. Save the failing test, the corrected behavior and the rollback evidence. That is the standard for a system that improves itself. It has to show what changed, who authorized it and how to recover.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-501/10/",
+          "video_url": "https://clarkhuang.github.io/videos/se501-10.mp4",
+          "video_version": "e59f17be",
+          "watched_key": "se501/10@e59f17be",
+          "poster_url": "https://clarkhuang.github.io/videos/se501-10.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-501/10/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-501/10/AGENTS.md",
+          "duration_seconds": 122.67,
+          "published": "2026-12-13",
+          "chapters": [
+            {
+              "title": "Replay the day",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Build a tiny reproduction",
+              "start_seconds": 19.5
+            },
+            {
+              "title": "Coordinate the workers",
+              "start_seconds": 39.333
+            },
+            {
+              "title": "Try to break the fix",
+              "start_seconds": 58.5
+            },
+            {
+              "title": "Stage under load",
+              "start_seconds": 80.333
+            },
+            {
+              "title": "Demonstrate rollback",
+              "start_seconds": 101.167
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se501-10.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se501/films"
+        }
+      ]
     }
   ],
   "book": "https://clarkhuang.github.io/book.json",

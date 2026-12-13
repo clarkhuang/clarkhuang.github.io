@@ -1,0 +1,422 @@
+{
+  "01": {
+    "title": "Prove the model is local",
+    "question": "Where did the request actually go?",
+    "scenes": [
+      [
+        "Follow one request",
+        "Editor>OpenCode>Local model",
+        "Trace 501-A",
+        "Imagine the internet goes down while your coding assistant is fixing a bug. Can it finish? In this first lab, we’ll prove where a single request went. Open a blank project. Give it one job. Write a function that converts the temperature from Celsius to Fahrenheit."
+      ],
+      [
+        "Pick the route",
+        "T3>OpenCode>Ollama",
+        "One explicit provider",
+        "In T three, select Open Code, then choose the provider you configured for the local Ollama server. Think of those as three separate decisions. The editor gives you a place to work. The agent operates the tools. The model generates a proposed answer."
+      ],
+      [
+        "Leave a fingerprint",
+        "Unique marker>Request time>Server log",
+        "Match both sides",
+        "Add a unique marker to the prompt. Ask the agent to put that marker in a test name. Watch the local server log and compare timestamps. Now run the test. Zero degrees Celsius should give you thirty two degrees Fahrenheit. The marker helps trace the request. The assertion checks the code."
+      ],
+      [
+        "Break the route",
+        "Stop endpoint>Repeat task>Visible error",
+        "Expect a failure",
+        "Here’s the test I care about most. In your isolated lab, stop the model server. Change the marker and run the request again. If you still get an answer, investigate. Did the agent use a cache? Was a second provider available? Even an automatic title generator can send text elsewhere."
+      ],
+      [
+        "Make room for speech",
+        "Live voice>Coding queue>Overnight jobs",
+        "Measure first audio",
+        "Restart the endpoint. Add a short spoken request while the coding job runs. Measure the time from the end of your sentence to the first audible reply. If the delay grows, stop admitting batch jobs. A larger computer gives you more room, but it still needs a scheduling policy."
+      ],
+      [
+        "Prove two claims",
+        "Build trace>Runtime trace>Review evidence",
+        "Two separate tests",
+        "Save the provider settings without credentials, the model digest, the network observations and the test result. Repeat the experiment with the finished application. Building with local inference and operating with local inference are two different claims. By the end of this course, you should have evidence for both."
+      ]
+    ]
+  },
+  "02": {
+    "title": "Give each specialist a limited job",
+    "question": "How much should a repair assistant know?",
+    "scenes": [
+      [
+        "The receipt problem",
+        "Repair>Receipt>Warranty",
+        "One specific question",
+        "A technician asks whether the dishwasher is still under warranty. Your assistant can see the service ticket. The purchase receipt lives with your finances. Should a repair question give the property assistant access to your entire financial history? Let’s design a much smaller exchange."
+      ],
+      [
+        "Separate the roles",
+        "Personal>Property>Travel",
+        "Three everyday roles",
+        "Draw nine boxes. Personal handles the inbox. Property manages equipment. Travel tracks itineraries. Finance and tax each keep their own records. Health and a private journal stay separate. Work has its own boundary. The ninth role manages writing and publishing. These are responsibilities. You don’t need nine models running at once."
+      ],
+      [
+        "Make a narrow request",
+        "Asset ID>Finance lookup>Purchase date",
+        "Return one dated fact",
+        "Give the dishwasher a fictional asset identifier. Property sends that identifier to an approved lookup service. Finance returns a purchase date, a source reference and the date it was checked. The account number, payment method and everything else on that statement stay behind."
+      ],
+      [
+        "Preserve the unknown",
+        "Receipt date>Warranty terms>Needs review",
+        "A date is not coverage",
+        "Now make the example harder. The receipt says one date and the installation record says another. Which starts the warranty? Read the terms. If they’re missing, the honest answer is that coverage is unknown. A useful assistant can still prepare a question for the manufacturer."
+      ],
+      [
+        "Protect paused work",
+        "Export status>Disabled entry>No timer",
+        "Zero scheduled calls",
+        "When replacing an existing assistant, distinguish a paused task from a failed one. Preserve paused tasks without creating timers. Record the last error on failed tasks. Rehearse the weekly schedule with a fake clock. A successful migration should never wake up an old bill payment."
+      ],
+      [
+        "Test the boundary",
+        "Valid lookup>Wrong account>Denied",
+        "No data crossover",
+        "Repeat the warranty request with a different household’s asset identifier. Expect a denial. Then ask the private journal for a household briefing. Expect no journal content to appear. Submit those negative tests alongside the successful lookup. They tell you exactly where each specialist has to stop."
+      ]
+    ]
+  },
+  "03": {
+    "title": "Answer a call without moving a number",
+    "question": "Can the assistant listen and still be interrupted?",
+    "scenes": [
+      [
+        "A second line",
+        "Caller>Test number>Simulator",
+        "Keep the main line intact",
+        "A repair technician calls while you’re in a meeting. You want a message, a useful summary and the ability to call back. Before you change your main number, rehearse that conversation using a recorded test phrase. Keep the existing phone service in place throughout this lab."
+      ],
+      [
+        "Trace the connection",
+        "Signed request>Voice instructions>Audio stream",
+        "Verify the source",
+        "On a separately approved test line, Twilio sends a signed request. Your application checks the signature and returns instructions called TwiML. A bidirectional media stream carries audio over a secure WebSocket. The signature establishes where the request came from. The caller still has no authority over your house."
+      ],
+      [
+        "Decode the audio",
+        "8 kHz input>Speech recognition>Local intent",
+        "Listen for missing words",
+        "Telephone audio arrives in a narrow band. Decode the eight kilohertz audio, resample for your recognizer and test the phrase, Thursday at two. Upsampling cannot restore information lost on the telephone network. If the recognizer hears Tuesday, ask the caller to confirm before creating a task."
+      ],
+      [
+        "Handle an interruption",
+        "Speak>Caller interrupts>Clear buffer",
+        "Cancel stale audio",
+        "Now interrupt the assistant halfway through a sentence. Stop generating speech and clear the audio already queued for playback. Track which audio was cleared. Otherwise, the caller might hear the end of an answer to a question they already corrected. Test this with a deliberate change of date."
+      ],
+      [
+        "Keep messages separate",
+        "SMS event>Filter>One receipt",
+        "No codes in logs",
+        "Text messages take a different route. Validate the incoming request and screen sensitive content before durable storage. A verification code belongs on a trusted device. Keep it out of model prompts, transcripts and logs. Send the same fictional message twice and check that only one receipt exists."
+      ],
+      [
+        "Drop the connection",
+        "Stream lost>Fallback>Pending task",
+        "No automatic callback",
+        "Disconnect the simulated stream. The caller should hear a fixed fallback if the provider is still reachable. Test a failed initial webhook separately. A call that never reached your software needs a provider-side fallback. Leave the callback pending. In the next lesson, we’ll give that pending request a safe path forward."
+      ]
+    ]
+  },
+  "04": {
+    "title": "Turn a message into one task",
+    "question": "Why did one call produce two appointments?",
+    "scenes": [
+      [
+        "One caller, two events",
+        "Call ends>Webhook>Log sync",
+        "One logical request",
+        "The technician left a message. A webhook delivered it right away. Six hours later a scheduled import found the same call. Each worker did its job. Together, they created two appointments. To fix this, we need to decide what makes two deliveries the same event."
+      ],
+      [
+        "Name the occurrence",
+        "Provider>Line>Call ID",
+        "Use stable identifiers",
+        "Start with a stable key. Include the provider, line, call identifier and the kind of event. Two different calls from the same person must remain distinct. A ringing event and a completed call also mean different things. Matching the text alone would erase those distinctions."
+      ],
+      [
+        "Survive a crash",
+        "Inbox>One transaction>Outbox",
+        "Commit both records",
+        "Store the accepted event and the work it creates in one database transaction. Imagine the process stops just after that transaction commits. On restart, the queued work is still there. If the provider tries again, the unique key lets you return the existing receipt."
+      ],
+      [
+        "Resolve the date",
+        "Thursday>Local time>Calendar check",
+        "Ask which Thursday",
+        "The caller said Thursday at two. The property and the owner are in different time zones. Resolve the date in the property’s time zone and read it back. A free calendar slot makes the appointment possible. It still doesn’t mean the owner has agreed."
+      ],
+      [
+        "Review the action",
+        "Draft>Recipient>Approval",
+        "Any edit invalidates approval",
+        "Prepare a callback draft with the recipient, purpose and expiration. Now change one digit in the destination after approval. The previous decision has to become invalid. Bind the confirmation to the exact request. Treat a request for entry as an entirely separate decision."
+      ],
+      [
+        "Replay the failure",
+        "Duplicate>One receipt>Zero sends",
+        "Reconcile unknown results",
+        "Run the original pair of events again. Expect one draft and zero outgoing calls. Then simulate a timeout after a provider accepted a request. Check its receipt before trying again. A missing response tells you what your application knows. It doesn’t tell you what the provider did."
+      ]
+    ]
+  },
+  "05": {
+    "title": "Build the local controller",
+    "question": "What still works when the Studio stops?",
+    "scenes": [
+      [
+        "Start with a switch",
+        "Wall switch>Lamp>Visible light",
+        "Manual control first",
+        "Walk into a dark room and press the switch. How many servers should have to agree before the light comes on? For this lab, the answer is zero. Start with a simulated lamp. We’ll add intelligence without taking away the simplest way to use the room."
+      ],
+      [
+        "Give it an identity",
+        "Discovery>Enrollment>Registry",
+        "Discovery is a suggestion",
+        "A coordinator discovers a nearby radio. During a short enrollment window, confirm the device and give it a stable identity. Record its location, capabilities and firmware. If the network address changes tomorrow, the lamp should still be the same lamp."
+      ],
+      [
+        "Reject the wrong command",
+        "30 percent>Relay only>Unsupported",
+        "Do not silently substitute",
+        "Ask a simple on and off plug to dim to thirty percent. It can’t. That’s a successful test if your controller reports unsupported. Silently turning it fully on would change the meaning of the request. Try again with a simulated dimmer that advertises brightness control."
+      ],
+      [
+        "Wait for readback",
+        "Requested 30%>Command sent>Observed 30%",
+        "Confirm the actual state",
+        "Keep two values. Desired brightness is thirty percent. Observed brightness is still zero until the device reports back. In the interface, show pending during that gap. Remove the report and the state becomes unknown. An acknowledgement from a message broker doesn’t prove the lamp changed."
+      ],
+      [
+        "Respect the person",
+        "Scene runs>Manual override>Hold automation",
+        "Avoid a control loop",
+        "Now someone switches the light off. An automation sees an unexpected value and turns it back on. That’s a fight between a person and a rule. Add a manual override with an explicit duration, then make every automatic scene check it before issuing another command."
+      ],
+      [
+        "Test independent failure",
+        "Internet off>Studio off>Local scene",
+        "Separate the dependencies",
+        "Disconnect the simulated internet. Then stop the central host. A small controller with its own radio and rules should still run the local scene. Stop the controller too. What remains? Document the physical switch separately. That final test reveals which parts of your design really are independent."
+      ]
+    ]
+  },
+  "06": {
+    "title": "Connect the web console and mobile app",
+    "question": "Can a visitor use one room and nothing else?",
+    "scenes": [
+      [
+        "Different screens, one decision",
+        "Browser>Policy>Flutter",
+        "One authorization service",
+        "Build a web console for administration and a Flutter app for iPhone and Android. Give both the same fictional lamp. The important design question is where permission is checked. If the restriction lives only in a hidden button, a second client can skip it entirely."
+      ],
+      [
+        "Private access",
+        "Enrolled phone>Tailscale>Private API",
+        "Limit the grant",
+        "For an owner device, try a private Tailscale connection. Allow the specific service the phone needs. Test an unrelated port and a second device. A working encrypted path proves the networks can communicate. The application still has to check who is signed in and what they may do."
+      ],
+      [
+        "Visitor access",
+        "Guest browser>Cloudflare>Guest service",
+        "One purpose only",
+        "A visitor shouldn’t have to join a private network to use a temporary web page. A Cloudflare Tunnel can connect an isolated guest service through an outbound connection. Check the visitor’s Google identity, the invitation and its expiration. The guest service needs no access to the administration console."
+      ],
+      [
+        "Invite one person",
+        "Invitation>Google sign-in>Scoped grant",
+        "Room and time window",
+        "Invite one fictional person to control the gym lights for two hours. Match the verified account during enrollment. Bind the grant to a stable account identifier. Forward the same link to another account. The forwarded copy should fail even while the original invitation is valid."
+      ],
+      [
+        "Approve a sensitive action",
+        "Exact request>Passkey>Check again",
+        "Bind the decision",
+        "For a consequential request, show the exact target and action on a trusted screen. Use a fresh passkey challenge tied to those details. The server verifies the response and checks the grant again before acting. A push notification simply brings you to that review."
+      ],
+      [
+        "Expire it in flight",
+        "Queued at 10:59>Grant expires>Denied",
+        "Test the boundary",
+        "Queue the request at ten fifty nine. Before the controller receives it, advance the clock to eleven. The grant has expired. Deny the request, even if the screen still shows a green button. Run that exercise in both the browser and the phone simulator and compare the receipts."
+      ]
+    ]
+  },
+  "07": {
+    "title": "Build a voice-first interface",
+    "question": "What should happen when a television speaks?",
+    "scenes": [
+      [
+        "A familiar voice",
+        "Room audio>Wake event>Request",
+        "Recognition is a hint",
+        "Imagine a television playing a recording of you asking for your private briefing. The words are clear. The voice sounds perfect. Should the room speaker read your messages? That uncomfortable example gives us the central rule for this lesson. Recognizing a voice must never grant authority."
+      ],
+      [
+        "Capture less audio",
+        "Physical mute>Tap to talk>Short buffer",
+        "Start with a button",
+        "Start with push to talk. Show a visible listening indicator. Keep only a short buffer in memory and provide a physical mute. Before you add a wake word, test what happens when someone changes their mind halfway through a request. Cancel should stop capture and pending work."
+      ],
+      [
+        "Separate the signals",
+        "Transcribe>Separate turns>Profile hint",
+        "Three different tasks",
+        "Speech recognition estimates what was said. Speaker separation estimates when a different person started talking. A speaker embedding compares a voice to an enrolled example. Those are three different tasks. Overlap, background music and narrow telephone audio can degrade each one differently."
+      ],
+      [
+        "Choose where to reply",
+        "Shared room>Private update>Personal app",
+        "No private details aloud",
+        "For a public room question, a short spoken answer may be fine. For a private update, say only that an update is available. Open the details on an authenticated device. A consenting person can opt into profile suggestions, but a face match cannot approve an action either."
+      ],
+      [
+        "Measure a real conversation",
+        "Speech ends>First audio>Interruption",
+        "Time the whole path",
+        "Record when speech ends and when the first audible reply begins. Repeat with music playing and a coding job in progress. Sort the delays. The ninety fifth percentile tells you how slow the less comfortable conversations are. Also count interruptions that fail to stop playback."
+      ],
+      [
+        "Repeat with a replay",
+        "Real speaker>Recorded voice>Unknown guest",
+        "Zero sensitive disclosures",
+        "Try a live request, a replay and an unknown visitor using the same sentence. Then revoke enrollment and try again. Include a text alternative for anyone who cannot or prefers not to speak. The goal is a natural conversation that stays useful even when recognition is uncertain."
+      ]
+    ]
+  },
+  "08": {
+    "title": "Choose the right camera view",
+    "question": "Can you read the chart at the edge?",
+    "scenes": [
+      [
+        "One chart, two views",
+        "Test chart>Fisheye>Wide angle",
+        "Use the same distance",
+        "A camera can show an entire room and still miss the detail you care about. For this exercise, use a printed chart, or a synthetic image. Put the same letters at the center and edge of the view. Which ones can you actually read?"
+      ],
+      [
+        "Unwrap the image",
+        "Circular image>Correction>Flat view",
+        "Check the recorded stream",
+        "A ceiling fisheye maps a wide scene into a circular image. Software can unwrap it into a panorama or several views. Stretching the edge cannot create missing detail. Check the recorded stream in the local player. The manufacturer’s app may be applying a correction your recorder never receives."
+      ],
+      [
+        "Compare the hardware",
+        "FE-W>C120>G100",
+        "Power is a separate choice",
+        "The Reolink F E W is an indoor fisheye that needs twelve volts. The Tapo C one twenty uses U S B C and gives a conventional wide view. The Aqara G one hundred is another wide option. A diagonal field of view and a full circle around a ceiling mount describe different things."
+      ],
+      [
+        "Trace the power path",
+        "Camera outlet>Access point>Recorder",
+        "Wireless still needs power",
+        "Cut simulated power to the camera outlet. The access point is still on battery, but the video disappears. Compare that with a camera powered through its Ethernet cable from a backed up switch. Test the entire chain. Show the time of the last frame so nobody mistakes it for a live view."
+      ],
+      [
+        "Calculate the disk budget",
+        "4 Mb/s>43.2 GB per day>605 GB per fortnight",
+        "Per continuous stream",
+        "Start with four megabits per second. Divide by eight to get half a megabyte per second. Multiply by eighty six thousand four hundred seconds per day. That’s forty three point two gigabytes a day, per camera. Measure actual rates and leave room for peaks, filesystem overhead and retention cleanup."
+      ],
+      [
+        "Prove local playback",
+        "Internet off>Restart>Review clip",
+        "Check the audio track",
+        "Disable internet access in the lab, reboot the camera and open a new recording. Verify the timestamp. Check that the file has no audio track when audio is disabled. Test any microphone separately using synthetic speech. Finally, show a visitor with an appointment. The appointment must never unlock a door."
+      ]
+    ]
+  },
+  "09": {
+    "title": "Rehearse an internet outage",
+    "question": "What survives a change of provider?",
+    "scenes": [
+      [
+        "Break one link",
+        "Fiber>Gateway>Test app",
+        "Measure the interruption",
+        "It’s easy to draw a second internet connection. The difficult question is how long a person actually loses service when the first one fails. Start a clock, make a test request and disconnect the simulated primary link. Keep the failed request in your results."
+      ],
+      [
+        "Choose the uplinks",
+        "Fiber>Spectrum>Starlink",
+        "Priority order",
+        "A UniFi Cloud Gateway Fiber can use multiple internet connections. In this example, fiber comes first. Cable is an optional second terrestrial link, and satellite is the last resort. Check the modem or fiber terminal and the handoff for each service. Reserve a local connection to the switch."
+      ],
+      [
+        "Decide what moves",
+        "New session>Healthy WAN>Fresh response",
+        "Existing calls may drop",
+        "Priority failover selects the next healthy connection. Load balancing spreads new sessions across available connections. It doesn’t turn one call into a faster combined connection. An existing session can break when the external address changes. Compare the time to a new request with the fate of the original one."
+      ],
+      [
+        "Test both remote paths",
+        "Private app>Visitor page>Check permissions",
+        "Two independent probes",
+        "Open a new private session over Tailscale, then a visitor page through Cloudflare. Record how long each takes to recover. A tunnel reconnecting through the backup provider shouldn’t require a manual public address update. Repeat the expired invitation test. Changing networks must not change authorization."
+      ],
+      [
+        "Check the radio path",
+        "Wired AP>Wireless hop>Shared airtime",
+        "Three roaming access points",
+        "Three access points can offer the same wireless network while each has a cable back to the switch. That’s our starting point. If one location cannot be wired, compare a wireless uplink. It still needs local power. Repeat the test with camera traffic and measure the extra delay."
+      ],
+      [
+        "Remove every WAN",
+        "Local switch>Local rules>Buffered events",
+        "Stay useful offline",
+        "Now disconnect every internet link. The local switch and independent alarms should continue. Store events locally. When connectivity returns, reconcile what actually happened and discard expired commands. A reconnect is a good reason to refresh the state of a door. It is never a reason to replay an old entry request."
+      ]
+    ]
+  },
+  "10": {
+    "title": "Repair a failure without expanding authority",
+    "question": "What should the engineering agent be allowed to change?",
+    "scenes": [
+      [
+        "Replay the day",
+        "Visitor call>Duplicate event>Two drafts",
+        "One factory defect",
+        "Let’s put the whole course together. A repair call arrives during an internet outage. The provider tries again. A later import finds the same message. Our assistant creates two callback drafts. Nobody received an extra call, but the rehearsal exposed a real design flaw. How do we fix it safely?"
+      ],
+      [
+        "Build a tiny reproduction",
+        "Sanitize>Replay>Failing test",
+        "One expected draft",
+        "Remove the caller’s details and replace the message with a fictional fixture. Preserve only the timing and event identifiers needed to reproduce the bug. Write the expectation before editing the application. Two deliveries of one event must produce exactly one draft. Run the test and watch it fail."
+      ],
+      [
+        "Coordinate the workers",
+        "Reproduce>Implement>Review",
+        "One integration queue",
+        "One engineering coordinator owns the ticket. One worker reproduces it. Another prepares the patch. A reviewer searches for cases the patch might accidentally discard. Give each an isolated workspace. They can work in parallel while one integration queue decides which changes belong together."
+      ],
+      [
+        "Try to break the fix",
+        "Same call>Different call>Late receipt",
+        "Preserve distinct events",
+        "The first fix compares message text. It passes the original test. Now send two genuine calls with identical words. The second disappears. Reject that fix. Use a stable event identity and a database uniqueness constraint. Repeat the race with simultaneous workers and a crash between processing and acknowledgement."
+      ],
+      [
+        "Stage under load",
+        "Simulated phone>Active build>Voice latency",
+        "Keep release rules independent",
+        "In staging, block all real deliveries. Run the repair scenario while a local model is compiling a separate proposal. Check first audio latency, permissions and receipt counts. A patch that prevents duplicates but stalls live conversations still needs work. Keep the release threshold outside the worker’s control."
+      ],
+      [
+        "Demonstrate rollback",
+        "Stop rollout>Restore>Replay again",
+        "Submit the evidence",
+        "Deliberately stage a slow version. Stop the rollout, restore the known good release and run the original scenario again. Save the failing test, the corrected behavior and the rollback evidence. That is the standard for a system that improves itself. It has to show what changed, who authorized it and how to recover."
+      ]
+    ]
+  }
+}
