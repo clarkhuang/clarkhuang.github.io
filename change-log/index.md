@@ -10,6 +10,14 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+Sunday, December 13, 2026
+
+## Updates to the learning site
+
+This update includes changes to My learning and the courses.
+
+[Commit f29807f](https://github.com/clarkhuang/clarkhuang.github.io/commit/f29807fee632654bc8e556ab8f9efd6c8523f8b2)
+
 Saturday, December 12, 2026
 
 ## From a prototype to an operated employee platform

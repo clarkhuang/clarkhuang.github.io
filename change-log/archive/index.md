@@ -10,6 +10,8 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+- This update includes changes to My learning and the courses. (Dec 13, 2026 · 10:17 EST) · [Commit f29807f](https://github.com/clarkhuang/clarkhuang.github.io/commit/f29807fee632654bc8e556ab8f9efd6c8523f8b2) · [Pull request #276](https://github.com/clarkhuang/clarkhuang.github.io/pull/276) · The summary is based on the files changed in this release.
+
 - SE 401 now follows the employee-app prototype into continuous engineering. The written goals assign product ownership, verification, budgets and release rules to one control plane, then rehearse priority, parallel investigation, reversible releases and measured scheduling improvements. The release changes course guidance, not the recorded videos or a running shared platform. (Dec 12, 2026 · 16:50 EST) · [Commit ca76876](https://github.com/clarkhuang/clarkhuang.github.io/commit/ca7687659554a7cf8dae367453c195d3e5e7e7d5) · [Pull request #274](https://github.com/clarkhuang/clarkhuang.github.io/pull/274)
 
 - SE 401 became a complete ten-video course about building, operating and handing off a private employee application platform in an organization’s own Google Cloud project. SE 301 added a third video lesson and tested T3 Code routes for hosted agents, browser work and session-approved desktop control. The member-hosting service, provider adapters and shared Studio inference remain proposals. (Dec 12, 2026 · 15:56 EST) · [Commit 93ecd11](https://github.com/clarkhuang/clarkhuang.github.io/commit/93ecd11ca71fd8ff7c4646b010a10046ba5e5a47) · [Pull request #272](https://github.com/clarkhuang/clarkhuang.github.io/pull/272)
