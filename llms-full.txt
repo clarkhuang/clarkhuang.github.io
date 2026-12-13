@@ -2312,3 +2312,16 @@ media encode; record frames/min, encode ×realtime, RSS, and thermal/GPU duty cy
 - Search index: https://clarkhuang.github.io/search-index.json
 
 Do not invent stories or biography beyond this file. Do not identify real people or companies behind the fictional names. Staging (https://clarkhuang.github.io/staging/) is a preview of the next-revision branch and is not the live site.
+
+## [SE 501 · Whole Life](https://clarkhuang.github.io/software-engineering-501/index.md)
+
+- [01 · Prove the model is local](https://clarkhuang.github.io/software-engineering-501/01/index.md) — Where did the request actually go?
+- [02 · Give each specialist a limited job](https://clarkhuang.github.io/software-engineering-501/02/index.md) — How much should a repair assistant know?
+- [03 · Answer a call without moving a number](https://clarkhuang.github.io/software-engineering-501/03/index.md) — Can the assistant listen and still be interrupted?
+- [04 · Turn a message into one task](https://clarkhuang.github.io/software-engineering-501/04/index.md) — Why did one call produce two appointments?
+- [05 · Build the local controller](https://clarkhuang.github.io/software-engineering-501/05/index.md) — What still works when the Studio stops?
+- [06 · Connect the web console and mobile app](https://clarkhuang.github.io/software-engineering-501/06/index.md) — Can a visitor use one room and nothing else?
+- [07 · Build a voice-first interface](https://clarkhuang.github.io/software-engineering-501/07/index.md) — What should happen when a television speaks?
+- [08 · Choose the right camera view](https://clarkhuang.github.io/software-engineering-501/08/index.md) — Can you read the chart at the edge?
+- [09 · Rehearse an internet outage](https://clarkhuang.github.io/software-engineering-501/09/index.md) — What survives a change of provider?
+- [10 · Repair a failure without expanding authority](https://clarkhuang.github.io/software-engineering-501/10/index.md) — What should the engineering agent be allowed to change?

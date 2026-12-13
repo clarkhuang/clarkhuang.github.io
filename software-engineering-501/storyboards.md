@@ -2,7 +2,7 @@
 
 [Ten labs](index.md) · [Network and camera exercise](network-lab.md)
 
-Preproduction only. Label every simulation. Use authorized narration, synchronized captions, transcripts and original motion graphics. Each film opens with a question and ends with a visible test result.
+These planning notes accompany the completed videos. Label every simulation. Use authorized narration, synchronized captions, transcripts and original motion graphics. Each film opens with a question and ends with a visible test result.
 
 | Lesson | Opening narration | Animation | Closing test |
 | --- | --- | --- | --- |

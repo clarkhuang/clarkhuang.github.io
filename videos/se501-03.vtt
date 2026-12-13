@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:03.559
+A repair technician calls while you’re in a meeting.
+
+00:00:03.559 --> 00:00:06.650
+You want a message, a useful summary and the ability
+
+00:00:06.650 --> 00:00:10.067
+to call back. Before you change your main number, rehearse
+
+00:00:10.067 --> 00:00:12.942
+that conversation using a recorded test phrase.
+
+00:00:12.942 --> 00:00:16.522
+Keep the existing phone service in place throughout this lab.
+
+00:00:17.417 --> 00:00:21.269
+On a separately approved test line, Twilio sends a signed
+
+00:00:21.269 --> 00:00:25.061
+request. Your application checks the signature and returns
+
+00:00:25.061 --> 00:00:29.648
+instructions called TwiML. A bidirectional media stream carries audio
+
+00:00:29.648 --> 00:00:34.173
+over a secure WebSocket. The signature establishes where the request
+
+00:00:34.173 --> 00:00:37.781
+came from. The caller still has no authority over your
+
+00:00:37.781 --> 00:00:38.393
+house.
+
+00:00:39.250 --> 00:00:42.385
+Telephone audio arrives in a narrow band.
+
+00:00:42.385 --> 00:00:46.761
+Decode the eight kilohertz audio, resample for your recognizer and
+
+00:00:46.761 --> 00:00:49.243
+test the phrase, Thursday at two.
+
+00:00:49.243 --> 00:00:54.012
+Upsampling cannot restore information lost on the telephone network.
+
+00:00:54.012 --> 00:00:57.996
+If the recognizer hears Tuesday, ask the caller to confirm
+
+00:00:57.996 --> 00:00:59.890
+before creating a task.
+
+00:01:00.750 --> 00:01:03.916
+Now interrupt the assistant halfway through a sentence.
+
+00:01:03.916 --> 00:01:07.134
+Stop generating speech and clear the audio already queued for
+
+00:01:07.134 --> 00:01:09.573
+playback. Track which audio was cleared.
+
+00:01:09.573 --> 00:01:12.479
+Otherwise, the caller might hear the end of an answer
+
+00:01:12.479 --> 00:01:14.763
+to a question they already corrected.
+
+00:01:14.763 --> 00:01:17.358
+Test this with a deliberate change of date.
+
+00:01:18.250 --> 00:01:20.855
+Text messages take a different route.
+
+00:01:20.855 --> 00:01:24.855
+Validate the incoming request and screen sensitive content before
+
+00:01:24.855 --> 00:01:29.520
+durable storage. A verification code belongs on a trusted device.
+
+00:01:29.520 --> 00:01:32.974
+Keep it out of model prompts, transcripts and logs.
+
+00:01:32.974 --> 00:01:36.488
+Send the same fictional message twice and check that only
+
+00:01:36.488 --> 00:01:37.882
+one receipt exists.
+
+00:01:38.750 --> 00:01:42.566
+Disconnect the simulated stream. The caller should hear a fixed
+
+00:01:42.566 --> 00:01:45.331
+fallback if the provider is still reachable.
+
+00:01:45.331 --> 00:01:47.930
+Test a failed initial webhook separately.
+
+00:01:47.930 --> 00:01:51.580
+A call that never reached your software needs a provider-side
+
+00:01:51.580 --> 00:01:54.013
+fallback. Leave the callback pending.
+
+00:01:54.013 --> 00:01:57.165
+In the next lesson, we’ll give that pending request a
+
+00:01:57.165 --> 00:01:58.382
+safe path forward.

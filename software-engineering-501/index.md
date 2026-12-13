@@ -2,9 +2,24 @@
 
 [Ten labs](index.md) · [Reference](reference.md) · [Web and mobile](clients.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md) · [Hardware](equipment.md)
 
+<!-- films -->
+## Watch the series
+
+01. [Prove the model is local](01/) · 1:53
+02. [Give each specialist a limited job](02/) · 1:54
+03. [Answer a call without moving a number](03/) · 1:59
+04. [Turn a message into one task](04/) · 1:46
+05. [Build the local controller](05/) · 1:48
+06. [Connect the web console and mobile app](06/) · 1:49
+07. [Build a voice-first interface](07/) · 1:52
+08. [Choose the right camera view](08/) · 1:55
+09. [Rehearse an internet outage](09/) · 1:58
+10. [Repair a failure without expanding authority](10/) · 2:03
+<!-- end films -->
+
 **The experiment.** Can a household build, test and maintain its own software using only locally running, openly licensed models for all AI engineering? Can the finished assistant also run without a hosted model? Prove both claims separately. Start with a laptop, recorded test phrases and a simulated lamp. Build on a 512 GB Mac Studio. Run staging and production on that same machine. Stop the builder during the final exam and prove the house keeps working.
 
-**Written course · ten labs.** Videos and animations are in preproduction. The diagrams illustrate proposed designs. Start with a Mac Studio at [Site A](reference.md), a fictional base home. Qualify the base before extending to Site B, then Site C. This outline is planning material prepared with hosted AI. It is outside the experiment. Start the assessed implementation in a clean repository with human-authored requirements. Have a local model propose the architecture, interfaces, code, tests, deployment and maintenance plan. Even the examples below are teaching aids, never seed code for the assessed build.
+**Ten videos and ten labs.** The videos use synthetic examples and animated diagrams. The diagrams illustrate proposed designs. Start with a Mac Studio at [Site A](reference.md), a fictional base home. Qualify the base before extending to Site B, then Site C. This outline is planning material prepared with hosted AI. It is outside the experiment. Start the assessed implementation in a clean repository with human-authored requirements. Have a local model propose the architecture, interfaces, code, tests, deployment and maintenance plan. Even the examples below are teaching aids, never seed code for the assessed build.
 
 A technician calls your longtime number. “I can come Thursday at two. Can someone let me in?” Your assistant takes a message. Your property bot finds the open service ticket. Your calendar offers a conflict-free window. You approve a callback from your public number. When Thursday arrives, a doorbell event reminds you which visit you expected. **Who opens the door?** You do.
 
