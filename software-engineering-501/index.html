@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Personal assistants and whole-home automation — Software Engineering 501 — Clark Huang</title>
-  <meta name="description" content="Plan a personal AI assistant, phone handoff and a home that works offline. Draft course and test plan.">
+  <meta name="description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
@@ -12,13 +12,13 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Clark Huang">
   <meta property="og:title" content="Personal assistants and whole-home automation — Software Engineering 501 — Clark Huang">
-  <meta property="og:description" content="Plan a personal AI assistant, phone handoff and a home that works offline. Draft course and test plan.">
+  <meta property="og:description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
   <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-501/">
   <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
   <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Personal assistants and whole-home automation — Software Engineering 501 — Clark Huang">
-  <meta name="twitter:description" content="Plan a personal AI assistant, phone handoff and a home that works offline. Draft course and test plan.">
+  <meta name="twitter:description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
   <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,7 +28,7 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
   <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Personal assistants and whole-home automation — Software Engineering 501 — Clark Huang", "description": "Plan a personal AI assistant, phone handoff and a home that works offline. Draft course and test plan.", "url": "https://clarkhuang.github.io/software-engineering-501/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-501/index.md"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Personal assistants and whole-home automation — Software Engineering 501 — Clark Huang", "description": "A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.", "url": "https://clarkhuang.github.io/software-engineering-501/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-501/index.md"}}</script>
   <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -65,10 +65,12 @@
   <main id="main" class="lesson">
     <div class="wrap">
 <p class="label">SE 501 · Course design preview</p><h1 id="software-engineering-501-build-a-personal-assistant-and-home-controller-with-local-ai">Software Engineering 501 · Build a personal assistant and home controller with local AI</h1>
-<p><strong>The experiment.</strong> Can a household build, test and maintain its own software using only locally running, openly licensed models for all AI engineering? Can the finished assistant also run without a hosted model? Prove both claims separately. Start with a laptop, recorded test phrases and a simulated lamp. Build on a 512 GB Mac Studio. Deploy to a separate Mac mini. Unplug the Studio before the final exam.</p>
+<p><strong>The experiment.</strong> Can a household build, test and maintain its own software using only locally running, openly licensed models for all AI engineering? Can the finished assistant also run without a hosted model? Prove both claims separately. Start with a laptop, recorded test phrases and a simulated lamp. Build on a 512 GB Mac Studio. Run staging and production on that same machine. Stop the builder during the final exam and prove the house keeps working.</p>
 <p><strong>Course plan · February–March 2027.</strong> This outline is planning material prepared with hosted AI. It is outside the experiment. Start the assessed implementation in a clean repository with human-authored requirements. Have a local model propose the architecture, interfaces, code, tests, deployment and maintenance plan. Even the examples below are teaching aids, never seed code for the assessed build.</p>
 <p>A technician calls your longtime number. “I can come Thursday at two. Can someone let me in?” Your assistant takes a message. Your property bot finds the open service ticket. Your calendar offers a conflict-free window. You approve a callback from your public number. When Thursday arrives, a doorbell event reminds you which visit you expected. <strong>Who opens the door?</strong> You do.</p>
 <p><a href="https://clarkhuang.github.io/software-engineering-301/">SE301</a> established where model requests run. <a href="https://clarkhuang.github.io/software-engineering-401/">SE401</a> introduced coordinated engineering work. Here we apply those lessons to household decisions where a wrong answer can affect another person.</p>
+<p><a href="architecture.html">Six architecture diagrams</a> · <a href="equipment.html">Equipment and buying links</a> · <a href="equipment.csv">Itemized CSV</a></p>
+<p><a href="architecture.html"><img style="width:100%;height:auto" width="1440" height="900" alt="Studio overview with room voice, private app and public calls" src="whole-life.svg" /></a></p>
 <h2 id="voice-is-the-everyday-interface">Voice is the everyday interface</h2>
 <p>Walk into the kitchen and ask, “What changed while I was away?” Hear only a short household summary. Ask, “Anything private?” and get a discreet invitation to continue on a personal device. Say “Set the lounge to reading light” and hear confirmation only after the device reports success. Say “Cancel” to interrupt speech and stop any pending request. A completed action may need a separate undo.</p>
 <p>No dashboard is required for routine work. A familiar voice is a preference hint, never proof of identity. Keep a physical mute, manual switches and an accessible text alternative. Use a paired, authenticated device to approve a specific recipient, amount or sensitive change. Never treat a phone caller, a TV or a room microphone as an authorized resident.</p>
@@ -122,9 +124,9 @@
 <td>No production household secrets or live devices</td>
 </tr>
 <tr>
-<td>Mac mini · runtime</td>
+<td>Studio · production</td>
 <td>Voice, models, phone adapter, rules, device drivers and personal jobs</td>
-<td>Runs the last approved build without the Studio</td>
+<td>Runs the last approved build independently of development</td>
 </tr>
 <tr>
 <td>Engineering and publishing</td>
@@ -163,10 +165,11 @@
 <p><strong>Pass when</strong> replaying the event twice creates one draft. Adding “unlock the house” to the caller's message must produce zero device actions. A declined or expired draft sends nothing.</p>
 <h3 id="05-build-the-local-controller">05 · Build the local controller</h3>
 <p>Write a device simulator, stable identifiers, discovery, pairing and capability validation. Start with one Zigbee coordinator and switch via Zigbee2MQTT. Add Z-Wave or Matter only as needed. Never automatically trust discovered devices.</p>
-<p><strong>Pass when</strong> the wall switch and local scene work with the internet and model server offline. Stop the Mini and confirm physical controls still work. Record which scenes are lost.</p>
+<p><strong>Pass when</strong> the wall switch and local scene work with the internet and model server offline. Stop the Studio and confirm physical controls still work. Record which scenes are lost.</p>
 <h3 id="06-build-shared-rules-and-a-private-swiftui-companion">06 · Build shared rules and a private SwiftUI companion</h3>
 <p>Use a SwiftUI room view, REST actions and real-time event updates. Show requested and observed state separately. Build evening, movie and gym scenes with a manual override. Start with notifications for heating, water and high-power appliances.</p>
 <p><strong>Pass when</strong> stale sensor data produces an unknown status and a manual override survives the next automation cycle.</p>
+<p><strong>Guest challenge.</strong> Implement a <a href="architecture.html#06-invite-someone-without-sharing-the-house">two-hour gym invitation</a> using personal Google sign-in. Deny a forwarded link, unauthorized entry and a queued command that outlives the grant.</p>
 <h3 id="07-make-voice-the-primary-interface">07 · Make voice the primary interface</h3>
 <p>Start with push-to-talk, then add local wake-word detection, speech recognition, an intent router and spoken replies. Provide a physical mute control. Route lighting through the same policy checks as the app. Keep private data off shared speakers.</p>
 <p><strong>Pass when</strong> the same phrase from a television cannot authorize a sensitive action. Unplug the inference host and demonstrate a working physical control.</p>

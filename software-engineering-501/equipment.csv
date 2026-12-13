@@ -1,0 +1,36 @@
+Category,Model or search,Quantity,USD each,USD extended,Check before purchase,URL
+Network,Cloud Gateway Fiber UCG-Fiber,1,307,307,Dual WAN router,https://store.ui.com/us/en/products/ucg-fiber
+Network,USW Pro Max 16 PoE 180W,1,439,439,4 multigig and 12 gigabit access ports,https://store.ui.com/us/en/products/usw-pro-max-16-poe
+Network,UniFi U7 Pro,3,208,624,"Main floor, lower level, garage",https://store.ui.com/us/en/products/u7-pro
+Network,Ubiquiti 10G SFP+ DAC 0.5m,1,25,25,Short gateway to switch link,https://www.amazon.com/s?k=Ubiquiti+10G+SFP%2B+DAC+0.5m
+Network,Cat6 solid copper cable patch panel keystones,1,350,350,Materials allowance for APs and cameras,https://www.amazon.com/s?k=Cat6+solid+copper+cable+patch+panel+keystones
+Network,12U network rack shelf PDU,1,250,250,Check ventilation and UPS depth,https://www.amazon.com/s?k=12U+network+rack+shelf+PDU
+Network,APC BR1500MS2,2,300,600,Separate network and compute UPS. Measure load before ordering,https://www.amazon.com/s?k=APC+BR1500MS2
+Network,Starlink Standard kit,1,350,350,Provisional. Check location offer and obstructions,https://www.starlink.com/residential
+Network,Starlink Standard mount,1,120,120,Choose after survey,https://www.starlink.com/
+Radios,SONOFF ZBDongle-P CC2652P,1,35,35,Zigbee2MQTT coordinator,https://www.amazon.com/s?k=SONOFF+ZBDongle-P+CC2652P
+Radios,Zooz ZST39 LR US,1,40,40,US Z-Wave JS adapter,https://www.amazon.com/s?k=Zooz+ZST39+LR+US
+Radios,USB 2.0 shielded extension 3ft,2,10,20,Separate radios from computer and metal,https://www.amazon.com/s?k=USB+2.0+shielded+extension+3ft
+Lighting,Inovelli Blue VZM31-SN,18,65,1170,"Pilot two. Check loads, box depth and multiway circuits",https://www.amazon.com/s?k=Inovelli+Blue+VZM31-SN
+Lighting,SONOFF S31 Lite ZB Zigbee US,5,20,100,Portable lamps only,https://www.amazon.com/s?k=SONOFF+S31+Lite+ZB+Zigbee+US
+Lighting,SONOFF SNZB-01P,5,15,75,Physical scene buttons,https://www.amazon.com/s?k=SONOFF+SNZB-01P
+Sensors,Aqara temperature humidity sensor T1 Zigbee,8,22,176,"Piano, bedrooms, gym, office and utility spaces",https://www.amazon.com/s?k=Aqara+temperature+humidity+sensor+T1+Zigbee
+Sensors,SONOFF SNZB-03P,6,18,108,"Hallways, stairs and shared rooms",https://www.amazon.com/s?k=SONOFF+SNZB-03P
+Sensors,SONOFF SNZB-04P,12,18,216,Doors and windows. Check installation clearances,https://www.amazon.com/s?k=SONOFF+SNZB-04P
+Sensors,Zooz ZSE42 800LR,10,26,260,"Well area, heaters, sinks and laundry",https://www.amazon.com/s?k=Zooz+ZSE42+800LR
+Sensors,ESP32 SCD41 CO2 development kit,2,65,130,Office and gym. Include enclosure and power,https://www.amazon.com/s?k=ESP32+SCD41+CO2+development+kit
+Sensors,ESP32 DS18B20 probe kit,2,30,60,Freezer temperature. Check cable entry,https://www.amazon.com/s?k=ESP32+DS18B20+probe+kit
+Access,Schlage Connect BE469ZP Z-Wave Plus,2,250,500,"Verify fit, offline operation and user-code support",https://www.amazon.com/s?k=Schlage+Connect+BE469ZP+Z-Wave+Plus
+Access,Zooz ZSE43 tilt sensor,3,35,105,One status sensor per overhead door,https://www.amazon.com/s?k=Zooz+ZSE43+tilt+sensor
+Video,Reolink RLC-810A PoE,5,100,500,"Confirm local streams, field of view and low light",https://www.amazon.com/s?k=Reolink+RLC-810A+PoE
+Video,Reolink video doorbell PoE,1,140,140,Verify cable path and chime,https://www.amazon.com/s?k=Reolink+video+doorbell+PoE
+Video,WD Purple 8TB surveillance drive,1,200,200,Choose compatible storage enclosure,https://www.amazon.com/s?k=WD+Purple+8TB+surveillance+drive
+Video,USB 3.2 powered 3.5 inch drive enclosure,1,70,70,Benchmark sustained writes on Studio,https://www.amazon.com/s?k=USB+3.2+powered+3.5+inch+drive+enclosure
+Voice,ESP32-S3-BOX-3,4,65,260,Pilot one satellite before buying more. Test mute and echo,https://www.amazon.com/s?k=ESP32-S3-BOX-3
+Voice,USB C wall charger cable,4,15,60,Room satellite power,https://www.amazon.com/s?k=USB+C+wall+charger+cable
+Optional,UniFi U7 Outdoor,1,220,220,Only after deck and yard coverage survey,https://store.ui.com/us/en/products/u7-outdoor
+Optional,Ubiquiti U-PoE-at,2,20,40,Only for wireless AP uplinks with local power,https://www.amazon.com/s?k=Ubiquiti+U-PoE-at
+Optional,ratgdo32,3,62,186,Only if each exact opener is supported. Verify stock,https://ratcloud.llc/products/ratgdo32
+Optional,Zooz Titan ZAC36 valve actuator,1,160,160,"Plumber checks valve, well layout and manual override",https://www.amazon.com/s?k=Zooz+Titan+ZAC36+valve+actuator
+Optional,IoTaWatt energy monitor current transformers,1,450,450,System allowance. Verify supply and electrician scope,https://stuff.iotawatt.com/
+Optional,Intel N100 mini PC 16GB Linux,1,240,240,Move Frigate here if Studio decoding tests fail,https://www.amazon.com/s?k=Intel+N100+mini+PC+16GB+Linux

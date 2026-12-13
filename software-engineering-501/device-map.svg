@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif"><title id="title">From physical hardware to useful state</title><desc id="desc">One registry normalizes different device protocols. A command is a request. Device feedback is evidence.</desc>
+<marker id="a64edc3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#64edc3"/></marker>
+<marker id="a80bcff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#80bcff"/></marker>
+<marker id="affc77d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#ffc77d"/></marker>
+<marker id="ae4adff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#e4adff"/></marker>
+<marker id="abed0e5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#bed0e5"/></marker>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#091523" stroke="#091523"/>
+<rect x="48" y="38.5" width="4" height="9" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="55" y="34.0" width="4" height="18" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="62" y="29.0" width="4" height="28" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="69" y="35.0" width="4" height="16" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="76" y="31.5" width="4" height="23" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="83" y="38.0" width="4" height="10" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="106" y="50" text-anchor="start" font-size="19" fill="#64edc3" font-weight="700">WHOLE LIFE    /    SE 501</text>
+<text x="1392" y="50" text-anchor="end" font-size="18" fill="#bed0e5" font-weight="700">TARGET ARCHITECTURE      03 / 06</text>
+<text x="48" y="112" text-anchor="start" font-size="46" fill="#f3f8ff" font-weight="700">From physical hardware to useful state</text>
+<text x="49" y="152" text-anchor="start" font-size="23" fill="#bed0e5" font-weight="400">One registry normalizes different device protocols. A command is a request. Device feedback is evidence.</text>
+<rect x="48" y="191" width="384" height="121" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="49" y="208" width="4" height="87" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="70" y="223" text-anchor="start" font-size="16" fill="#64edc3" font-weight="700">LIGHTING</text>
+<text x="70" y="260" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Zigbee mesh</text>
+<text x="70" y="293" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Dimmers · buttons · room sensors</text>
+<path d="M433 252 H485" stroke="#64edc3" fill="none" stroke-width="2.5" marker-end="url(#a64edc3)"/>
+<rect x="486" y="191" width="402" height="121" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="487" y="208" width="4" height="87" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="508" y="223" text-anchor="start" font-size="16" fill="#64edc3" font-weight="700">USB COORDINATOR</text>
+<text x="508" y="260" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Zigbee2MQTT</text>
+<text x="508" y="293" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Pair, identify and map capabilities</text>
+<path d="M889 252 H957" stroke="#64edc3" fill="none" stroke-width="2.5" marker-end="url(#a64edc3)"/>
+<rect x="48" y="337" width="384" height="121" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="49" y="354" width="4" height="87" rx="2" fill="#80bcff" stroke="#80bcff"/>
+<text x="70" y="369" text-anchor="start" font-size="16" fill="#80bcff" font-weight="700">PROPERTY</text>
+<text x="70" y="406" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Z-Wave network</text>
+<text x="70" y="439" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Leak sensors · door contacts</text>
+<path d="M433 398 H485" stroke="#80bcff" fill="none" stroke-width="2.5" marker-end="url(#a80bcff)"/>
+<rect x="486" y="337" width="402" height="121" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="487" y="354" width="4" height="87" rx="2" fill="#80bcff" stroke="#80bcff"/>
+<text x="508" y="369" text-anchor="start" font-size="16" fill="#80bcff" font-weight="700">US RADIO</text>
+<text x="508" y="406" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Z-Wave JS</text>
+<text x="508" y="439" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Normalize readings and battery state</text>
+<path d="M889 398 H957" stroke="#80bcff" fill="none" stroke-width="2.5" marker-end="url(#a80bcff)"/>
+<rect x="48" y="483" width="384" height="121" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="49" y="500" width="4" height="87" rx="2" fill="#e4adff" stroke="#e4adff"/>
+<text x="70" y="515" text-anchor="start" font-size="16" fill="#e4adff" font-weight="700">CUSTOM DEVICES</text>
+<text x="70" y="552" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Wi-Fi / Ethernet</text>
+<text x="70" y="585" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">ESP32 sensors · energy meters</text>
+<path d="M433 544 H485" stroke="#e4adff" fill="none" stroke-width="2.5" marker-end="url(#ae4adff)"/>
+<rect x="486" y="483" width="402" height="121" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="487" y="500" width="4" height="87" rx="2" fill="#e4adff" stroke="#e4adff"/>
+<text x="508" y="515" text-anchor="start" font-size="16" fill="#e4adff" font-weight="700">LOCAL ADAPTER</text>
+<text x="508" y="552" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">ESPHome / MQTT</text>
+<text x="508" y="585" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Per-device topics and permissions</text>
+<path d="M889 544 H957" stroke="#e4adff" fill="none" stroke-width="2.5" marker-end="url(#ae4adff)"/>
+<rect x="48" y="629" width="384" height="121" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="49" y="646" width="4" height="87" rx="2" fill="#ffc77d" stroke="#ffc77d"/>
+<text x="70" y="661" text-anchor="start" font-size="16" fill="#ffc77d" font-weight="700">VIDEO</text>
+<text x="70" y="698" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">PoE / Wi-Fi cameras</text>
+<text x="70" y="731" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Local streams · no audio by default</text>
+<path d="M433 690 H485" stroke="#ffc77d" fill="none" stroke-width="2.5" marker-end="url(#affc77d)"/>
+<rect x="486" y="629" width="402" height="121" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="487" y="646" width="4" height="87" rx="2" fill="#ffc77d" stroke="#ffc77d"/>
+<text x="508" y="661" text-anchor="start" font-size="16" fill="#ffc77d" font-weight="700">RTSP / ONVIF</text>
+<text x="508" y="698" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Frigate recorder</text>
+<text x="508" y="731" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Send event metadata, keep video local</text>
+<path d="M889 690 H957" stroke="#ffc77d" fill="none" stroke-width="2.5" marker-end="url(#affc77d)"/>
+<rect x="958" y="191" width="434" height="559" rx="16" fill="#112c34" stroke="#378477"/>
+<text x="988" y="228" text-anchor="start" font-size="17" fill="#64edc3" font-weight="700">01    DEVICE REGISTRY</text>
+<text x="988" y="265" text-anchor="start" font-size="26" fill="#f3f8ff" font-weight="700">Stable identity</text>
+<text x="988" y="298" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Room, capabilities, trusted pairing</text>
+<path d="M988 321 h372" stroke="#386170" fill="none" stroke-width="2.5"/>
+<text x="988" y="367" text-anchor="start" font-size="17" fill="#64edc3" font-weight="700">02    OBSERVED STATE</text>
+<text x="988" y="404" text-anchor="start" font-size="26" fill="#f3f8ff" font-weight="700">Event history</text>
+<text x="988" y="437" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Value, timestamp, source, freshness</text>
+<path d="M988 460 h372" stroke="#386170" fill="none" stroke-width="2.5"/>
+<text x="988" y="506" text-anchor="start" font-size="17" fill="#64edc3" font-weight="700">03    LOCAL RULES</text>
+<text x="988" y="543" text-anchor="start" font-size="26" fill="#f3f8ff" font-weight="700">Deterministic actions</text>
+<text x="988" y="576" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Manual overrides take precedence</text>
+<path d="M988 599 h372" stroke="#386170" fill="none" stroke-width="2.5"/>
+<text x="988" y="645" text-anchor="start" font-size="17" fill="#64edc3" font-weight="700">04    PRIVATE API</text>
+<text x="988" y="682" text-anchor="start" font-size="26" fill="#f3f8ff" font-weight="700">Scoped tools</text>
+<text x="988" y="715" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">SwiftUI, voice and notifications</text>
+<text x="48" y="793" text-anchor="start" font-size="21" fill="#bed0e5" font-weight="400">Expansion path    /    Matter.js over Wi-Fi or Thread. Add a Thread border router for Thread accessories.</text>
+<path d="M48 822 H1392" stroke="#39516a" fill="none" stroke-width="2.5"/>
+<text x="48" y="868" text-anchor="start" font-size="18" fill="#ffc77d" font-weight="700">PROVE IT</text>
+<text x="174" y="869" text-anchor="start" font-size="21" fill="#f3f8ff" font-weight="400">Disconnect a sensor and verify its state becomes stale. Stop the Studio and verify manual controls.</text>
+</svg>

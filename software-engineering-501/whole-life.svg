@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif"><title id="title">One Studio, three ways in</title><desc id="desc">Planned M5 Ultra  /  512 GB unified memory  /  Production, staging and engineering share one physical host.</desc>
+<marker id="a64edc3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#64edc3"/></marker>
+<marker id="a80bcff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#80bcff"/></marker>
+<marker id="affc77d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#ffc77d"/></marker>
+<marker id="ae4adff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#e4adff"/></marker>
+<marker id="abed0e5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#bed0e5"/></marker>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#091523" stroke="#091523"/>
+<rect x="48" y="38.5" width="4" height="9" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="55" y="34.0" width="4" height="18" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="62" y="29.0" width="4" height="28" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="69" y="35.0" width="4" height="16" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="76" y="31.5" width="4" height="23" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="83" y="38.0" width="4" height="10" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="106" y="50" text-anchor="start" font-size="19" fill="#64edc3" font-weight="700">WHOLE LIFE    /    SE 501</text>
+<text x="1392" y="50" text-anchor="end" font-size="18" fill="#bed0e5" font-weight="700">TARGET ARCHITECTURE      01 / 06</text>
+<text x="48" y="112" text-anchor="start" font-size="46" fill="#f3f8ff" font-weight="700">One Studio, three ways in</text>
+<text x="49" y="152" text-anchor="start" font-size="23" fill="#bed0e5" font-weight="400">Planned M5 Ultra  /  512 GB unified memory  /  Production, staging and engineering share one physical host.</text>
+<rect x="48" y="190" width="424" height="125" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="49" y="207" width="4" height="91" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="70" y="222" text-anchor="start" font-size="16" fill="#64edc3" font-weight="700">01   /   RESIDENT</text>
+<text x="70" y="259" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Room voice</text>
+<text x="70" y="292" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Wake word or push-to-talk</text>
+<rect x="508" y="190" width="424" height="125" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="509" y="207" width="4" height="91" rx="2" fill="#80bcff" stroke="#80bcff"/>
+<text x="530" y="222" text-anchor="start" font-size="16" fill="#80bcff" font-weight="700">02   /   PRIVATE DEVICE</text>
+<text x="530" y="259" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">SwiftUI companion</text>
+<text x="530" y="292" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Direct controls and approvals</text>
+<rect x="968" y="190" width="424" height="125" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="969" y="207" width="4" height="91" rx="2" fill="#ffc77d" stroke="#ffc77d"/>
+<text x="990" y="222" text-anchor="start" font-size="16" fill="#ffc77d" font-weight="700">03   /   PUBLIC CALLER</text>
+<text x="990" y="259" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Twilio + external relay</text>
+<text x="990" y="292" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Signed requests and live audio</text>
+<rect x="30" y="352" width="1380" height="451" rx="22" fill="#0c2030" stroke="#426175"/>
+<text x="55" y="383" text-anchor="start" font-size="17" fill="#bed0e5" font-weight="700">MAC STUDIO</text>
+<text x="1382" y="383" text-anchor="end" font-size="17" fill="#bed0e5" font-weight="700">PRODUCTION</text>
+<path d="M260 316 v82" stroke="#64edc3" fill="none" stroke-width="2.5" marker-end="url(#a64edc3)"/>
+<rect x="48" y="400" width="424" height="124" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="49" y="417" width="4" height="90" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="70" y="432" text-anchor="start" font-size="16" fill="#64edc3" font-weight="700">LOCAL SPEECH</text>
+<text x="70" y="469" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Whisper → intent router</text>
+<text x="70" y="502" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Goose + Ollama for complex tasks</text>
+<path d="M260 525 v32" stroke="#64edc3" fill="none" stroke-width="2.5" marker-end="url(#a64edc3)"/>
+<rect x="48" y="631" width="424" height="149" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="49" y="648" width="4" height="115" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="70" y="663" text-anchor="start" font-size="16" fill="#64edc3" font-weight="700">HOUSEHOLD</text>
+<text x="70" y="700" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Home MCP service</text>
+<text x="70" y="733" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Named scenes and room readings</text>
+<text x="70" y="759" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">No generic device commands</text>
+<path d="M260 600 v31" stroke="#64edc3" fill="none" stroke-width="2.5" marker-end="url(#a64edc3)"/>
+<path d="M720 316 v82" stroke="#80bcff" fill="none" stroke-width="2.5" marker-end="url(#a80bcff)"/>
+<rect x="508" y="400" width="424" height="124" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="509" y="417" width="4" height="90" rx="2" fill="#80bcff" stroke="#80bcff"/>
+<text x="530" y="432" text-anchor="start" font-size="16" fill="#80bcff" font-weight="700">OWNER SESSION</text>
+<text x="530" y="469" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Authenticated API</text>
+<text x="530" y="502" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">REST actions · WebSocket events</text>
+<path d="M720 525 v32" stroke="#80bcff" fill="none" stroke-width="2.5" marker-end="url(#a80bcff)"/>
+<rect x="508" y="631" width="424" height="149" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="509" y="648" width="4" height="115" rx="2" fill="#80bcff" stroke="#80bcff"/>
+<text x="530" y="663" text-anchor="start" font-size="16" fill="#80bcff" font-weight="700">PERSONAL</text>
+<text x="530" y="700" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Specialist tasks</text>
+<text x="530" y="733" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Calendar · property · travel</text>
+<text x="530" y="759" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Separate records per role</text>
+<path d="M720 600 v31" stroke="#80bcff" fill="none" stroke-width="2.5" marker-end="url(#a80bcff)"/>
+<path d="M1180 316 v82" stroke="#ffc77d" fill="none" stroke-width="2.5" marker-end="url(#affc77d)"/>
+<rect x="968" y="400" width="424" height="124" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="969" y="417" width="4" height="90" rx="2" fill="#ffc77d" stroke="#ffc77d"/>
+<text x="990" y="432" text-anchor="start" font-size="16" fill="#ffc77d" font-weight="700">RESTRICTED SESSION</text>
+<text x="990" y="469" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Phone receptionist</text>
+<text x="990" y="502" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Local transcription and synthesis</text>
+<path d="M1180 525 v32" stroke="#ffc77d" fill="none" stroke-width="2.5" marker-end="url(#affc77d)"/>
+<rect x="968" y="631" width="424" height="149" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="969" y="648" width="4" height="115" rx="2" fill="#ffc77d" stroke="#ffc77d"/>
+<text x="990" y="663" text-anchor="start" font-size="16" fill="#ffc77d" font-weight="700">CALL QUEUE</text>
+<text x="990" y="700" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Callback drafts only</text>
+<text x="990" y="733" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">No home or calendar credentials</text>
+<text x="990" y="759" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Owner reviews on private device</text>
+<path d="M1180 600 v31" stroke="#ffc77d" fill="none" stroke-width="2.5" marker-end="url(#affc77d)"/>
+<rect x="48" y="557" width="1344" height="43" rx="10" fill="#25304b" stroke="#7768a0"/>
+<text x="720" y="585" text-anchor="middle" font-size="20" fill="#e4adff" font-weight="700">POLICY CHECK     /     Who asked?     •     Which actions are allowed?     •     Is approval still valid?</text>
+<path d="M48 822 H1392" stroke="#39516a" fill="none" stroke-width="2.5"/>
+<text x="48" y="868" text-anchor="start" font-size="18" fill="#ffc77d" font-weight="700">PROVE IT</text>
+<text x="174" y="869" text-anchor="start" font-size="21" fill="#f3f8ff" font-weight="400">Try the same lighting request in the lounge and on a public call. Only the authorized room can act.</text>
+</svg>

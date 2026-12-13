@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif"><title id="title">Fiber first, Starlink on standby</title><desc id="desc">Three UniFi U7 Pro access points  /  One roaming network  /  Wired backhaul wherever available</desc>
+<marker id="a64edc3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#64edc3"/></marker>
+<marker id="a80bcff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#80bcff"/></marker>
+<marker id="affc77d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#ffc77d"/></marker>
+<marker id="ae4adff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#e4adff"/></marker>
+<marker id="abed0e5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#bed0e5"/></marker>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#091523" stroke="#091523"/>
+<rect x="48" y="38.5" width="4" height="9" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="55" y="34.0" width="4" height="18" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="62" y="29.0" width="4" height="28" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="69" y="35.0" width="4" height="16" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="76" y="31.5" width="4" height="23" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="83" y="38.0" width="4" height="10" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="106" y="50" text-anchor="start" font-size="19" fill="#64edc3" font-weight="700">WHOLE LIFE    /    SE 501</text>
+<text x="1392" y="50" text-anchor="end" font-size="18" fill="#bed0e5" font-weight="700">TARGET ARCHITECTURE      05 / 06</text>
+<text x="48" y="112" text-anchor="start" font-size="46" fill="#f3f8ff" font-weight="700">Fiber first, Starlink on standby</text>
+<text x="49" y="152" text-anchor="start" font-size="23" fill="#bed0e5" font-weight="400">Three UniFi U7 Pro access points  /  One roaming network  /  Wired backhaul wherever available</text>
+<rect x="48" y="192" width="390" height="130" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="49" y="209" width="4" height="96" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="70" y="224" text-anchor="start" font-size="16" fill="#64edc3" font-weight="700">WAN 1    /    PRIMARY</text>
+<text x="70" y="261" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Local fiber → ONT</text>
+<text x="70" y="294" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Confirm Ethernet handoff and tier</text>
+<rect x="48" y="356" width="390" height="130" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="49" y="373" width="4" height="96" rx="2" fill="#ffc77d" stroke="#ffc77d"/>
+<text x="70" y="388" text-anchor="start" font-size="16" fill="#ffc77d" font-weight="700">WAN 2    /    BACKUP</text>
+<text x="70" y="425" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Starlink Standard</text>
+<text x="70" y="458" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Router 3 bypass · clear sky view</text>
+<rect x="506" y="273" width="396" height="134" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="507" y="290" width="4" height="100" rx="2" fill="#80bcff" stroke="#80bcff"/>
+<text x="528" y="305" text-anchor="start" font-size="16" fill="#80bcff" font-weight="700">DUAL WAN    /    FAILOVER</text>
+<text x="528" y="342" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">UniFi Cloud Gateway Fiber</text>
+<text x="528" y="375" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Health checks and recovery</text>
+<path d="M439 257 H470 V310 H505" stroke="#64edc3" fill="none" stroke-width="2.5" marker-end="url(#a64edc3)"/>
+<path d="M439 421 H470 V370 H505" stroke="#ffc77d" fill="none" stroke-width="2.5" marker-end="url(#affc77d)"/>
+<path d="M903 340 H969" stroke="#80bcff" fill="none" stroke-width="2.5" marker-end="url(#a80bcff)"/>
+<rect x="970" y="273" width="422" height="134" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="971" y="290" width="4" height="100" rx="2" fill="#80bcff" stroke="#80bcff"/>
+<text x="992" y="305" text-anchor="start" font-size="16" fill="#80bcff" font-weight="700">10G SFP+    /    DAC UPLINK</text>
+<text x="992" y="342" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">UniFi Pro Max 16 PoE</text>
+<text x="992" y="375" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">4 × 2.5 GbE · 12 × 1 GbE · 180 W</text>
+<text x="1181" y="217" text-anchor="middle" font-size="23" fill="#64edc3" font-weight="700">Local paths stay on the LAN</text>
+<text x="1181" y="246" text-anchor="middle" font-size="20" fill="#bed0e5" font-weight="400">Studio · recorder · device radios</text>
+<path d="M1181 408 V530 H264" stroke="#80bcff" fill="none" stroke-width="2.5"/>
+<path d="M264 530 v40" stroke="#80bcff" fill="none" stroke-width="2.5" marker-end="url(#a80bcff)"/>
+<rect x="48" y="571" width="432" height="126" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="49" y="588" width="4" height="92" rx="2" fill="#80bcff" stroke="#80bcff"/>
+<text x="70" y="603" text-anchor="start" font-size="16" fill="#80bcff" font-weight="700">AP 01    /    U7 PRO    •    PoE+</text>
+<text x="70" y="640" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Main floor</text>
+<text x="70" y="673" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Living spaces · piano lounge</text>
+<path d="M720 530 v40" stroke="#80bcff" fill="none" stroke-width="2.5" marker-end="url(#a80bcff)"/>
+<rect x="504" y="571" width="432" height="126" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="505" y="588" width="4" height="92" rx="2" fill="#80bcff" stroke="#80bcff"/>
+<text x="526" y="603" text-anchor="start" font-size="16" fill="#80bcff" font-weight="700">AP 02    /    U7 PRO    •    PoE+</text>
+<text x="526" y="640" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Lower level</text>
+<text x="526" y="673" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Media room · office</text>
+<path d="M1176 530 v40" stroke="#80bcff" fill="none" stroke-width="2.5" marker-end="url(#a80bcff)"/>
+<rect x="960" y="571" width="432" height="126" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="961" y="588" width="4" height="92" rx="2" fill="#80bcff" stroke="#80bcff"/>
+<text x="982" y="603" text-anchor="start" font-size="16" fill="#80bcff" font-weight="700">AP 03    /    U7 PRO    •    PoE+</text>
+<text x="982" y="640" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Attached garage</text>
+<text x="982" y="673" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Gym · workbench · parking</text>
+<text x="48" y="747" text-anchor="start" font-size="21" fill="#f3f8ff" font-weight="400">Cat6 from switch to each AP. If a cable route is blocked, try one wireless hop with local PoE+ power.</text>
+<text x="48" y="788" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Separate trusted, IoT, camera and guest traffic. Keep the ONT, Starlink, gateway and switch on backup power.</text>
+<path d="M48 822 H1392" stroke="#39516a" fill="none" stroke-width="2.5"/>
+<text x="48" y="868" text-anchor="start" font-size="18" fill="#ffc77d" font-weight="700">PROVE IT</text>
+<text x="174" y="869" text-anchor="start" font-size="21" fill="#f3f8ff" font-weight="400">Disconnect fiber, start a new call, restore fiber, then disconnect both WANs and test a local scene.</text>
+</svg>

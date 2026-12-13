@@ -1,12 +1,16 @@
 # Software Engineering 501 · Build a personal assistant and home controller with local AI
 
-**The experiment.** Can a household build, test and maintain its own software using only locally running, openly licensed models for all AI engineering? Can the finished assistant also run without a hosted model? Prove both claims separately. Start with a laptop, recorded test phrases and a simulated lamp. Build on a 512 GB Mac Studio. Deploy to a separate Mac mini. Unplug the Studio before the final exam.
+**The experiment.** Can a household build, test and maintain its own software using only locally running, openly licensed models for all AI engineering? Can the finished assistant also run without a hosted model? Prove both claims separately. Start with a laptop, recorded test phrases and a simulated lamp. Build on a 512 GB Mac Studio. Run staging and production on that same machine. Stop the builder during the final exam and prove the house keeps working.
 
 **Course plan · February–March 2027.** This outline is planning material prepared with hosted AI. It is outside the experiment. Start the assessed implementation in a clean repository with human-authored requirements. Have a local model propose the architecture, interfaces, code, tests, deployment and maintenance plan. Even the examples below are teaching aids, never seed code for the assessed build.
 
 A technician calls your longtime number. “I can come Thursday at two. Can someone let me in?” Your assistant takes a message. Your property bot finds the open service ticket. Your calendar offers a conflict-free window. You approve a callback from your public number. When Thursday arrives, a doorbell event reminds you which visit you expected. **Who opens the door?** You do.
 
 [SE301](https://clarkhuang.github.io/software-engineering-301/) established where model requests run. [SE401](https://clarkhuang.github.io/software-engineering-401/) introduced coordinated engineering work. Here we apply those lessons to household decisions where a wrong answer can affect another person.
+
+[Six architecture diagrams](architecture.md) · [Equipment and buying links](equipment.md) · [Itemized CSV](equipment.csv)
+
+[![Studio overview with room voice, private app and public calls](whole-life.svg)](architecture.md)
 
 ## Voice is the everyday interface
 
@@ -35,7 +39,7 @@ No dashboard is required for routine work. A familiar voice is a preference hint
 | Household policy service | Check identity, scope, expiry and duplicate requests | Expose named actions with typed inputs |
 | Our home service | Operate drivers, run rules and report observed state | Physical switches survive a host outage |
 | Mac Studio · builder | Local design, coding, tests, review and signed builds | No production household secrets or live devices |
-| Mac mini · runtime | Voice, models, phone adapter, rules, device drivers and personal jobs | Runs the last approved build without the Studio |
+| Studio · production | Voice, models, phone adapter, rules, device drivers and personal jobs | Runs the last approved build independently of development |
 | Engineering and publishing | Use T3 to review learning-site changes in a separate project | Home data never enters the public build |
 
 **Choose a baseline.** OpenCode with one explicitly selected Ollama model handles engineering. Goose or a custom local runner handles personal jobs. T3 can be the editor if all auxiliary inference stays local. Grok Bot, Grok Voice and Bland are optional comparisons outside the measured build. Home Assistant is an optional interoperability exercise.
@@ -89,13 +93,15 @@ Check the ticket, resolve the date and time zone, and offer a draft. Bind approv
 
 Write a device simulator, stable identifiers, discovery, pairing and capability validation. Start with one Zigbee coordinator and switch via Zigbee2MQTT. Add Z-Wave or Matter only as needed. Never automatically trust discovered devices.
 
-**Pass when** the wall switch and local scene work with the internet and model server offline. Stop the Mini and confirm physical controls still work. Record which scenes are lost.
+**Pass when** the wall switch and local scene work with the internet and model server offline. Stop the Studio and confirm physical controls still work. Record which scenes are lost.
 
 ### 06 · Build shared rules and a private SwiftUI companion
 
 Use a SwiftUI room view, REST actions and real-time event updates. Show requested and observed state separately. Build evening, movie and gym scenes with a manual override. Start with notifications for heating, water and high-power appliances.
 
 **Pass when** stale sensor data produces an unknown status and a manual override survives the next automation cycle.
+
+**Guest challenge.** Implement a [two-hour gym invitation](architecture.md#06-invite-someone-without-sharing-the-house) using personal Google sign-in. Deny a forwarded link, unauthorized entry and a queued command that outlives the grant.
 
 ### 07 · Make voice the primary interface
 
