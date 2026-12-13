@@ -371,7 +371,7 @@ def page(path, title, desc, body, current="", main_class="", video=None, noindex
   <meta name="twitter:description" content="{E(desc)}">
   <meta name="twitter:image" content="{share}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-{font_links()}  <link rel="stylesheet" href="/styles.css?v=8a6e4486e4">
+{font_links()}  <link rel="stylesheet" href="/styles.css?v=cb299b3217">
 {extra_head}{AF.head_links()}{page_jsonld(title, desc, canon, video=video) if current != "404" else ""}{analytics_head()}</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -404,6 +404,9 @@ def page(path, title, desc, body, current="", main_class="", video=None, noindex
 {extra_js}</body>
 </html>
 """
+    if path.startswith("software-engineering-501/") and not path.endswith("/index.html"):
+        twin = os.path.basename(path)[:-5] + ".md"
+        doc = doc.replace('href="index.md"', f'href="{twin}"').replace('>index.md</a>', f'>{twin}</a>').replace('/software-engineering-501/index.md', '/software-engineering-501/' + twin)
     full = os.path.join(SITE, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, "w").write(doc)
@@ -641,16 +644,33 @@ def build():
               + '<h3>Silicon Valley C Players</h3><p>A free OpenBook that begins by dreaming in green and ends by dreaming about AI. Written and interviewed by AI.</p>'
               + '<p class="progress">Videobook and audio preview</p><span class="card-cta">Watch the preview</span></a>'
               + '<p class="card-extra">Chapter 17b, <a href="/book/chapters/17b-building-blocks/">Building Blocks</a>, and Chapter 36, <a href="/book/chapters/36-sick-well-fit/">Sick, Well, Fit</a>, are pre-released in full.</p></div>')
-    body = f"""      <section class="hero" aria-labelledby="about-heading">
+    body = f"""      <section class="hero field-guide" aria-labelledby="about-heading">
         <div class="hero-copy">
-          <h1 id="about-heading">Clark Huang</h1>
-          <p class="hero-cta"><a class="btn" href="/ai-tips/">Start with AI Tips</a><a class="btn ghost" href="/book/">Book preview</a><a class="btn ghost" href="/software-engineering-501/">Explore SE 501</a></p>
-          {BIO}
+          <p class="edition">Free video courses by Clark Huang</p>
+          <h1 id="about-heading">Build software with AI.</h1>
+          <p class="deck">Start with a task you do every week. Learn to automate it, check the results and run your own AI at home.</p>
+          <p class="hero-cta"><a class="btn" href="/ai-tips/">Start with AI Tips</a><a href="#series-heading">Browse courses</a></p>
+          <details class="author-note"><summary>About Clark Huang</summary>{BIO}</details>
         </div>
-        {HERO_ART}
+        <a class="lead-film" href="/software-engineering-501/08/">
+          <img src="/videos/se501-08.jpg" width="1280" height="720" fetchpriority="high" alt="">
+          <span class="edition">SE 501 · Lesson 8 · 1:55</span>
+          <strong>Choose the right camera view</strong>
+          <span>Watch the lab <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7H16M10 1L16 7L10 13" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        </a>
       </section>
+      <section class="finder" hidden aria-label="Lesson finder" data-catalog="/lessons.json">
+        <div class="find-row" role="search">
+          <label for="lesson-query">Find a lesson</label>
+          <input id="lesson-query" type="search" placeholder="Try local models, voice or testing" maxlength="100" aria-controls="lesson-results">
+          <select aria-label="Filter by course" id="course-filter"><option value="">All courses</option></select>
+          <button type="button" class="reset" disabled>Clear</button>
+        </div>
+        <p role="status"></p><ol id="lesson-results"></ol>
+      </section>
+      <script src="/assets/finder.js" defer></script>
       <section aria-labelledby="series-heading" data-status-scope>
-        <div class="section-head"><h2 id="series-heading">Learn</h2><p class="section-note">Short video lessons on AI-native software work. Your progress is remembered on this device. <button type="button" class="reset" data-reset-progress hidden>Reset progress</button><span class="status" role="status" data-status></span></p></div>
+        <div class="section-head"><h2 id="series-heading">Explore the courses</h2><p class="section-note">Short video lessons on AI-native software work. Your progress is remembered on this device. <button type="button" class="reset" data-reset-progress hidden>Reset progress</button><span class="status" role="status" data-status></span></p></div>
         <div class="course-path">
           <a href="/software-engineering-301/"><b>SE 301</b><strong>Run your own AI studio</strong><span>3 videos · Local models and coding agents</span></a>
           <a href="/software-engineering-401/"><b>SE 401</b><strong>Build and operate an app</strong><span>10 videos · From prototype to handoff</span></a>
@@ -664,7 +684,7 @@ def build():
         <div class="section-head"><h2 id="ask-connect-heading">Ask, connect, contribute</h2><p class="section-note">Search the lessons and the book preview, or hook your own AI to this site.</p></div>
         <div class="cards">
           <a class="card" href="/ask/"><div class="card-meta"><span class="card-num">Ask</span></div><h3>Ask the Book</h3><p>Search lessons, chapters, and transcripts in your browser, or send a cited prompt to ChatGPT, Claude, Grok, or Perplexity.</p><span class="card-cta">Ask a question</span></a>
-          <a class="card" href="/contribute/#mcp"><div class="card-meta"><span class="card-num">MCP</span></div><h3>Connect your AI</h3><p>A public, read-only GitMCP endpoint at <span class="url">gitmcp.io/<wbr>clarkhuang/<wbr><span class="nobr">clarkhuang.github.io.</span></span> Contributions still go through GitHub issues.</p><span class="card-cta">Get the config</span></a>
+          <a class="card" href="/mcp/"><div class="card-meta"><span class="card-num">MCP</span></div><h3>Connect your AI</h3><p>Give your assistant read-only access to lessons, transcripts and captions through the local MCP server.</p></a>
           <a class="card" href="/contributors/"><div class="card-meta"><span class="card-num">OpenBook</span></div><h3>Contributors</h3><p>People whose contributions have landed on the site, listed by public GitHub display name or handle. You can choose how, or whether, you are credited.</p><span class="card-cta">See the list</span></a>
         </div>
       </section>"""

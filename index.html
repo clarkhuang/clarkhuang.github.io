@@ -23,8 +23,9 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=8a6e4486e4">
+  <link rel="stylesheet" href="/styles.css?v=cb299b3217">
   <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="collection" type="application/json" href="/lessons.json" title="All lessons">
   <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Clark Huang — AI-native software learning", "description": "Public learning pages by Clark Huang on AI-native software workflows: AI Tips, Software Engineering 101 through 501, and Silicon Valley C Players, a free OpenBook (an embellished fictional dramatization).", "url": "https://clarkhuang.github.io/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/index.md"}}</script>
   <script>
@@ -65,7 +66,7 @@
       <details class="ai-use">
         <summary>Use this page with your AI</summary>
         <div class="ai-use-body">
-          <p>Copy the prompt below and paste it into ChatGPT, Claude, Grok, or any other chat tool. It points the tool at this page’s Markdown twin and at the site index, so it can read the material without browsing.</p>
+          <p>Copy this prompt into your assistant. If it cannot open links, paste the Markdown text below the prompt.</p>
           <div class="ai-prompt" data-status-scope>
             <pre id="ai-prompt-text" tabindex="0">Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/index.md (plus https://clarkhuang.github.io/AGENTS.md). Summarize this page, then act as my guide to Clark Huang&#x27;s site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.</pre>
             <p class="tools"><button type="button" class="btn ghost" data-copy="ai-prompt-text" hidden>Copy prompt</button><span class="status" role="status" data-status></span></p>
@@ -73,39 +74,33 @@
           <p class="ai-use-links">Machine-readable: <a href="index.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
         </div>
       </details>
-      <section class="hero" aria-labelledby="about-heading">
+      <section class="hero field-guide" aria-labelledby="about-heading">
         <div class="hero-copy">
-          <h1 id="about-heading">Clark Huang</h1>
-          <p class="hero-cta"><a class="btn" href="/ai-tips/">Start with AI Tips</a><a class="btn ghost" href="/book/">Book preview</a><a class="btn ghost" href="/software-engineering-501/">Explore SE 501</a></p>
-          <p class="bio">Clark Huang is a software engineer and technology executive with more than 30 years in the field. He studied computer science, with a minor in music, at the University of California, Berkeley from 1993 to 1997. He is Chief Technology Officer at <a href="https://trulyfree.com/">Truly Free</a> and <a href="https://trulyfreehome.com/">Truly Free Home</a>, a role he has held since 2025, and Co-Founder and CTO of <a href="https://getecio.com/">eCIO</a>, a nonprofit investment advisor, and its sister company <a href="https://evestech.com/">eVestech</a>, where he oversees technology strategy and operational efficiency. A seasoned technologist and serial founder, he champions AI-native engineering, building teams and workflows where people and AI agents plan, build, and verify software together. He is also an active investor in private equity and special purpose vehicles focused on AI and technology.</p>
+          <p class="edition">Free video courses by Clark Huang</p>
+          <h1 id="about-heading">Build software with AI.</h1>
+          <p class="deck">Start with a task you do every week. Learn to automate it, check the results and run your own AI at home.</p>
+          <p class="hero-cta"><a class="btn" href="/ai-tips/">Start with AI Tips</a><a href="#series-heading">Browse courses</a></p>
+          <details class="author-note"><summary>About Clark Huang</summary><p class="bio">Clark Huang is a software engineer and technology executive with more than 30 years in the field. He studied computer science, with a minor in music, at the University of California, Berkeley from 1993 to 1997. He is Chief Technology Officer at <a href="https://trulyfree.com/">Truly Free</a> and <a href="https://trulyfreehome.com/">Truly Free Home</a>, a role he has held since 2025, and Co-Founder and CTO of <a href="https://getecio.com/">eCIO</a>, a nonprofit investment advisor, and its sister company <a href="https://evestech.com/">eVestech</a>, where he oversees technology strategy and operational efficiency. A seasoned technologist and serial founder, he champions AI-native engineering, building teams and workflows where people and AI agents plan, build, and verify software together. He is also an active investor in private equity and special purpose vehicles focused on AI and technology.</p></details>
         </div>
-        <svg class="hero-art" viewBox="0 0 400 320" role="presentation" aria-hidden="true">
-  <rect width="400" height="320" fill="none"/>
-  <g class="trace-dim trace" fill="none">
-    <path d="M20 260 H140 V180 H240"/>
-    <path d="M40 40 H160 V120 H300"/>
-    <path d="M300 120 V220 H380"/>
-    <path d="M140 260 V300"/>
-    <rect x="128" y="168" width="24" height="24" rx="2"/>
-    <rect x="228" y="108" width="24" height="24" rx="2"/>
-    <circle cx="140" cy="260" r="5"/>
-    <circle cx="40" cy="40" r="5"/>
-    <circle cx="380" cy="220" r="5"/>
-  </g>
-  <g class="trace glow-line">
-    <path d="M30 200 C80 200 90 80 160 80 S260 160 310 90 S360 40 390 70"/>
-    <path d="M60 280 C120 240 180 250 220 200 S300 150 360 180"/>
-  </g>
-  <g class="node">
-    <rect x="148" y="68" width="24" height="24" rx="3"/>
-    <rect x="208" y="188" width="24" height="24" rx="3"/>
-    <circle cx="310" cy="90" r="6"/>
-    <circle cx="220" cy="200" r="6"/>
-  </g>
-</svg>
+        <a class="lead-film" href="/software-engineering-501/08/">
+          <img src="/videos/se501-08.jpg" width="1280" height="720" fetchpriority="high" alt="">
+          <span class="edition">SE 501 · Lesson 8 · 1:55</span>
+          <strong>Choose the right camera view</strong>
+          <span>Watch the lab <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7H16M10 1L16 7L10 13" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        </a>
       </section>
+      <section class="finder" hidden aria-label="Lesson finder" data-catalog="/lessons.json">
+        <div class="find-row" role="search">
+          <label for="lesson-query">Find a lesson</label>
+          <input id="lesson-query" type="search" placeholder="Try local models, voice or testing" maxlength="100" aria-controls="lesson-results">
+          <select aria-label="Filter by course" id="course-filter"><option value="">All courses</option></select>
+          <button type="button" class="reset" disabled>Clear</button>
+        </div>
+        <p role="status"></p><ol id="lesson-results"></ol>
+      </section>
+      <script src="/assets/finder.js" defer></script>
       <section aria-labelledby="series-heading" data-status-scope>
-        <div class="section-head"><h2 id="series-heading">Learn</h2><p class="section-note">Short video lessons on AI-native software work. Your progress is remembered on this device. <button type="button" class="reset" data-reset-progress hidden>Reset progress</button><span class="status" role="status" data-status></span></p></div>
+        <div class="section-head"><h2 id="series-heading">Explore the courses</h2><p class="section-note">Short video lessons on AI-native software work. Your progress is remembered on this device. <button type="button" class="reset" data-reset-progress hidden>Reset progress</button><span class="status" role="status" data-status></span></p></div>
         <div class="course-path">
           <a href="/software-engineering-301/"><b>SE 301</b><strong>Run your own AI studio</strong><span>3 videos · Local models and coding agents</span></a>
           <a href="/software-engineering-401/"><b>SE 401</b><strong>Build and operate an app</strong><span>10 videos · From prototype to handoff</span></a>
@@ -119,7 +114,7 @@
         <div class="section-head"><h2 id="ask-connect-heading">Ask, connect, contribute</h2><p class="section-note">Search the lessons and the book preview, or hook your own AI to this site.</p></div>
         <div class="cards">
           <a class="card" href="/ask/"><div class="card-meta"><span class="card-num">Ask</span></div><h3>Ask the Book</h3><p>Search lessons, chapters, and transcripts in your browser, or send a cited prompt to ChatGPT, Claude, Grok, or Perplexity.</p><span class="card-cta">Ask a question</span></a>
-          <a class="card" href="/contribute/#mcp"><div class="card-meta"><span class="card-num">MCP</span></div><h3>Connect your AI</h3><p>A public, read-only GitMCP endpoint at <span class="url">gitmcp.io/<wbr>clarkhuang/<wbr><span class="nobr">clarkhuang.github.io.</span></span> Contributions still go through GitHub issues.</p><span class="card-cta">Get the config</span></a>
+          <a class="card" href="/mcp/"><div class="card-meta"><span class="card-num">MCP</span></div><h3>Connect your AI</h3><p>Give your assistant read-only access to lessons, transcripts and captions through the local MCP server.</p></a>
           <a class="card" href="/contributors/"><div class="card-meta"><span class="card-num">OpenBook</span></div><h3>Contributors</h3><p>People whose contributions have landed on the site, listed by public GitHub display name or handle. You can choose how, or whether, you are credited.</p><span class="card-cta">See the list</span></a>
         </div>
       </section>
@@ -130,7 +125,7 @@
       <div class="footer-cols">
         <nav class="footer-col course-links" aria-label="Learn"><p class="footer-h">Learn</p><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/my-learning/">My learning</a></nav>
         <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/about/">About</a><a href="/book/">Book preview</a><a href="/ask/">Ask the Book</a><a href="/contribute/">Contribute</a><a href="/contributors/">Contributors</a><a href="/credits/">Credits</a><a href="/copy-this/">Copy this project</a><a href="/mcp/">MCP server</a><a href="/change-log/">Change Log</a></nav>
-        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a><a href="/lessons.json">Lesson catalog (JSON)</a><a href="/.well-known/mcp.json">MCP manifest</a></nav>
         <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
       </div>
       <div class="footer-fine">
