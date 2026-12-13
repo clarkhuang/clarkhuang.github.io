@@ -102,7 +102,7 @@
     var mode = chooser ? chooser.value : "hybrid";
     if (mode !== "keyword") startVectors();
     var active = state === "ready" ? mode : "keyword";
-    var hits = index.search(q,active,e => !chooser || e.id !== "software-engineering-201/hybrid-search/index.md").slice(0,box.hasAttribute("data-ask-book-page") ? 12 : 5);
+    var hits = index.search(q,active,chooser ? "software-engineering-201/hybrid-search/index.md" : null).slice(0,box.hasAttribute("data-ask-book-page") ? 12 : 5);
     var label = mode === "keyword" ? "Keyword" : state === "loading" ? "Keyword · loading vectors" :
       state === "offline" ? "Keyword · vectors unavailable" : mode === "vector" ? "Vector" : "Hybrid";
     if (status) {
@@ -273,7 +273,7 @@
       pages.forEach(enhance);
       /* Prefill from ?q= on the full page. */
       var params = new URLSearchParams(location.search);
-      var q = params.get("q");
+      var q = new URLSearchParams(location.hash.slice(1)).get("q") || params.get("q");
       if (q) {
         pages.forEach(function (box) {
           var field = $("[data-ask-q]", box);
