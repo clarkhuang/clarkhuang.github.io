@@ -1,8 +1,8 @@
 # Clark Huang
 
-> Public learning pages on AI-native software workflows: short video lessons (AI Tips, Software Engineering 101 and 201) and a preview of Silicon Valley C Players, a free OpenBook.
+> Public learning pages on AI-native software workflows: short video lessons (AI Tips and Software Engineering 101 through 501) and a preview of Silicon Valley C Players, a free OpenBook.
 
-The HTML pages are for people. Every page also has an `index.md` twin and an `AGENTS.md` that an AI tool can fetch directly, so you can summarize the material and navigate the site from a single link, without using a browser.
+The HTML pages are for people. For a lesson, fetch `markdown_url` from [the catalog](https://clarkhuang.github.io/lessons.json), read `agents_url` and cite `page_url`. For reference guides, follow the HTML Markdown alternate. Use the transcript to verify quotes. SE 501 demonstrations use simulations.
 
 Optional: start with [https://clarkhuang.github.io/AGENTS.md](https://clarkhuang.github.io/AGENTS.md) for how to help a reader, then come back here for the catalog.
 
