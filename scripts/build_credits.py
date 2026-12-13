@@ -725,7 +725,7 @@ def render_html(data: dict) -> str:
   <meta property="og:description" content="People whose contributions have landed on Clark Huang's learning site and the OpenBook Silicon Valley C Players.">
   <meta property="og:url" content="https://clarkhuang.github.io/contributors/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css?v=cb299b3217">
+  <link rel="stylesheet" href="/styles.css?v=c83e66cba4">
   <link rel="stylesheet" href="/assets/ask-book.css">
   <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
   <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
@@ -738,6 +738,16 @@ def render_html(data: dict) -> str:
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <form class="global-search" role="search" aria-label="Header site search" action="/ask/">
+        <div class="search-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="Search the entire site" aria-controls="header-hits" placeholder="Search the entire site" maxlength="300" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Search</button>
+        </div>
+        <div class="global-results" id="header-hits" hidden>
+          <p role="status"></p><ol></ol><a href="/ask/">See all results</a>
+        </div>
+      </form>
       <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/book/">Book</a><a href="/ask/">Search</a></nav>
     </div>
   </header>
@@ -779,6 +789,16 @@ def render_html(data: dict) -> str:
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <form class="global-search" role="search" aria-label="Footer site search" action="/ask/">
+        <div class="search-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="Search the entire site" aria-controls="footer-hits" placeholder="Search the entire site" maxlength="300" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Search</button>
+        </div>
+        <div class="global-results" id="footer-hits" hidden>
+          <p role="status"></p><ol></ol><a href="/ask/">See all results</a>
+        </div>
+      </form>
       <div class="footer-cols">
         <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/contribute/">Contribute with your AI</a><a href="/copy-this/">Copy this for yourself</a><a href="/ask/">Site search</a><a href="/contributors/">Contributors</a><a href="/book/">Book preview</a><a href="/change-log/">Change Log</a></nav>
         <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/contributors.json">contributors.json</a><a href="/llms.txt">llms.txt</a></nav>
@@ -792,6 +812,7 @@ def render_html(data: dict) -> str:
     </div>
   </footer>
   <script src="/assets/site.js" defer></script>
+  <script src="/assets/global-search.js" defer></script>
 </body>
 </html>
 """

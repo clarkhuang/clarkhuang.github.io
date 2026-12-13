@@ -18,7 +18,7 @@ def clock(s):
     return f'{t//60}:{t%60:02}'
 d='2026-12-13'
 stamp=d+'T14:00:00-05:00'
-lab_text=(root/'index.md').read_text()
+lab_text=(root/'handbook.md').read_text()
 labs=re.findall(r'^### (\d\d) · [^\n]+\n(.*?)(?=^###? |\Z)',lab_text,re.S|re.M)
 assert len(labs)==10
 for num,lesson in films.items():
@@ -59,9 +59,3 @@ for num,lesson in films.items():
     gen.page(str(dest/'index.html'),title+' — SE 501 — Clark Huang',question,body,root.name,main_class='lesson',video=video)
 all_courses['series']=[s for s in all_courses['series'] if s['id']!='se501']+[series]
 catalog.write_text(json.dumps(all_courses,ensure_ascii=False,indent=2)+'\n')
-course_file=root/'index.md'
-intro=course_file.read_text()
-intro=re.sub('<!-- films -->.*?<!-- end films -->\\n*','',intro,flags=re.S)
-intro=intro.replace('**The experiment.**','<!-- films -->\n## Watch the series\n\n'+'\n'.join(rows)+'\n<!-- end films -->\n\n**The experiment.**')
-course_file.write_text(intro)
-grid='<h2>Watch the series</h2><p>Ten narrated simulations · '+clock(sum(l['duration_seconds'] for l in series['lessons']))+' total · English captions and transcripts</p><div class="film-index">'+''.join(cards)+'</div>'

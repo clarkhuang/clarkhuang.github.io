@@ -57,14 +57,14 @@ export function createEngine(data) {
     for (const doc of docs) if (doc.entry.embedding) doc.embedding = unpack(doc.entry.embedding);
     model = table;
   }
-  function search(input, mode='hybrid', filter=()=>true) {
+  function search(input, mode='hybrid', skipId=null) {
     const query = input.trim().toLowerCase().slice(0,300);
     const words = [...new Set(terms(query))].slice(0,32);
     if (!words.length) return [];
     const vector = model && mode !== 'keyword' && embed(words, model);
     const rows = new Map();
     for (const doc of docs) {
-      if (!filter(doc.entry)) continue;
+      if (doc.entry.id === skipId) continue;
       if (!rows.has(doc.key)) rows.set(doc.key,{entry:doc.entry, keyword:0, vector:0, score:0});
       const row = rows.get(doc.key);
       row.keyword = Math.max(row.keyword, lexical(doc,query,words));

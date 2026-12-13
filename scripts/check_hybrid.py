@@ -31,7 +31,7 @@ const engine = createEngine(load('search-index.json'));
 assert.equal(engine.search('T3 Code')[0].entry.id,'se301/03');
 assert.throws(() => engine.install({id:'wrong'}));
 engine.install(load('assets/search-model.json'));
-assert.equal(engine.search('guest','hybrid',e=>e.id.startsWith('se501/')).every(h=>h.entry.id.startsWith('se501/')),true);
+
 console.log(JSON.stringify(load(0).map(([q,mode])=>engine.search(q,mode).slice(0,8).map(x=>x.entry.id))));
 """
 js = json.loads(subprocess.check_output(['node','--input-type=module','-e',script],
@@ -44,3 +44,19 @@ for (query,mode), ids in zip(cases,js):
         assert (ids[0] if ids else None) == queries[query], (query,ids)
 assert api.rank(data,None,'T3 Code')[0]['entry']['id'] == 'se301/03'
 print(f"{len(cases)} browser/MCP comparisons passed, {len(data['entries'])} vectors verified.")
+
+# Every shared public template has two global search controls and an indexed page.
+from urllib.parse import urlsplit
+addresses = {urlsplit(e['url']).path for e in data['entries']}
+for path in ROOT.rglob("*.html"):
+    if set(path.relative_to(ROOT).parts) & {'integrations', 'node_modules', '.git'}:
+        continue
+    html = path.read_text()
+    if '<header class="site-header">' not in html:
+        continue
+    assert html.count('class="global-search"') == 2, path
+    assert html.count('src="/assets/global-search.js"') == 1, path
+    assert 'course-filter' not in html, path
+    route = '/' + path.relative_to(ROOT).as_posix().removesuffix('index.html')
+    if route not in ('/404.html','/admin/'):
+        assert route in addresses, route

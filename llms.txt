@@ -128,6 +128,8 @@ Optional: start with [https://clarkhuang.github.io/AGENTS.md](https://clarkhuang
 
 ## [SE 501 · Whole Life](https://clarkhuang.github.io/software-engineering-501/index.md)
 
+[Project handbook and acceptance tests](https://clarkhuang.github.io/software-engineering-501/handbook.md)
+
 - [01 · Prove the model is local](https://clarkhuang.github.io/software-engineering-501/01/index.md) — Where did the request actually go?
 - [02 · Give each specialist a limited job](https://clarkhuang.github.io/software-engineering-501/02/index.md) — How much should a repair assistant know?
 - [03 · Answer a call without moving a number](https://clarkhuang.github.io/software-engineering-501/03/index.md) — Can the assistant listen and still be interrupted?
