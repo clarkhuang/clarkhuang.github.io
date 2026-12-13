@@ -70,7 +70,7 @@ def main(site):
         html = open(os.path.join(site, rel), encoding="utf-8").read()
         if old_privacy in html:
             print(f"ERROR {rel}: footer still says there is no analytics"); errors += 1
-        if rel == "software-engineering-301/computer-use/practice.html":
+        if rel.removeprefix("staging/") == "software-engineering-301/computer-use/practice.html":
             # Keep the synthetic exercise isolated from analytics and remote scripts.
             policy = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"
             if f'http-equiv="Content-Security-Policy" content="{policy}"' not in html or ga_id in html:
