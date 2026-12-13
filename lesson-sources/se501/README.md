@@ -1,36 +1,29 @@
-# SE501 · Design and recording outline
+# SE501 · Build locally, operate by voice
 
-[Ten lessons](../../software-engineering-501/index.md) · [Build sheet](../../software-engineering-501/build.md)
+[Course](../../software-engineering-501/index.md) · [Build protocol](../../software-engineering-501/build.md)
 
-## Opening animation storyboard
+## Opening sequence
 
-Follow one fictional call. Highlight only the path that is active. Pause at the approval decision. Replay the event after the Studio goes offline, then operate the wall control.
+Ask for a voice briefing, disconnect the builder, then change a light. Show a phone caller requesting a visit and the owner's private approval for a callback. End with a denied door request.
 
 ```mermaid
 flowchart TD
-    C[Public caller] --> B[Bland or simulated call]
-    B --> D[Message intake]
-    D --> G[Grok Bot]
-    D -. alternative .-> O[Goose]
-    O --> M[Local model]
-    G --> Q[Household task queue]
-    O --> Q
-    Q --> R[Owner review on private phone]
-    R -->|One callback| B
-    R -->|Approved scene| P[Household policy service]
-    P --> H[Home Assistant]
-    W[Wall controls] --> H
-    H --> L[Lights]
-    H --> N[Status notification]
-    N --> R
+    B[Human brief] --> S[Mac Studio local coding model]
+    S --> T[Offline tests and review]
+    T -->|Signed release| M[Mac mini runtime]
+    W[Room microphone] --> V[Local speech pipeline]
+    C[Public caller] --> P[Twilio media relay]
+    P --> V
+    V --> M
+    M --> A[Local assistant]
+    A --> G[Policy and MCP tools]
+    I[Private iPhone approvals] --> G
+    G --> H[Home rules and drivers]
+    G --> D[Personal task queue]
+    H --> R[Observed device state]
+    R --> V
 ```
 
-The two assistant routes are alternatives. External call intake can only create a draft. A scene requires a separate trusted request. No access control action is exposed. Show a different color for a human approval and a device observation. Use synthetic data for all recordings.
+Speech, policy, assistant, queue and home services run on the Mini. Separate caller and resident permissions. No caller path to device commands. Record failure drills with fictional data. Never put real household details in course media.
 
-## Production checklist
-
-- Before filming, verify the phone plan and call transfer features with a spare line. If unavailable, label the demo as simulated throughout.
-- Record manual, network-down and assistant-down paths in each physical lab.
-- Capture metrics on actual hardware and distinguish the model processing time from tool and approval time.
-- Review transcripts and stills for identifying details before release.
-- Run `python3 lesson-sources/se501/publish_page.py` and `python3 sitegen/check_site.py .` after editing the Markdown. Keep previews unlisted until editorial review.
+Run `python3 lesson-sources/se501/publish_page.py` with Python-Markdown installed and `python3 sitegen/check_site.py .` from the repository root. Keep unlisted pending review.

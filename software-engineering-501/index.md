@@ -1,43 +1,56 @@
-# Software Engineering 501 · Personal assistants and whole-home automation
+# Software Engineering 501 · Build a personal assistant and home controller with local AI
 
-**Course plan · Draft for the February–March 2027 build.** Ten labs, one household, two ways to run the assistant. Start with a laptop and a simulated light. Finish with a home that works during a network outage and a personal assistant that knows when to ask.
+**The experiment.** Can a household build, test and maintain its own software using only locally running, openly licensed models for all AI engineering? Can the finished assistant also run without a hosted model? Prove both claims separately. Start with a laptop, recorded test phrases and a simulated lamp. Build on a 512 GB Mac Studio. Deploy to a separate Mac mini. Unplug the Studio before the final exam.
+
+**Course plan · February–March 2027.** This outline is planning material prepared with hosted AI. It is outside the experiment. Start the assessed implementation in a clean repository with human-authored requirements. Have a local model propose the architecture, interfaces, code, tests, deployment and maintenance plan. Even the examples below are teaching aids, never seed code for the assessed build.
 
 A technician calls your longtime number. “I can come Thursday at two. Can someone let me in?” Your assistant takes a message. Your property bot finds the open service ticket. Your calendar offers a conflict-free window. You approve a callback from your public number. When Thursday arrives, a doorbell event reminds you which visit you expected. **Who opens the door?** You do.
 
 [SE301](https://clarkhuang.github.io/software-engineering-301/) established where model requests run. [SE401](https://clarkhuang.github.io/software-engineering-401/) introduced coordinated engineering work. Here we apply those lessons to household decisions where a wrong answer can affect another person.
 
+## Voice is the everyday interface
+
+Walk into the kitchen and ask, “What changed while I was away?” Hear only a short household summary. Ask, “Anything private?” and get a discreet invitation to continue on a personal device. Say “Set the lounge to reading light” and hear confirmation only after the device reports success. Say “Cancel” to interrupt speech and stop any pending request. A completed action may need a separate undo.
+
+No dashboard is required for routine work. A familiar voice is a preference hint, never proof of identity. Keep a physical mute, manual switches and an accessible text alternative. Use a paired, authenticated device to approve a specific recipient, amount or sensitive change. Never treat a phone caller, a TV or a room microphone as an authorized resident.
+
+**Graduation test.** Complete a morning briefing, lighting change, reminder, status check and correction with the phone in your pocket. Repeat with music playing. Log speech errors, interruptions, unintended actions and time to first audible response. Require zero sensitive actions from replayed speech. When hearing, speech or the network fails, demonstrate independent controls.
+
 ## What you will build
 
 - A personal assistant with separate records for people, appointments, household tasks and decisions.
 - A phone receptionist with a public number and a private way to reach you.
-- A local Home Assistant controller with physical controls and a small set of permitted voice commands.
+- A custom controller, device registry, event log, rules, iOS controls and an MCP interface for approved voice commands.
 - A replayable test that proves a phone request can become a reminder without granting access to the house.
 
-**No equipment required for the first pass.** Use a fictional household, a sample call and Home Assistant helpers to stand in for devices. Keep real addresses, medical information, phone numbers, footage, access codes and network details out of shared coursework.
+**No equipment required for the first pass.** Use fictional names and local simulators. Keep private records and credentials out of course materials.
 
 ## Architecture · who gets to do what?
 
 | Component | Job | Boundary |
 | --- | --- | --- |
-| Public line and Bland | Screen calls, collect a purpose and suggest a callback | Treat the caller and transcript as untrusted |
+| Public line and Twilio | Carry calls and texts to our software | Treat caller input as untrusted. No hosted speech or reasoning |
 | Private mobile line | Reach the owner directly and deliver notifications | Approve sensitive actions in an authenticated app |
-| Grok Bot or Goose | Interpret requests and choose a specialist | One coordinator owns each task and its history |
+| Local assistant using Goose or a custom runner | Interpret requests and choose a specialist | One coordinator owns each task |
 | Household policy service | Check identity, scope, expiry and duplicate requests | Expose named actions with typed inputs |
-| Home Assistant | Execute approved scenes and report observed state | Local rules and wall switches remain available without AI |
-| Studio | Run local inference, speech, summaries and personal jobs | Keep separate from the home controller and employer credentials |
+| Our home service | Operate drivers, run rules and report observed state | Physical switches survive a host outage |
+| Mac Studio · builder | Local design, coding, tests, review and signed builds | No production household secrets or live devices |
+| Mac mini · runtime | Voice, models, phone adapter, rules, device drivers and personal jobs | Runs the last approved build without the Studio |
 | Engineering and publishing | Use T3 to review learning-site changes in a separate project | Home data never enters the public build |
 
-**Choose the assistant.** Grok Bot is the managed route for conversations and specialist bots. Goose is the open-source route for local models, recipes and scheduled work. Use the same task format for both. Start with one coordinator, then replay the test with the other. If both listen for the same event, enforce one writer per task so callers never receive two callbacks.
+**Choose a baseline.** OpenCode with one explicitly selected Ollama model handles engineering. Goose or a custom local runner handles personal jobs. T3 can be the editor if all auxiliary inference stays local. Grok Bot, Grok Voice and Bland are optional comparisons outside the measured build. Home Assistant is an optional interoperability exercise.
 
-**Connect the house.** Start with a local adapter offering only read_room_comfort and request_evening_lights. Read state through a restricted service. For the scene, map a fixed name to a Home Assistant script and check the resulting light state. Use the Home Assistant MCP server only after reviewing exposed entities and tool sets. Keep general service calls and administrative tools out of assistant reach. A hosted bot can submit requests to a queue that the home polls outbound. Keep local control endpoints private.
+**Evidence before features.** Read the [local build protocol](build.md) before generating a design. Treat a remote model call during planning, autocomplete, summarization, review or debugging as a failed local-only run.
+
+**Connect the house.** Build a small service that owns device identities and permissions. SwiftUI uses its authenticated API and event stream. AI agents use a narrow MCP facade calling the same service. Give the first agent only room comfort readings and one named lighting scene. Never expose unrestricted device commands to caller input.
 
 ## The ten labs
 
-### 01 · Design a personal assistant around decisions
+### 01 · Design locally and prove the inference path
 
-List recurring responsibilities and assign one owner, one data source, one permitted action and one escalation rule per task. Use a shared calendar for availability and separate records for private notes.
+Give the offline engineer a human brief, a resource budget and a failure scenario. Ask for two architectures, trade-offs, a decision record and executable acceptance tests. Assign each personal responsibility one owner and one data source.
 
-**Pass when** a travel assistant can find a free afternoon without reading an appointment title.
+**Pass when** the design and tests are traceable to local inference, the model-off probe fails visibly and a travel
 
 ### 02 · Give each specialist a limited job
 
@@ -47,7 +60,7 @@ Build Property, Travel, Health, Finance, Tax, Learning and Work roles. Let Prope
 
 ### 03 · Make your main number an assistant line
 
-Rehearse on a spare number first. In the proposed design a public number goes to Bland for screening and a private mobile eSIM stays with its owner. Try the Grok Bot phone connection if available. For Goose, prototype an adapter against a simulated call event first. Confirm the actual plan supports any API, transfer or webhook you intend to use.
+Rehearse with synthetic calls, then a spare Twilio number. Preserve the public-number/private-mobile pattern. Use TwiML for call handling, bidirectional Media Streams for audio, and a separate inbound SMS webhook. Implement speech recognition, conversation, interruption and speech synthesis locally. Test a handoff to a preapproved destination and a non-AI fallback before considering a port.
 
 Agree on an AI greeting, quiet hours, VIP routing, a message fallback and how to handle a second call while busy. Transfer only to a preconfigured destination. Place public callbacks through the public line. A direct mobile callback can disclose the private number.
 
@@ -74,19 +87,19 @@ Check the ticket, resolve the date and time zone, and offer a draft. Bind approv
 
 ### 05 · Build the local controller
 
-Install Home Assistant OS on a dedicated wired host. Start with a simulated light and one physical switch. Compare Zigbee, Z-Wave, Matter over Thread and local Ethernet. Inventory what still works when vendor accounts are disconnected. Use Zigbee and Thread on separate radios if adopting both.
+Write a device simulator, stable identifiers, discovery, pairing and capability validation. Start with one Zigbee coordinator and switch via Zigbee2MQTT. Add Z-Wave or Matter only as needed. Never automatically trust discovered devices.
 
-**Pass when** the wall control and a local scene work with the internet and Studio offline. Document what survives loss of the controller itself.
+**Pass when** the wall switch and local scene work with the internet and model server offline. Stop the Mini and confirm physical controls still work. Record which scenes are lost.
 
-### 06 · Automate lighting, comfort and appliances
+### 06 · Build shared rules and a private SwiftUI companion
 
-Build evening, movie and gym scenes. Pair room sensors with an instrument-area humidity trend, laundry completion and an open-door reminder. Use a physical override that pauses the scene. Start with notifications for heating, water and high-power appliances.
+Use a SwiftUI room view, REST actions and real-time event updates. Show requested and observed state separately. Build evening, movie and gym scenes with a manual override. Start with notifications for heating, water and high-power appliances.
 
 **Pass when** stale sensor data produces an unknown status and a manual override survives the next automation cycle.
 
-### 07 · Add voice without giving away the house
+### 07 · Make voice the primary interface
 
-Start with push-to-talk, then add a local wake word, speech recognition, Assist intents and spoken replies. Give each room a microphone mute control. Keep audio out of routine logs. A guest can request lighting. A request for a private calendar, entry or financial information goes to the owner's device.
+Start with push-to-talk, then add local wake-word detection, speech recognition, an intent router and spoken replies. Provide a physical mute control. Route lighting through the same policy checks as the app. Keep private data off shared speakers.
 
 **Pass when** the same phrase from a television cannot authorize a sensitive action. Unplug the inference host and demonstrate a working physical control.
 
@@ -98,18 +111,18 @@ Use an RTSP test stream, Frigate and a local notification. Store video separatel
 
 ### 09 · Operate through a winter outage
 
-Simulate a leak, a cold room, a stale well sensor and a power outage. Keep independent alarms and equipment controls in place. Prioritize connectivity, household controls and essential loads. Pause model jobs before sacrificing the controller. Back up off-device and restore to a spare system.
+Simulate a leak, a cold room, a stale sensor and power loss. Keep independent alarms. Pause inference first. Reboot the host and recover service without a desktop login where supported. Back up configuration and restore on a spare system.
 
-**Pass when** the local alert works with no internet, deferred events reconcile once, and a restored controller can operate the test light.
+**Pass when** local alerts work without internet, queued events reconcile once after restart and restored pairing data can operate a test light.
 
 ### 10 · Run a day in the life
 
-Combine the technician call, a scheduling conflict, a visitor, quiet hours and an unavailable Studio. Have the learning assistant draft a sanitized maintenance lesson in a private branch. Put a separate reviewer between that branch and release. Run the same day again with a different assistant.
+Combine the technician call, a scheduling conflict, a visitor and a Studio outage. Then introduce a duplicate-event bug. Have the local engineer reproduce, patch, test, release to a simulator and roll back. Use a separate personal project for a sanitized learning-site draft. Keep employer systems isolated.
 
-**Graduate with** a recorded decision trace, hardware inventory, measured response times, recurring costs, outage results, a rollback procedure and a one-page household guide that a second resident can use without the builder.
+**Graduate with** a reproducible build, model and license inventory, decision trace, passing human holdout tests, measured latency, operating costs and a household recovery guide. Report failures alongside successes.
 
 ## Acceptance test and release plan
 
 February is for simulated events, assistant comparisons and bench tests. March starts with a physical survey, then one occupied-room pilot. Expand only after a week of usable controls and an outage rehearsal. Track false alerts, duplicate actions, missed requests, median response time and operating cost. Any unapproved entry, disclosure, purchase or external message fails the exercise.
 
-This is a proposed curriculum. The phone adapter, home integration and Studio performance still require real-world testing. Use the [build sheet](build.md) to select hardware and compare actual results.
+This is a proposal. No residential deployment or number transfer is claimed. See the [build protocol and hardware worksheet](build.md).
