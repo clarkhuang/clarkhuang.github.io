@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif"><title id="title">One chart, three camera choices</title><desc id="desc">Use a synthetic scene and identical lighting. Wireless cameras still need power.</desc>
+<marker id="a64edc3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#64edc3"/></marker>
+<marker id="a80bcff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#80bcff"/></marker>
+<marker id="affc77d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#ffc77d"/></marker>
+<marker id="ae4adff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#e4adff"/></marker>
+<marker id="abed0e5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#bed0e5"/></marker>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#091523" stroke="#091523"/>
+<rect x="48" y="38.5" width="4" height="9" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="55" y="34.0" width="4" height="18" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="62" y="29.0" width="4" height="28" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="69" y="35.0" width="4" height="16" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="76" y="31.5" width="4" height="23" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="83" y="38.0" width="4" height="10" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="106" y="50" text-anchor="start" font-size="19" fill="#64edc3" font-weight="700">WHOLE LIFE    /    SE 501</text>
+<text x="1392" y="50" text-anchor="end" font-size="18" fill="#bed0e5" font-weight="700">SIMULATED LAB     /     SE 501</text>
+<text x="48" y="112" text-anchor="start" font-size="46" fill="#f3f8ff" font-weight="700">One chart, three camera choices</text>
+<text x="49" y="152" text-anchor="start" font-size="23" fill="#bed0e5" font-weight="400">Use a synthetic scene and identical lighting. Wireless cameras still need power.</text>
+<rect x="48" y="180" width="424" height="148" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="49" y="197" width="4" height="114" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="70" y="212" text-anchor="start" font-size="16" fill="#64edc3" font-weight="700">FISHEYE</text>
+<text x="70" y="249" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Reolink FE-W</text>
+<text x="70" y="282" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">360° indoor ceiling view</text>
+<text x="70" y="308" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">12 V DC adapter</text>
+<path d="M260 329 v29" stroke="#64edc3" fill="none" stroke-width="2.5" marker-end="url(#a64edc3)"/>
+<rect x="48" y="360" width="424" height="148" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="49" y="377" width="4" height="114" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="70" y="392" text-anchor="start" font-size="16" fill="#64edc3" font-weight="700">COMPARE</text>
+<text x="70" y="429" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Unwrap the image</text>
+<text x="70" y="462" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Measure detail in the center</text>
+<text x="70" y="488" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">and at the edge.</text>
+<path d="M260 509 v29" stroke="#64edc3" fill="none" stroke-width="2.5" marker-end="url(#a64edc3)"/>
+<rect x="48" y="540" width="424" height="148" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="49" y="557" width="4" height="114" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="70" y="572" text-anchor="start" font-size="16" fill="#64edc3" font-weight="700">RECORD</text>
+<text x="70" y="609" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Playback format</text>
+<text x="70" y="642" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Does the recorder show a circle</text>
+<text x="70" y="668" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">or a corrected image?</text>
+<rect x="508" y="180" width="424" height="148" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="509" y="197" width="4" height="114" rx="2" fill="#80bcff" stroke="#80bcff"/>
+<text x="530" y="212" text-anchor="start" font-size="16" fill="#80bcff" font-weight="700">WIDE ANGLE</text>
+<text x="530" y="249" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Tapo C120</text>
+<text x="530" y="282" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">2K wide-angle image</text>
+<text x="530" y="308" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">5 V USB-C</text>
+<path d="M720 329 v29" stroke="#80bcff" fill="none" stroke-width="2.5" marker-end="url(#a80bcff)"/>
+<rect x="508" y="360" width="424" height="148" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="509" y="377" width="4" height="114" rx="2" fill="#80bcff" stroke="#80bcff"/>
+<text x="530" y="392" text-anchor="start" font-size="16" fill="#80bcff" font-weight="700">COMPARE</text>
+<text x="530" y="429" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Overlap two views</text>
+<text x="530" y="462" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Move a chart across the overlap.</text>
+<text x="530" y="488" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Repeat in dim lighting.</text>
+<path d="M720 509 v29" stroke="#80bcff" fill="none" stroke-width="2.5" marker-end="url(#a80bcff)"/>
+<rect x="508" y="540" width="424" height="148" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="509" y="557" width="4" height="114" rx="2" fill="#80bcff" stroke="#80bcff"/>
+<text x="530" y="572" text-anchor="start" font-size="16" fill="#80bcff" font-weight="700">RECORD</text>
+<text x="530" y="609" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Continuity</text>
+<text x="530" y="642" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Does local playback recover</text>
+<text x="530" y="668" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">after a restart?</text>
+<rect x="968" y="180" width="424" height="148" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="969" y="197" width="4" height="114" rx="2" fill="#ffc77d" stroke="#ffc77d"/>
+<text x="990" y="212" text-anchor="start" font-size="16" fill="#ffc77d" font-weight="700">OPTIONAL SUBSTITUTE</text>
+<text x="990" y="249" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Aqara G100</text>
+<text x="990" y="282" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">140° diagonal view</text>
+<text x="990" y="308" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">5 V input, verify connector</text>
+<path d="M1180 329 v29" stroke="#ffc77d" fill="none" stroke-width="2.5" marker-end="url(#affc77d)"/>
+<rect x="968" y="360" width="424" height="148" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="969" y="377" width="4" height="114" rx="2" fill="#ffc77d" stroke="#ffc77d"/>
+<text x="990" y="392" text-anchor="start" font-size="16" fill="#ffc77d" font-weight="700">COMPARE</text>
+<text x="990" y="429" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Swap one camera</text>
+<text x="990" y="462" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Keep light, chart and distance</text>
+<text x="990" y="488" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">fixed for a fair comparison.</text>
+<path d="M1180 509 v29" stroke="#ffc77d" fill="none" stroke-width="2.5" marker-end="url(#affc77d)"/>
+<rect x="968" y="540" width="424" height="148" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="969" y="557" width="4" height="114" rx="2" fill="#ffc77d" stroke="#ffc77d"/>
+<text x="990" y="572" text-anchor="start" font-size="16" fill="#ffc77d" font-weight="700">RECORD</text>
+<text x="990" y="609" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Cost and coverage</text>
+<text x="990" y="642" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Does the extra angle improve</text>
+<text x="990" y="668" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">readability where it matters?</text>
+<rect x="48" y="726" width="1344" height="68" rx="16" fill="#102c37" stroke="#306376"/>
+<text x="720" y="768" text-anchor="middle" font-size="22" fill="#64edc3" font-weight="700">Use synthetic footage and mute recordings. Compare timestamped frames at the same distance.</text>
+<path d="M48 822 H1392" stroke="#39516a" fill="none" stroke-width="2.5"/>
+<text x="48" y="868" text-anchor="start" font-size="18" fill="#ffc77d" font-weight="700">PROVE IT</text>
+<text x="174" y="869" text-anchor="start" font-size="21" fill="#f3f8ff" font-weight="400">Test local playback with internet disconnected. Document limitations before buying more.</text>
+</svg>

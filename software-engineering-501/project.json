@@ -1,0 +1,57 @@
+{
+  "course": "SE 501",
+  "edition": "2.0-design",
+  "reviewed": "2026-12-13",
+  "status": "proposed / unlisted / simulator only",
+  "reference": "Synthetic three-site lab",
+  "owner": "Clark Huang",
+  "goal": "Replace Grok Bot responsibilities incrementally with locally engineered, privately operated workflows and independent site controllers.",
+  "prerequisites": [
+    "SE 301",
+    "SE 401"
+  ],
+  "milestones": [
+    "M4 Pro replay",
+    "Lab host qualification",
+    "Site A pilot",
+    "Site A acceptance",
+    "Site B remote pilot",
+    "Site C rental pilot",
+    "12-month recovery exercise"
+  ],
+  "data": "synthetic only",
+  "authorization": "no live actions or carrier migration",
+  "evidence": [
+    "model provenance",
+    "denied egress",
+    "duplicate replay",
+    "privacy negatives",
+    "readback",
+    "rollback"
+  ],
+  "chapters": [
+    "reference",
+    "identity",
+    "phone",
+    "migration",
+    "clients",
+    "network-lab",
+    "storyboards"
+  ],
+  "rollout_order": [
+    "Sample home / base home and Studio",
+    "Site B / remote home",
+    "Site C / managed rental"
+  ],
+  "clients": [
+    "Studio-hosted private web administration",
+    "Flutter iOS + Android",
+    "WebRTC in app",
+    "Dedicated PSTN test number"
+  ],
+  "authentication": "Google OIDC + user-verified passkey. No voiceprint authority.",
+  "video": {
+    "status": "storyboards only",
+    "lesson_count": 10
+  }
+}

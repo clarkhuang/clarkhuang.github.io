@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whole Life architecture atlas — Software Engineering 501 — Clark Huang</title>
+  <meta name="description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-501/architecture.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Whole Life architecture atlas — Software Engineering 501 — Clark Huang">
+  <meta property="og:description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-501/architecture.html">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Whole Life architecture atlas — Software Engineering 501 — Clark Huang">
+  <meta name="twitter:description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Whole Life architecture atlas — Software Engineering 501 — Clark Huang", "description": "A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.", "url": "https://clarkhuang.github.io/software-engineering-501/architecture.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-501/index.md"}}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/book/">Book</a><a href="/ask/">Ask</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+<p class="label">SE 501 · Course design preview</p><h1 id="whole-life-architecture-atlas">Whole Life · Architecture atlas</h1>
+<p><a href="./">SE501 course</a> · <a href="equipment.html">Hardware and prices</a> · <a href="build.html">Local build protocol</a></p>
+<p>Six baseline diagrams and two simulated lab diagrams. Open any plate for a full-size view. All network examples are fictional. These are design targets pending hardware and failure testing.</p>
+<h2 id="01-one-studio-three-ways-in">01 · One Studio, three ways in</h2>
+<p><a href="whole-life.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="A resident speaks locally, a phone app supplies private approvals and external callers can only request a callback." src="whole-life.svg" /></a></p>
+<p>The planned M5 Ultra Studio hosts three isolated environments. Use separate service identities, storage and network rules. In the original single-host exercise only production holds device credentials. In the <a href="reference.html">v2 reference build</a> the independent controller holds them and checks every production request again. Run the language model on the host with a per-environment proxy that prevents cross-project conversation history. T3 and OpenCode are engineering tools. Goose or a local runner coordinates personal tasks. A hosted Grok Bot connection is an optional comparison outside the local-only trial.</p>
+<h2 id="02-voice-and-trust">02 · Voice and trust</h2>
+<p><a href="voice-path.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="A lighting request gets device confirmation at home and a denial on a public call." src="voice-path.svg" /></a></p>
+<p>A room endpoint sends wake-word-gated audio. Whisper transcribes it. A simple intent parser handles common scenes. A small local model can propose more complex tasks through narrowly scoped MCP tools. Piper or Kokoro reads back the observed result. Twilio uses a separate signed stream through an external relay. Never infer identity from voice or caller ID. Try the same request during a build and record time to first audio, dropped frames and interruptions.</p>
+<h2 id="03-device-integration">03 · Device integration</h2>
+<p><a href="device-map.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="Zigbee, Z-Wave, IP sensors and cameras feed a registry with timestamped observations and permissions." src="device-map.svg" /></a></p>
+<p>Start with two lamp controls and one sensor. Normalize device ID, capability, source, time and freshness. Keep the last confirmed value separate from a pending command. Add the piano-area humidity trend, leak alerts, three overhead-door state sensors and scenes for the gym and theater. Read existing equipment telemetry where supported. Keep high-current equipment, lift, heat, spa and vehicle controls outside generic relays. Use manual controls during a host outage.</p>
+<h2 id="04-engineering-staging-and-production">04 · Engineering, staging and production</h2>
+<p><a href="release-map.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="Development sends a signed candidate through simulated household tests, then owner review and rollback checks." src="release-map.svg" /></a></p>
+<p>One scheduler owns the queue. OpenCode runs the selected local model. Staging receives synthetic data and simulated hardware. Require a reviewed, signed build before production. Keep the previous release and compatible data backup. The 290 GB example is a large-model stress case. The initial <a href="https://ollama.com/library/qwen3-coder-next">Coder-Next candidate</a> uses a different footprint from <a href="https://ollama.com/library/qwen3-coder:480b">Coder 480B</a>. Download size does not guarantee usable context or simultaneous performance. Measure memory pressure and suspend builds if voice service suffers.</p>
+<p><strong>Availability decision.</strong> Powering off the Studio stops custom services in all three environments. Add a second host only if maintenance downtime or measured resource contention warrants it. Keep the learning site in a separate publishing workspace. Keep employer data and credentials on approved infrastructure.</p>
+<h2 id="05-unifi-and-two-providers">05 · UniFi and two providers</h2>
+<p><a href="network.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="Fiber and Starlink feed one failover gateway. Three wired access points serve the living floor, lower floor and garage." src="network.svg" /></a></p>
+<p>Use the fiber operator’s ONT Ethernet handoff as primary. Assign Starlink to a remapped secondary WAN with failover and recovery checks. For a Standard kit with Router 3 use its documented bypass setup. Check obstructions before committing to a dish location. Prefer one roaming Wi-Fi network with wired AP uplinks. If cable is impractical, test one wireless mesh hop from a wired parent and supply local PoE+ power. Check roaming on both sides of the garage wall and measure coverage outdoors before adding access points.</p>
+<p><strong>Port and power check.</strong> Use one SFP+ port for the gateway link. Three APs use three multigigabit ports. Five cameras plus the doorbell use six ports. One Studio, a recorder if needed and two wired desks bring the total to 13 of 16 copper ports. Three APs at 21 W plus six illustrative 12 W camera loads give 135 W against the 180 W switch budget. Confirm actual maximum camera consumption, including infrared, and UPS runtime under load. The gateway and switch remain common failure points. Active calls may drop during a WAN change. Test a fresh call and outbound relay reconnection.</p>
+<h3 id="private-addressing-and-dns">Private addressing and DNS</h3>
+<p>Use UniFi DHCP reservations for infrastructure and a client pool such as .100–.219. Each illustrative /24 uses .1 for the gateway. Check VPN subnet overlap first. Apply equivalent IPv4 and IPv6 restrictions. Default to denying traffic between zones. Add only documented exceptions, including required DHCP, DNS and time services.</p>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Example subnet</th>
+<th>Permitted use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 · Management</td>
+<td>10.75.10.0/24</td>
+<td>Admin devices and UniFi management</td>
+</tr>
+<tr>
+<td>20 · Residents</td>
+<td>10.75.20.0/24</td>
+<td>Trusted phones and computers to authenticated app</td>
+</tr>
+<tr>
+<td>30 · Services</td>
+<td>10.75.30.0/24</td>
+<td>Studio .10, app proxy .20 and optional recorder .30</td>
+</tr>
+<tr>
+<td>40 · IoT</td>
+<td>10.75.40.0/24</td>
+<td>Sensors to approved brokers or adapters</td>
+</tr>
+<tr>
+<td>50 · Cameras</td>
+<td>10.75.50.0/24</td>
+<td>Recorder to camera streams, no general internet</td>
+</tr>
+<tr>
+<td>60 · Guests</td>
+<td>10.75.60.0/24</td>
+<td>Internet and isolated clients. Only app proxy HTTPS as a local exception</td>
+</tr>
+<tr>
+<td>70 · Lab</td>
+<td>10.75.70.0/24</td>
+<td>Isolated staging VM and simulated devices</td>
+</tr>
+</tbody>
+</table></div>
+<p>Create local DNS records for studio.home.arpa and, if installed, recorder.home.arpa. Use a real domain you own for the HTTPS guest app, with split DNS pointing its app hostname to the proxy on the LAN and a trusted certificate obtained through DNS validation. Register its exact HTTPS callback with Google. A GitHub Pages path cannot host the private backend. Do not use a private .home.arpa name for Google's public OAuth client registration. Keep the proxy on a distinct network identity such as a small VM. Do not give guests access to the Studio itself. Test the exception against UniFi isolation rules and client DNS behavior. Use private VPN access for remote administration. Limit discovery relays to required devices.</p>
+<h2 id="06-invite-someone-without-sharing-the-house">06 · Invite someone without sharing the house</h2>
+<p><a href="guest-access.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="Owner invites a Gmail account. A matching account gets only specified actions until expiry, with car access handled separately." src="guest-access.svg" /></a></p>
+<p>Use Google OpenID Connect for personal accounts. Ask for identity and email only. Create a one-time invitation with a random token, store its hash and expire unused invites. Use the authorization code flow with PKCE, state and nonce. Check the Google signature, issuer, audience, expiry and nonce server-side. Require the verified Gmail address to match the invitation, then bind the local identity to issuer and subject. A forwarded link alone grants nothing. Google authenticates the account. Our service grants each permission.</p>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Example role</th>
+<th>Allowed</th>
+<th>Excluded by default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gym visitor</td>
+<td>Gym lighting and music during a booked window</td>
+<td>Entry, overhead doors, lift, sauna, cars, cameras</td>
+</tr>
+<tr>
+<td>Overnight guest</td>
+<td>Selected room scenes and one explicitly approved entry</td>
+<td>Other locks, office, camera history, admin</td>
+</tr>
+<tr>
+<td>Contractor</td>
+<td>One appointment and a request to notify the owner</td>
+<td>Independent access unless separately approved</td>
+</tr>
+<tr>
+<td>Vehicle borrower</td>
+<td>No vehicle authority from the home app</td>
+<td>Owner must separately invite and remove in Tesla</td>
+</tr>
+<tr>
+<td>Resident</td>
+<td>Own private data and assigned home controls</td>
+<td>Other residents’ private records</td>
+</tr>
+</tbody>
+</table></div>
+<p>For any entry permission, require an explicit grant for the named device and a fresh device-bound passkey challenge. A garage side door, a motorized overhead door and a gym light are three different capabilities. Keep motorized operation disabled until separately commissioned. Time-limit grants using explicit local time zone plus stored UTC instants. Recheck at execution, revoke live sessions, reject queued commands after expiry and log actor, action, device and outcome. Keep emergency egress independent.</p>
+<p><strong>Outage drill.</strong> New Google sign-ins need internet. Existing local sessions can continue for low-risk scenes within a short lifetime. Deny guest entry if policy, revocation or time cannot be checked. Retain physical owner access. Do not assume revoking an app session removes independent lock codes, keys or Tesla permissions. Verify each separately.</p>
+<h3 id="implementation-references">Implementation references</h3>
+<p><a href="https://help.ui.com/hc/en-us/articles/360052548713-WAN-Failover-Load-Balancing-and-Port-Remapping-on-UniFi-Gateways">UniFi failover</a> · <a href="https://help.ui.com/hc/en-us/articles/15179064940439-UniFi-DNS-Records-and-Local-Hostnames">UniFi DNS</a> · <a href="https://help.ui.com/hc/en-us/articles/18965560820247-Implementing-Network-and-Client-Isolation-in-UniFi">Isolation</a> · <a href="https://starlink.com/support/article/0b372c01-c692-8920-8396-ffb7f429aab1">Starlink router</a> · <a href="https://www.rfc-editor.org/rfc/rfc8375.html">Home DNS</a> · <a href="https://developers.google.com/identity/openid-connect/reference">Google identity</a> · <a href="https://www.tesla.com/support/how-add-or-remove-drivers">Tesla driver permissions</a></p>
+<h2 id="lab-extension-remote-access-and-failover">Lab extension · Remote access and failover</h2>
+<p><a href="transport-lab.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="Three exercises comparing Tailscale, Cloudflare and UniFi" src="transport-lab.svg" /></a></p>
+<p><a href="network-lab.html">Compare a private client, an invited visitor and a change of ISP</a>. Time a fresh request when the primary link fails.</p>
+<h2 id="lab-extension-camera-selection">Lab extension · Camera selection</h2>
+<p><a href="lens-lab.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="One chart seen by three different camera types" src="lens-lab.svg" /></a></p>
+<p><a href="network-lab.html">Camera exercise and sample prices</a>. Compare a ceiling fisheye to two fixed lenses before deciding what to buy.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/contribute/">Contribute with your AI</a><a href="/copy-this/">Copy this for yourself</a><a href="/ask/">Ask the Book</a><a href="/contributors/">Contributors</a><a href="/book/">Book preview</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

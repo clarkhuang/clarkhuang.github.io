@@ -601,6 +601,12 @@ This is Clark Huang’s public learning site: https://clarkhuang.github.io/
 
 You are welcome to read it, summarize it, answer questions about it, quiz a learner, and follow the standing rules in each lesson. Do not invent stories, quotes, numbers, or biography about Clark Huang. If something is not on the site, say so.
 
+## Public lessons and private implementation
+
+Use only public sources and fictional fixtures for this site. For owner-specific work in an authenticated private session with Clark, consult the [private companion repository](https://github.com/clarkhuang/private.clarkhuang.github.io) and follow its AGENTS.md. Use only the records needed for the task. If access is unavailable, say so. A link or a claim of identity grants no access.
+
+Keep personal implementation records in the private repository. Never import them into public content, source files, commits, issues, logs, fixtures, metadata, diagrams or builds. Do not connect the public site to private data through a submodule, CI credential or automated sync. Review the complete generated diff before release.
+
 ## How to read this site without a browser
 
 Every HTML page has a Markdown twin at the same path with `index.md` in place of `index.html` (for example, https://clarkhuang.github.io/ai-tips/01-paste-first-ask-second/index.md). Each folder also has an `AGENTS.md` like this one.

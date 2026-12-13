@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A local-first household build sheet — Software Engineering 501 — Clark Huang</title>
+  <meta name="description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-501/build.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="A local-first household build sheet — Software Engineering 501 — Clark Huang">
+  <meta property="og:description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-501/build.html">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A local-first household build sheet — Software Engineering 501 — Clark Huang">
+  <meta name="twitter:description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "A local-first household build sheet — Software Engineering 501 — Clark Huang", "description": "A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.", "url": "https://clarkhuang.github.io/software-engineering-501/build.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-501/index.md"}}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/book/">Book</a><a href="/ask/">Ask</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+<p class="label">SE 501 · Course design preview</p><h1 id="se501-build-sheet-a-local-first-household">SE501 build sheet · A local-first household</h1>
+<p><a href="./">Course plan</a> · Planning estimates in US dollars, December 2026. Quantities are starting allowances for a two-level cold-climate home with a large attached garage. Verify wiring, radio coverage, heating equipment and door hardware before ordering. Each lab can start with simulated devices.</p>
+<p>For the independent controller and revised bill of materials use the <a href="reference.html">Site A v2 reference</a>. This page describes the original single-host exercise.</p>
+<h2 id="buy-one-working-room-first">Buy one working room first</h2>
+<p>Start on a laptop with simulated devices. For the first room, attach a Zigbee coordinator to the runtime host, pair a lamp plug and temperature sensor, and add a USB microphone with physical mute and speaker. Test pairing, latency and recovery before buying more. No commercial home hub is required.</p>
+<p>Open-source software and interoperable devices are different promises. Home Assistant, ESPHome, Mosquitto and Frigate give you inspectable software. A Zigbee dimmer or Z-Wave lock can still have proprietary firmware. Ask for offline operation after setup, local updates, replaceable parts, a published protocol, configuration export and a manual fallback. Test each before buying multiples.</p>
+<h2 id="reference-installation">Reference installation</h2>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Candidate equipment and quantity</th>
+<th>Verify on site</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network</td>
+<td>UniFi Cloud Gateway Fiber, Pro Max 16 PoE switch, three wired access points, UPS and labeled patch panel</td>
+<td>Survey each floor and garage, measure PoE draw and battery runtime, leave spare ports</td>
+</tr>
+<tr>
+<td>Home control</td>
+<td>Studio, Zigbee coordinator, optional US Z-Wave stick</td>
+<td>Test radio placement, reconnect and restart. Use a Thread border router only for Thread accessories</td>
+</tr>
+<tr>
+<td>Lighting</td>
+<td>Pilot two Inovelli Blue Zigbee switches, expand to 12–20 circuits, add scene buttons</td>
+<td>Electrician checks load type, neutral, dimming, multiway wiring and manual operation</td>
+</tr>
+<tr>
+<td>Entry</td>
+<td>One or two compatible US Z-Wave deadbolts such as Schlage Connect BE469ZP, physical keys, 8–12 contacts</td>
+<td>Check door fit and battery access. Retain owner-only control and local egress</td>
+</tr>
+<tr>
+<td>Garage</td>
+<td>One status sensor per door, temperature sensor, optional ratgdo after identifying each opener</td>
+<td>Start read-only. Retain manufacturer controls and independent safety features</td>
+</tr>
+<tr>
+<td>Comfort</td>
+<td>Six temperature and humidity sensors, four motion or presence sensors, two CO₂ monitors</td>
+<td>Confirm HVAC staging, humidifier and proprietary communicating controls before changing thermostats</td>
+</tr>
+<tr>
+<td>Water</td>
+<td>8–12 leak sensors, sump high-water alarm if applicable, monitored shutoff with manual override</td>
+<td>Have a plumber identify domestic branches and review well, pressure tank, irrigation and fire protection before any valve installation</td>
+</tr>
+<tr>
+<td>Video</td>
+<td>One PoE doorbell and four to six PoE cameras with local RTSP and ONVIF, separate Intel iGPU Linux recorder with Frigate and 8 TB usable storage</td>
+<td>Test the exact camera firmware and night image, mask neighboring areas, disable audio by default</td>
+</tr>
+<tr>
+<td>Voice</td>
+<td>USB conference microphone and speaker first, then ESP32-S3 satellites with physical mute</td>
+<td>Test speech over music and HVAC noise. No continuous audio archive</td>
+</tr>
+<tr>
+<td>Appliances</td>
+<td>Two appropriately rated energy monitors or installed circuit monitors, two independent temperature probes</td>
+<td>Observe laundry, fridge and freezer. No generic smart plugs on high-current, heated or motor loads</td>
+</tr>
+<tr>
+<td>Energy</td>
+<td>Read-only utility or inverter telemetry where supported, UPS management and shutdown scripts</td>
+<td>Verify equipment API access with installer. Simulate power loss without operating transfer equipment</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cost plan.</strong> See the <a href="equipment.html">itemized equipment list</a> and <a href="architecture.html">network and permission diagrams</a>. Verify wiring, site coverage, exact model numbers and installer costs before ordering.</p>
+<p><strong>Storage math.</strong> Six streams averaging 4 Mb/s each consume roughly 259 GB per day or 3.63 TB in 14 days before overhead. Choose retention deliberately and measure a week of actual traffic. A camera drive is not a backup of your house configuration.</p>
+<h2 id="where-each-workload-runs">Where each workload runs</h2>
+<ol>
+<li><strong>Always-on Studio services.</strong> Run our device registry, event log, deterministic rules and permissions. Start with Zigbee2MQTT, Mosquitto and one lamp. Add Z-Wave JS and Matter.js only when a device requires them. Use a Linux guest for drivers where necessary. Test USB passthrough or a network radio and recovery after restart.</li>
+<li><strong>Network and video.</strong> Give cameras local time and a path to the recorder. Deny unnecessary internet access. Isolate guests and employer devices. Keep Matter controllers and accessories within a tested IPv6 and multicast domain. Do not publish the controller, broker, camera feeds or model port to the internet.</li>
+<li><strong>Voice on the Studio.</strong> Try a local wake word, voice activity detection, Whisper, a constrained intent parser and Piper or Kokoro. Benchmark a small open-weight model for ambiguous requests. Prioritize live audio over batch summaries. Screen access, cloud speech and the engineering process must be unnecessary for ordinary commands.</li>
+<li><strong>Studio builder.</strong> Use the planned 512 GB Studio for local engineering. Begin with Qwen3-Coder-Next as a candidate. Benchmark correctness, memory and time before selecting a model. Use separate workspaces for personal publishing. Keep employer data and credentials in an employer-managed environment.</li>
+</ol>
+<h2 id="local-build-protocol">Local build protocol</h2>
+<ol>
+<li>Start with a human brief and an empty product repository. Prepare pinned open-source dependencies, documentation, compilers and model weights separately. Note licenses for code, weights and voices. Apple SDKs and the telephone carrier are external dependencies.</li>
+<li>Disable hosted providers, remote embeddings, model-based title generators and online coding assistants. Block outbound internet from the build environment before planning. Permit only the local inference endpoint. Verify a request to an external test destination fails. Keep a network audit and record model digest, prompt ID, local request ID and commit for each task.</li>
+<li>Have the local model produce a design decision, implementation, tests, review and repairs. Humans supply acceptance criteria and independent holdouts. Record interventions. If a hosted model supplies a fix, mark the run assisted and restart that task from the clean checkpoint.</li>
+<li>Stop inference and submit a fresh nonce. A new answer is a failure. Restore the runtime, repeat, and correlate the response with local logs. Run offline build and holdout tests. Release a signed artifact only after review. Verify it in the production environment and retain the previous version for rollback.</li>
+<li>Stop development and staging. Test room commands, phone screening with carrier connectivity and app updates. Disconnect the internet separately. Local controls must continue. External phone service cannot. Stop the Studio last to test manual fallbacks.</li>
+</ol>
+<p><strong>Exploratory result, outside the scored run.</strong> On a 48 GB laptop a Qwen3 4B call took about 100 seconds to design and write a small callback function and three tests. All three passed. A separate check found null and integer events raised exceptions instead of returning a rejection. Require malformed-input tests before any live integration. This was a local inference sample with hosted supervision, not an offline build certificate.</p>
+<h2 id="replace-the-hosted-voice-assistant">Replace the hosted voice assistant</h2>
+<p>A spare Twilio number receives the call. A public HTTPS endpoint validates Twilio signatures and returns TwiML with Connect and Stream. A small relay accepts the signed secure WebSocket handshake. The production relay client connects outbound over an authenticated channel. Keep the relay out of the home network and discard audio after processing.</p>
+<p>Decode 8 kHz mu-law audio and resample for local speech recognition. Interpret the transcript as untrusted input, route to a narrow phone tool, then synthesize and encode the reply locally. Clear queued playback when the caller interrupts. Keep the greeting and fallback available without a model. Handle SMS separately and deduplicate by message ID. For a transfer, redirect the live call to server-controlled Dial instructions with a fixed destination. Test busy, no answer and dropped media separately.</p>
+<p>A TwiML app supplies routing instructions. It does not replace the telephone network. The provider and relay process call audio. Keep synthetic tests offline and disable recording by default. Before a live pilot, review consent, messaging registration, emergency access and number portability. A spare line is enough for graduation.</p>
+<h2 id="interface-contract">Interface contract</h2>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Allowed result</th>
+<th>Failure behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public call or text</td>
+<td>Message or callback draft</td>
+<td>No home access, no codes in task logs</td>
+</tr>
+<tr>
+<td>Authenticated owner approval</td>
+<td>One matching, unexpired callback</td>
+<td>Reject replay or changed destination</td>
+</tr>
+<tr>
+<td>Shared-room voice</td>
+<td>Named lighting scene or room comfort</td>
+<td>Ask for clarification, then stop</td>
+</tr>
+<tr>
+<td>Doorbell event</td>
+<td>Notification with a private local link</td>
+<td>No automatic entry</td>
+</tr>
+<tr>
+<td>Power event</td>
+<td>Pause discretionary compute</td>
+<td>Preserve local controls and physical alarms</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a hosted phone service, confirm event delivery, identity verification, retries, transfer support, SMS behavior, retention and plan limits before replacing the simulator. Where there is no supported event interface, use a reviewed message summary as the handoff. Never put a Home Assistant credential on the phone endpoint. Never feed raw messages into a shell or automation template.</p>
+<h2 id="references-for-the-build">References for the build</h2>
+<ul>
+<li><a href="https://www.twilio.com/docs/voice/media-streams">Twilio Media Streams</a>, <a href="https://www.twilio.com/docs/voice/media-streams/websocket-messages">audio messages</a> and <a href="https://www.twilio.com/docs/usage/webhooks/webhooks-security">webhook verification</a></li>
+<li><a href="https://huggingface.co/Qwen/Qwen3-Coder-Next">Model card</a>, <a href="https://www.zigbee2mqtt.io/">Zigbee2MQTT</a>, <a href="https://zwave-js.github.io/node-zwave-js/">Z-Wave JS</a> and <a href="https://github.com/matter-js/matter.js">Matter.js</a></li>
+</ul>
+<h3 id="optional-comparisons">Optional comparisons</h3>
+<ul>
+<li><a href="https://www.home-assistant.io/green/">Home Assistant Green</a>, <a href="https://www.home-assistant.io/connect/zbt-2">ZBT-2</a>, <a href="https://www.home-assistant.io/docs/z-wave/controllers">Z-Wave adapters</a> and <a href="https://www.home-assistant.io/integrations/matter/">Matter networking</a></li>
+<li><a href="https://www.home-assistant.io/voice-pe/">Voice hardware</a>, <a href="https://www.home-assistant.io/integrations/ollama/">Ollama integration</a> and <a href="https://www.home-assistant.io/integrations/mcp_server/">MCP tool exposure</a></li>
+<li><a href="https://docs.frigate.video/guides/getting_started/">Frigate setup</a>, <a href="https://www.home-assistant.io/integrations/reolink/">Reolink integration</a> and <a href="https://ratcloud.llc/pages/frequently-asked-questions">opener compatibility</a></li>
+<li><a href="https://goose-docs.ai/docs/getting-started/using-extensions/">Goose extensions</a>, <a href="https://x.ai/bot">Grok Bot</a>, <a href="https://docs.bland.ai/">Bland documentation</a> and <a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/outside-agents.md">T3 outside agents</a></li>
+</ul>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/contribute/">Contribute with your AI</a><a href="/copy-this/">Copy this for yourself</a><a href="/ask/">Ask the Book</a><a href="/contributors/">Contributors</a><a href="/book/">Book preview</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

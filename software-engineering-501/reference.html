@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample reference architecture — Software Engineering 501 — Clark Huang</title>
+  <meta name="description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-501/reference.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Sample reference architecture — Software Engineering 501 — Clark Huang">
+  <meta property="og:description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-501/reference.html">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sample reference architecture — Software Engineering 501 — Clark Huang">
+  <meta name="twitter:description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Sample reference architecture — Software Engineering 501 — Clark Huang", "description": "A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.", "url": "https://clarkhuang.github.io/software-engineering-501/reference.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-501/index.md"}}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/book/">Book</a><a href="/ask/">Ask</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+<p class="label">SE 501 · Course design preview</p><h1 id="se-501-sample-reference-architecture">SE 501 · Sample reference architecture</h1>
+<p><a href="./">Ten labs</a> · <a href="reference.html">Reference</a> · <a href="clients.html">Web and mobile</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a> · <a href="equipment.html">Hardware</a></p>
+<p><a href="reference.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="Whole Life reference architecture including an independent controller, local models and policy boundary" src="reference.svg" /></a></p>
+<p><strong>Executive decision.</strong> Build a personal assistant that can replace Grok Bot one verified responsibility at a time. Use one Studio for inference and engineering. Put essential local rules on a small independent computer. When someone calls to ask for access, the best outcome may be a single accurate draft and a closed door.</p>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Teaching contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reference</td>
+<td>Sample home · proposed cold-climate build · illustrative equipment counts and simulated events</td>
+</tr>
+<tr>
+<td>Lead and revision</td>
+<td>Clark Huang · 13 December 2026 · v2 design review · <a href="project.json">project metadata</a></td>
+</tr>
+<tr>
+<td>Prerequisites</td>
+<td>SE 301 local routing and SE 401 coordinated engineering. First pass requires only a laptop</td>
+</tr>
+<tr>
+<td>Research question</td>
+<td>Can local models design, implement, test and maintain the system? Can the deployed product operate without hosted inference? Score these independently</td>
+</tr>
+<tr>
+<td>Labs 1–2 and 5</td>
+<td>Produce provenance, a permission matrix, a simulated registry and verified device readback</td>
+</tr>
+<tr>
+<td>Labs 3–4 and 6–8</td>
+<td>Demonstrate a phone task, a guest grant, private speech and opt-in recognition. Submit denial cases</td>
+</tr>
+<tr>
+<td>Labs 9–10</td>
+<td>Rehearse a winter outage, a failed release and recovery. Preserve manual controls throughout</td>
+</tr>
+<tr>
+<td>Boundaries</td>
+<td>Hosted planning is outside the assessed implementation. Use fictional people, addresses for fixtures, tickets and sensor events. No real credentials, property plans, logs or biometrics in submissions</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="deployment-order-and-exit-tests">Deployment order and exit tests</h2>
+<p><strong>1 · Site A first.</strong> The Studio lives at the base home. Prepare laptop fixtures and qualify the host. With authorization, commission power, networking, a local controller and one room. Add private voice, a simulated phone line and read-only bot comparisons here before any remote rollout. Require 30 days of stable operation, a Studio-off test, a WAN outage, a restore and a successful guest revocation. Keep the incumbent phone service.</p>
+<p><strong>2 · Site B second.</strong> Repeat the proven controller package at a remote home. Keep inference at Site A. Prove cooling and water alerts, a vendor visit with expiring permissions, local operation without the base and seven days of offline event replay in simulation. Require 30 days of remote observation and an onsite recovery contact before proceeding.</p>
+<p><strong>3 · Site C last.</strong> Start only after Site B passes. Use a separate rental policy, local manager and regionally supported hardware. Rehearse two turnovers with fictional bookings, one in each language, then a connectivity failure and a calendar conflict. Require manager signoff before any guest-facing change.</p>
+<p>The 12-month target ends with a recovery drill. If a site misses a gate, extend the schedule. No date authorizes access, purchasing or cutover.</p>
+<h2 id="schedule-by-deadline-before-choosing-a-model">Schedule by deadline before choosing a model</h2>
+<p>Published hardware option   /   M5 Ultra · 36 CPU cores · 80 GPU cores · 32 Neural Engine cores · 1.2 TB/s · 512 GB. Verify delivered SSD.</p>
+<p><strong>P0 · local rules</strong> → <strong>P1 · conversational</strong> → <strong>P2 · interactive</strong> → <strong>P3 · engineering</strong> → <strong>P4 · overnight</strong></p>
+<h3 id="router-contract-proposed">Router contract   /   proposed</h3>
+<p>Input includes purpose, allowed data domains, context length, deadline, tool schema and permitted backends. Filter by policy and capability first. Select the smallest qualified model meeting the measured deadline. Return a typed failure or queue work if no local model fits.</p>
+<h3 id="live-path-warm-and-interruptible">Live path   /   warm and interruptible</h3>
+<p>Start with whisper.cpp small or multilingual base, Piper and a pinned qwen3:4b for short intents. Match common requests to a grammar first. Route ambiguous requests to clarification. Trial qwen3.8:27b (18 GB package) for grounded summaries. Never send a timeout to cloud.</p>
+<h3 id="engineering-default-candidate">Engineering   /   default candidate</h3>
+<p>Qwen3-Coder-Next uses 80B total parameters and about 3B active per token. Start with the 52 GB Q4_K_M package and 16K context. Try Q8_0 at 85 GB for review. Active parameters affect compute. Weight residency still includes the experts.</p>
+<h3 id="studio-memory-admission-estimates-in-gb">Studio memory   /   admission estimates in GB</h3>
+<p>48 OS, databases and telemetry + 64 speech and interactive inference + 48 staging, compilers and VMs + 256 engineering models and caches + 96 free reserve = 512. Do not preload every budget. Sample peak wired memory, pressure, swap delta and cache growth.</p>
+<h3 id="large-model-experiment-off-hours-only">Large-model experiment   /   off hours only</h3>
+<p>Qwen3-Coder:480b at about 290 GB is a challenger. Unload the default coder first. Trial 48 system + 64 live + 16 tools + 336 experimental + 48 reserve. Start at 4K. Abort on pressure or service degradation. Size alone earns no production route.</p>
+<h3 id="overload-explicit-degradation">Overload   /   explicit degradation</h3>
+<p>Bound prompts and response tokens per class. Let one worker generate while others run tests in parallel. Stop new batch work on speech arrival, cancel long generation at a token boundary and measure actual release time. Fall back to templates and queue research.</p>
+<p><strong>Primary references</strong> · <a href="https://www.apple.com/mac-studio/specs/">Apple</a> · <a href="https://ollama.com/library/qwen3-coder-next">Coder Next</a> · <a href="https://huggingface.co/Qwen/Qwen3-Coder-Next">Model card</a> · <a href="https://ollama.com/library/qwen3-coder%3A480b">480B</a> · <a href="https://registry.ollama.com/library/qwen3.8%3A27b">27B</a> · <a href="https://docs.ollama.com/faq">Ollama</a></p>
+<h2 id="prove-local-authorship-and-runtime-independently">Prove local authorship and runtime independently</h2>
+<p>A hosted planning document cannot count as evidence that the assessed implementation was built with local inference.</p>
+<p><strong>M4 Pro</strong> → <strong>T3 project</strong> → <strong>OpenCode</strong> → <strong>Loopback</strong> → <strong>Evaluation ledger</strong></p>
+<h3 id="laptop-allocation-today">Laptop allocation   /   today</h3>
+<p>Allow 14 GB for macOS and editor, 8 inference, 6 speech, 8 services and 12 reserve. Start with one 4B request at 4K. Benchmark a 7B coder in a separate session. A 7.61B model at 4 bits has a 3.81 GB decimal weight floor before metadata, context or scratch space.</p>
+<h3 id="verify-the-entire-path">Verify the entire path</h3>
+<p>Bind Ollama to loopback, set OLLAMA_NO_CLOUD=1 and configure OpenCode with a local provider at http://127.0.0.1:11434/v1. Select provider and model explicitly in T3. Correlate a unique marker with local logs, tool output and blocked external model traffic. Check title generation too.</p>
+<h3 id="prove-the-negative">Prove the negative</h3>
+<p>Stop the endpoint in a disposable lab. Demand an explicit failure, no alternate provider. Disable telemetry and external tools for the test. Goose can call the same constrained MCP surface independently. Exclude Jev automatic effort routing until its external processing is acceptable.</p>
+<h3 id="benchmark-matrix">Benchmark matrix</h3>
+<p>Replay 30 held-out tasks across extraction, tool arguments, bug fixes, SQL, tests and bilingual replies. Compare Ollama and MLX-LM at 4, 6 where available, and 8 bits. Pin model, tokenizer, chat template, quantizer, runtime, prompt hash, seed and context. Run five cold and ten warm trials.</p>
+<h3 id="pass-criteria-proposed">Pass criteria   /   proposed</h3>
+<p>Measure p50 and p95 first audio after speech ends, tokens/s, peak allocation, watts and correctness. Require zero unauthorized calls, 100% schema handling or safe rejection and at least 27/30 task passes. Two simultaneous speech streams during a build must sustain p95 under 2 seconds for short local intents.</p>
+<h3 id="reproducibility">Reproducibility</h3>
+<p>Start from clean human requirements. Log local agent turns, changes, tool invocations and human edits separately. Pin dependencies in an offline mirror. Keep signed provenance with the release. Check code, weight, voice and training-data rights separately. Open weights alone do not establish open source.</p>
+<p><strong>Primary references</strong> · <a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-opencode.md">T3 adapter</a> · <a href="https://opencode.ai/docs/providers/">OpenCode</a> · <a href="https://github.com/ml-explore/mlx-lm">MLX-LM</a> · <a href="https://docs.ollama.com/faq">Local service</a> · <a href="https://goose-docs.ai/docs/getting-started/using-extensions/">Goose</a> · <a href="https://opensource.org/ai/open-source-ai-definition">OSI</a></p>
+<h2 id="build-a-small-core-with-durable-decisions">Build a small core with durable decisions</h2>
+<p>Reference stack   /   Go services · SQLite at the edge · PostgreSQL centrally · Temporal for long-running work · Flutter for review.</p>
+<p><strong>Adapter</strong> → <strong>Inbox</strong> → <strong>Workflow</strong> → <strong>Authorization</strong> → <strong>Executor</strong></p>
+<h3 id="one-immutable-envelope">One immutable envelope</h3>
+<p>event_id, source, provider_id, site, observed_utc, received_utc, actor_ref, sensitivity, schema_version, payload_ref and correlation_id. Enforce unique (tenant, source, provider_id, event_kind, version). A duplicate returns the prior receipt. Preserve timestamps across DST.</p>
+<h3 id="from-sql-to-a-workflow">From SQL to a workflow</h3>
+<p>Insert inbox row and outbox item atomically. A dispatcher starts a stable workflow ID and marks delivered after acknowledgement. Put provider I/O in retryable activities. Keep private bodies out of workflow histories. Start the laptop simulator with SQLite and a fake clock.</p>
+<h3 id="tools-expose-intent">Tools expose intent</h3>
+<p>Offer read_sensor, propose_scene, draft_reply and get_receipt. MCP is an adapter. It has no master credentials. Resolve device aliases in a typed registry. Reject unknown arguments, unscoped targets and tool names supplied by documents. Never offer arbitrary shell access to household agents.</p>
+<h3 id="an-action-is-a-state-machine">An action is a state machine</h3>
+<p>Proposed &gt; validated &gt; awaiting approval &gt; leased &gt; issued &gt; confirmed or unknown. Store a hash of canonical arguments, nonce, lease epoch and expiry. Recheck state immediately before dispatch. An ambiguous timeout goes to reconciliation. Do not retry a non-idempotent unlock, call or message blindly.</p>
+<h3 id="isolation-with-a-small-team">Isolation with a small team</h3>
+<p>Use separate service identities, databases, encryption keys, OAuth grants and retrieval indexes per domain. A cross-domain view receives only approved claims such as busy_until, provenance, confidence, expiry and correction link. A deletion invalidates derived summaries and embeddings.</p>
+<h3 id="keep-the-model-replaceable">Keep the model replaceable</h3>
+<p>Use JSON Schema at both sides of the inference gateway. A model may suggest an action but cannot choose its own scope. Deterministic code handles time, permissions and units. Test a malicious email requesting a different property and a forged tool response. Both must leave the outbox empty.</p>
+<p><strong>Primary references</strong> · <a href="https://docs.temporal.io/workflow-execution">Temporal</a> · <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices">MCP security</a> · <a href="https://developers.google.com/workspace/gmail/api/guides/sync">Gmail sync</a> · <a href="https://developers.google.com/workspace/calendar/api/guides/sync">Calendar sync</a></p>
+<h2 id="keep-every-site-useful-during-isolation">Keep every site useful during isolation</h2>
+<p>Proposed topology   /   Internet handoffs feed one UniFi gateway at each site. Wire critical paths. Use wireless sensors and portable interfaces.</p>
+<p><strong>Fiber ONT + dish</strong> → <strong>UniFi gateway</strong> → <strong>PoE switch</strong> → <strong>Pi controller</strong> → <strong>Private tunnel</strong></p>
+<h3 id="network-segmentation">Network segmentation</h3>
+<p>Use 10.S.V.0/24 with distinct S per site and V for management 10, residents 20, services 30, IoT 40, cameras 50, guest 60 and work 70. Check VPN overlaps first. Gateway .1, reserved service addresses below .50. Apply equivalent IPv6 policy. Map local names under site.home.arpa.</p>
+<h3 id="policy-matrix">Policy matrix</h3>
+<p>Default deny across VLANs. Admin VPN to management only. Residents reach app HTTPS. Guests get isolated internet plus a single HTTPS exception if needed. IoT reaches local DNS, time and its broker. Recorder pulls camera streams. Block camera internet. Work clients have no home permissions.</p>
+<h3 id="backhaul-and-outages">Backhaul and outages</h3>
+<p>Prefer wired APs. A wireless mesh hop needs power and a strong upstream signal. Test fiber first, backup Ethernet in bypass where supported, active probes, failback delay and tunnel recovery. Existing calls can drop. Compare Tailscale private access with Cloudflare Tunnel in the <a href="network-lab.html">network lab</a>.</p>
+<h3 id="controller-design">Controller design</h3>
+<p>Run Mosquitto with per-topic ACLs, Zigbee2MQTT, Z-Wave JS where supported and a custom Go registry on Linux. One coordinator per fabric. Use Matter SDK only for tested devices. Thread requires a border router and IPv6. Scope mDNS to commissioning. Avoid broad multicast forwarding.</p>
+<h3 id="own-discovery-and-state">Own discovery and state</h3>
+<p>Pair during a short physical enrollment window. Bind stable hardware ID, site, room, units, capabilities and firmware. Quarantine new devices. Persist desired versus observed state with version and TTL. Use transactional SQLite, bounded retries and non-retained commands. A missing readback is unknown.</p>
+<h3 id="recovery-order">Recovery order</h3>
+<p>UPS protects modem, gateway, switch and edge within measured runtime. Buffer seven days of metadata locally and coalesce low-priority samples first. Reconnect, verify time and policy epoch, sync event IDs, read actual state and discard expired intents. Never replay an old unlock. Retain independent life-safety devices.</p>
+<p><strong>Primary references</strong> · <a href="https://help.ui.com/hc/en-us/articles/360052548713-WAN-Failover-Load-Balancing-and-Port-Remapping-on-UniFi-Gateways">WAN</a> · <a href="https://help.ui.com/hc/en-us/articles/15179064940439-UniFi-DNS-Records-and-Local-Hostnames">DNS</a> · <a href="https://help.ui.com/hc/en-us/articles/18965560820247-Implementing-Network-and-Client-Isolation-in-UniFi">Isolation</a> · <a href="https://www.rfc-editor.org/rfc/rfc8375">RFC 8375</a> · <a href="https://www.zigbee2mqtt.io/guide/adapters/">Radios</a> · <a href="https://github.com/project-chip/connectedhomeip">Matter</a> · <a href="https://www.wireguard.com/">WireGuard</a></p>
+<h2 id="sample-home-build-one-reliable-room-first">Sample home   /   build one reliable room first</h2>
+<p>Fictional cold-climate design   /   Proposed quantities for a main floor, lower level and garage. Field survey and ownership approval precede installation.</p>
+<p><em><em>Fiber</em> + Starlink</em>** → <strong>UCG Fiber</strong> → <strong>3 wired U7 Pro</strong> → <strong>Independent Pi 5</strong> → <strong>Studio</strong></p>
+<h3 id="cable-and-power-budget">Cable and power budget</h3>
+<p>Allow three APs, six video endpoints, Studio, edge, recorder and two desks = 14 copper ports. Three 21 W AP allowances plus six 12 W endpoints = 135 W of 180 W. Measure peak infrared loads. Use separate UPS units for network and Studio. Survey garage walls and interference before adding radios.</p>
+<h3 id="start-with-one-room">Start with one room</h3>
+<p>Laptop plus coordinator, S31 Lite ZB lamp plug and T1 humidity sensor. Confirm actual model support, pair, read, actuate, power-cycle and recover with internet disconnected. Then pilot two dimmers. Have an electrician verify loads, boxes, neutrals, multiway compatibility and manual control.</p>
+<h3 id="winter-and-water">Winter and water</h3>
+<p>Trend heating demand, indoor temperature slope and outdoor conditions. Start fuel planning with manual tank readings and supplier lead time. Correlate leak points with independent high-water alarms. Use wet-rated hardware where needed. Treat stale telemetry as unknown. No automatic fuel orders or valve closure.</p>
+<h3 id="comfort-and-workshop">Comfort and workshop</h3>
+<p>Use paired humidity readings near the piano and a reference room. Ask the technician for limits. Track gym CO2 and appliance temperatures. Report overhead-door position only. Keep lifts, sauna, powered machinery and vehicle movement on manufacturer controls. Thermostats retain local authority.</p>
+<h3 id="privacy-and-retention">Privacy and retention</h3>
+<p>Camera option uses local RTSP and verified ONVIF support, masked views and audio off. Six streams at 4 Mb/s each use about 259 GB/day, or 3.63 TB in 14 days. Start with local stream copy on the Studio, isolate recorder I/O and validate deletion. Add a Linux recorder for independent Frigate analytics.</p>
+<h3 id="commissioning-gate">Commissioning gate</h3>
+<p>Confirm fiber by written serviceability and install date. Check sky obstruction and actual backup service. Test internet loss, Studio shutdown, cold boot, sensor removal and a dead battery. A local wall switch must work in all five cases. Log failures before buying the remaining hardware.</p>
+<p><strong>Primary references</strong> · <a href="https://store.ui.com/us/en/products/ucg-fiber">Gateway</a> · <a href="https://store.ui.com/us/en/products/usw-pro-max-16-poe">Switch</a> · <a href="https://store.ui.com/us/en/products/u7-pro">AP</a> · <a href="https://starlink.com/support/article/0b372c01-c692-8920-8396-ffb7f429aab1">Bypass</a> · <a href="https://docs.frigate.video/">Frigate</a></p>
+<h2 id="revised-materials-for-the-independent-controller">Revised materials for the independent controller</h2>
+<p><a href="network-lab.html">Network worksheet and Amazon searches</a> · <a href="network-lab.csv">Network CSV</a></p>
+<p>This replaces the <a href="equipment.html">original hardware exercise</a> for v2. Never add the two totals. Dollar figures are US planning amounts rounded for teaching. U means UniFi US store, R a retail listing, V a vendor listing and A an allowance. Recheck stock, variants, voltage, approval and total installed price. No labor, tax, Studio purchase, carrier plans or installation included.</p>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th style="text-align: right;">Qty</th>
+<th style="text-align: right;">Unit USD</th>
+<th style="text-align: right;">Extended</th>
+<th>Basis</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://store.ui.com/us/en/products/ucg-fiber">Cloud Gateway Fiber</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">307</td>
+<td style="text-align: right;">307</td>
+<td>U</td>
+<td>Primary gateway, 10G LAN</td>
+</tr>
+<tr>
+<td><a href="https://store.ui.com/us/en/products/usw-pro-max-16-poe">Pro Max 16 PoE 180W</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">439</td>
+<td style="text-align: right;">439</td>
+<td>U</td>
+<td>SFP+ uplink, 4 multigig ports</td>
+</tr>
+<tr>
+<td><a href="https://store.ui.com/us/en/products/u7-pro">U7 Pro Wi-Fi 7</a></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">208</td>
+<td style="text-align: right;">624</td>
+<td>U</td>
+<td>Main, basement, garage</td>
+</tr>
+<tr>
+<td>UACC-DAC-SFP10-0.5M</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">13</td>
+<td>U</td>
+<td>Switch uplink</td>
+</tr>
+<tr>
+<td>Cat6 copper, rack, patch bundle</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">600</td>
+<td>A</td>
+<td>Two sample lots</td>
+</tr>
+<tr>
+<td><a href="https://starlink.com/residential">Starlink Standard + mount</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">470</td>
+<td style="text-align: right;">470</td>
+<td>A</td>
+<td>Conditional on sky, HOA and service</td>
+</tr>
+<tr>
+<td><a href="https://www.bhphotovideo.com/c/product/1596645-REG/apc_br1500ms2_back_ups_pro_uninterruptible.html">APC BR1500MS2</a></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">600</td>
+<td>R</td>
+<td>Network and Studio separately</td>
+</tr>
+<tr>
+<td><a href="https://www.microcenter.com/product/676833/canakit-raspberry-pi-5-starter-kit-pro-turbine-black-(4gb)">CanaKit Pi 5 4GB starter</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">205</td>
+<td style="text-align: right;">205</td>
+<td>R</td>
+<td>Site rules, radio and queue</td>
+</tr>
+<tr>
+<td>USB SSD 500GB</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">70</td>
+<td>A</td>
+<td>Local event spool, adapter</td>
+</tr>
+<tr>
+<td><a href="https://sonoff.tech/products/sonoff-zigbee-3-0-usb-dongle-plus-zbdongle-p">SONOFF ZBDongle-P</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">25</td>
+<td>V</td>
+<td>Zigbee coordinator</td>
+</tr>
+<tr>
+<td><a href="https://www.di-techo.com/products/zst39-800lr">Zooz ZST39 800LR US</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">53</td>
+<td>R</td>
+<td>US only, regional radio</td>
+</tr>
+<tr>
+<td>USB extension 1m</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20</td>
+<td>A</td>
+<td>Radio separation</td>
+</tr>
+<tr>
+<td><a href="https://www.di-techo.com/products/vzm31-sn">Inovelli Blue VZM31-SN</a></td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">1206</td>
+<td>R</td>
+<td>Pilot two, confirm loads and neutral</td>
+</tr>
+<tr>
+<td><a href="https://sonoff.tech/en-us/products/sonoff-s31-lite-zb-smart-plug-us-type-zigbee-version">SONOFF S31 Lite ZB US</a></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">65</td>
+<td>V</td>
+<td>Lamp loads and mesh routing</td>
+</tr>
+<tr>
+<td>Zigbee scene button SNZB-01P</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">75</td>
+<td>A</td>
+<td>Manual scene shortcuts</td>
+</tr>
+<tr>
+<td><a href="https://www.wellbots.com/products/aqara-smart-home-temperature-and-humidity-sensor-t1">Aqara T1 temperature RH</a></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">168</td>
+<td>R</td>
+<td>Indoor dry locations</td>
+</tr>
+<tr>
+<td><a href="https://www.lowes.com/pd/SONOFF-SNZB-03P-Zigbee-Motion-Sensor-3-Years-Battery-Life-for-Alert-System-and-Automations-Wireless-Motion-Detector/5019557241">SONOFF motion SNZB-03P</a></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">90</td>
+<td>R</td>
+<td>Shared spaces only</td>
+</tr>
+<tr>
+<td><a href="https://sonoff.tech/products/sonoff-zigbee-door-window-sensor-snzb-04p">SONOFF contact SNZB-04P</a></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">192</td>
+<td>A</td>
+<td>Check mounting clearance</td>
+</tr>
+<tr>
+<td><a href="https://www.thesmartesthouse.com/products/zooz-z-wave-plus-700-series-xs-water-leak-sensor-zse42">Zooz ZSE42 water detector</a></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">260</td>
+<td>R</td>
+<td>Basins and leak points</td>
+</tr>
+<tr>
+<td>ESP32 SCD41 CO2 kit</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">130</td>
+<td>A</td>
+<td>Office and gym</td>
+</tr>
+<tr>
+<td>ESP32 DS18B20 probe kit</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">60</td>
+<td>A</td>
+<td>Appliance trend only</td>
+</tr>
+<tr>
+<td><a href="https://www.wayfair.com/Schlage--Schlage-Connect-ZWave-Plus-Smart-Deadbolt-with-Camelot-Trim-BE469ZPCAM605-L7400-K~XSJ10674.html">Schlage Connect BE469ZP</a></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">247</td>
+<td style="text-align: right;">494</td>
+<td>R</td>
+<td>Fit, egress and user-code checks</td>
+</tr>
+<tr>
+<td><a href="https://www.di-techo.com/products/zse43-800lr">Zooz ZSE43 tilt</a></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">153</td>
+<td>R</td>
+<td>Overhead door status only</td>
+</tr>
+<tr>
+<td><a href="https://reolink.com/product/rlc-810a/">Reolink RLC-810A</a></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">500</td>
+<td>V</td>
+<td>Outdoor. No audio</td>
+</tr>
+<tr>
+<td><a href="https://www.bhphotovideo.com/c/product/1959836-REG/reolink_vdb2k01wd_d340p_smart_2k_wired.html/reviews">Reolink D340P PoE</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">129</td>
+<td>R</td>
+<td>Cable and chime check</td>
+</tr>
+<tr>
+<td>8TB surveillance HDD + enclosure</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">270</td>
+<td style="text-align: right;">270</td>
+<td>A</td>
+<td>Retention test before expansion</td>
+</tr>
+<tr>
+<td><a href="https://www.seeedstudio.com/ReSpeaker-Lite-Voice-Assistant-Kit-Full-Kit-of-2-Mic-Array-pre-soldered-XIAO-ESP32S3-Mono-Enclosed-Speaker-and-Enclosure.html">reSpeaker Lite kit + power</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">260</td>
+<td>A</td>
+<td>Verify mute, audio and enclosures</td>
+</tr>
+<tr>
+<td>AC runtime / dry contact input</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">95</td>
+<td>A</td>
+<td>Monitor only. Verify installer options</td>
+</tr>
+<tr>
+<td>Independent high-water alarm</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">90</td>
+<td>A</td>
+<td>Local audible alarm</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Provisional total = USD 7,663.</strong> One radio, lamp plug and climate sensor cost about $59. Add an independent backup before retaining real data. Budget separately for encrypted offsite storage, broadband, satellite service, a relay, local electricity and backup batteries.</p>
+<h2 id="repeat-the-design-at-two-other-kinds-of-property">Repeat the design at two other kinds of property</h2>
+<p>A seasonal home needs humidity and cooling trends, independent condensate alarms, a scoped service visit and an owner heartbeat. A rental needs calendar conflict detection, bilingual maintenance, local equipment telemetry and voluntary guest support. Omit ambient microphones and cameras there. Keep a manager-run checkout and printed instructions. Use separate credentials and offline queues per site.</p>
+<p><a href="./">Ten labs</a> · <a href="reference.html">Reference</a> · <a href="clients.html">Web and mobile</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a> · <a href="equipment.html">Hardware</a></p>
+<h2 id="one-request-across-the-entire-stack">One request across the entire stack</h2>
+<p>“Set the reading lamp to 30 percent.” The Flutter client and voice adapter both create the same proposal. Use a simulated dimmable lamp here. A basic relay plug supports on and off only.</p>
+<ol>
+<li>The client posts a request ID, fixture site, device alias, desired brightness and last observed revision to <code>POST /v1/proposals</code>. Derive identity from the session. Reject client-supplied roles.</li>
+<li>Look up a dimmable device and the permitted brightness range. For a relay, return unsupported without silently translating 30 percent to on.</li>
+<li>Check the room grant, revision, expiry and override state. Persist the proposal, decision and outbox record together.</li>
+<li>Deliver a signed command once to the controller. The controller checks scope and revision, then translates to the device-specific brightness scale.</li>
+<li>Subscribe to <code>GET /v1/events</code> as a scoped event stream. Confirm only after a matching observation. If the device times out, show unknown. Reconcile by reading state before another attempt.</li>
+<li>Replay the original request ID and then reuse it with different arguments. Return the old receipt in the first case and a conflict in the second. Neither produces another device operation.</li>
+</ol>
+<p><strong>Submit</strong> a diagram, the six redacted event records, the unsupported-device case, the failed duplicate test before your fix and a passing replay. Include the measured response time with a build running.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/contribute/">Contribute with your AI</a><a href="/copy-this/">Copy this for yourself</a><a href="/ask/">Ask the Book</a><a href="/contributors/">Contributors</a><a href="/book/">Book preview</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

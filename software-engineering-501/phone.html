@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From Bland to a Twilio test line — Software Engineering 501 — Clark Huang</title>
+  <meta name="description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-501/phone.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="From Bland to a Twilio test line — Software Engineering 501 — Clark Huang">
+  <meta property="og:description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-501/phone.html">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="From Bland to a Twilio test line — Software Engineering 501 — Clark Huang">
+  <meta name="twitter:description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "From Bland to a Twilio test line — Software Engineering 501 — Clark Huang", "description": "A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.", "url": "https://clarkhuang.github.io/software-engineering-501/phone.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-501/index.md"}}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/book/">Book</a><a href="/ask/">Ask</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+<p class="label">SE 501 · Course design preview</p><h1 id="se-501-from-bland-to-a-twilio-test-line">SE 501 · From Bland to a Twilio test line</h1>
+<p><a href="./">Ten labs</a> · <a href="reference.html">Reference</a> · <a href="clients.html">Web and mobile</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a> · <a href="equipment.html">Hardware</a></p>
+<p><a href="voice-path.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="Room and phone voice diagram" src="voice-path.svg" /></a></p>
+<p>A caller asks to reschedule a repair. The old service still answers. In the simulator the proposed replacement must turn that same request into one private callback draft without opening a door or sending a message.</p>
+<p><strong>Illustrative TwiML response for a simulator.</strong> The reserved domain cannot serve a real stream. Generate the opaque reference for each call. A separate fallback handler covers an unreachable initial webhook.</p>
+<pre><code>&lt;Response&gt;
+  &lt;Connect&gt;
+    &lt;Stream url="wss://relay.example.invalid/media"&gt;
+      &lt;Parameter name="session" value="synthetic-once"/&gt;
+    &lt;/Stream&gt;
+  &lt;/Connect&gt;
+  &lt;Say&gt;The assistant is unavailable. Please try again later.&lt;/Say&gt;
+&lt;/Response&gt;
+</code></pre>
+<h2 id="keep-calls-working-while-the-replacement-earns-trust">Keep calls working while the replacement earns trust</h2>
+<p>Migration pattern   /   Preserve the incumbent. Simulate the full loop. Use a separate authorized test number before any live transfer.</p>
+<p><strong>Carrier</strong> → <strong>Boundary</strong> → <strong>Fast path</strong> → <strong>Local workflow</strong> → <strong>Reconciliation</strong></p>
+<h3 id="establish-control-first">Establish control first</h3>
+<p>A number on a Twilio-backed Bland plan does not establish control in your Twilio account. Verify administrator, portability, emergency calling arrangements, line inventory, billing, recording settings, short-code behavior and export permissions. Keep a separate direct mobile fallback.</p>
+<h3 id="incumbent-adapter">Incumbent adapter</h3>
+<p>Obtain actual event samples and signature documentation before implementing. If authenticity cannot be established, ingest via authenticated read-only polling. Do not apply Twilio signature rules to another vendor. Map provider line ID to a tenant before parsing content. Keep the old writer authoritative.</p>
+<h3 id="fast-path-outside-ai">Fast path outside AI</h3>
+<p>Filter verification traffic in an isolated deterministic boundary. Do not place codes in conversations, traces, prompts, embeddings or durable logs. Prefer native direct delivery. Route urgent flight changes to a private notification lane. Unknown formats get a generic private review request.</p>
+<h3 id="shadow-reconciliation">Shadow reconciliation</h3>
+<p>Correlate by provider, line and event ID. Where native and fallback sources use different IDs, quarantine uncertain matches. Reconcile twice daily using overlapping UTC windows, provider cursors and receipt counts. Acknowledge only committed writes. Backfill missed records without re-sending notifications.</p>
+<h3 id="outgoing-decisions">Outgoing decisions</h3>
+<p>A callback draft records the public line, destination, purpose and expiry. Require a new authenticated confirmation for any edit. Never expose a private mobile number to the caller. Reject arbitrary transfer destinations. Check opt-out, consent, applicable disclosure and messaging registration before sending.</p>
+<h3 id="exit-gate">Exit gate</h3>
+<p>Use synthetic non-secret messages, repeated callbacks, voicemail, busy line, simultaneous calls, provider outages, loss of power and late delivery receipts. Require no missing urgent events or extra sends. Preserve fallback routing. Porting can take time to reverse. A route rollback is not a port reversal.</p>
+<p><strong>Primary references</strong> · <a href="https://www.bland.ai/ai-phone-number/phone-number-api-for-ai-agents">Bland</a> · <a href="https://www.twilio.com/docs/voice/media-streams">Twilio streams</a> · <a href="https://www.twilio.com/docs/messaging/compliance/a2p-10dlc/quickstart">A2P</a> · <a href="https://www.twilio.com/docs/usage/webhooks/webhooks-security">Validation</a></p>
+<h2 id="trace-a-conversation-from-twiml-to-a-verified-task">Trace a conversation from TwiML to a verified task</h2>
+<p>Design only   /   Public relay terminates provider traffic. The Studio opens an outbound authenticated tunnel. No public model endpoint.</p>
+<p><strong>POST /voice</strong> → <strong>TwiML</strong> → <strong>WSS /media</strong> → <strong>Studio</strong> → <strong>Response</strong></p>
+<h3 id="1-start-the-call">1   Start the call</h3>
+<p>Validate X-Twilio-Signature with the official SDK, original public URL and correct parameters behind a trusted proxy. Accept expected AccountSid and line only. Return TwiML promptly. Use a fixed WSS URL and short-lived opaque custom parameter bound to the call. No secrets in query strings.</p>
+<h3 id="2-pump-audio">2   Pump audio</h3>
+<p>Validate the WebSocket upgrade separately. Associate start with the expected call and stream, check sequence numbers and cap buffers. Bidirectional streams receive the inbound track. Decode base64 mono mu-law at 8 kHz, resample to 16 kHz for ASR. Never log frames.</p>
+<h3 id="3-speak-and-interrupt">3   Speak and interrupt</h3>
+<p>Convert synthesized audio to raw mu-law 8 kHz, no file header. Send media and a mark per utterance. On barge-in cancel generation, clear buffered audio and discard stale chunks. Track cleared marks separately from heard responses. On stop erase session audio and finalize a minimal disposition.</p>
+<h3 id="4-degrade-gracefully">4   Degrade gracefully</h3>
+<p>Connect/Stream blocks later TwiML until disconnect. Close the socket on watchdog timeout. Provide a fixed message path after disconnect and a provider fallback for initial webhook failure. Test both. Enforce a call cap and per-line spend cap. Never turn a caller's request into a physical command.</p>
+<h3 id="5-handle-messages-independently">5   Handle messages independently</h3>
+<p>POST /sms verifies signature, screens before storage and records a unique MessageSid. Return an empty Response when sending no reply. Fetch no untrusted media automatically. POST /status records signed transitions idempotently. Late sent cannot overwrite delivered. Unknown status triggers reconciliation.</p>
+<h3 id="6-simulated-acceptance">6   Simulated acceptance</h3>
+<p>Replay a technician asking for Thursday. Match a fictional ticket, ask which Thursday, check availability and draft a callback. Reject an added request for entry. Duplicate inbound events yield one draft. A changed recipient voids approval. Disconnect during TTS and demonstrate fallback with zero outgoing calls.</p>
+<p><strong>Primary references</strong> · <a href="https://www.twilio.com/docs/voice/twiml/stream">TwiML</a> · <a href="https://www.twilio.com/docs/voice/media-streams/websocket-messages">Media events</a> · <a href="https://www.twilio.com/docs/usage/webhooks/webhooks-security">Signatures</a> · <a href="https://www.twilio.com/docs/messaging/twiml">SMS</a> · <a href="https://www.twilio.com/docs/messaging/guides/track-outbound-message-status">Status callbacks</a></p>
+<p><a href="./">Ten labs</a> · <a href="reference.html">Reference</a> · <a href="clients.html">Web and mobile</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a> · <a href="equipment.html">Hardware</a></p>
+<h2 id="lab-evidence-to-hand-in">Lab evidence to hand in</h2>
+<p>Use a local fixture runner, a fake clock and stub transports. No carrier credentials belong in the course project.</p>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Expected record</th>
+<th>Fail the lab if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valid simulated incoming call and matching start event</td>
+<td>One temporary call tied to a stream</td>
+<td>Another session accepts the same reference</td>
+</tr>
+<tr>
+<td>Invalid request signature</td>
+<td>Rejection before parsing the caller's words</td>
+<td>A task or transcript exists</td>
+</tr>
+<tr>
+<td>Duplicate synthetic SMS and late status</td>
+<td>One inbox event, one terminal delivery state</td>
+<td>Two notifications appear or delivery goes backwards</td>
+</tr>
+<tr>
+<td>Caller interrupts during a reply</td>
+<td>Cleared audio and canceled generation</td>
+<td>A canceled sentence resumes</td>
+</tr>
+<tr>
+<td>Lost relay during a repair call</td>
+<td>Fixed fallback, pending ticket, no entry capability</td>
+<td>The caller hears private data or a successful dispatch claim</td>
+</tr>
+<tr>
+<td>Changed recipient after owner approval</td>
+<td>Expired decision and a fresh review</td>
+<td>Anything is sent</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cost exercise.</strong> Compare the incumbent invoice against a separate quote for number rental, inbound and outbound minutes, both transfer legs, streaming minutes, message segments, carrier surcharges, registration, relay and tax. Use <a href="https://www.twilio.com/en-us/voice/pricing/us">voice pricing</a> and <a href="https://www.twilio.com/en-us/sms/pricing/us">messaging pricing</a>. A local model removes only the hosted inference line.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/contribute/">Contribute with your AI</a><a href="/copy-this/">Copy this for yourself</a><a href="/ask/">Ask the Book</a><a href="/contributors/">Contributors</a><a href="/book/">Book preview</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
