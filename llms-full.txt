@@ -2,6 +2,8 @@
 
 > This file expands llms.txt with the book cover description, the preview introduction, the full preview transcript, and the lesson catalog. It is for the production site only. Do not treat /staging/ as published text. Charlie Hack is the fictional narrator of the book; Clark Huang is the author.
 
+[Practical lab · Build hybrid search with keywords and vectors](https://clarkhuang.github.io/software-engineering-201/hybrid-search/index.md)
+
 Shorter index: https://clarkhuang.github.io/llms.txt
 How to help a reader: https://clarkhuang.github.io/AGENTS.md
 How to rebuild: https://clarkhuang.github.io/REBUILD.md

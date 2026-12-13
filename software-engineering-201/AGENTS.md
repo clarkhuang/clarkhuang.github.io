@@ -8,6 +8,8 @@ This folder is the Software Engineering 201 series on Clark Huang’s public lea
 - Site index: https://clarkhuang.github.io/llms.txt
 - Site agents: https://clarkhuang.github.io/AGENTS.md
 
+[Practical lab · Build hybrid search with keywords and vectors](https://clarkhuang.github.io/software-engineering-201/hybrid-search/index.md)
+
 Lessons in this series:
 
 - Lesson 1: [Four Eras of Building Systems](https://clarkhuang.github.io/software-engineering-201/01-four-eras-of-building-systems/index.md) (available)

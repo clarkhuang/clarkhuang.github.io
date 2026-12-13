@@ -407,6 +407,7 @@ def extra_pages() -> list[dict]:
         Path("ai-tips/index.md"),
         Path("software-engineering-101/index.md"),
         Path("software-engineering-201/index.md"),
+        Path("software-engineering-201/hybrid-search/index.md"),
         Path("software-engineering-401/index.md"),
         Path("software-engineering-501/index.md"),
         *(page.relative_to(ROOT).with_suffix(".md")
@@ -501,7 +502,16 @@ def collect_markdown_for_llms() -> list[tuple[str, str, str]]:
 
 
 def write_search_index(entries: list[dict]) -> None:
+    import sys
+    sys.path.insert(0, str(ROOT / "mcp"))
+    from clarkhuang_site_mcp import document_vector, SEARCH_MODEL
+    model = json.loads((ROOT / "assets/search-model.json").read_text())
+    if model["id"] != SEARCH_MODEL:
+        raise ValueError("Rebuild the matching word table first")
+    for entry in entries:
+        entry["embedding"] = document_vector(entry, model)
     payload = {
+        "model": SEARCH_MODEL,
         "site": SITE,
         "generated": now_et(),
         "generated_by": "scripts/build_ai_index.py",

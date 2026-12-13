@@ -10,6 +10,8 @@ Learn how a small team can operate a system that other people rely on. The cours
 
 10 of 10 lessons available.
 
+[Practical lab · Build hybrid search with keywords and vectors](https://clarkhuang.github.io/software-engineering-201/hybrid-search/index.md)
+
 ## Lessons
 
 ### 01. [Four Eras of Building Systems](https://clarkhuang.github.io/software-engineering-201/01-four-eras-of-building-systems/index.md) (available)

@@ -30,7 +30,7 @@ import json, os, re, sys, urllib.request, urllib.parse, urllib.error
 PROD = "https://clarkhuang.github.io"
 REPO = "clarkhuang/clarkhuang.github.io"
 BASE = os.environ.get("CLARKHUANG_SITE", PROD).rstrip("/")
-VERSION = "1.0.2"
+VERSION = "1.1.0"
 PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"]
 UA = "clarkhuang-site-mcp/" + VERSION
 _cache = {}
@@ -232,30 +232,119 @@ def t_get_page(a):
     return fetch(PROD + p)
 
 
-def _score(q_terms, e):
-    title = (e.get("title") or "").lower()
-    body = " ".join(str(e.get(k) or "") for k in ("summary", "rule", "text", "series")).lower()
-    sc = 0
-    for t in q_terms:
-        if t in title:
-            sc += 5
-        sc += min(body.count(t), 5)
-    return sc
+# Shared by the static index builder and this standalone MCP server.
+import base64
+import math
+import struct
+from collections import Counter
+from functools import lru_cache
+
+SEARCH_MODEL = "potion-8m-en-128-v1"
+STOP = frozenset("""a an and are as at be by can could do does for from get give has have how i
+if in into is it its me my of on or our should show that the their this to us want what when
+where which who why will with would you your keeps keep about please use using just goes out down""".split())
+
+
+def terms(text):
+    text = re.sub(r"\b(?:software engineering|se)\s*(\d{3})\b", r"se\1", text.lower())
+    text = re.sub(r"\bwi[ -]fi\b", "wifi", text)
+    text = re.sub(r"\b(?:goes? (?:down|out)|cuts? out|blackout)\b", "outage", text)
+    text = re.sub(r"\bwifi\b", "wifi wireless network", text)
+    return [t for t in re.findall("[a-z0-9]{2,}", text) if t not in STOP]
+
+
+def unit(row):
+    length = math.sqrt(sum(x*x for x in row)) or 1
+    return [x/length for x in row]
+
+
+def unpack(value):
+    return unit(struct.unpack("128b", base64.b64decode(value, validate=True)))
+
+
+def embed(counts, model):
+    total = [0.] * 128
+    known = False
+    for word, weight in counts.items():
+        if word not in model["words"]:
+            continue
+        known = True
+        for j, value in enumerate(unpack(model["words"][word])):
+            total[j] += value * weight
+    return unit(total) if known else []
+
+
+def document_vector(entry, model):
+    counts = Counter()
+    for field, weight in (("title", 4), ("summary", 2), ("rule", 1), ("text", 1)):
+        words = Counter(terms(entry.get(field) or ""))
+        for word, n in words.items():
+            counts[word] += weight * min(n, 3) / math.sqrt(len(words) or 1)
+    row = embed(counts, model)
+    scale = max(map(abs, row), default=1) or 1
+    return base64.b64encode(bytes(round(x*127/scale) % 256 for x in row)).decode()
+
+
+def lexical(entry, query, words):
+    title = set(terms(entry["title"]))
+    body = Counter(terms(" ".join(entry.get(k) or "" for k in ("rule","summary","text"))))
+    tags = set(terms(entry.get("series") or "")) | set(terms(entry["id"].split("/")[0]))
+    hits = sum(w in title or w in body or w in tags for w in words)
+    if not hits:
+        return 0
+    score = sum(7*(w in title) + 3*(w in tags) + min(body[w],3) for w in words)
+    return score*hits/len(words) + 15*(query in entry["title"].lower())
+
+
+def rank(data, model, query, mode="hybrid"):
+    query = query.strip().lower()[:300]
+    words = list(dict.fromkeys(terms(query)))[:32]
+    if not words:
+        return []
+    vector = embed(dict.fromkeys(words, 1), model) if model and mode != "keyword" else []
+    rows = {}
+    for entry in data["entries"]:
+        key = entry["url"].split("#")[0]
+        row = rows.setdefault(key, {"entry":entry, "keyword":0, "vector":0, "score":0})
+        row["keyword"] = max(row["keyword"], lexical(entry, query, words))
+        if vector and entry.get("embedding"):
+            similarity = sum(a*b for a,b in zip(vector, unpack(entry["embedding"])))
+            if similarity >= (0.45 if len(words) == 1 else 0.38):
+                row["vector"] = max(row["vector"], similarity)
+    for channel in ("keyword", "vector"):
+        if mode not in (channel, "hybrid"):
+            continue
+        ranked = sorted((r for r in rows.values() if r[channel]), key=lambda r:-r[channel])
+        for i, row in enumerate(ranked[:40],1):
+            row["score"] += 1 / (10+i)
+    return sorted((r for r in rows.values() if r["score"]), key=lambda r:-r["score"])
+
+
+@lru_cache(maxsize=1)
+def search_files():
+    data = json.loads(fetch(PROD + "/search-index.json"))
+    try:
+        model = json.loads(fetch(PROD + "/assets/search-model.json"))
+        if model["id"] != data["model"] or model["id"] != SEARCH_MODEL:
+            model = None
+    except (OSError, ValueError, KeyError):
+        model = None
+    return data, model
 
 
 def t_search(a):
-    q = a["query"].lower()
-    terms = [t for t in re.findall(r"[a-z0-9]+", q) if len(t) > 1] or [q]
-    entries = json.loads(fetch(PROD + "/search-index.json"))["entries"]
-    hits = sorted(((_score(terms, e), e) for e in entries), key=lambda x: -x[0])
+    data, model = search_files()
+    mode = a.get("mode", "hybrid") if model else "keyword"
+    if mode not in ("keyword", "vector", "hybrid"):
+        raise ValueError("Unknown ranking mode")
+    hits = rank(data, model, a["query"], mode)
     out = []
-    for sc, e in hits[: int(a.get("limit") or 8)]:
-        if sc <= 0:
-            break
-        out.append({"score": sc, "id": e.get("id"), "type": e.get("type"), "title": e.get("title"),
-                    "series": e.get("series"), "status": e.get("status"), "url": e.get("url"),
-                    "markdown_url": e.get("markdown_url"), "summary": (e.get("summary") or "")[:300]})
-    return json.dumps({"query": a["query"], "results": out}, indent=1, ensure_ascii=False)
+    for row in hits[:max(1,min(int(a.get("limit") or 8),50))]:
+        item = row["entry"]
+        out.append({**{k:item.get(k) for k in ("id","type","title","series","status","url","markdown_url")},
+                    "summary":(item.get("summary") or "")[:300], "score":round(row["score"],6),
+                    "keyword":round(row["keyword"],3), "cosine":round(row["vector"],4)})
+    return json.dumps({"query":a["query"], "mode":mode, "results":out}, indent=1, ensure_ascii=False)
 
 
 TEMPLATES = {
@@ -319,8 +408,8 @@ TOOLS = [
      {"id": {"type": "string", "description": "Optional lesson id."}}, [], t_check_lesson_media),
     ("get_page", "Read any page on the site as Markdown (its index.md twin), for example '/', '/book/', '/contribute/', '/software-engineering-201/' or '/AGENTS.md'.",
      {"url_or_path": {"type": "string"}}, ["url_or_path"], t_get_page),
-    ("search", "Keyword search over the site's own search index (lessons, rules, book preview, pages). Returns titles, URLs and Markdown URLs to cite.",
-     {"query": {"type": "string"}, "limit": {"type": "integer", "description": "Max results (default 8)."}}, ["query"], t_search),
+    ("search", "Hybrid keyword and vector search over the site's own search index (lessons, rules, book preview, pages). Returns titles, URLs and Markdown URLs to cite.",
+     {"query": {"type": "string"}, "mode": {"enum": ["hybrid", "keyword", "vector"], "type": "string"}, "limit": {"type": "integer", "description": "Max results (default 8)."}}, ["query"], t_search),
     ("how_to_contribute", "How an outside contributor or agent files issues and opens pull requests here: templates, labels, branches (next-revision), checks, and who merges.", {}, [], t_how_to_contribute),
     ("draft_issue", "Draft a GitHub issue the way an outside contributor would (steps to reproduce, expected vs actual). Returns the body, a prefilled new-issue URL with the right template and labels, and a gh command. It does not file anything.",
      {"kind": {"type": "string", "enum": list(TEMPLATES), "description": "Default site-bug."},
