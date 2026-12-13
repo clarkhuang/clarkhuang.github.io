@@ -65,7 +65,7 @@
   <main id="main" class="lesson">
     <div class="wrap">
 <p class="label">SE 501 · Course design preview</p><h1 id="se-501-starflower-reference-architecture">SE 501 · Starflower reference architecture</h1>
-<p><a href="./">Ten labs</a> · <a href="reference.html">Reference</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a> · <a href="equipment.html">Hardware</a></p>
+<p><a href="./">Ten labs</a> · <a href="reference.html">Reference</a> · <a href="clients.html">Web and mobile</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a> · <a href="equipment.html">Hardware</a></p>
 <p><a href="reference.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="Whole Life reference architecture including an independent controller, local models and policy boundary" src="reference.svg" /></a></p>
 <p><strong>Executive decision.</strong> Build a personal assistant that can replace Grok Bot one verified responsibility at a time. Use one Studio for inference and engineering. Put essential local rules on a small independent computer. When someone calls to ask for access, the best outcome may be a single accurate draft and a closed door.</p>
 <div style="overflow-x:auto"><table>
@@ -148,7 +148,7 @@
 <p>Start from clean human requirements. Log local agent turns, changes, tool invocations and human edits separately. Pin dependencies in an offline mirror. Keep signed provenance with the release. Check code, weight, voice and training-data rights separately. Open weights alone do not establish open source.</p>
 <p><strong>Primary references</strong> · <a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-opencode.md">T3 adapter</a> · <a href="https://opencode.ai/docs/providers/">OpenCode</a> · <a href="https://github.com/ml-explore/mlx-lm">MLX-LM</a> · <a href="https://docs.ollama.com/faq">Local service</a> · <a href="https://goose-docs.ai/docs/getting-started/using-extensions/">Goose</a> · <a href="https://opensource.org/ai/open-source-ai-definition">OSI</a></p>
 <h2 id="build-a-small-core-with-durable-decisions">Build a small core with durable decisions</h2>
-<p>Reference stack   /   Go services · SQLite at the edge · PostgreSQL centrally · Temporal for long-running work · SwiftUI for review.</p>
+<p>Reference stack   /   Go services · SQLite at the edge · PostgreSQL centrally · Temporal for long-running work · Flutter for review.</p>
 <p><strong>Adapter</strong> → <strong>Inbox</strong> → <strong>Workflow</strong> → <strong>Authorization</strong> → <strong>Executor</strong></p>
 <h3 id="one-immutable-envelope">One immutable envelope</h3>
 <p>event_id, source, provider_id, site, observed_utc, received_utc, actor_ref, sensitivity, schema_version, payload_ref and correlation_id. Enforce unique (tenant, source, provider_id, event_kind, version). A duplicate returns the prior receipt. Preserve timestamps across DST.</p>
@@ -446,9 +446,9 @@
 <p><strong>Provisional total = USD 7,675.</strong> One radio, lamp plug and climate sensor cost about $59. Add an independent backup before retaining real data. Budget separately for encrypted offsite storage, broadband, satellite service, a relay, local electricity and backup batteries.</p>
 <h2 id="repeat-the-design-at-two-other-kinds-of-property">Repeat the design at two other kinds of property</h2>
 <p>A seasonal home needs humidity and cooling trends, independent condensate alarms, a scoped service visit and an owner heartbeat. A rental needs calendar conflict detection, bilingual maintenance, local equipment telemetry and voluntary guest support. Omit ambient microphones and cameras there. Keep a manager-run checkout and printed instructions. Use separate credentials and offline queues per site.</p>
-<p><a href="./">Ten labs</a> · <a href="reference.html">Reference</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a> · <a href="equipment.html">Hardware</a></p>
+<p><a href="./">Ten labs</a> · <a href="reference.html">Reference</a> · <a href="clients.html">Web and mobile</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a> · <a href="equipment.html">Hardware</a></p>
 <h2 id="one-request-across-the-entire-stack">One request across the entire stack</h2>
-<p>“Set the reading lamp to 30 percent.” The SwiftUI client and voice adapter both create the same proposal. Use a simulated dimmable lamp here. A basic relay plug supports on and off only.</p>
+<p>“Set the reading lamp to 30 percent.” The Flutter client and voice adapter both create the same proposal. Use a simulated dimmable lamp here. A basic relay plug supports on and off only.</p>
 <ol>
 <li>The client posts a request ID, fixture site, device alias, desired brightness and last observed revision to <code>POST /v1/proposals</code>. Derive identity from the session. Reject client-supplied roles.</li>
 <li>Look up a dimmable device and the permitted brightness range. For a relay, return unsupported without silently translating 30 percent to on.</li>

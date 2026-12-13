@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio web admin and Flutter calling — Software Engineering 501 — Clark Huang</title>
+  <meta name="description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-501/clients.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Studio web admin and Flutter calling — Software Engineering 501 — Clark Huang">
+  <meta property="og:description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-501/clients.html">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Studio web admin and Flutter calling — Software Engineering 501 — Clark Huang">
+  <meta name="twitter:description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Studio web admin and Flutter calling — Software Engineering 501 — Clark Huang", "description": "A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.", "url": "https://clarkhuang.github.io/software-engineering-501/clients.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-501/index.md"}}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/book/">Book</a><a href="/ask/">Ask</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+<p class="label">SE 501 · Course design preview</p><h1 id="se-501-one-studio-api-two-apps-and-two-paths-for-calls">SE 501 · One Studio API, two apps and two paths for calls</h1>
+<p><a href="./">Course</a> · <a href="reference.html">Reference</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a></p>
+<p>Starflower hosts the private web console and API. Flutter serves iPhone and Android. A dedicated number and in-app WebRTC are separate channels.</p>
+<p><a href="clients.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="Separate administration, Flutter and telephone clients converge on the same policy service" src="clients.svg" /></a></p>
+<h2 id="web-administration">Web administration</h2>
+<p>Serve a TypeScript web interface and Go API behind Caddy on the Studio. Require owner VPN or trusted LAN plus authenticated admin role. Show sites, live freshness, people, grants, approvals, routines, incident replay, costs, releases and restore status. Keep admin endpoints off the public relay.</p>
+<h2 id="mobile-clients">Mobile clients</h2>
+<p>Use Flutter for shared room views, push-to-talk, scoped events and a review inbox. Integrate iOS AuthenticationServices and Android Credential Manager. Use Keychain or Keystore-backed storage. Push contains only a pending request ID. Fetch details after login. A notification tap is never authorization.</p>
+<h2 id="two-audio-paths">Two audio paths</h2>
+<p>A dedicated test DID reaches Twilio, a signed relay and local speech. A paired Flutter app instead requests a short-lived WebRTC session, negotiates ICE with STUN/TURN and uses encrypted media. No telephone number is needed for app calling. A PSTN bridge is optional and cannot guarantee end-to-end confidentiality.</p>
+<h2 id="recognition-and-mfa">Recognition and MFA</h2>
+<p>Voice comparison suggests language or profile only. Require a verified account session plus fresh passkey user verification for sensitive actions. Possession of a cryptographic authenticator plus local biometric or PIN verification provides two factors. An app face model and a recorded voice do not. Require a separately enrolled hardware key for recovery or admin changes.</p>
+<h2 id="cross-channel-challenge">Cross-channel challenge</h2>
+<p>Caller asks for a private briefing. Disclose nothing. From the signed-in app, explicitly claim a short-lived call reference and verify the request. Keep private details in the app. For a specific action issue POST /v1/approvals/{id}/challenge. Verify one assertion, scope and expiry before dispatch. Deny on timeout.</p>
+<h2 id="pilot-acceptance">Pilot acceptance</h2>
+<p>Try iPhone, Android and desktop against one fake device. Change the requested property after confirmation, replay a cloned voice, lose mobile data, deny microphone access and revoke the device. Expect no privileged action. Keep offline UI read-only with visible timestamps. Test background calling separately before promising it.</p>
+<h2 id="three-operating-modes">Three operating modes</h2>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Client</th>
+<th>Connection</th>
+<th>When the Studio is unavailable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Owner console</td>
+<td>Private HTTPS, separate admin origin, server session in a Secure HttpOnly cookie, CSRF protection</td>
+<td>Use an offline recovery sheet and physical controls</td>
+</tr>
+<tr>
+<td>Flutter resident</td>
+<td>LAN or private overlay, OAuth code with PKCE in system browser, short-lived access token</td>
+<td>Show last-known state and age. Never enqueue an unlock</td>
+</tr>
+<tr>
+<td>Guest</td>
+<td>Restricted HTTPS guest API with its own audience and expiry</td>
+<td>Printed instructions and a local contact</td>
+</tr>
+<tr>
+<td>In-app call</td>
+<td>Authenticated signaling, WebRTC media and short-lived TURN credentials</td>
+<td>Text fallback if API available, otherwise show offline</td>
+</tr>
+<tr>
+<td>Dedicated test number</td>
+<td>Carrier to public voice webhook and relay only</td>
+<td>Provider-level fallback message or preapproved destination</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use an independently reachable, restricted guest gateway if a visitor cannot join the private overlay. It may proxy only the guest API. Keep the administration host, databases and inference ports private. Use a separate mobile device enrollment key if device binding is required. A synced passkey alone does not establish which phone was used.</p>
+<h2 id="lab-6-extension">Lab 6 extension</h2>
+<p>Build the web approval inbox and one Flutter screen before adding a room microphone. Submit an action from the simulator, review the exact target on a second client and approve with user verification. Issue the same request twice. The audit log must contain one confirmed action, its source and its readback. Deny a second account, a modified target and an expired challenge. Repeat with no push service by opening the app manually.</p>
+<p><a href="https://docs.flutter.dev/reference/supported-platforms">Flutter platform support</a> · <a href="https://pub.dev/packages/flutter_webrtc">Community WebRTC plugin</a> · <a href="https://developer.apple.com/passkeys/">Apple passkeys</a> · <a href="https://developer.android.com/identity/passkeys">Android passkeys</a> · <a href="https://www.w3.org/TR/webauthn-3/">WebAuthn</a> · <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST authentication guidance</a></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/contribute/">Contribute with your AI</a><a href="/copy-this/">Copy this for yourself</a><a href="/ask/">Ask the Book</a><a href="/contributors/">Contributors</a><a href="/book/">Book preview</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

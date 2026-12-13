@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif"><title id="title">One Studio, separate ways to connect</title><desc id="desc">Private administration, personal app calls and public telephone calls cross different trust boundaries.</desc>
+<marker id="a64edc3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#64edc3"/></marker>
+<marker id="a80bcff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#80bcff"/></marker>
+<marker id="affc77d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#ffc77d"/></marker>
+<marker id="ae4adff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#e4adff"/></marker>
+<marker id="abed0e5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#bed0e5"/></marker>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#091523" stroke="#091523"/>
+<rect x="48" y="38.5" width="4" height="9" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="55" y="34.0" width="4" height="18" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="62" y="29.0" width="4" height="28" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="69" y="35.0" width="4" height="16" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="76" y="31.5" width="4" height="23" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="83" y="38.0" width="4" height="10" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="106" y="50" text-anchor="start" font-size="19" fill="#64edc3" font-weight="700">WHOLE LIFE    /    SE 501</text>
+<text x="1392" y="50" text-anchor="end" font-size="18" fill="#bed0e5" font-weight="700">REFERENCE BUILD     /     CLIENTS</text>
+<text x="48" y="112" text-anchor="start" font-size="46" fill="#f3f8ff" font-weight="700">One Studio, separate ways to connect</text>
+<text x="49" y="152" text-anchor="start" font-size="23" fill="#bed0e5" font-weight="400">Private administration, personal app calls and public telephone calls cross different trust boundaries.</text>
+<rect x="48" y="180" width="424" height="120" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="49" y="197" width="4" height="86" rx="2" fill="#80bcff" stroke="#80bcff"/>
+<text x="70" y="212" text-anchor="start" font-size="16" fill="#80bcff" font-weight="700">OWNER ONLY</text>
+<text x="70" y="249" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Web administration</text>
+<text x="70" y="282" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Browser on LAN or private VPN</text>
+<path d="M260 300 v33" stroke="#80bcff" fill="none" stroke-width="2.5" marker-end="url(#a80bcff)"/>
+<rect x="48" y="334" width="424" height="120" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="49" y="351" width="4" height="86" rx="2" fill="#80bcff" stroke="#80bcff"/>
+<text x="70" y="366" text-anchor="start" font-size="16" fill="#80bcff" font-weight="700">PRIVATE HTTPS</text>
+<text x="70" y="403" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Studio console</text>
+<text x="70" y="436" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">People, grants, jobs and releases</text>
+<path d="M260 454 v30" stroke="#80bcff" fill="none" stroke-width="2.5" marker-end="url(#a80bcff)"/>
+<rect x="508" y="180" width="424" height="120" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="509" y="197" width="4" height="86" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="530" y="212" text-anchor="start" font-size="16" fill="#64edc3" font-weight="700">IPHONE AND ANDROID</text>
+<text x="530" y="249" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Flutter app</text>
+<text x="530" y="282" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Controls, inbox and push-to-talk</text>
+<path d="M720 300 v33" stroke="#64edc3" fill="none" stroke-width="2.5" marker-end="url(#a64edc3)"/>
+<rect x="508" y="334" width="424" height="120" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="509" y="351" width="4" height="86" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="530" y="366" text-anchor="start" font-size="16" fill="#64edc3" font-weight="700">APP SESSION</text>
+<text x="530" y="403" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">API + WebRTC</text>
+<text x="530" y="436" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Google sign-in and passkeys</text>
+<path d="M720 454 v30" stroke="#64edc3" fill="none" stroke-width="2.5" marker-end="url(#a64edc3)"/>
+<rect x="968" y="180" width="424" height="120" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="969" y="197" width="4" height="86" rx="2" fill="#ffc77d" stroke="#ffc77d"/>
+<text x="990" y="212" text-anchor="start" font-size="16" fill="#ffc77d" font-weight="700">PUBLIC CALLER</text>
+<text x="990" y="249" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Dedicated number</text>
+<text x="990" y="282" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">PSTN to Twilio test line</text>
+<path d="M1180 300 v33" stroke="#ffc77d" fill="none" stroke-width="2.5" marker-end="url(#affc77d)"/>
+<rect x="968" y="334" width="424" height="120" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="969" y="351" width="4" height="86" rx="2" fill="#ffc77d" stroke="#ffc77d"/>
+<text x="990" y="366" text-anchor="start" font-size="16" fill="#ffc77d" font-weight="700">LIMITED RELAY</text>
+<text x="990" y="403" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">TwiML + Media Streams</text>
+<text x="990" y="436" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Untrusted audio to local speech</text>
+<path d="M1180 454 v30" stroke="#ffc77d" fill="none" stroke-width="2.5" marker-end="url(#affc77d)"/>
+<rect x="48" y="485" width="1344" height="87" rx="10" fill="#25304b" stroke="#7768a0"/>
+<text x="720" y="519" text-anchor="middle" font-size="24" fill="#e4adff" font-weight="700">MAC STUDIO    /    Typed proposal + site policy + fresh state + action-specific approval</text>
+<text x="720" y="551" text-anchor="middle" font-size="21" fill="#f3f8ff" font-weight="400">A familiar voice can suggest preferences. A user-verified passkey proves control of an authenticator.</text>
+<path d="M260 572 v38" stroke="#64edc3" fill="none" stroke-width="2.5" marker-end="url(#a64edc3)"/>
+<rect x="48" y="611" width="424" height="158" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="49" y="628" width="4" height="124" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="70" y="643" text-anchor="start" font-size="16" fill="#64edc3" font-weight="700">LOW RISK</text>
+<text x="70" y="680" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Local controller</text>
+<text x="70" y="713" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Verify grant and capability</text>
+<text x="70" y="739" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Report observed device state</text>
+<path d="M720 572 v38" stroke="#80bcff" fill="none" stroke-width="2.5" marker-end="url(#a80bcff)"/>
+<rect x="508" y="611" width="424" height="158" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="509" y="628" width="4" height="124" rx="2" fill="#80bcff" stroke="#80bcff"/>
+<text x="530" y="643" text-anchor="start" font-size="16" fill="#80bcff" font-weight="700">SENSITIVE ACTION</text>
+<text x="530" y="680" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Trusted review inbox</text>
+<text x="530" y="713" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Check exact target and expiry</text>
+<text x="530" y="739" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Deny on timeout or altered scope</text>
+<path d="M1180 572 v38" stroke="#ffc77d" fill="none" stroke-width="2.5" marker-end="url(#affc77d)"/>
+<rect x="968" y="611" width="424" height="158" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="969" y="628" width="4" height="124" rx="2" fill="#ffc77d" stroke="#ffc77d"/>
+<text x="990" y="643" text-anchor="start" font-size="16" fill="#ffc77d" font-weight="700">UNVERIFIED CALL</text>
+<text x="990" y="680" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Public response only</text>
+<text x="990" y="713" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Draft a callback or take a message</text>
+<text x="990" y="739" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">No private data or device authority</text>
+<path d="M48 822 H1392" stroke="#39516a" fill="none" stroke-width="2.5"/>
+<text x="48" y="868" text-anchor="start" font-size="18" fill="#ffc77d" font-weight="700">PROVE IT</text>
+<text x="174" y="869" text-anchor="start" font-size="21" fill="#f3f8ff" font-weight="400">Replay a familiar voice over the public line. Keep private information and privileged actions on the trusted device.</text>
+</svg>

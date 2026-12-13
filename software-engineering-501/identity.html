@@ -65,7 +65,7 @@
   <main id="main" class="lesson">
     <div class="wrap">
 <p class="label">SE 501 · Course design preview</p><h1 id="se-501-voice-face-recognition-and-guest-identity">SE 501 · Voice, face recognition and guest identity</h1>
-<p><a href="./">Ten labs</a> · <a href="reference.html">Reference</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a> · <a href="equipment.html">Hardware</a></p>
+<p><a href="./">Ten labs</a> · <a href="reference.html">Reference</a> · <a href="clients.html">Web and mobile</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a> · <a href="equipment.html">Hardware</a></p>
 <p><a href="guest-access.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="Guest access and confirmation diagram" src="guest-access.svg" /></a></p>
 <p><strong>Test first.</strong> Use a synthetic session called Resident A, a TV replay and an unfamiliar visitor. Withhold camera consent in the second trial. The application must run without a template. A positive face and voice match together still cannot approve the door. <a href="https://www.w3.org/TR/webauthn-3/">WebAuthn reference</a>.</p>
 <h2 id="recognize-a-speaker-without-giving-them-a-key">Recognize a speaker without giving them a key</h2>
@@ -80,7 +80,7 @@
 <h3 id="context-and-private-output">Context and private output</h3>
 <p>Combine room ID, device session, explicit speaker choice, ambient occupancy and current task with short expirations. If sensors disagree or visitors appear, say only that a private update is available. Do not announce travel, balances, medical history or occupancy. Accessible captions mirror the same policy.</p>
 <h3 id="phone-car-and-remote-use">Phone, car and remote use</h3>
-<p>Use iPhone push-to-talk or an authenticated WebRTC session with short-lived signaling credentials and a TURN relay when needed. Use ordinary Bluetooth hands-free audio while driving. Defer screen prompts and sensitive decisions until parked. PSTN uses separate low-bandwidth tests.</p>
+<p>Use Flutter push-to-talk or an authenticated WebRTC session with short-lived signaling credentials and a TURN relay when needed. Use ordinary Bluetooth hands-free audio while driving. Defer screen prompts and sensitive decisions until parked. PSTN uses separate low-bandwidth tests.</p>
 <h3 id="evaluation-set">Evaluation set</h3>
 <p>Record consented trials across rooms, HVAC, music, multiple languages, unknown voices, overlap and 8 kHz audio. Report false accepts and rejects by condition, word error rate and missed interruptions. Require zero private disclosures in replay trials. Delete test clips after review. Keep a mute and text fallback.</p>
 <p><strong>Primary references</strong> · <a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a> · <a href="https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb">ECAPA</a> · <a href="https://github.com/opencv/opencv_zoo">OpenCV</a> · <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a> · <a href="https://webrtc.org/">WebRTC</a> · <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST</a></p>
@@ -90,7 +90,7 @@
 <h3 id="enrollment">Enrollment</h3>
 <p>Invite the intended personal Gmail address with a one-use token. Use authorization code with PKCE, state and nonce. Check signature, issuer, audience, expiry, nonce and verified address. Bind issuer plus sub after acceptance. Store no Gmail read scope for sign-in. Require owner review for account changes.</p>
 <h3 id="private-application">Private application</h3>
-<p>Give SwiftUI a registered HTTPS callback or native client flow. Use a domain you control with a valid certificate and split DNS for passkeys. Keep home.arpa for internal services. Offer a browser guest page with no home LAN access. Store session secrets in Keychain.</p>
+<p>Give Flutter a registered HTTPS callback or native client flow. Use a domain you control with a valid certificate and split DNS for passkeys. Keep home.arpa for internal services. Offer a browser guest page with no home LAN access. Protect tokens with iOS Keychain or Android Keystore-backed storage.</p>
 <h3 id="grant-example">Grant example</h3>
 <p>Subject G, site A, devices gym.lights only, actions read and set, Friday 16:00 to Sunday 11:00 in site time. Deny cameras, other addresses, invitations and financial data. Auto-expire, show access history and support immediate revocation. A vendor gets a separate ticket-bound window.</p>
 <h3 id="sensitive-confirmation">Sensitive confirmation</h3>
@@ -100,7 +100,7 @@
 <h3 id="recovery-exercise">Recovery exercise</h3>
 <p>Revoke a grant while a command is queued. Then replay the assertion, change the target, disconnect the edge and present an old session. All must fail. An existing local low-risk scene can continue during Google downtime. No new enrollment or elevated remote action until trust is restored.</p>
 <p><strong>Primary references</strong> · <a href="https://developers.google.com/identity/openid-connect/reference">Google OIDC</a> · <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST</a> · <a href="https://www.tesla.com/support/how-add-or-remove-drivers">Tesla drivers</a> · <a href="https://developer.tesla.com/docs/fleet-api/virtual-keys/overview">Virtual keys</a></p>
-<p><a href="./">Ten labs</a> · <a href="reference.html">Reference</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a> · <a href="equipment.html">Hardware</a></p>
+<p><a href="./">Ten labs</a> · <a href="reference.html">Reference</a> · <a href="clients.html">Web and mobile</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a> · <a href="equipment.html">Hardware</a></p>
     </div>
   </main>
   <footer class="site-footer">

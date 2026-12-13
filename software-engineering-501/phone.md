@@ -1,6 +1,6 @@
 # SE 501 · From Bland to a Twilio test line
 
-[Ten labs](index.md) · [Reference](reference.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md) · [Hardware](equipment.md)
+[Ten labs](index.md) · [Reference](reference.md) · [Web and mobile](clients.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md) · [Hardware](equipment.md)
 
 [![Room and phone voice diagram](voice-path.svg)](voice-path.svg)
 
@@ -81,7 +81,7 @@ Replay a technician asking for Thursday. Match a fictional ticket, ask which Thu
 
 **Primary references** · [TwiML](https://www.twilio.com/docs/voice/twiml/stream) · [Media events](https://www.twilio.com/docs/voice/media-streams/websocket-messages) · [Signatures](https://www.twilio.com/docs/usage/webhooks/webhooks-security) · [SMS](https://www.twilio.com/docs/messaging/twiml) · [Status callbacks](https://www.twilio.com/docs/messaging/guides/track-outbound-message-status)
 
-[Ten labs](index.md) · [Reference](reference.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md) · [Hardware](equipment.md)
+[Ten labs](index.md) · [Reference](reference.md) · [Web and mobile](clients.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md) · [Hardware](equipment.md)
 
 ## Lab evidence to hand in
 

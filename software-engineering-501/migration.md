@@ -1,6 +1,6 @@
 # SE 501 · Replacing Grok Bot and improving the system
 
-[Ten labs](index.md) · [Reference](reference.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md) · [Hardware](equipment.md)
+[Ten labs](index.md) · [Reference](reference.md) · [Web and mobile](clients.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md) · [Hardware](equipment.md)
 
 [![Engineering, staging and production](release-map.svg)](release-map.svg)
 
@@ -118,4 +118,4 @@ Keep personal, employer and publication credentials in separate trust domains. U
 
 **Primary references** · [NIST](https://pages.nist.gov/800-63-4/sp800-63b.html) · [MCP guidance](https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices)
 
-[Ten labs](index.md) · [Reference](reference.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md) · [Hardware](equipment.md)
+[Ten labs](index.md) · [Reference](reference.md) · [Web and mobile](clients.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md) · [Hardware](equipment.md)

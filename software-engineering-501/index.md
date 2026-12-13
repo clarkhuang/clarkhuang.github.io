@@ -1,6 +1,6 @@
 # Software Engineering 501 · Build a personal assistant and home controller with local AI
 
-[Ten labs](index.md) · [Reference](reference.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md) · [Hardware](equipment.md)
+[Ten labs](index.md) · [Reference](reference.md) · [Web and mobile](clients.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md) · [Hardware](equipment.md)
 
 **The experiment.** Can a household build, test and maintain its own software using only locally running, openly licensed models for all AI engineering? Can the finished assistant also run without a hosted model? Prove both claims separately. Start with a laptop, recorded test phrases and a simulated lamp. Build on a 512 GB Mac Studio. Run staging and production on that same machine. Stop the builder during the final exam and prove the house keeps working.
 
@@ -24,9 +24,10 @@ No dashboard is required for routine work. A familiar voice is a preference hint
 
 ## What you will build
 
+- A Mac Studio-hosted web admin console and a shared Flutter app for iPhone and Android.
 - A personal assistant with separate records for people, appointments, household tasks and decisions.
 - A phone receptionist with a public number and a private way to reach you.
-- A custom controller, device registry, event log, rules, iOS controls and an MCP interface for approved voice commands.
+- A custom controller, device registry, event log, rules, iOS and Android controls and an MCP interface for approved voice commands.
 - A replayable test that proves a phone request can become a reminder without granting access to the house.
 
 **No equipment required for the first pass.** Use fictional names and local simulators. Keep private records and credentials out of course materials.
@@ -48,7 +49,7 @@ No dashboard is required for routine work. A familiar voice is a preference hint
 
 **Evidence before features.** Read the [local build protocol](build.md) before generating a design. Treat a remote model call during planning, autocomplete, summarization, review or debugging as a failed local-only run.
 
-**Connect the house.** Build a small service that owns device identities and permissions. SwiftUI uses its authenticated API and event stream. AI agents use a narrow MCP facade calling the same service. Give the first agent only room comfort readings and one named lighting scene. Never expose unrestricted device commands to caller input.
+**Connect the house.** Build a small service that owns device identities and permissions. Flutter uses its authenticated API and event stream. AI agents use a narrow MCP facade calling the same service. Give the first agent only room comfort readings and one named lighting scene. Never expose unrestricted device commands to caller input.
 
 ## The ten labs
 
@@ -97,9 +98,9 @@ Write a device simulator, stable identifiers, discovery, pairing and capability 
 
 **Pass when** the wall switch and local scene work with the internet and model server offline. Stop the Studio and confirm physical controls still work. Record which scenes are lost.
 
-### 06 · Build shared rules and a private SwiftUI companion
+### 06 · Build shared rules and a private Flutter companion for iOS and Android
 
-Use a SwiftUI room view, REST actions and real-time event updates. Show requested and observed state separately. Build evening, movie and gym scenes with a manual override. Start with notifications for heating, water and high-power appliances.
+Use a Flutter room view, REST actions and real-time event updates. Show requested and observed state separately. Build evening, movie and gym scenes with a manual override. Start with notifications for heating, water and high-power appliances.
 
 **Pass when** stale sensor data produces an unknown status and a manual override survives the next automation cycle.
 

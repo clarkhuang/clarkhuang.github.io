@@ -33,11 +33,19 @@
     "reference",
     "identity",
     "phone",
-    "migration"
+    "migration",
+    "clients"
   ],
   "rollout_order": [
     "687 Starflower Ln / base home and Studio",
     "Sandbar / remote home",
     "Costa Rica / managed rental"
-  ]
+  ],
+  "clients": [
+    "Studio-hosted private web administration",
+    "Flutter iOS + Android",
+    "WebRTC in app",
+    "Dedicated PSTN test number"
+  ],
+  "authentication": "Google OIDC + user-verified passkey. No voiceprint authority."
 }

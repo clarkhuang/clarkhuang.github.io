@@ -1,6 +1,6 @@
 # SE 501 · Voice, face recognition and guest identity
 
-[Ten labs](index.md) · [Reference](reference.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md) · [Hardware](equipment.md)
+[Ten labs](index.md) · [Reference](reference.md) · [Web and mobile](clients.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md) · [Hardware](equipment.md)
 
 [![Guest access and confirmation diagram](guest-access.svg)](guest-access.svg)
 
@@ -30,7 +30,7 @@ Combine room ID, device session, explicit speaker choice, ambient occupancy and 
 
 ### Phone, car and remote use
 
-Use iPhone push-to-talk or an authenticated WebRTC session with short-lived signaling credentials and a TURN relay when needed. Use ordinary Bluetooth hands-free audio while driving. Defer screen prompts and sensitive decisions until parked. PSTN uses separate low-bandwidth tests.
+Use Flutter push-to-talk or an authenticated WebRTC session with short-lived signaling credentials and a TURN relay when needed. Use ordinary Bluetooth hands-free audio while driving. Defer screen prompts and sensitive decisions until parked. PSTN uses separate low-bandwidth tests.
 
 ### Evaluation set
 
@@ -50,7 +50,7 @@ Invite the intended personal Gmail address with a one-use token. Use authorizati
 
 ### Private application
 
-Give SwiftUI a registered HTTPS callback or native client flow. Use a domain you control with a valid certificate and split DNS for passkeys. Keep home.arpa for internal services. Offer a browser guest page with no home LAN access. Store session secrets in Keychain.
+Give Flutter a registered HTTPS callback or native client flow. Use a domain you control with a valid certificate and split DNS for passkeys. Keep home.arpa for internal services. Offer a browser guest page with no home LAN access. Protect tokens with iOS Keychain or Android Keystore-backed storage.
 
 ### Grant example
 
@@ -70,4 +70,4 @@ Revoke a grant while a command is queued. Then replay the assertion, change the 
 
 **Primary references** · [Google OIDC](https://developers.google.com/identity/openid-connect/reference) · [NIST](https://pages.nist.gov/800-63-4/sp800-63b.html) · [Tesla drivers](https://www.tesla.com/support/how-add-or-remove-drivers) · [Virtual keys](https://developer.tesla.com/docs/fleet-api/virtual-keys/overview)
 
-[Ten labs](index.md) · [Reference](reference.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md) · [Hardware](equipment.md)
+[Ten labs](index.md) · [Reference](reference.md) · [Web and mobile](clients.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md) · [Hardware](equipment.md)

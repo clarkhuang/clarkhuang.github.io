@@ -1,6 +1,6 @@
 # SE 501 · Starflower reference architecture
 
-[Ten labs](index.md) · [Reference](reference.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md) · [Hardware](equipment.md)
+[Ten labs](index.md) · [Reference](reference.md) · [Web and mobile](clients.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md) · [Hardware](equipment.md)
 
 [![Whole Life reference architecture including an independent controller, local models and policy boundary](reference.svg)](reference.svg)
 
@@ -93,7 +93,7 @@ Start from clean human requirements. Log local agent turns, changes, tool invoca
 
 ## Build a small core with durable decisions
 
-Reference stack   /   Go services · SQLite at the edge · PostgreSQL centrally · Temporal for long-running work · SwiftUI for review.
+Reference stack   /   Go services · SQLite at the edge · PostgreSQL centrally · Temporal for long-running work · Flutter for review.
 
 **Adapter** → **Inbox** → **Workflow** → **Authorization** → **Executor**
 
@@ -229,11 +229,11 @@ This replaces the [original hardware exercise](equipment.md) for v2. Never add t
 
 A seasonal home needs humidity and cooling trends, independent condensate alarms, a scoped service visit and an owner heartbeat. A rental needs calendar conflict detection, bilingual maintenance, local equipment telemetry and voluntary guest support. Omit ambient microphones and cameras there. Keep a manager-run checkout and printed instructions. Use separate credentials and offline queues per site.
 
-[Ten labs](index.md) · [Reference](reference.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md) · [Hardware](equipment.md)
+[Ten labs](index.md) · [Reference](reference.md) · [Web and mobile](clients.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md) · [Hardware](equipment.md)
 
 ## One request across the entire stack
 
-“Set the reading lamp to 30 percent.” The SwiftUI client and voice adapter both create the same proposal. Use a simulated dimmable lamp here. A basic relay plug supports on and off only.
+“Set the reading lamp to 30 percent.” The Flutter client and voice adapter both create the same proposal. Use a simulated dimmable lamp here. A basic relay plug supports on and off only.
 
 1. The client posts a request ID, fixture site, device alias, desired brightness and last observed revision to `POST /v1/proposals`. Derive identity from the session. Reject client-supplied roles.
 2. Look up a dimmable device and the permitted brightness range. For a relay, return unsupported without silently translating 30 percent to on.

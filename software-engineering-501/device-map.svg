@@ -78,7 +78,7 @@
 <path d="M988 599 h372" stroke="#386170" fill="none" stroke-width="2.5"/>
 <text x="988" y="645" text-anchor="start" font-size="17" fill="#64edc3" font-weight="700">04    PRIVATE API</text>
 <text x="988" y="682" text-anchor="start" font-size="26" fill="#f3f8ff" font-weight="700">Scoped tools</text>
-<text x="988" y="715" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">SwiftUI, voice and notifications</text>
+<text x="988" y="715" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Flutter, voice and notifications</text>
 <text x="48" y="793" text-anchor="start" font-size="21" fill="#bed0e5" font-weight="400">Expansion path    /    Matter.js over Wi-Fi or Thread. Add a Thread border router for Thread accessories.</text>
 <path d="M48 822 H1392" stroke="#39516a" fill="none" stroke-width="2.5"/>
 <text x="48" y="868" text-anchor="start" font-size="18" fill="#ffc77d" font-weight="700">PROVE IT</text>

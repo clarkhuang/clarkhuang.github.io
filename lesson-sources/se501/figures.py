@@ -42,7 +42,7 @@ def down(x,y,h,c=mint):
 start(1,'One Studio, three ways in','Planned M5 Ultra  /  512 GB unified memory  /  Production, staging and engineering share one physical host.')
 for i,(t,a,b,c) in enumerate([
     ('01   /   RESIDENT','Room voice','Wake word or push-to-talk',mint),
-    ('02   /   PRIVATE DEVICE','SwiftUI companion','Direct controls and approvals',blue),
+    ('02   /   PRIVATE DEVICE','Flutter companion','Direct controls and approvals',blue),
     ('03   /   PUBLIC CALLER','Twilio + external relay','Signed requests and live audio',gold)]):
     x=48+460*i
     box(x,190,424,125,t,a,b,c)
@@ -109,7 +109,7 @@ for i,(t,a,b) in enumerate([
     ('01    DEVICE REGISTRY','Stable identity','Room, capabilities, trusted pairing'),
     ('02    OBSERVED STATE','Event history','Value, timestamp, source, freshness'),
     ('03    LOCAL RULES','Deterministic actions','Manual overrides take precedence'),
-    ('04    PRIVATE API','Scoped tools','SwiftUI, voice and notifications')]):
+    ('04    PRIVATE API','Scoped tools','Flutter, voice and notifications')]):
     y=228+i*139
     label(988,y,t,17,mint,700);label(988,y+37,a,26,white,700);label(988,y+70,b,20,soft)
     if i<3:line(f'M988 {y+93} h372','#386170',False)
@@ -205,3 +205,28 @@ for i,(a,b,d,col) in enumerate([
     down(x+212,572,38,col)
     box(x,611,424,158,a,b,d,col)
 finish('reference','Disconnect the Studio. Verify a local scene, then replay a stale request and show that it fails.')
+
+start(0,'One Studio, separate ways to connect','Private administration, personal app calls and public telephone calls cross different trust boundaries.')
+parts[:] = [item.replace('TARGET ARCHITECTURE      00 / 06','REFERENCE BUILD     /     CLIENTS') for item in parts]
+for i,(a,b,d,e,f,g,col) in enumerate([
+    ('OWNER ONLY','Web administration','Browser on LAN or private VPN','PRIVATE HTTPS','Studio console','People, grants, jobs and releases',blue),
+    ('IPHONE AND ANDROID','Flutter app','Controls, inbox and push-to-talk','APP SESSION','API + WebRTC','Google sign-in and passkeys',mint),
+    ('PUBLIC CALLER','Dedicated number','PSTN to Twilio test line','LIMITED RELAY','TwiML + Media Streams','Untrusted audio to local speech',gold)
+]):
+    x=48+460*i
+    box(x,180,424,120,a,b,d,col)
+    down(x+212,300,33,col)
+    box(x,334,424,120,e,f,g,col)
+    down(x+212,454,30,col)
+rect(48,485,1344,87,'#25304b','#7768a0',10)
+label(720,519,'MAC STUDIO    /    Typed proposal + site policy + fresh state + action-specific approval',24,pink,700,'middle')
+label(720,551,'A familiar voice can suggest preferences. A user-verified passkey proves control of an authenticator.',21,white,400,'middle')
+for i,(a,b,d,col) in enumerate([
+    ('LOW RISK','Local controller','Verify grant and capability|Report observed device state',mint),
+    ('SENSITIVE ACTION','Trusted review inbox','Check exact target and expiry|Deny on timeout or altered scope',blue),
+    ('UNVERIFIED CALL','Public response only','Draft a callback or take a message|No private data or device authority',gold)
+]):
+    x=48+460*i
+    down(x+212,572,38,col)
+    box(x,611,424,158,a,b,d,col)
+finish('clients','Replay a familiar voice over the public line. Keep private information and privileged actions on the trusted device.')

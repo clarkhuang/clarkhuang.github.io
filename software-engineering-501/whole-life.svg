@@ -23,7 +23,7 @@
 <rect x="508" y="190" width="424" height="125" rx="16" fill="#14263b" stroke="#304861"/>
 <rect x="509" y="207" width="4" height="91" rx="2" fill="#80bcff" stroke="#80bcff"/>
 <text x="530" y="222" text-anchor="start" font-size="16" fill="#80bcff" font-weight="700">02   /   PRIVATE DEVICE</text>
-<text x="530" y="259" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">SwiftUI companion</text>
+<text x="530" y="259" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Flutter companion</text>
 <text x="530" y="292" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Direct controls and approvals</text>
 <rect x="968" y="190" width="424" height="125" rx="16" fill="#14263b" stroke="#304861"/>
 <rect x="969" y="207" width="4" height="91" rx="2" fill="#ffc77d" stroke="#ffc77d"/>

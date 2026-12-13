@@ -15,6 +15,7 @@ runpy.run_path(str(Path(__file__).with_name("figures.py")))
 runpy.run_path(str(Path(__file__).with_name("equipment.py")),run_name="__main__")
 base = Path("software-engineering-501")
 pages = {
+    "clients": "Studio web admin and Flutter calling",
     "reference": "Starflower reference architecture",
     "identity": "Voice, face recognition and guest identity",
     "phone": "From Bland to a Twilio test line",

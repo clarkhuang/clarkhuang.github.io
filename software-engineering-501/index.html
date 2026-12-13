@@ -65,7 +65,7 @@
   <main id="main" class="lesson">
     <div class="wrap">
 <p class="label">SE 501 · Course design preview</p><h1 id="software-engineering-501-build-a-personal-assistant-and-home-controller-with-local-ai">Software Engineering 501 · Build a personal assistant and home controller with local AI</h1>
-<p><a href="./">Ten labs</a> · <a href="reference.html">Reference</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a> · <a href="equipment.html">Hardware</a></p>
+<p><a href="./">Ten labs</a> · <a href="reference.html">Reference</a> · <a href="clients.html">Web and mobile</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a> · <a href="equipment.html">Hardware</a></p>
 <p><strong>The experiment.</strong> Can a household build, test and maintain its own software using only locally running, openly licensed models for all AI engineering? Can the finished assistant also run without a hosted model? Prove both claims separately. Start with a laptop, recorded test phrases and a simulated lamp. Build on a 512 GB Mac Studio. Run staging and production on that same machine. Stop the builder during the final exam and prove the house keeps working.</p>
 <p><strong>Course plan · 2027.</strong> Start at <a href="reference.html">687 Starflower Ln</a>, home of the Mac Studio. Qualify the base before extending to Sandbar, then Costa Rica. This outline is planning material prepared with hosted AI. It is outside the experiment. Start the assessed implementation in a clean repository with human-authored requirements. Have a local model propose the architecture, interfaces, code, tests, deployment and maintenance plan. Even the examples below are teaching aids, never seed code for the assessed build.</p>
 <p>A technician calls your longtime number. “I can come Thursday at two. Can someone let me in?” Your assistant takes a message. Your property bot finds the open service ticket. Your calendar offers a conflict-free window. You approve a callback from your public number. When Thursday arrives, a doorbell event reminds you which visit you expected. <strong>Who opens the door?</strong> You do.</p>
@@ -78,9 +78,10 @@
 <p><strong>Graduation test.</strong> Complete a morning briefing, lighting change, reminder, status check and correction with the phone in your pocket. Repeat with music playing. Log speech errors, interruptions, unintended actions and time to first audible response. Require zero sensitive actions from replayed speech. When hearing, speech or the network fails, demonstrate independent controls.</p>
 <h2 id="what-you-will-build">What you will build</h2>
 <ul>
+<li>A Mac Studio-hosted web admin console and a shared Flutter app for iPhone and Android.</li>
 <li>A personal assistant with separate records for people, appointments, household tasks and decisions.</li>
 <li>A phone receptionist with a public number and a private way to reach you.</li>
-<li>A custom controller, device registry, event log, rules, iOS controls and an MCP interface for approved voice commands.</li>
+<li>A custom controller, device registry, event log, rules, iOS and Android controls and an MCP interface for approved voice commands.</li>
 <li>A replayable test that proves a phone request can become a reminder without granting access to the house.</li>
 </ul>
 <p><strong>No equipment required for the first pass.</strong> Use fictional names and local simulators. Keep private records and credentials out of course materials.</p>
@@ -138,7 +139,7 @@
 </table></div>
 <p><strong>Choose a baseline.</strong> OpenCode with one explicitly selected Ollama model handles engineering. Goose or a custom local runner handles personal jobs. T3 can be the editor if all auxiliary inference stays local. Grok Bot, Grok Voice and Bland are optional comparisons outside the measured build. Home Assistant is an optional interoperability exercise.</p>
 <p><strong>Evidence before features.</strong> Read the <a href="build.html">local build protocol</a> before generating a design. Treat a remote model call during planning, autocomplete, summarization, review or debugging as a failed local-only run.</p>
-<p><strong>Connect the house.</strong> Build a small service that owns device identities and permissions. SwiftUI uses its authenticated API and event stream. AI agents use a narrow MCP facade calling the same service. Give the first agent only room comfort readings and one named lighting scene. Never expose unrestricted device commands to caller input.</p>
+<p><strong>Connect the house.</strong> Build a small service that owns device identities and permissions. Flutter uses its authenticated API and event stream. AI agents use a narrow MCP facade calling the same service. Give the first agent only room comfort readings and one named lighting scene. Never expose unrestricted device commands to caller input.</p>
 <h2 id="the-ten-labs">The ten labs</h2>
 <h3 id="01-design-locally-and-prove-the-inference-path">01 · Design locally and prove the inference path</h3>
 <p>Give the offline engineer a human brief, a resource budget and a failure scenario. Ask for two architectures, trade-offs, a decision record and executable acceptance tests. Assign each personal responsibility one owner and one data source.</p>
@@ -167,8 +168,8 @@
 <h3 id="05-build-the-local-controller">05 · Build the local controller</h3>
 <p>Write a device simulator, stable identifiers, discovery, pairing and capability validation. Start with one Zigbee coordinator and switch via Zigbee2MQTT. Add Z-Wave or Matter only as needed. Never automatically trust discovered devices.</p>
 <p><strong>Pass when</strong> the wall switch and local scene work with the internet and model server offline. Stop the Studio and confirm physical controls still work. Record which scenes are lost.</p>
-<h3 id="06-build-shared-rules-and-a-private-swiftui-companion">06 · Build shared rules and a private SwiftUI companion</h3>
-<p>Use a SwiftUI room view, REST actions and real-time event updates. Show requested and observed state separately. Build evening, movie and gym scenes with a manual override. Start with notifications for heating, water and high-power appliances.</p>
+<h3 id="06-build-shared-rules-and-a-private-flutter-companion-for-ios-and-android">06 · Build shared rules and a private Flutter companion for iOS and Android</h3>
+<p>Use a Flutter room view, REST actions and real-time event updates. Show requested and observed state separately. Build evening, movie and gym scenes with a manual override. Start with notifications for heating, water and high-power appliances.</p>
 <p><strong>Pass when</strong> stale sensor data produces an unknown status and a manual override survives the next automation cycle.</p>
 <p><strong>Guest challenge.</strong> Implement a <a href="architecture.html#06-invite-someone-without-sharing-the-house">two-hour gym invitation</a> using personal Google sign-in. Deny a forwarded link, unauthorized entry and a queued command that outlives the grant.</p>
 <h3 id="07-make-voice-the-primary-interface">07 · Make voice the primary interface</h3>
