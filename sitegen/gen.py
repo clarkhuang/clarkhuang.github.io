@@ -371,7 +371,7 @@ def page(path, title, desc, body, current="", main_class="", video=None, noindex
   <meta name="twitter:description" content="{E(desc)}">
   <meta name="twitter:image" content="{share}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-{font_links()}  <link rel="stylesheet" href="/styles.css">
+{font_links()}  <link rel="stylesheet" href="/styles.css?v=8a6e4486e4">
 {extra_head}{AF.head_links()}{page_jsonld(title, desc, canon, video=video) if current != "404" else ""}{analytics_head()}</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
