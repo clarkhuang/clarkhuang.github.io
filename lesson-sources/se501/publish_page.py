@@ -13,10 +13,13 @@ import runpy
 
 runpy.run_path(str(Path(__file__).with_name("figures.py")))
 runpy.run_path(str(Path(__file__).with_name("equipment.py")),run_name="__main__")
+runpy.run_path(str(Path(__file__).with_name("network.py")))
 base = Path("software-engineering-501")
 pages = {
+    "network-lab": "Remote access, UniFi and wireless cameras",
+    "storyboards": "Ten video storyboards",
     "clients": "Studio web admin and Flutter calling",
-    "reference": "Starflower reference architecture",
+    "reference": "Sample reference architecture",
     "identity": "Voice, face recognition and guest identity",
     "phone": "From Bland to a Twilio test line",
     "migration": "Replacing Grok Bot and improving the system",

@@ -2,7 +2,7 @@
 
 [SE501 course](index.md) · [Hardware and prices](equipment.md) · [Local build protocol](build.md)
 
-Six views of the proposed system. Open any plate for a full-size view. All network examples are fictional. These are design targets pending hardware and failure testing.
+Six baseline diagrams and two simulated lab diagrams. Open any plate for a full-size view. All network examples are fictional. These are design targets pending hardware and failure testing.
 
 ## 01 · One Studio, three ways in
 
@@ -75,3 +75,15 @@ For any entry permission, require an explicit grant for the named device and a f
 ### Implementation references
 
 [UniFi failover](https://help.ui.com/hc/en-us/articles/360052548713-WAN-Failover-Load-Balancing-and-Port-Remapping-on-UniFi-Gateways) · [UniFi DNS](https://help.ui.com/hc/en-us/articles/15179064940439-UniFi-DNS-Records-and-Local-Hostnames) · [Isolation](https://help.ui.com/hc/en-us/articles/18965560820247-Implementing-Network-and-Client-Isolation-in-UniFi) · [Starlink router](https://starlink.com/support/article/0b372c01-c692-8920-8396-ffb7f429aab1) · [Home DNS](https://www.rfc-editor.org/rfc/rfc8375.html) · [Google identity](https://developers.google.com/identity/openid-connect/reference) · [Tesla driver permissions](https://www.tesla.com/support/how-add-or-remove-drivers)
+
+## Lab extension · Remote access and failover
+
+[![Three exercises comparing Tailscale, Cloudflare and UniFi](transport-lab.svg)](transport-lab.svg)
+
+[Compare a private client, an invited visitor and a change of ISP](network-lab.md). Time a fresh request when the primary link fails.
+
+## Lab extension · Camera selection
+
+[![One chart seen by three different camera types](lens-lab.svg)](lens-lab.svg)
+
+[Camera exercise and sample prices](network-lab.md). Compare a ceiling fisheye to two fixed lenses before deciding what to buy.

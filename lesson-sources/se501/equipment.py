@@ -6,7 +6,7 @@ from urllib.parse import quote_plus
 items = """Network|Cloud Gateway Fiber UCG-Fiber|1|307|Dual WAN router|ucg-fiber
 Network|USW Pro Max 16 PoE 180W|1|439|4 multigig and 12 gigabit access ports|usw-pro-max-16-poe
 Network|UniFi U7 Pro|3|208|Main floor, lower level, garage|u7-pro
-Network|Ubiquiti 10G SFP+ DAC 0.5m|1|25|Short gateway to switch link
+Network|Ubiquiti UACC-DAC-SFP10-0.5M|1|13|Short gateway to switch link
 Network|Cat6 solid copper cable patch panel keystones|1|350|Materials allowance for APs and cameras
 Network|12U network rack shelf PDU|1|250|Check ventilation and UPS depth
 Network|APC BR1500MS2|2|300|Separate network and compute UPS. Measure load before ordering
@@ -32,8 +32,8 @@ Video|WD Purple 8TB surveillance drive|1|200|Choose compatible storage enclosure
 Video|USB 3.2 powered 3.5 inch drive enclosure|1|70|Benchmark sustained writes on Studio
 Voice|ESP32-S3-BOX-3|4|65|Pilot one satellite before buying more. Test mute and echo
 Voice|USB C wall charger cable|4|15|Room satellite power
-Optional|UniFi U7 Outdoor|1|220|Only after deck and yard coverage survey|u7-outdoor
-Optional|Ubiquiti U-PoE-at|2|20|Only for wireless AP uplinks with local power
+Optional|UniFi U7 Outdoor|1|219|Only after deck and yard coverage survey|u7-outdoor
+Optional|Ubiquiti U-PoE+ 30W|2|15|Only for wireless AP uplinks with local power
 Optional|ratgdo32|3|62|Only if each exact opener is supported. Verify stock|https://ratcloud.llc/products/ratgdo32
 Optional|Zooz Titan ZAC36 valve actuator|1|160|Plumber checks valve, well layout and manual override
 Optional|IoTaWatt energy monitor current transformers|1|450|System allowance. Verify supply and electrician scope|https://stuff.iotawatt.com/
@@ -58,7 +58,9 @@ def generate():
 
 [Course](index.md) · [Architecture](architecture.md) · [Download the itemized CSV](equipment.csv)
 
-**Base estimate ${base:,} USD** for a two-level, roughly 3,200 sq ft home with a large attached garage. Optional items add up to ${totals['Optional']:,} before wiring. Do not automatically purchase every option. December 2026 planning allowances, rounded to dollars. The three core UniFi prices use the US store totals including the displayed surcharge. Other prices are estimates, not checkout quotes. Amazon links search by model to let you compare sellers. Verify the exact SKU, regional radio, power, return policy and firmware.
+[UniFi mesh and wireless camera alternatives](network-lab.md) · [Compare Amazon prices](network-lab.csv)
+
+**Original single-host exercise · base estimate ${base:,} USD** for a two-level, roughly 3,200 sq ft home with a large attached garage. Optional items add up to ${totals['Optional']:,} before wiring. Do not automatically purchase every option. December 2026 planning allowances, rounded to dollars. The three core UniFi prices use the US store totals including the displayed surcharge. Other prices are estimates, not checkout quotes. Amazon links search by model to let you compare sellers. Verify the exact SKU, regional radio, power, return policy and firmware.
 
 Excludes the Studio, taxes, shipping, monthly services, ISP construction, professional work, battery storage, solar, major appliances and HVAC changes. The ISP normally specifies the fiber terminal. Confirm its inclusion and Ethernet handoff. Obtain site quotes before ordering. No address, guest identities or actual network settings are included.
 

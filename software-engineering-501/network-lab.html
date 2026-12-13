@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Remote access, UniFi and wireless cameras — Software Engineering 501 — Clark Huang</title>
+  <meta name="description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-501/network-lab.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Remote access, UniFi and wireless cameras — Software Engineering 501 — Clark Huang">
+  <meta property="og:description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-501/network-lab.html">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Remote access, UniFi and wireless cameras — Software Engineering 501 — Clark Huang">
+  <meta name="twitter:description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Remote access, UniFi and wireless cameras — Software Engineering 501 — Clark Huang", "description": "A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.", "url": "https://clarkhuang.github.io/software-engineering-501/network-lab.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-501/index.md"}}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/book/">Book</a><a href="/ask/">Ask</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+<p class="label">SE 501 · Course design preview</p><h1 id="se-501-compare-private-access-mesh-wi-fi-and-camera-coverage">SE 501 · Compare private access, mesh Wi-Fi and camera coverage</h1>
+<p><a href="./">Ten labs</a> · <a href="architecture.html">Architecture</a> · <a href="network-lab.csv">Shopping CSV</a> · <a href="equipment.html">Original equipment exercise</a></p>
+<p>Use simulated traffic and a synthetic scene. No account, carrier or network changes are required. Report simulated and measured results separately.</p>
+<h2 id="lab-6-which-client-needs-a-private-connection">Lab 6 · Which client needs a private connection?</h2>
+<p><a href="transport-lab.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="Tailscale, Cloudflare and UniFi test cases" src="transport-lab.svg" /></a></p>
+<p><strong>Tailscale.</strong> Model an enrolled laptop, phone and test server. Replace permissive defaults with explicit grants for the intended service. Verify that an approved device can reach that port and an unauthorized device cannot. Where a legacy device needs a subnet router, scope the route to the required destination. Compare direct and relayed connections.</p>
+<p><strong>Cloudflare Tunnel.</strong> A connector establishes outbound connections. A changing residential IP does not require inbound port forwarding or DNS updates. Put Cloudflare Access in front of a fictional visitor service. Verify the Access token and expire the application grant independently. An active Google session must not extend the invitation.</p>
+<p><strong>Signed callbacks.</strong> Compare browser access with the <a href="phone.html">phone simulator</a>. A provider cannot answer a browser sign-in challenge. Validate the canonical URL and signature and reject replay. WebSocket proxying and WebRTC media negotiation are distinct. Keep the admin console and camera streams private.</p>
+<p><a href="https://tailscale.com/docs/reference/examples/grants">Grant examples</a> · <a href="https://tailscale.com/pricing">Tailscale pricing</a> · <a href="https://developers.cloudflare.com/tunnel/concepts/">Tunnel fundamentals</a> · <a href="https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/">Access</a></p>
+<h2 id="lab-8-how-much-detail-survives-a-wider-view">Lab 8 · How much detail survives a wider view?</h2>
+<p><a href="lens-lab.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="Compare a synthetic test chart and power needs" src="lens-lab.svg" /></a></p>
+<p>Use one <a href="https://support.reolink.com/articles/17722780832153-FAQS-FE-W/">indoor FE-W</a> and two <a href="https://tapo.com/us/product/tapo-c120-security-camera/v2/specs">C120 cameras</a> as a sample basket. The FE-W is a genuine 360° fisheye using 12 V DC. C120 uses USB-C. The G100 is a 140° diagonal alternative with 5 V input. Verify the connector, regional hardware version, operating temperatures and RTSP behavior.</p>
+<p>Compare chart legibility at the edge, night image, local playback following restart and loss of internet. Isolate cameras on a separate VLAN. The recorder should pull local streams. Disable audio recording and check that recordings contain no audio track. Use only synthetic speech to test microphone capture. <a href="https://www.tp-link.com/us/support/faq/2680/">Tapo ONVIF Profile S</a> does not provide talkback. Keep a separate speech endpoint with a physical mute.</p>
+<p><strong>Storage exercise.</strong> A continuous 4 Mb/s stream uses 43.2 GB per day. Multiply by stream count and retention days. Allow for filesystem overhead and measured bitrate spikes. Compare centralized PoE backup power with a wireless camera whose outlet loses power.</p>
+<h2 id="lab-9-what-happens-when-a-provider-drops">Lab 9 · What happens when a provider drops?</h2>
+<p>The <a href="https://techspecs.ui.com/unifi/cloud-gateways/ucg-fiber">Cloud Gateway Fiber</a> supports up to six WAN ports. The default two are 10G SFP+ and 10 GbE RJ45. For multiple copper handoffs, remap available Ethernet ports and retain a LAN path. Confirm the required modem, ONT and Ethernet adapters for each provider.</p>
+<p>Simulate fiber or Spectrum as primary and Starlink as backup. With three links, test fiber, Spectrum and then Starlink. <a href="https://help.ui.com/hc/en-us/articles/360052548713-WAN-Failover-Load-Balancing-and-Port-Remapping-on-UniFi-Gateways">UniFi priority failover</a> returns to the preferred healthy connection. Load balancing distributes new sessions across providers. A single call cannot combine their speeds.</p>
+<p>Start a request, disconnect the simulated primary and time a fresh response. Existing calls may drop. Repeat after restoration. Disconnect every WAN and verify local controls. Submit a redacted timeline with selected WAN, interruption duration and permission results.</p>
+<h2 id="shopping-worksheet">Shopping worksheet</h2>
+<p>Sample US prices for December 2026. UniFi amounts include displayed surcharges where applicable. Amazon links search by model. Verify seller, variant, stock and current price. Compare these options with the <a href="reference.html">reference bill of materials</a> before adding any hardware. The core network is already included there.</p>
+<!-- generated prices -->
+
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Product</th>
+<th style="text-align: right;">Qty</th>
+<th style="text-align: right;">Each</th>
+<th style="text-align: right;">Extended</th>
+<th>Compare</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core</td>
+<td><a href="https://store.ui.com/us/en/products/ucg-fiber">Ubiquiti UCG-Fiber</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">$307</td>
+<td style="text-align: right;">$307</td>
+<td><a href="https://www.amazon.com/s?k=Ubiquiti+UCG-Fiber">Amazon</a></td>
+</tr>
+<tr>
+<td>Core</td>
+<td><a href="https://store.ui.com/us/en/products/usw-pro-max-16-poe">Ubiquiti USW-Pro-Max-16-PoE</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">$439</td>
+<td style="text-align: right;">$439</td>
+<td><a href="https://www.amazon.com/s?k=Ubiquiti+USW-Pro-Max-16-PoE">Amazon</a></td>
+</tr>
+<tr>
+<td>Core</td>
+<td><a href="https://store.ui.com/us/en/products/u7-pro">Ubiquiti U7-Pro</a></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">$208</td>
+<td style="text-align: right;">$624</td>
+<td><a href="https://www.amazon.com/s?k=Ubiquiti+U7-Pro">Amazon</a></td>
+</tr>
+<tr>
+<td>Core</td>
+<td><a href="https://store.ui.com/us/en/products/10gbps-direct-attach-cable?variant=uacc-dac-sfp10-05m">Ubiquiti UACC-DAC-SFP10-0.5M</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">$13</td>
+<td style="text-align: right;">$13</td>
+<td><a href="https://www.amazon.com/s?k=Ubiquiti+UACC-DAC-SFP10-0.5M">Amazon</a></td>
+</tr>
+<tr>
+<td>Optional</td>
+<td><a href="https://store.ui.com/us/en/products/u-poe-plus">Ubiquiti U-PoE+ 30W</a></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">$15</td>
+<td style="text-align: right;">$0</td>
+<td><a href="https://www.amazon.com/s?k=Ubiquiti+U-PoE%2B+30W">Amazon</a></td>
+</tr>
+<tr>
+<td>Optional</td>
+<td><a href="https://store.ui.com/us/en/products/u7-outdoor">Ubiquiti U7 Outdoor</a></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">$219</td>
+<td style="text-align: right;">$0</td>
+<td><a href="https://www.amazon.com/s?k=Ubiquiti+U7+Outdoor">Amazon</a></td>
+</tr>
+<tr>
+<td>Pilot</td>
+<td><a href="https://www.walmart.com/ip/5638226340">Reolink FE-W</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">$180</td>
+<td style="text-align: right;">$180</td>
+<td><a href="https://www.amazon.com/s?k=Reolink+FE-W">Amazon</a></td>
+</tr>
+<tr>
+<td>Pilot</td>
+<td><a href="https://www.tp-link.com/us/home-networking/cloud-camera/tapo-c120/fb01/">Tapo C120</a></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">$35</td>
+<td style="text-align: right;">$70</td>
+<td><a href="https://www.amazon.com/s?k=Tapo+C120">Amazon</a></td>
+</tr>
+<tr>
+<td>Optional</td>
+<td><a href="https://us.aqara.com/products/camera-g100">Aqara G100</a></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">$40</td>
+<td style="text-align: right;">$0</td>
+<td><a href="https://www.amazon.com/s?k=Aqara+G100">Amazon</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Core network $1,383. Camera pilot $250. Combined $1,633.</strong> Optional items have zero baseline quantity. Budget separately for cabling, backup power, recorder, ISP service, domain and paid service tiers. Check commercial-use terms separately.</p>
+<p>Use wired PoE backhaul for the three roaming APs where possible. To compare <a href="https://help.ui.com/hc/en-us/articles/360012622613-UniFi-Device-Adoption">wireless meshing</a>, model one wireless hop to a wired parent. Each unwired AP still needs a local injector or another PoE+ source. Two injectors add $30. Test capacity with camera traffic before expanding.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/contribute/">Contribute with your AI</a><a href="/copy-this/">Copy this for yourself</a><a href="/ask/">Ask the Book</a><a href="/contributors/">Contributors</a><a href="/book/">Book preview</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

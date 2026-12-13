@@ -18,13 +18,13 @@
 <rect x="48" y="192" width="390" height="130" rx="16" fill="#14263b" stroke="#304861"/>
 <rect x="49" y="209" width="4" height="96" rx="2" fill="#64edc3" stroke="#64edc3"/>
 <text x="70" y="224" text-anchor="start" font-size="16" fill="#64edc3" font-weight="700">WAN 1    /    PRIMARY</text>
-<text x="70" y="261" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Local fiber → ONT</text>
+<text x="70" y="261" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Fiber or cable modem</text>
 <text x="70" y="294" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Confirm Ethernet handoff and tier</text>
 <rect x="48" y="356" width="390" height="130" rx="16" fill="#14263b" stroke="#304861"/>
 <rect x="49" y="373" width="4" height="96" rx="2" fill="#ffc77d" stroke="#ffc77d"/>
 <text x="70" y="388" text-anchor="start" font-size="16" fill="#ffc77d" font-weight="700">WAN 2    /    BACKUP</text>
 <text x="70" y="425" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Starlink Standard</text>
-<text x="70" y="458" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Router 3 bypass · clear sky view</text>
+<text x="70" y="458" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Check handoff and sky view</text>
 <rect x="506" y="273" width="396" height="134" rx="16" fill="#14263b" stroke="#304861"/>
 <rect x="507" y="290" width="4" height="100" rx="2" fill="#80bcff" stroke="#80bcff"/>
 <text x="528" y="305" text-anchor="start" font-size="16" fill="#80bcff" font-weight="700">DUAL WAN    /    FAILOVER</text>

@@ -4,13 +4,13 @@
 
 **The experiment.** Can a household build, test and maintain its own software using only locally running, openly licensed models for all AI engineering? Can the finished assistant also run without a hosted model? Prove both claims separately. Start with a laptop, recorded test phrases and a simulated lamp. Build on a 512 GB Mac Studio. Run staging and production on that same machine. Stop the builder during the final exam and prove the house keeps working.
 
-**Course plan · 2027.** Start at [687 Starflower Ln](reference.md), home of the Mac Studio. Qualify the base before extending to Sandbar, then Costa Rica. This outline is planning material prepared with hosted AI. It is outside the experiment. Start the assessed implementation in a clean repository with human-authored requirements. Have a local model propose the architecture, interfaces, code, tests, deployment and maintenance plan. Even the examples below are teaching aids, never seed code for the assessed build.
+**Written course · ten labs.** Videos and animations are in preproduction. The diagrams illustrate proposed designs. Start with a Mac Studio at [Site A](reference.md), a fictional base home. Qualify the base before extending to Site B, then Site C. This outline is planning material prepared with hosted AI. It is outside the experiment. Start the assessed implementation in a clean repository with human-authored requirements. Have a local model propose the architecture, interfaces, code, tests, deployment and maintenance plan. Even the examples below are teaching aids, never seed code for the assessed build.
 
 A technician calls your longtime number. “I can come Thursday at two. Can someone let me in?” Your assistant takes a message. Your property bot finds the open service ticket. Your calendar offers a conflict-free window. You approve a callback from your public number. When Thursday arrives, a doorbell event reminds you which visit you expected. **Who opens the door?** You do.
 
 [SE301](https://clarkhuang.github.io/software-engineering-301/) established where model requests run. [SE401](https://clarkhuang.github.io/software-engineering-401/) introduced coordinated engineering work. Here we apply those lessons to household decisions where a wrong answer can affect another person.
 
-[Six architecture diagrams](architecture.md) · [Equipment and buying links](equipment.md) · [Itemized CSV](equipment.csv)
+[Architecture diagrams](architecture.md) · [Network and camera lab](network-lab.md) · [Equipment](equipment.md) · [Ten video storyboards](storyboards.md)
 
 [![Studio overview with room voice, private app and public calls](whole-life.svg)](architecture.md)
 
@@ -114,13 +114,13 @@ Start with push-to-talk, then add local wake-word detection, speech recognition,
 
 ### 08 · Make cameras and entry events useful
 
-Use an RTSP test stream, Frigate and a local notification. Store video separately with limited retention. Generate a delivery reminder from a doorbell event. Display lock and garage state read-only in the assistant. Never use a face, voice or caller ID as an entry credential.
+Compare [a fisheye and two wide-angle views](network-lab.md). Use an RTSP test stream, Frigate and a local notification. Store video separately with limited retention. Generate a delivery reminder from a doorbell event. Display lock and garage state read-only in the assistant. Never use a face, voice or caller ID as an entry credential.
 
 **Pass when** a visitor matching an appointment still needs the resident to admit them. Verify that a disconnected camera displays unavailable.
 
 ### 09 · Operate through a winter outage
 
-Simulate a leak, a cold room, a stale sensor and power loss. Keep independent alarms. Pause inference first. Reboot the host and recover service without a desktop login where supported. Back up configuration and restore on a spare system.
+Complete the [multi-WAN drill](network-lab.md). Simulate a leak, a cold room, a stale sensor and power loss. Keep independent alarms. Pause inference first. Reboot the host and recover service without a desktop login where supported. Back up configuration and restore on a spare system.
 
 **Pass when** local alerts work without internet, queued events reconcile once after restart and restored pairing data can operate a test light.
 
@@ -132,6 +132,6 @@ Combine the technician call, a scheduling conflict, a visitor and a Studio outag
 
 ## Acceptance test and release plan
 
-February is for simulated events, assistant comparisons and bench tests. March starts with a physical survey, then one occupied-room pilot. Expand only after a week of usable controls and an outage rehearsal. Track false alerts, duplicate actions, missed requests, median response time and operating cost. Any unapproved entry, disclosure, purchase or external message fails the exercise.
+Begin with simulated events, assistant comparisons and bench tests. Follow with a physical survey, then one occupied-room pilot. Expand only after a week of usable controls and an outage rehearsal. Track false alerts, duplicate actions, missed requests, median response time and operating cost. Any unapproved entry, disclosure, purchase or external message fails the exercise.
 
 This is a proposal. No residential deployment or number transfer is claimed. See the [build protocol and hardware worksheet](build.md).

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif"><title id="title">Whole Life   /   the Starflower reference build</title><desc id="desc">The Studio proposes work. Policy decides. Local hardware checks again and reports what actually happened.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif"><title id="title">Whole Life   /   the Sample reference build</title><desc id="desc">The Studio proposes work. Policy decides. Local hardware checks again and reports what actually happened.</desc>
 <marker id="a64edc3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#64edc3"/></marker>
 <marker id="a80bcff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#80bcff"/></marker>
 <marker id="affc77d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#ffc77d"/></marker>
@@ -13,7 +13,7 @@
 <rect x="83" y="38.0" width="4" height="10" rx="2" fill="#64edc3" stroke="#64edc3"/>
 <text x="106" y="50" text-anchor="start" font-size="19" fill="#64edc3" font-weight="700">WHOLE LIFE    /    SE 501</text>
 <text x="1392" y="50" text-anchor="end" font-size="18" fill="#bed0e5" font-weight="700">REFERENCE BUILD     /     V2</text>
-<text x="48" y="112" text-anchor="start" font-size="46" fill="#f3f8ff" font-weight="700">Whole Life   /   the Starflower reference build</text>
+<text x="48" y="112" text-anchor="start" font-size="46" fill="#f3f8ff" font-weight="700">Whole Life   /   the Sample reference build</text>
 <text x="49" y="152" text-anchor="start" font-size="23" fill="#bed0e5" font-weight="400">The Studio proposes work. Policy decides. Local hardware checks again and reports what actually happened.</text>
 <rect x="48" y="180" width="424" height="120" rx="16" fill="#14263b" stroke="#304861"/>
 <rect x="49" y="197" width="4" height="86" rx="2" fill="#64edc3" stroke="#64edc3"/>

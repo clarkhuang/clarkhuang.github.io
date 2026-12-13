@@ -28,7 +28,7 @@
 <rect x="968" y="190" width="424" height="125" rx="16" fill="#14263b" stroke="#304861"/>
 <rect x="969" y="207" width="4" height="91" rx="2" fill="#ffc77d" stroke="#ffc77d"/>
 <text x="990" y="222" text-anchor="start" font-size="16" fill="#ffc77d" font-weight="700">03   /   PUBLIC CALLER</text>
-<text x="990" y="259" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Twilio + external relay</text>
+<text x="990" y="259" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Twilio + Cloudflare Tunnel</text>
 <text x="990" y="292" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Signed requests and live audio</text>
 <rect x="30" y="352" width="1380" height="451" rx="22" fill="#0c2030" stroke="#426175"/>
 <text x="55" y="383" text-anchor="start" font-size="17" fill="#bed0e5" font-weight="700">MAC STUDIO</text>

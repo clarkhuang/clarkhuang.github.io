@@ -2,7 +2,7 @@
 
 [Course plan](index.md) · Planning estimates in US dollars, December 2026. Quantities are starting allowances for a two-level cold-climate home with a large attached garage. Verify wiring, radio coverage, heating equipment and door hardware before ordering. Each lab can start with simulated devices.
 
-For the independent controller and revised bill of materials use the [Starflower v2 reference](reference.md). This page describes the original single-host exercise.
+For the independent controller and revised bill of materials use the [Site A v2 reference](reference.md). This page describes the original single-host exercise.
 
 ## Buy one working room first
 

@@ -19,7 +19,7 @@
 <rect x="49" y="197" width="4" height="86" rx="2" fill="#80bcff" stroke="#80bcff"/>
 <text x="70" y="212" text-anchor="start" font-size="16" fill="#80bcff" font-weight="700">OWNER ONLY</text>
 <text x="70" y="249" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Web administration</text>
-<text x="70" y="282" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Browser on LAN or private VPN</text>
+<text x="70" y="282" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Browser on LAN or Tailscale</text>
 <path d="M260 300 v33" stroke="#80bcff" fill="none" stroke-width="2.5" marker-end="url(#a80bcff)"/>
 <rect x="48" y="334" width="424" height="120" rx="16" fill="#14263b" stroke="#304861"/>
 <rect x="49" y="351" width="4" height="86" rx="2" fill="#80bcff" stroke="#80bcff"/>
@@ -31,7 +31,7 @@
 <rect x="509" y="197" width="4" height="86" rx="2" fill="#64edc3" stroke="#64edc3"/>
 <text x="530" y="212" text-anchor="start" font-size="16" fill="#64edc3" font-weight="700">IPHONE AND ANDROID</text>
 <text x="530" y="249" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Flutter app</text>
-<text x="530" y="282" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Controls, inbox and push-to-talk</text>
+<text x="530" y="282" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">LAN or Tailscale · push-to-talk</text>
 <path d="M720 300 v33" stroke="#64edc3" fill="none" stroke-width="2.5" marker-end="url(#a64edc3)"/>
 <rect x="508" y="334" width="424" height="120" rx="16" fill="#14263b" stroke="#304861"/>
 <rect x="509" y="351" width="4" height="86" rx="2" fill="#64edc3" stroke="#64edc3"/>
@@ -47,7 +47,7 @@
 <path d="M1180 300 v33" stroke="#ffc77d" fill="none" stroke-width="2.5" marker-end="url(#affc77d)"/>
 <rect x="968" y="334" width="424" height="120" rx="16" fill="#14263b" stroke="#304861"/>
 <rect x="969" y="351" width="4" height="86" rx="2" fill="#ffc77d" stroke="#ffc77d"/>
-<text x="990" y="366" text-anchor="start" font-size="16" fill="#ffc77d" font-weight="700">LIMITED RELAY</text>
+<text x="990" y="366" text-anchor="start" font-size="16" fill="#ffc77d" font-weight="700">CLOUDFLARE TUNNEL</text>
 <text x="990" y="403" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">TwiML + Media Streams</text>
 <text x="990" y="436" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Untrusted audio to local speech</text>
 <path d="M1180 454 v30" stroke="#ffc77d" fill="none" stroke-width="2.5" marker-end="url(#affc77d)"/>

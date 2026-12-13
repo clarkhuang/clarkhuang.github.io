@@ -2,13 +2,13 @@
 
 [Course](index.md) · [Reference](reference.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md)
 
-Starflower hosts the private web console and API. Flutter serves iPhone and Android. A dedicated number and in-app WebRTC are separate channels.
+A lab server hosts the private web console and API. Flutter serves iPhone and Android. A dedicated number and in-app WebRTC are separate channels.
 
 [![Separate administration, Flutter and telephone clients converge on the same policy service](clients.svg)](clients.svg)
 
 ## Web administration
 
-Serve a TypeScript web interface and Go API behind Caddy on the Studio. Require owner VPN or trusted LAN plus authenticated admin role. Show sites, live freshness, people, grants, approvals, routines, incident replay, costs, releases and restore status. Keep admin endpoints off the public relay.
+Serve a TypeScript web interface and Go API behind Caddy on the Studio. Require owner Tailscale access or trusted LAN plus authenticated admin role. Show sites, live freshness, people, grants, approvals, routines, incident replay, costs, releases and restore status. Keep admin endpoints off the public relay.
 
 ## Mobile clients
 
@@ -35,7 +35,7 @@ Try iPhone, Android and desktop against one fake device. Change the requested pr
 | Client | Connection | When the Studio is unavailable |
 | --- | --- | --- |
 | Owner console | Private HTTPS, separate admin origin, server session in a Secure HttpOnly cookie, CSRF protection | Use an offline recovery sheet and physical controls |
-| Flutter resident | LAN or private overlay, OAuth code with PKCE in system browser, short-lived access token | Show last-known state and age. Never enqueue an unlock |
+| Flutter resident | LAN or Tailscale, OAuth code with PKCE in system browser, short-lived access token | Show last-known state and age. Never enqueue an unlock |
 | Guest | Restricted HTTPS guest API with its own audience and expiry | Printed instructions and a local contact |
 | In-app call | Authenticated signaling, WebRTC media and short-lived TURN credentials | Text fallback if API available, otherwise show offline |
 | Dedicated test number | Carrier to public voice webhook and relay only | Provider-level fallback message or preapproved destination |

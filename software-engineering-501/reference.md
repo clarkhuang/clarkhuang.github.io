@@ -1,4 +1,4 @@
-# SE 501 · Starflower reference architecture
+# SE 501 · Sample reference architecture
 
 [Ten labs](index.md) · [Reference](reference.md) · [Web and mobile](clients.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md) · [Hardware](equipment.md)
 
@@ -8,7 +8,7 @@
 
 | Project | Teaching contract |
 | --- | --- |
-| Reference | 687 Starflower Ln · proposed cold-climate build · illustrative equipment counts and simulated events |
+| Reference | Sample home · proposed cold-climate build · illustrative equipment counts and simulated events |
 | Lead and revision | Clark Huang · 13 December 2026 · v2 design review · [project metadata](project.json) |
 | Prerequisites | SE 301 local routing and SE 401 coordinated engineering. First pass requires only a laptop |
 | Research question | Can local models design, implement, test and maintain the system? Can the deployed product operate without hosted inference? Score these independently |
@@ -19,11 +19,11 @@
 
 ## Deployment order and exit tests
 
-**1 · Starflower first.** The Studio lives at the base home. December and January cover fixtures on the laptop. Qualify the Studio in February 2027. After authorized access in March, commission power, networking, a local controller and one room. Add private voice, a simulated phone line and read-only bot comparisons here before any remote rollout. Require 30 days of stable operation, a Studio-off test, a WAN outage, a restore and a successful guest revocation. Keep the incumbent phone service.
+**1 · Site A first.** The Studio lives at the base home. Prepare laptop fixtures and qualify the host. With authorization, commission power, networking, a local controller and one room. Add private voice, a simulated phone line and read-only bot comparisons here before any remote rollout. Require 30 days of stable operation, a Studio-off test, a WAN outage, a restore and a successful guest revocation. Keep the incumbent phone service.
 
-**2 · Sandbar second.** Repeat the proven controller package at a remote home. Keep inference at Starflower. Prove cooling and water alerts, a vendor visit with expiring permissions, local operation without the base and seven days of offline event replay in simulation. Require 30 days of remote observation and an onsite recovery contact before proceeding.
+**2 · Site B second.** Repeat the proven controller package at a remote home. Keep inference at Site A. Prove cooling and water alerts, a vendor visit with expiring permissions, local operation without the base and seven days of offline event replay in simulation. Require 30 days of remote observation and an onsite recovery contact before proceeding.
 
-**3 · Costa Rica last.** Start only after Sandbar passes. Use a separate rental policy, local manager and regionally supported hardware. Rehearse two turnovers with fictional bookings, one in each language, then a connectivity failure and a calendar conflict. Require manager signoff before any guest-facing change.
+**3 · Site C last.** Start only after Site B passes. Use a separate rental policy, local manager and regionally supported hardware. Rehearse two turnovers with fictional bookings, one in each language, then a connectivity failure and a calendar conflict. Require manager signoff before any guest-facing change.
 
 The 12-month target ends with a recovery drill. If a site misses a gate, extend the schedule. No date authorizes access, purchasing or cutover.
 
@@ -139,7 +139,7 @@ Default deny across VLANs. Admin VPN to management only. Residents reach app HTT
 
 ### Backhaul and outages
 
-Prefer wired APs. A wireless mesh hop needs power and a strong upstream signal. Test fiber first, backup Ethernet in bypass where supported, active probes, failback delay and tunnel recovery. Existing calls can drop. Use a private WireGuard overlay with an independently reachable relay for CGNAT.
+Prefer wired APs. A wireless mesh hop needs power and a strong upstream signal. Test fiber first, backup Ethernet in bypass where supported, active probes, failback delay and tunnel recovery. Existing calls can drop. Compare Tailscale private access with Cloudflare Tunnel in the [network lab](network-lab.md).
 
 ### Controller design
 
@@ -155,9 +155,9 @@ UPS protects modem, gateway, switch and edge within measured runtime. Buffer sev
 
 **Primary references** · [WAN](https://help.ui.com/hc/en-us/articles/360052548713-WAN-Failover-Load-Balancing-and-Port-Remapping-on-UniFi-Gateways) · [DNS](https://help.ui.com/hc/en-us/articles/15179064940439-UniFi-DNS-Records-and-Local-Hostnames) · [Isolation](https://help.ui.com/hc/en-us/articles/18965560820247-Implementing-Network-and-Client-Isolation-in-UniFi) · [RFC 8375](https://www.rfc-editor.org/rfc/rfc8375) · [Radios](https://www.zigbee2mqtt.io/guide/adapters/) · [Matter](https://github.com/project-chip/connectedhomeip) · [WireGuard](https://www.wireguard.com/)
 
-## 687 Starflower Ln   /   build one reliable room first
+## Sample home   /   build one reliable room first
 
-Michigan reference design   /   Proposed quantities for a main floor, lower level and garage. Field survey and ownership approval precede installation.
+Fictional cold-climate design   /   Proposed quantities for a main floor, lower level and garage. Field survey and ownership approval precede installation.
 
 **Fiber* + Starlink*** → **UCG Fiber** → **3 wired U7 Pro** → **Independent Pi 5** → **Studio**
 
@@ -189,6 +189,8 @@ Confirm fiber by written serviceability and install date. Check sky obstruction 
 
 ## Revised materials for the independent controller
 
+[Network worksheet and Amazon searches](network-lab.md) · [Network CSV](network-lab.csv)
+
 This replaces the [original hardware exercise](equipment.md) for v2. Never add the two totals. Dollar figures are US planning amounts rounded for teaching. U means UniFi US store, R a retail listing, V a vendor listing and A an allowance. Recheck stock, variants, voltage, approval and total installed price. No labor, tax, Studio purchase, carrier plans or installation included.
 
 | Candidate | Qty | Unit USD | Extended | Basis | Check |
@@ -196,8 +198,8 @@ This replaces the [original hardware exercise](equipment.md) for v2. Never add t
 | [Cloud Gateway Fiber](https://store.ui.com/us/en/products/ucg-fiber) | 1 | 307 | 307 | U | Primary gateway, 10G LAN |
 | [Pro Max 16 PoE 180W](https://store.ui.com/us/en/products/usw-pro-max-16-poe) | 1 | 439 | 439 | U | SFP+ uplink, 4 multigig ports |
 | [U7 Pro Wi-Fi 7](https://store.ui.com/us/en/products/u7-pro) | 3 | 208 | 624 | U | Main, basement, garage |
-| 10G SFP+ DAC 0.5m | 1 | 25 | 25 | A | Switch uplink |
-| Cat6 copper, rack, patch bundle | 2 | 300 | 600 | A | MI includes two lots |
+| UACC-DAC-SFP10-0.5M | 1 | 13 | 13 | U | Switch uplink |
+| Cat6 copper, rack, patch bundle | 2 | 300 | 600 | A | Two sample lots |
 | [Starlink Standard + mount](https://starlink.com/residential) | 1 | 470 | 470 | A | Conditional on sky, HOA and service |
 | [APC BR1500MS2](https://www.bhphotovideo.com/c/product/1596645-REG/apc_br1500ms2_back_ups_pro_uninterruptible.html) | 2 | 300 | 600 | R | Network and Studio separately |
 | [CanaKit Pi 5 4GB starter](https://www.microcenter.com/product/676833/canakit-raspberry-pi-5-starter-kit-pro-turbine-black-(4gb)) | 1 | 205 | 205 | R | Site rules, radio and queue |
@@ -210,7 +212,7 @@ This replaces the [original hardware exercise](equipment.md) for v2. Never add t
 | Zigbee scene button SNZB-01P | 5 | 15 | 75 | A | Manual scene shortcuts |
 | [Aqara T1 temperature RH](https://www.wellbots.com/products/aqara-smart-home-temperature-and-humidity-sensor-t1) | 8 | 21 | 168 | R | Indoor dry locations |
 | [SONOFF motion SNZB-03P](https://www.lowes.com/pd/SONOFF-SNZB-03P-Zigbee-Motion-Sensor-3-Years-Battery-Life-for-Alert-System-and-Automations-Wireless-Motion-Detector/5019557241) | 6 | 15 | 90 | R | Shared spaces only |
-| [SONOFF contact SNZB-04P](https://sonoff.tech/products/sonoff-zigbee-door-window-sensor-snzb-04p) | 12 | 16 | 192 | A | CR equipment cabinets only |
+| [SONOFF contact SNZB-04P](https://sonoff.tech/products/sonoff-zigbee-door-window-sensor-snzb-04p) | 12 | 16 | 192 | A | Check mounting clearance |
 | [Zooz ZSE42 water detector](https://www.thesmartesthouse.com/products/zooz-z-wave-plus-700-series-xs-water-leak-sensor-zse42) | 10 | 26 | 260 | R | Basins and leak points |
 | ESP32 SCD41 CO2 kit | 2 | 65 | 130 | A | Office and gym |
 | ESP32 DS18B20 probe kit | 2 | 30 | 60 | A | Appliance trend only |
@@ -223,7 +225,7 @@ This replaces the [original hardware exercise](equipment.md) for v2. Never add t
 | AC runtime / dry contact input | 1 | 95 | 95 | A | Monitor only. Verify installer options |
 | Independent high-water alarm | 2 | 45 | 90 | A | Local audible alarm |
 
-**Provisional total = USD 7,675.** One radio, lamp plug and climate sensor cost about $59. Add an independent backup before retaining real data. Budget separately for encrypted offsite storage, broadband, satellite service, a relay, local electricity and backup batteries.
+**Provisional total = USD 7,663.** One radio, lamp plug and climate sensor cost about $59. Add an independent backup before retaining real data. Budget separately for encrypted offsite storage, broadband, satellite service, a relay, local electricity and backup batteries.
 
 ## Repeat the design at two other kinds of property
 

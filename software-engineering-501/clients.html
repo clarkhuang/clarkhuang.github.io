@@ -66,10 +66,10 @@
     <div class="wrap">
 <p class="label">SE 501 · Course design preview</p><h1 id="se-501-one-studio-api-two-apps-and-two-paths-for-calls">SE 501 · One Studio API, two apps and two paths for calls</h1>
 <p><a href="./">Course</a> · <a href="reference.html">Reference</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a></p>
-<p>Starflower hosts the private web console and API. Flutter serves iPhone and Android. A dedicated number and in-app WebRTC are separate channels.</p>
+<p>A lab server hosts the private web console and API. Flutter serves iPhone and Android. A dedicated number and in-app WebRTC are separate channels.</p>
 <p><a href="clients.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="Separate administration, Flutter and telephone clients converge on the same policy service" src="clients.svg" /></a></p>
 <h2 id="web-administration">Web administration</h2>
-<p>Serve a TypeScript web interface and Go API behind Caddy on the Studio. Require owner VPN or trusted LAN plus authenticated admin role. Show sites, live freshness, people, grants, approvals, routines, incident replay, costs, releases and restore status. Keep admin endpoints off the public relay.</p>
+<p>Serve a TypeScript web interface and Go API behind Caddy on the Studio. Require owner Tailscale access or trusted LAN plus authenticated admin role. Show sites, live freshness, people, grants, approvals, routines, incident replay, costs, releases and restore status. Keep admin endpoints off the public relay.</p>
 <h2 id="mobile-clients">Mobile clients</h2>
 <p>Use Flutter for shared room views, push-to-talk, scoped events and a review inbox. Integrate iOS AuthenticationServices and Android Credential Manager. Use Keychain or Keystore-backed storage. Push contains only a pending request ID. Fetch details after login. A notification tap is never authorization.</p>
 <h2 id="two-audio-paths">Two audio paths</h2>
@@ -97,7 +97,7 @@
 </tr>
 <tr>
 <td>Flutter resident</td>
-<td>LAN or private overlay, OAuth code with PKCE in system browser, short-lived access token</td>
+<td>LAN or Tailscale, OAuth code with PKCE in system browser, short-lived access token</td>
 <td>Show last-known state and age. Never enqueue an unlock</td>
 </tr>
 <tr>

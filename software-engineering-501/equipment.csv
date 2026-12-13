@@ -2,7 +2,7 @@ Category,Model or search,Quantity,USD each,USD extended,Check before purchase,UR
 Network,Cloud Gateway Fiber UCG-Fiber,1,307,307,Dual WAN router,https://store.ui.com/us/en/products/ucg-fiber
 Network,USW Pro Max 16 PoE 180W,1,439,439,4 multigig and 12 gigabit access ports,https://store.ui.com/us/en/products/usw-pro-max-16-poe
 Network,UniFi U7 Pro,3,208,624,"Main floor, lower level, garage",https://store.ui.com/us/en/products/u7-pro
-Network,Ubiquiti 10G SFP+ DAC 0.5m,1,25,25,Short gateway to switch link,https://www.amazon.com/s?k=Ubiquiti+10G+SFP%2B+DAC+0.5m
+Network,Ubiquiti UACC-DAC-SFP10-0.5M,1,13,13,Short gateway to switch link,https://www.amazon.com/s?k=Ubiquiti+UACC-DAC-SFP10-0.5M
 Network,Cat6 solid copper cable patch panel keystones,1,350,350,Materials allowance for APs and cameras,https://www.amazon.com/s?k=Cat6+solid+copper+cable+patch+panel+keystones
 Network,12U network rack shelf PDU,1,250,250,Check ventilation and UPS depth,https://www.amazon.com/s?k=12U+network+rack+shelf+PDU
 Network,APC BR1500MS2,2,300,600,Separate network and compute UPS. Measure load before ordering,https://www.amazon.com/s?k=APC+BR1500MS2
@@ -28,8 +28,8 @@ Video,WD Purple 8TB surveillance drive,1,200,200,Choose compatible storage enclo
 Video,USB 3.2 powered 3.5 inch drive enclosure,1,70,70,Benchmark sustained writes on Studio,https://www.amazon.com/s?k=USB+3.2+powered+3.5+inch+drive+enclosure
 Voice,ESP32-S3-BOX-3,4,65,260,Pilot one satellite before buying more. Test mute and echo,https://www.amazon.com/s?k=ESP32-S3-BOX-3
 Voice,USB C wall charger cable,4,15,60,Room satellite power,https://www.amazon.com/s?k=USB+C+wall+charger+cable
-Optional,UniFi U7 Outdoor,1,220,220,Only after deck and yard coverage survey,https://store.ui.com/us/en/products/u7-outdoor
-Optional,Ubiquiti U-PoE-at,2,20,40,Only for wireless AP uplinks with local power,https://www.amazon.com/s?k=Ubiquiti+U-PoE-at
+Optional,UniFi U7 Outdoor,1,219,219,Only after deck and yard coverage survey,https://store.ui.com/us/en/products/u7-outdoor
+Optional,Ubiquiti U-PoE+ 30W,2,15,30,Only for wireless AP uplinks with local power,https://www.amazon.com/s?k=Ubiquiti+U-PoE%2B+30W
 Optional,ratgdo32,3,62,186,Only if each exact opener is supported. Verify stock,https://ratcloud.llc/products/ratgdo32
 Optional,Zooz Titan ZAC36 valve actuator,1,160,160,"Plumber checks valve, well layout and manual override",https://www.amazon.com/s?k=Zooz+Titan+ZAC36+valve+actuator
 Optional,IoTaWatt energy monitor current transformers,1,450,450,System allowance. Verify supply and electrician scope,https://stuff.iotawatt.com/

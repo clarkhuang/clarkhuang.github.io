@@ -66,7 +66,7 @@
     <div class="wrap">
 <p class="label">SE 501 · Course design preview</p><h1 id="whole-life-architecture-atlas">Whole Life · Architecture atlas</h1>
 <p><a href="./">SE501 course</a> · <a href="equipment.html">Hardware and prices</a> · <a href="build.html">Local build protocol</a></p>
-<p>Six views of the proposed system. Open any plate for a full-size view. All network examples are fictional. These are design targets pending hardware and failure testing.</p>
+<p>Six baseline diagrams and two simulated lab diagrams. Open any plate for a full-size view. All network examples are fictional. These are design targets pending hardware and failure testing.</p>
 <h2 id="01-one-studio-three-ways-in">01 · One Studio, three ways in</h2>
 <p><a href="whole-life.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="A resident speaks locally, a phone app supplies private approvals and external callers can only request a callback." src="whole-life.svg" /></a></p>
 <p>The planned M5 Ultra Studio hosts three isolated environments. Use separate service identities, storage and network rules. In the original single-host exercise only production holds device credentials. In the <a href="reference.html">v2 reference build</a> the independent controller holds them and checks every production request again. Run the language model on the host with a per-environment proxy that prevents cross-project conversation history. T3 and OpenCode are engineering tools. Goose or a local runner coordinates personal tasks. A hosted Grok Bot connection is an optional comparison outside the local-only trial.</p>
@@ -176,6 +176,12 @@
 <p><strong>Outage drill.</strong> New Google sign-ins need internet. Existing local sessions can continue for low-risk scenes within a short lifetime. Deny guest entry if policy, revocation or time cannot be checked. Retain physical owner access. Do not assume revoking an app session removes independent lock codes, keys or Tesla permissions. Verify each separately.</p>
 <h3 id="implementation-references">Implementation references</h3>
 <p><a href="https://help.ui.com/hc/en-us/articles/360052548713-WAN-Failover-Load-Balancing-and-Port-Remapping-on-UniFi-Gateways">UniFi failover</a> · <a href="https://help.ui.com/hc/en-us/articles/15179064940439-UniFi-DNS-Records-and-Local-Hostnames">UniFi DNS</a> · <a href="https://help.ui.com/hc/en-us/articles/18965560820247-Implementing-Network-and-Client-Isolation-in-UniFi">Isolation</a> · <a href="https://starlink.com/support/article/0b372c01-c692-8920-8396-ffb7f429aab1">Starlink router</a> · <a href="https://www.rfc-editor.org/rfc/rfc8375.html">Home DNS</a> · <a href="https://developers.google.com/identity/openid-connect/reference">Google identity</a> · <a href="https://www.tesla.com/support/how-add-or-remove-drivers">Tesla driver permissions</a></p>
+<h2 id="lab-extension-remote-access-and-failover">Lab extension · Remote access and failover</h2>
+<p><a href="transport-lab.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="Three exercises comparing Tailscale, Cloudflare and UniFi" src="transport-lab.svg" /></a></p>
+<p><a href="network-lab.html">Compare a private client, an invited visitor and a change of ISP</a>. Time a fresh request when the primary link fails.</p>
+<h2 id="lab-extension-camera-selection">Lab extension · Camera selection</h2>
+<p><a href="lens-lab.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="One chart seen by three different camera types" src="lens-lab.svg" /></a></p>
+<p><a href="network-lab.html">Camera exercise and sample prices</a>. Compare a ceiling fisheye to two fixed lenses before deciding what to buy.</p>
     </div>
   </main>
   <footer class="site-footer">

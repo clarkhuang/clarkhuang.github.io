@@ -43,7 +43,7 @@ start(1,'One Studio, three ways in','Planned M5 Ultra  /  512 GB unified memory 
 for i,(t,a,b,c) in enumerate([
     ('01   /   RESIDENT','Room voice','Wake word or push-to-talk',mint),
     ('02   /   PRIVATE DEVICE','Flutter companion','Direct controls and approvals',blue),
-    ('03   /   PUBLIC CALLER','Twilio + external relay','Signed requests and live audio',gold)]):
+    ('03   /   PUBLIC CALLER','Twilio + Cloudflare Tunnel','Signed requests and live audio',gold)]):
     x=48+460*i
     box(x,190,424,125,t,a,b,c)
 
@@ -142,8 +142,8 @@ label(48,774,'290 GB represents the larger Qwen3-Coder 480B download. Budget sep
 finish('release-map','Run a build during a call. Measure delay, memory pressure and dropped audio. Pause the build on regression.')
 
 start(5,'Fiber first, Starlink on standby','Three UniFi U7 Pro access points  /  One roaming network  /  Wired backhaul wherever available')
-box(48,192,390,130,'WAN 1    /    PRIMARY','Local fiber → ONT','Confirm Ethernet handoff and tier',mint)
-box(48,356,390,130,'WAN 2    /    BACKUP','Starlink Standard','Router 3 bypass · clear sky view',gold)
+box(48,192,390,130,'WAN 1    /    PRIMARY','Fiber or cable modem','Confirm Ethernet handoff and tier',mint)
+box(48,356,390,130,'WAN 2    /    BACKUP','Starlink Standard','Check handoff and sky view',gold)
 box(506,273,396,134,'DUAL WAN    /    FAILOVER','UniFi Cloud Gateway Fiber','Health checks and recovery',blue)
 line('M439 257 H470 V310 H505',mint)
 line('M439 421 H470 V370 H505',gold)
@@ -181,7 +181,7 @@ label(74,706,'11 AM OR EARLY REVOCATION',18,mint,700)
 label(74,748,'Deny new actions, end active sessions, cancel queued requests and verify any independent credentials.',23)
 finish('guest-access','Try a forwarded link, an expired session and a command queued before expiry. All three must fail.')
 
-start(0,'Whole Life   /   the Starflower reference build','The Studio proposes work. Policy decides. Local hardware checks again and reports what actually happened.')
+start(0,'Whole Life   /   the Sample reference build','The Studio proposes work. Policy decides. Local hardware checks again and reports what actually happened.')
 parts[:] = [item.replace('TARGET ARCHITECTURE      00 / 06','REFERENCE BUILD     /     V2') for item in parts]
 for i,(a,b,d,e,f,g,col) in enumerate([
     ('UNTRUSTED INPUT','Room, car or phone','Wake or tap  /  Twilio test line','LOCAL INFERENCE','Whisper + Qwen + Piper','Private output on personal device',mint),
@@ -209,9 +209,9 @@ finish('reference','Disconnect the Studio. Verify a local scene, then replay a s
 start(0,'One Studio, separate ways to connect','Private administration, personal app calls and public telephone calls cross different trust boundaries.')
 parts[:] = [item.replace('TARGET ARCHITECTURE      00 / 06','REFERENCE BUILD     /     CLIENTS') for item in parts]
 for i,(a,b,d,e,f,g,col) in enumerate([
-    ('OWNER ONLY','Web administration','Browser on LAN or private VPN','PRIVATE HTTPS','Studio console','People, grants, jobs and releases',blue),
-    ('IPHONE AND ANDROID','Flutter app','Controls, inbox and push-to-talk','APP SESSION','API + WebRTC','Google sign-in and passkeys',mint),
-    ('PUBLIC CALLER','Dedicated number','PSTN to Twilio test line','LIMITED RELAY','TwiML + Media Streams','Untrusted audio to local speech',gold)
+    ('OWNER ONLY','Web administration','Browser on LAN or Tailscale','PRIVATE HTTPS','Studio console','People, grants, jobs and releases',blue),
+    ('IPHONE AND ANDROID','Flutter app','LAN or Tailscale · push-to-talk','APP SESSION','API + WebRTC','Google sign-in and passkeys',mint),
+    ('PUBLIC CALLER','Dedicated number','PSTN to Twilio test line','CLOUDFLARE TUNNEL','TwiML + Media Streams','Untrusted audio to local speech',gold)
 ]):
     x=48+460*i
     box(x,180,424,120,a,b,d,col)
@@ -230,3 +230,45 @@ for i,(a,b,d,col) in enumerate([
     down(x+212,572,38,col)
     box(x,611,424,158,a,b,d,col)
 finish('clients','Replay a familiar voice over the public line. Keep private information and privileged actions on the trusted device.')
+
+def lab_plate(name,title,subtitle,columns,summary,test):
+    start(0,title,subtitle)
+    parts[:] = [v.replace('TARGET ARCHITECTURE      00 / 06','SIMULATED LAB     /     SE 501') for v in parts]
+    for i,rows in enumerate(columns):
+        x=48+i*460
+        color=[mint,blue,gold][i]
+        for j,(tag,heading,detail) in enumerate(rows):
+            y=180+j*180
+            box(x,y,424,148,tag,heading,detail,color)
+            if j<2: down(x+212,y+149,29,color)
+    rect(48,726,1344,68,'#102c37','#306376')
+    label(720,768,summary,22,mint,700,'middle')
+    finish(name,test)
+
+lab_plate('transport-lab','Which connection does the client need?',
+    'Follow each simulated request down its column. The application still checks what a person may do.',[
+    [('PRIVATE CLIENT','Enrolled laptop','Open the training dashboard|from another network.'),
+     ('TAILSCALE','Private service','Check the grant for one port.|Compare direct and relayed paths.'),
+     ('VERIFY','Revoke access','A fresh request must fail.|Check the application role too.')],
+    [('VISITOR','Browser invitation','Use a temporary account|for a fictional class project.'),
+     ('CLOUDFLARE','Tunnel and Access','Verify identity and token.|Route only to the demo service.'),
+     ('VERIFY','Expire the invitation','The same URL must fail even|with an active Google session.')],
+    [('NETWORK SIMULATOR','Two providers','Connect a test workstation|to a simulated dual-WAN router.'),
+     ('UNIFI','Priority failover','Drop the primary link.|Launch a fresh request.'),
+     ('VERIFY','Measure recovery','Restore the primary link.|Observe which path returns.')]],
+    'A working WAN cannot grant permission. A valid session cannot keep a failed WAN alive.',
+    'Disconnect both simulated links. Confirm that a local exercise still runs.')
+
+lab_plate('lens-lab','One chart, three camera choices',
+    'Use a synthetic scene and identical lighting. Wireless cameras still need power.',[
+    [('FISHEYE','Reolink FE-W','360° indoor ceiling view|12 V DC adapter'),
+     ('COMPARE','Unwrap the image','Measure detail in the center|and at the edge.'),
+     ('RECORD','Playback format','Does the recorder show a circle|or a corrected image?')],
+    [('WIDE ANGLE','Tapo C120','2K wide-angle image|5 V USB-C'),
+     ('COMPARE','Overlap two views','Move a chart across the overlap.|Repeat in dim lighting.'),
+     ('RECORD','Continuity','Does local playback recover|after a restart?')],
+    [('OPTIONAL SUBSTITUTE','Aqara G100','140° diagonal view|5 V input, verify connector'),
+     ('COMPARE','Swap one camera','Keep light, chart and distance|fixed for a fair comparison.'),
+     ('RECORD','Cost and coverage','Does the extra angle improve|readability where it matters?')]],
+    'Use synthetic footage and mute recordings. Compare timestamped frames at the same distance.',
+    'Test local playback with internet disconnected. Document limitations before buying more.')
