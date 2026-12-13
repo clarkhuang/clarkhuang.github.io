@@ -13,7 +13,10 @@
   "milestones": [
     "M4 Pro replay",
     "February 2027 Studio qualification",
-    "March 2027 supervised pilot",
+    "March 2027 Starflower pilot",
+    "Starflower acceptance",
+    "Sandbar remote pilot",
+    "Costa Rica rental pilot",
     "12-month recovery exercise"
   ],
   "data": "synthetic only",
@@ -31,5 +34,10 @@
     "identity",
     "phone",
     "migration"
+  ],
+  "rollout_order": [
+    "687 Starflower Ln / base home and Studio",
+    "Sandbar / remote home",
+    "Costa Rica / managed rental"
   ]
 }

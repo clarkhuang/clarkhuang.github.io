@@ -17,7 +17,15 @@
 | Labs 9–10 | Rehearse a winter outage, a failed release and recovery. Preserve manual controls throughout |
 | Boundaries | Hosted planning is outside the assessed implementation. Use fictional people, addresses for fixtures, tickets and sensor events. No real credentials, property plans, logs or biometrics in submissions |
 
-**Schedule.** December and January cover fixtures and one simulated room. February 2027 qualifies the Studio. March starts a supervised room pilot if access and equipment are confirmed. April through June add shadow schedules and private voice. July through September test remote residences, rental privacy and bilingual service. October through December rehearse rollback and independent recovery. A date alone never authorizes a cutover.
+## Deployment order and exit tests
+
+**1 · Starflower first.** The Studio lives at the base home. December and January cover fixtures on the laptop. Qualify the Studio in February 2027. After authorized access in March, commission power, networking, a local controller and one room. Add private voice, a simulated phone line and read-only bot comparisons here before any remote rollout. Require 30 days of stable operation, a Studio-off test, a WAN outage, a restore and a successful guest revocation. Keep the incumbent phone service.
+
+**2 · Sandbar second.** Repeat the proven controller package at a remote home. Keep inference at Starflower. Prove cooling and water alerts, a vendor visit with expiring permissions, local operation without the base and seven days of offline event replay in simulation. Require 30 days of remote observation and an onsite recovery contact before proceeding.
+
+**3 · Costa Rica last.** Start only after Sandbar passes. Use a separate rental policy, local manager and regionally supported hardware. Rehearse two turnovers with fictional bookings, one in each language, then a connectivity failure and a calendar conflict. Require manager signoff before any guest-facing change.
+
+The 12-month target ends with a recovery drill. If a site misses a gate, extend the schedule. No date authorizes access, purchasing or cutover.
 
 ## Schedule by deadline before choosing a model
 
