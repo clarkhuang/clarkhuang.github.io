@@ -180,3 +180,28 @@ rect(48,668,1344,111,'#102c37','#306376')
 label(74,706,'11 AM OR EARLY REVOCATION',18,mint,700)
 label(74,748,'Deny new actions, end active sessions, cancel queued requests and verify any independent credentials.',23)
 finish('guest-access','Try a forwarded link, an expired session and a command queued before expiry. All three must fail.')
+
+start(0,'Whole Life   /   the Starflower reference build','The Studio proposes work. Policy decides. Local hardware checks again and reports what actually happened.')
+parts[:] = [item.replace('TARGET ARCHITECTURE      00 / 06','REFERENCE BUILD     /     V2') for item in parts]
+for i,(a,b,d,e,f,g,col) in enumerate([
+    ('UNTRUSTED INPUT','Room, car or phone','Wake or tap  /  Twilio test line','LOCAL INFERENCE','Whisper + Qwen + Piper','Private output on personal device',mint),
+    ('CONFIRMED IDENTITY','Owner or invited guest','Google sign-in  /  passkey','DURABLE WORK','Nine scoped roles','Temporal  /  PostgreSQL outbox',blue),
+    ('ISOLATED BUILD','T3 + OpenCode','M4 Pro to 512 GB Studio','RELEASE CANDIDATE','Coder Next + local CI','Replay  /  stage  /  signed artifact',gold)
+]):
+    x=48+460*i
+    box(x,180,424,120,a,b,d,col)
+    down(x+212,300,33,col)
+    box(x,334,424,120,e,f,g,col)
+    down(x+212,454,30,col)
+rect(48,485,1344,87,'#25304b','#7768a0',10)
+label(720,519,'AUTHORIZATION    /    Scope + exact request + fresh state + approval + expiry + single writer',24,pink,700,'middle')
+label(720,551,'MCP tools propose typed operations. No model, caller, voiceprint or face match can grant access.',21,white,400,'middle')
+for i,(a,b,d,col) in enumerate([
+    ('SITE CONTROLLER','Pi 5 + local rules','UniFi  /  Zigbee  /  Z-Wave|Manual controls survive outages',mint),
+    ('DIGITAL SERVICES','Approved adapters','Draft, verify and reconcile|No duplicate calls or messages',blue),
+    ('RECOVERY','Independent evidence','Readback and minimal receipts|Sanitized failures inform tests',gold)
+]):
+    x=48+460*i
+    down(x+212,572,38,col)
+    box(x,611,424,158,a,b,d,col)
+finish('reference','Disconnect the Studio. Verify a local scene, then replay a stale request and show that it fails.')

@@ -15,6 +15,11 @@ runpy.run_path(str(Path(__file__).with_name("figures.py")))
 runpy.run_path(str(Path(__file__).with_name("equipment.py")),run_name="__main__")
 base = Path("software-engineering-501")
 pages = {
+    "reference": "Starflower reference architecture",
+    "identity": "Voice, face recognition and guest identity",
+    "phone": "From Bland to a Twilio test line",
+    "migration": "Replacing Grok Bot and improving the system",
+
     "index": "Personal assistants and whole-home automation",
     "build": "A local-first household build sheet",
     "architecture": "Whole Life architecture atlas",

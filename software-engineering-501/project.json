@@ -1,0 +1,35 @@
+{
+  "course": "SE 501",
+  "edition": "2.0-design",
+  "reviewed": "2026-12-13",
+  "status": "proposed / unlisted / simulator only",
+  "reference": "687 Starflower Ln",
+  "owner": "Clark Huang",
+  "goal": "Replace Grok Bot responsibilities incrementally with locally engineered, privately operated workflows and independent site controllers.",
+  "prerequisites": [
+    "SE 301",
+    "SE 401"
+  ],
+  "milestones": [
+    "M4 Pro replay",
+    "February 2027 Studio qualification",
+    "March 2027 supervised pilot",
+    "12-month recovery exercise"
+  ],
+  "data": "synthetic only",
+  "authorization": "no live actions or carrier migration",
+  "evidence": [
+    "model provenance",
+    "denied egress",
+    "duplicate replay",
+    "privacy negatives",
+    "readback",
+    "rollback"
+  ],
+  "chapters": [
+    "reference",
+    "identity",
+    "phone",
+    "migration"
+  ]
+}

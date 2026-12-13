@@ -65,6 +65,7 @@
   <main id="main" class="lesson">
     <div class="wrap">
 <p class="label">SE 501 · Course design preview</p><h1 id="software-engineering-501-build-a-personal-assistant-and-home-controller-with-local-ai">Software Engineering 501 · Build a personal assistant and home controller with local AI</h1>
+<p><a href="./">Ten labs</a> · <a href="reference.html">Reference</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a> · <a href="equipment.html">Hardware</a></p>
 <p><strong>The experiment.</strong> Can a household build, test and maintain its own software using only locally running, openly licensed models for all AI engineering? Can the finished assistant also run without a hosted model? Prove both claims separately. Start with a laptop, recorded test phrases and a simulated lamp. Build on a 512 GB Mac Studio. Run staging and production on that same machine. Stop the builder during the final exam and prove the house keeps working.</p>
 <p><strong>Course plan · February–March 2027.</strong> This outline is planning material prepared with hosted AI. It is outside the experiment. Start the assessed implementation in a clean repository with human-authored requirements. Have a local model propose the architecture, interfaces, code, tests, deployment and maintenance plan. Even the examples below are teaching aids, never seed code for the assessed build.</p>
 <p>A technician calls your longtime number. “I can come Thursday at two. Can someone let me in?” Your assistant takes a message. Your property bot finds the open service ticket. Your calendar offers a conflict-free window. You approve a callback from your public number. When Thursday arrives, a doorbell event reminds you which visit you expected. <strong>Who opens the door?</strong> You do.</p>
@@ -125,7 +126,7 @@
 </tr>
 <tr>
 <td>Studio · production</td>
-<td>Voice, models, phone adapter, rules, device drivers and personal jobs</td>
+<td>Voice, models, phone adapter, policy and personal jobs. The v2 edge owns device drivers</td>
 <td>Runs the last approved build independently of development</td>
 </tr>
 <tr>
@@ -141,12 +142,12 @@
 <h2 id="the-ten-labs">The ten labs</h2>
 <h3 id="01-design-locally-and-prove-the-inference-path">01 · Design locally and prove the inference path</h3>
 <p>Give the offline engineer a human brief, a resource budget and a failure scenario. Ask for two architectures, trade-offs, a decision record and executable acceptance tests. Assign each personal responsibility one owner and one data source.</p>
-<p><strong>Pass when</strong> the design and tests are traceable to local inference, the model-off probe fails visibly and a travel</p>
+<p><strong>Pass when</strong> the design and tests are traceable to local inference, the model-off probe fails visibly and a travel alert still reaches the simulator while the model is offline.</p>
 <h3 id="02-give-each-specialist-a-limited-job">02 · Give each specialist a limited job</h3>
 <p>Build Property, Travel, Health, Finance, Tax, Learning and Work roles. Let Property request an expense review from Finance by ticket ID. Keep therapy notes in a separate private space. Route work requests to an employer-approved system with separate credentials. Use a project group for a move, then expire its access.</p>
 <p><strong>Pass when</strong> two specialists complete a maintenance request and the property role cannot read the underlying financial record.</p>
-<h3 id="03-make-your-main-number-an-assistant-line">03 · Make your main number an assistant line</h3>
-<p>Rehearse with synthetic calls, then a spare Twilio number. Preserve the public-number/private-mobile pattern. Use TwiML for call handling, bidirectional Media Streams for audio, and a separate inbound SMS webhook. Implement speech recognition, conversation, interruption and speech synthesis locally. Test a handoff to a preapproved destination and a non-AI fallback before considering a port.</p>
+<h3 id="03-rehearse-an-assistant-line-without-moving-a-number">03 · Rehearse an assistant line without moving a number</h3>
+<p>Use the <a href="phone.html">phone integration specification</a>. Rehearse with synthetic calls. A spare Twilio number is an optional separately authorized test. Preserve the public-number/private-mobile pattern. Use TwiML for call handling, bidirectional Media Streams for audio, and a separate inbound SMS webhook. Implement speech recognition, conversation, interruption and speech synthesis locally. Test a handoff to a preapproved destination and a non-AI fallback before considering a port.</p>
 <p>Agree on an AI greeting, quiet hours, VIP routing, a message fallback and how to handle a second call while busy. Transfer only to a preconfigured destination. Place public callbacks through the public line. A direct mobile callback can disclose the private number.</p>
 <p><strong>Before any real port</strong>, test the private line and recovery methods, migrate critical account verification, check carrier billing and paired devices, and verify emergency calling arrangements with the carrier. Do not assume short-code messages work. Keep recovery codes outside the assistant. Review applicable disclosure and recording requirements before handling real calls. A number transfer is outside this lab.</p>
 <p><strong>Pass when</strong> a known contact, an unknown caller and a simulated spam call follow three distinct routes, with no private number or authentication code in the task log.</p>

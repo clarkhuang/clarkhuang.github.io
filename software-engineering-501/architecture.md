@@ -8,7 +8,7 @@ Six views of the proposed system. Open any plate for a full-size view. All netwo
 
 [![A resident speaks locally, a phone app supplies private approvals and external callers can only request a callback.](whole-life.svg)](whole-life.svg)
 
-The planned M5 Ultra Studio hosts three isolated environments. Use separate service identities, storage and network rules. Give only the production process device credentials. Run the language model on the host with a per-environment proxy that prevents cross-project conversation history. T3 and OpenCode are engineering tools. Goose or a local runner coordinates personal tasks. A hosted Grok Bot connection is an optional comparison outside the local-only trial.
+The planned M5 Ultra Studio hosts three isolated environments. Use separate service identities, storage and network rules. In the original single-host exercise only production holds device credentials. In the [v2 reference build](reference.md) the independent controller holds them and checks every production request again. Run the language model on the host with a per-environment proxy that prevents cross-project conversation history. T3 and OpenCode are engineering tools. Goose or a local runner coordinates personal tasks. A hosted Grok Bot connection is an optional comparison outside the local-only trial.
 
 ## 02 · Voice and trust
 

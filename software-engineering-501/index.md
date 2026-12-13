@@ -1,5 +1,7 @@
 # Software Engineering 501 · Build a personal assistant and home controller with local AI
 
+[Ten labs](index.md) · [Reference](reference.md) · [Identity](identity.md) · [Phone](phone.md) · [Migration](migration.md) · [Hardware](equipment.md)
+
 **The experiment.** Can a household build, test and maintain its own software using only locally running, openly licensed models for all AI engineering? Can the finished assistant also run without a hosted model? Prove both claims separately. Start with a laptop, recorded test phrases and a simulated lamp. Build on a 512 GB Mac Studio. Run staging and production on that same machine. Stop the builder during the final exam and prove the house keeps working.
 
 **Course plan · February–March 2027.** This outline is planning material prepared with hosted AI. It is outside the experiment. Start the assessed implementation in a clean repository with human-authored requirements. Have a local model propose the architecture, interfaces, code, tests, deployment and maintenance plan. Even the examples below are teaching aids, never seed code for the assessed build.
@@ -39,7 +41,7 @@ No dashboard is required for routine work. A familiar voice is a preference hint
 | Household policy service | Check identity, scope, expiry and duplicate requests | Expose named actions with typed inputs |
 | Our home service | Operate drivers, run rules and report observed state | Physical switches survive a host outage |
 | Mac Studio · builder | Local design, coding, tests, review and signed builds | No production household secrets or live devices |
-| Studio · production | Voice, models, phone adapter, rules, device drivers and personal jobs | Runs the last approved build independently of development |
+| Studio · production | Voice, models, phone adapter, policy and personal jobs. The v2 edge owns device drivers | Runs the last approved build independently of development |
 | Engineering and publishing | Use T3 to review learning-site changes in a separate project | Home data never enters the public build |
 
 **Choose a baseline.** OpenCode with one explicitly selected Ollama model handles engineering. Goose or a custom local runner handles personal jobs. T3 can be the editor if all auxiliary inference stays local. Grok Bot, Grok Voice and Bland are optional comparisons outside the measured build. Home Assistant is an optional interoperability exercise.
@@ -54,7 +56,7 @@ No dashboard is required for routine work. A familiar voice is a preference hint
 
 Give the offline engineer a human brief, a resource budget and a failure scenario. Ask for two architectures, trade-offs, a decision record and executable acceptance tests. Assign each personal responsibility one owner and one data source.
 
-**Pass when** the design and tests are traceable to local inference, the model-off probe fails visibly and a travel
+**Pass when** the design and tests are traceable to local inference, the model-off probe fails visibly and a travel alert still reaches the simulator while the model is offline.
 
 ### 02 · Give each specialist a limited job
 
@@ -62,9 +64,9 @@ Build Property, Travel, Health, Finance, Tax, Learning and Work roles. Let Prope
 
 **Pass when** two specialists complete a maintenance request and the property role cannot read the underlying financial record.
 
-### 03 · Make your main number an assistant line
+### 03 · Rehearse an assistant line without moving a number
 
-Rehearse with synthetic calls, then a spare Twilio number. Preserve the public-number/private-mobile pattern. Use TwiML for call handling, bidirectional Media Streams for audio, and a separate inbound SMS webhook. Implement speech recognition, conversation, interruption and speech synthesis locally. Test a handoff to a preapproved destination and a non-AI fallback before considering a port.
+Use the [phone integration specification](phone.md). Rehearse with synthetic calls. A spare Twilio number is an optional separately authorized test. Preserve the public-number/private-mobile pattern. Use TwiML for call handling, bidirectional Media Streams for audio, and a separate inbound SMS webhook. Implement speech recognition, conversation, interruption and speech synthesis locally. Test a handoff to a preapproved destination and a non-AI fallback before considering a port.
 
 Agree on an AI greeting, quiet hours, VIP routing, a message fallback and how to handle a second call while busy. Transfer only to a preconfigured destination. Place public callbacks through the public line. A direct mobile callback can disclose the private number.
 

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice, face recognition and guest identity — Software Engineering 501 — Clark Huang</title>
+  <meta name="description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-501/identity.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Voice, face recognition and guest identity — Software Engineering 501 — Clark Huang">
+  <meta property="og:description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-501/identity.html">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Voice, face recognition and guest identity — Software Engineering 501 — Clark Huang">
+  <meta name="twitter:description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Voice, face recognition and guest identity — Software Engineering 501 — Clark Huang", "description": "A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.", "url": "https://clarkhuang.github.io/software-engineering-501/identity.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-501/index.md"}}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/book/">Book</a><a href="/ask/">Ask</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+<p class="label">SE 501 · Course design preview</p><h1 id="se-501-voice-face-recognition-and-guest-identity">SE 501 · Voice, face recognition and guest identity</h1>
+<p><a href="./">Ten labs</a> · <a href="reference.html">Reference</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a> · <a href="equipment.html">Hardware</a></p>
+<p><a href="guest-access.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="Guest access and confirmation diagram" src="guest-access.svg" /></a></p>
+<p><strong>Test first.</strong> Use a synthetic session called Resident A, a TV replay and an unfamiliar visitor. Withhold camera consent in the second trial. The application must run without a template. A positive face and voice match together still cannot approve the door. <a href="https://www.w3.org/TR/webauthn-3/">WebAuthn reference</a>.</p>
+<h2 id="recognize-a-speaker-without-giving-them-a-key">Recognize a speaker without giving them a key</h2>
+<p>Proposed voice path   /   Local audio for residents. A push-to-talk client for visitors. No passive guest biometrics.</p>
+<p><strong>Microphone</strong> → <strong>Audio front end</strong> → <strong>Speech</strong> → <strong>Context</strong> → <strong>Response</strong></p>
+<h3 id="room-endpoint">Room endpoint</h3>
+<p>Prototype a USB microphone first. A reSpeaker Lite satellite can stream short utterances after activation. Require visible capture, hardware mute and a short RAM-only pre-roll. Test echo cancellation with the actual speaker. Barge-in stops playback and cancels proposals still awaiting dispatch.</p>
+<h3 id="speaker-identification-experiment">Speaker identification   /   experiment</h3>
+<p>Enroll consenting adults across multiple sessions. Compare SpeechBrain ECAPA embeddings against encrypted per-person templates. Calibrate unknown rejection on held-out impostors. Diarization separates turns. Overlap, replay, noise or a small score margin resets personalization to guest.</p>
+<h3 id="face-recognition-experiment">Face recognition   /   experiment</h3>
+<p>Only in an owner-started session with a consenting subject. Detect and align with YuNet, compare SFace embeddings locally, discard frames and support template deletion. Test photographs, screens, lookalikes and poor light. A match may suggest a profile. Never identify passersby or initiate access.</p>
+<h3 id="context-and-private-output">Context and private output</h3>
+<p>Combine room ID, device session, explicit speaker choice, ambient occupancy and current task with short expirations. If sensors disagree or visitors appear, say only that a private update is available. Do not announce travel, balances, medical history or occupancy. Accessible captions mirror the same policy.</p>
+<h3 id="phone-car-and-remote-use">Phone, car and remote use</h3>
+<p>Use iPhone push-to-talk or an authenticated WebRTC session with short-lived signaling credentials and a TURN relay when needed. Use ordinary Bluetooth hands-free audio while driving. Defer screen prompts and sensitive decisions until parked. PSTN uses separate low-bandwidth tests.</p>
+<h3 id="evaluation-set">Evaluation set</h3>
+<p>Record consented trials across rooms, HVAC, music, multiple languages, unknown voices, overlap and 8 kHz audio. Report false accepts and rejects by condition, word error rate and missed interruptions. Require zero private disclosures in replay trials. Delete test clips after review. Keep a mute and text fallback.</p>
+<p><strong>Primary references</strong> · <a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a> · <a href="https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb">ECAPA</a> · <a href="https://github.com/opencv/opencv_zoo">OpenCV</a> · <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a> · <a href="https://webrtc.org/">WebRTC</a> · <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST</a></p>
+<h2 id="a-guest-gets-one-bounded-capability">A guest gets one bounded capability</h2>
+<p>Example   /   A visitor can use the gym lights for a weekend. Entry requires a separate, explicit grant and a fresh device confirmation.</p>
+<p><strong>Invitation</strong> → <strong>Google OIDC</strong> → <strong>Passkey</strong> → <strong>Policy engine</strong> → <strong>Local edge</strong></p>
+<h3 id="enrollment">Enrollment</h3>
+<p>Invite the intended personal Gmail address with a one-use token. Use authorization code with PKCE, state and nonce. Check signature, issuer, audience, expiry, nonce and verified address. Bind issuer plus sub after acceptance. Store no Gmail read scope for sign-in. Require owner review for account changes.</p>
+<h3 id="private-application">Private application</h3>
+<p>Give SwiftUI a registered HTTPS callback or native client flow. Use a domain you control with a valid certificate and split DNS for passkeys. Keep home.arpa for internal services. Offer a browser guest page with no home LAN access. Store session secrets in Keychain.</p>
+<h3 id="grant-example">Grant example</h3>
+<p>Subject G, site A, devices gym.lights only, actions read and set, Friday 16:00 to Sunday 11:00 in site time. Deny cameras, other addresses, invitations and financial data. Auto-expire, show access history and support immediate revocation. A vendor gets a separate ticket-bound window.</p>
+<h3 id="sensitive-confirmation">Sensitive confirmation</h3>
+<p>Display property, exact device, action, recipient, expiry and evidence. Bind the server challenge to that canonical request and one nonce. Verify a user-verified passkey assertion, origin and RP ID. Issue a single-use signed capability lasting 30 seconds. Deny if clock or revocation state is stale.</p>
+<h3 id="entry-and-vehicles">Entry and vehicles</h3>
+<p>Keep keyed access and local egress. Use the lock vendor's supported time-limited codes only after offline expiry tests. Block remote garage motion in the pilot. Tesla driver sharing is independent, with broader privileges. Never map a house invite to driver access. Use a separate owner-managed process.</p>
+<h3 id="recovery-exercise">Recovery exercise</h3>
+<p>Revoke a grant while a command is queued. Then replay the assertion, change the target, disconnect the edge and present an old session. All must fail. An existing local low-risk scene can continue during Google downtime. No new enrollment or elevated remote action until trust is restored.</p>
+<p><strong>Primary references</strong> · <a href="https://developers.google.com/identity/openid-connect/reference">Google OIDC</a> · <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST</a> · <a href="https://www.tesla.com/support/how-add-or-remove-drivers">Tesla drivers</a> · <a href="https://developer.tesla.com/docs/fleet-api/virtual-keys/overview">Virtual keys</a></p>
+<p><a href="./">Ten labs</a> · <a href="reference.html">Reference</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a> · <a href="equipment.html">Hardware</a></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/contribute/">Contribute with your AI</a><a href="/copy-this/">Copy this for yourself</a><a href="/ask/">Ask the Book</a><a href="/contributors/">Contributors</a><a href="/book/">Book preview</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
