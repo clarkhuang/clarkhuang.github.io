@@ -1074,7 +1074,7 @@ def build_book():
                       "transcript_url": f"{BASE}/book-source/preview/transcript.md",
                       "script_url": f"{BASE}/book-source/preview/script.md",
                       "script_json_url": f"{BASE}/book-source/preview/script.json",
-                      "scenes_url": f"{BASE}/book-source/preview/scenes/",
+                      "scenes_url": f"{BASE}/book-source/preview/scene-scripts.md",
                       "rebuild_url": f"{BASE}/book-source/preview/REBUILD.md"}
         formats.insert(0, {"format": "videobook", "status": "preview available",
                            "description": "The same narration with playful, simple stick-figure animations and graphics."})
@@ -1103,7 +1103,7 @@ def build_book():
                "preview": {"transcript_url": f"{BASE}/book-source/preview/transcript.md",
                            "script_url": f"{BASE}/book-source/preview/script.md",
                            "script_json_url": f"{BASE}/book-source/preview/script.json",
-                           "scenes_url": f"{BASE}/book-source/preview/scenes/",
+                           "scenes_url": f"{BASE}/book-source/preview/scene-scripts.md",
                            "captions_url": f"{BASE}/videos/book-preview.vtt",
                            "audio_captions_url": f"{BASE}/audio/book-preview.vtt",
                            "chapters_url": f"{BASE}/videos/book-preview-chapters.json",

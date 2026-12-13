@@ -9,7 +9,7 @@ This folder is the public preview of Clark Huang’s free OpenBook *Silicon Vall
 - Full transcript of the preview: https://clarkhuang.github.io/book-source/preview/transcript.md
 - Captions: https://clarkhuang.github.io/videos/book-preview.vtt
 - Chapters: https://clarkhuang.github.io/videos/book-preview-chapters.json
-- Scene scripts: https://clarkhuang.github.io/book-source/preview/scenes/
+- Scene scripts: https://clarkhuang.github.io/book-source/preview/scene-scripts.md
 - Cover brief: https://clarkhuang.github.io/book-source/cover/PROMPT.md
 - Site index: https://clarkhuang.github.io/llms.txt
 - Full site text: https://clarkhuang.github.io/llms-full.txt
