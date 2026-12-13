@@ -76,6 +76,7 @@ Next time a job comes with a whole list, try saying these words: show me the fir
 - Lesson 21: [Don't Write a Novel](https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/index.md) (available)
 - Lesson 22: [Pick the Model for the Job](https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/index.md) (available)
 - Lesson 23: [Chat Talks, Agents Act](https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/index.md) (available)
+- Lesson 24: [Don't Obey the Paste](https://clarkhuang.github.io/ai-tips/24-dont-obey-the-paste/index.md) (available)
 
 ## For agents
 

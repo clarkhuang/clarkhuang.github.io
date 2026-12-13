@@ -62,6 +62,8 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [23. Chat Talks, Agents Act](https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/index.md) (1:27)
 
+- [24. Don't Obey the Paste](https://clarkhuang.github.io/ai-tips/24-dont-obey-the-paste/index.md) (1:27)
+
 ### Software Engineering 101
 
 - [1. Plan, Build, Verify (and When to Skip It)](https://clarkhuang.github.io/software-engineering-101/01-plan-build-verify/index.md) (3:35)
