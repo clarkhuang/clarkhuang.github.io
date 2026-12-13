@@ -122,7 +122,7 @@ def panel_html(path):
     return f'''      <details class="ai-use">
         <summary>Use this page with your AI</summary>
         <div class="ai-use-body">
-          <p>Copy the prompt below and paste it into ChatGPT, Claude, Grok, or any other chat tool. It points the tool at this page’s Markdown twin and at the site index, so it can read the material without browsing.</p>
+          <p>Copy this prompt into your assistant. If it cannot open links, paste the Markdown text below the prompt.</p>
           <div class="ai-prompt" data-status-scope>
             <pre id="ai-prompt-text" tabindex="0">{E(prompt)}</pre>
             <p class="tools"><button type="button" class="btn ghost" data-copy="ai-prompt-text" hidden>Copy prompt</button><span class="status" role="status" data-status></span></p>
@@ -134,12 +134,13 @@ def panel_html(path):
 
 def head_links():
     return ('  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">\n'
+            '  <link rel="collection" type="application/json" href="/lessons.json" title="All lessons">\n'
             '  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">\n')
 
 def footer_twins():
     return ('        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p>'
             '<a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a>'
-            '<a href="/llms-full.txt">llms-full.txt</a></nav>\n')
+            '<a href="/llms-full.txt">llms-full.txt</a><a href="/lessons.json">Lesson catalog (JSON)</a><a href="/.well-known/mcp.json">MCP manifest</a></nav>\n')
 
 def write(site, rel, text):
     full = os.path.join(site, rel)
@@ -735,9 +736,9 @@ def write_llms_txt(site, series, extras=None, book_extra_lines=None):
     lines = [
         "# Clark Huang",
         "",
-        "> Public learning pages on AI-native software workflows: short video lessons (AI Tips, Software Engineering 101 and 201) and a preview of Silicon Valley C Players, a free OpenBook.",
+        "> Public learning pages on AI-native software workflows: short video lessons (AI Tips and Software Engineering 101 through 501) and a preview of Silicon Valley C Players, a free OpenBook.",
         "",
-        "The HTML pages are for people. Every page also has an `index.md` twin and an `AGENTS.md` that an AI tool can fetch directly, so you can summarize the material and navigate the site from a single link, without using a browser.",
+        "The HTML pages are for people. For a lesson, fetch `markdown_url` from [the catalog](https://clarkhuang.github.io/lessons.json), read `agents_url` and cite `page_url`. For reference guides, follow the HTML Markdown alternate. Use the transcript to verify quotes. SE 501 demonstrations use simulations.",
         "",
         f"Optional: start with [{BASE}/AGENTS.md]({BASE}/AGENTS.md) for how to help a reader, then come back here for the catalog.",
         "",

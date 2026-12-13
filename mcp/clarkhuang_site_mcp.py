@@ -136,7 +136,7 @@ def t_site_info(_):
     c = catalog()
     lines = ["# clarkhuang.github.io (read through the clarkhuang-site MCP server %s)" % VERSION,
              "Reading from: %s" % BASE, "",
-             "Clark Huang's public learning site: short narrated lessons (AI Tips and Software Engineering 101 through 401) and a preview of the free OpenBook *Silicon Valley C Players*. Everything is AI-native: every page has a Markdown twin (index.md) and an AGENTS.md.", ""]
+             "Clark Huang's public learning site: short narrated lessons (AI Tips and Software Engineering 101 through 501) and a preview of the free OpenBook *Silicon Valley C Players*. Everything is AI-native: every page has a Markdown twin (index.md) and an AGENTS.md.", ""]
     for s in c["series"]:
         avail = sum(1 for l in s["lessons"] if l.get("status") == "available")
         lines.append("- %s (%s): %d of %d lessons available. %s" % (s["title"], s["id"], avail, len(s["lessons"]), s["page"]))
@@ -308,8 +308,8 @@ def t_draft_issue(a):
 
 TOOLS = [
     ("site_info", "What the site is, its series and lesson counts, the machine-readable discovery files, how watched progress is keyed, and how staging and production work. Call this first.", {}, [], t_site_info),
-    ("list_lessons", "List lessons across AI Tips (ai-tips) and Software Engineering 101 (se101), 201 (se201), 301 (se301) and 401 (se401): id, title, status (available / coming soon), duration, page and Markdown URLs.",
-     {"series": {"type": "string", "description": "Optional series id: ai-tips, se101, se201, se301 or se401."},
+    ("list_lessons", "List lessons across AI Tips (ai-tips) and Software Engineering 101 (se101), 201 (se201), 301 (se301), 401 (se401) and 501 (se501): id, title, status (available / coming soon), duration, page and Markdown URLs.",
+     {"series": {"type": "string", "description": "Optional series id: ai-tips, se101, se201, se301, se401 or se501."},
       "status": {"type": "string", "description": "Optional: available or 'coming soon'."}}, [], t_list_lessons),
     ("get_lesson", "Everything about one lesson: summary, standing rule, video/captions/poster URLs, duration, chapters, the watched-progress key (lesson id @ video version), and, by default, the Markdown twin with the full transcript.",
      {"id": {"type": "string", "description": "Lesson id such as 'se201/10', 'se401/01' or 'ai-tips/01', or the lesson's HTML URL, Markdown URL, or slug."},

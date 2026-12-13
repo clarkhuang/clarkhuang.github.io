@@ -725,7 +725,7 @@ def render_html(data: dict) -> str:
   <meta property="og:description" content="People whose contributions have landed on Clark Huang's learning site and the OpenBook Silicon Valley C Players.">
   <meta property="og:url" content="https://clarkhuang.github.io/contributors/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css?v=8a6e4486e4">
+  <link rel="stylesheet" href="/styles.css?v=cb299b3217">
   <link rel="stylesheet" href="/assets/ask-book.css">
   <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
   <link rel="help" href="AGENTS.md" title="Instructions for AI agents">

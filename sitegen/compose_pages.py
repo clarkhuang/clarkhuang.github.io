@@ -10,6 +10,7 @@ and workflow files from the published tree.
 from __future__ import annotations
 
 import argparse
+import filecmp
 import shutil
 import subprocess
 import sys
@@ -47,6 +48,32 @@ def ensure_robots(prod_root: Path) -> None:
     robots.write_text(text if text.endswith("\n") else text + "\n", encoding="utf-8")
 
 
+def share_book_media(output: Path) -> None:
+    """Share identical book media within one Pages artifact, after URL rewriting."""
+    preview = output / "staging"
+    shared = {}
+    for pattern in ("videos/book-*.mp4", "audio/book-*.mp3"):
+        for candidate in preview.glob(pattern):
+            key = candidate.relative_to(preview)
+            live = output / key
+            if live.is_file() and filecmp.cmp(live, candidate, shallow=False):
+                shared["/staging/" + key.as_posix()] = "/" + key.as_posix()
+    if not shared:
+        return
+    for page in preview.rglob("*"):
+        if not page.is_file() or page.suffix not in {".html", ".md", ".json", ".js", ".txt", ".xml"}:
+            continue
+        original = page.read_text(encoding="utf-8")
+        text = original
+        for before, after in shared.items():
+            text = text.replace(before, after)
+        if original != text:
+            page.write_text(text, encoding="utf-8")
+    for path in shared:
+        (output / path.lstrip("/")).unlink()
+    print(f"Shared {len(shared)} identical book media files")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--prod", required=True, type=Path)
@@ -70,6 +97,7 @@ def main():
         shutil.rmtree(staging / "staging")
     here = Path(__file__).resolve().parent
     subprocess.check_call([sys.executable, str(here / "stage_site.py"), str(staging)])
+    share_book_media(args.out)
     print(f"composed production + staging into {args.out}")
 
 
