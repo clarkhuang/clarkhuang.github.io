@@ -3,7 +3,7 @@
 (function () {
   "use strict";
 
-  var INDEX_URL = new URL("../search-index.json", document.currentScript.src).href;
+  var engineURL = new URL("hybrid.js", document.currentScript.src).href;
   var SITE = "https://clarkhuang.github.io";
   var LLMS = SITE + "/llms-full.txt";
   var LLMS_SHORT = SITE + "/llms.txt";
@@ -23,12 +23,6 @@
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
 
-  function tokens(s) {
-    return (s || "").toLowerCase().replace(/['’]/g, "").split(/[^a-z0-9]+/).filter(function (t) {
-      return t.length > 1;
-    });
-  }
-
   function snippet(text, terms, width) {
     width = width || 180;
     var hay = text || "";
@@ -44,54 +38,6 @@
     var out = hay.slice(start, end).trim();
     if (start > 0) out = "…" + out;
     if (end < hay.length) out += "…";
-    return out;
-  }
-
-  function scoreEntry(entry, terms, phrase) {
-    if (!terms.length) return 0;
-    var title = (entry.title || "").toLowerCase();
-    var rule = (entry.rule || "").toLowerCase();
-    var summary = (entry.summary || "").toLowerCase();
-    var body = (entry.text || "").toLowerCase();
-    var series = (entry.series || "").toLowerCase();
-    var score = terms.length > 1 && body.indexOf(phrase) !== -1 ? 12 : 0;
-    var hits = 0;
-    for (var i = 0; i < terms.length; i++) {
-      var t = terms[i];
-      var part = 0;
-      if (title === t) part += 12;
-      if (title.indexOf(t) !== -1) part += 8;
-      if (rule.indexOf(t) !== -1) part += 5;
-      if (series.indexOf(t) !== -1) part += 3;
-      if (summary.indexOf(t) !== -1) part += 3;
-      if (body.indexOf(t) !== -1) part += 1;
-      if (part) { hits += 1; score += part; }
-    }
-    if (hits !== terms.length) score *= (hits / terms.length);
-    if (entry.type === "lesson" || entry.type === "chapter") score += 0.4;
-    return score;
-  }
-
-  function search(query, limit) {
-    var terms = tokens(query);
-    var phrase = query.trim().toLowerCase();
-    if (!index || !terms.length) return [];
-    var scored = [];
-    var entries = index.entries || [];
-    for (var i = 0; i < entries.length; i++) {
-      var s = scoreEntry(entries[i], terms, phrase);
-      if (s > 0) scored.push({ entry: entries[i], score: s });
-    }
-    scored.sort(function (a, b) { return b.score - a.score; });
-    var out = [];
-    var seen = {};
-    for (var j = 0; j < scored.length && out.length < (limit || 8); j++) {
-      var url = scored[j].entry.url || scored[j].entry.markdown_url;
-      if (!url || seen[url]) continue;
-      // Prefer the lesson/chapter card over a duplicate transcript with the same URL.
-      seen[url] = true;
-      out.push(scored[j]);
-    }
     return out;
   }
 
@@ -111,19 +57,27 @@
     ].join("\n");
   }
 
+  var api, state = "idle";
   function loadIndex() {
-    if (loadPromise) return loadPromise;
-    loadPromise = fetch(INDEX_URL, { credentials: "same-origin" }).then(function (res) {
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      return res.json();
-    }).then(function (data) {
-      index = data;
-      return data;
-    }).catch(function (err) {
-      indexError = err;
-      throw err;
+    if (!loadPromise) loadPromise = import(engineURL).then(function (module) {
+      api = module;
+      return api.load();
+    }).then(function (engine) {
+      index = engine;
+    }).catch(function (error) {
+      indexError = error;
+      throw error;
     });
     return loadPromise;
+  }
+
+  function startVectors() {
+    if (state !== "idle") return;
+    state = "loading";
+    api.enableVectors().then(function () { state = "ready"; }, function () { state = "offline"; })
+      .then(function () {
+        $$("[data-ask-ready]").forEach(function (box) { renderResults(box,currentQuestion(box)); });
+      });
   }
 
   function renderResults(box, query) {
@@ -144,13 +98,19 @@
         : "Loading the search index…";
       return;
     }
-    var hits = search(q, box.hasAttribute("data-ask-book-page") ? 12 : 5);
+    var chooser = $("[data-search-mode]",box);
+    var mode = chooser ? chooser.value : "hybrid";
+    if (mode !== "keyword") startVectors();
+    var active = state === "ready" ? mode : "keyword";
+    var hits = index.search(q,active,chooser ? "software-engineering-201/hybrid-search/index.md" : null).slice(0,box.hasAttribute("data-ask-book-page") ? 12 : 5);
+    var label = mode === "keyword" ? "Keyword" : state === "loading" ? "Keyword · loading vectors" :
+      state === "offline" ? "Keyword · vectors unavailable" : mode === "vector" ? "Vector" : "Hybrid";
     if (status) {
-      status.textContent = hits.length
+      status.textContent = label + " · " + (hits.length
         ? hits.length + (hits.length === 1 ? " result" : " results") + " on this site."
-        : "No local matches. Ask your AI, or try different words.";
+        : "No matches. Try a product name or a shorter phrase.");
     }
-    var terms = tokens(q);
+    var terms = api.terms(q);
     hits.forEach(function (hit) {
       var e = hit.entry;
       var li = document.createElement("li");
@@ -160,6 +120,9 @@
       meta.className = "ask-meta";
       meta.textContent = [e.type, e.series].filter(Boolean).join(" · ");
       var title = document.createElement("span");
+      if (chooser) meta.textContent += (active === "vector" ? "" : " · Keyword " + hit.keyword.toFixed(1)) +
+        (active === "keyword" ? "" : " · Cosine " + (hit.vector ? hit.vector.toFixed(2) : "—")) +
+        " · Rank score " + hit.score.toFixed(3);
       title.className = "ask-title";
       title.textContent = e.title || "Untitled";
       var snip = document.createElement("span");
@@ -203,6 +166,19 @@
 
     var q = $("[data-ask-q]", box);
     if (q) {
+      var chooser = $("[data-search-mode]",box);
+      if (chooser) chooser.addEventListener("change", function () { renderResults(box,q.value); });
+      $$("[data-example]",box).forEach(function (button) {
+        button.addEventListener("click",function () {
+          q.value = button.textContent;
+          q.dispatchEvent(new Event("input"));
+          q.focus();
+        });
+      });
+      q.form?.addEventListener("submit",function (event) {
+        event.preventDefault();
+        renderResults(box,q.value);
+      });
       var t = null;
       q.addEventListener("input", function () {
         refreshPrompt(box);
@@ -250,7 +226,7 @@
     }).join("");
     return (
       (compact
-        ? '<h2>Ask the Book</h2><p class="ask-book-lede">Search this site instantly, or send your question to your own AI with a prompt that points at the public text and citations.</p>'
+        ? '<h2>Search this site</h2><p class="ask-book-lede">Search this site instantly, or send your question to your own AI with a prompt that points at the public text and citations.</p>'
         : "") +
       '<form class="ask-book-form" action="/ask/" method="get" role="search">' +
         '<label for="ask-book-q">Your question</label>' +
@@ -277,7 +253,7 @@
     box.className = "ask-book ask-book-compact";
     box.setAttribute("data-ask-book", "compact");
     box.setAttribute("aria-labelledby", "ask-book-heading-inject");
-    box.innerHTML = widgetHTML(true).replace("<h2>Ask the Book</h2>", '<h2 id="ask-book-heading-inject">Ask the Book</h2>');
+    box.innerHTML = widgetHTML(true).replace("<h2>Search this site</h2>", '<h2 id="ask-book-heading-inject">Search this site</h2>');
     if (mount) {
       mount.appendChild(box);
     } else if (footer && footer.parentNode) {
@@ -297,14 +273,14 @@
       pages.forEach(enhance);
       /* Prefill from ?q= on the full page. */
       var params = new URLSearchParams(location.search);
-      var q = params.get("q");
+      var q = new URLSearchParams(location.hash.slice(1)).get("q") || params.get("q");
       if (q) {
         pages.forEach(function (box) {
           var field = $("[data-ask-q]", box);
           if (field && !field.value) {
             field.value = q;
             refreshPrompt(box);
-            loadIndex().then(function () { renderResults(box, q); }, function () { renderResults(box, q); });
+            loadIndex().then(function () { renderResults(box, field.value); }, function () { renderResults(box, field.value); });
           }
         });
       }

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hybrid search with keywords and vectors — SE 201 — Clark Huang</title>
+  <meta name="description" content="Compare keyword, vector and hybrid retrieval on the public site and build a working Python example.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-201/hybrid-search/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Hybrid search with keywords and vectors — SE 201 — Clark Huang">
+  <meta property="og:description" content="Compare keyword, vector and hybrid retrieval on the public site and build a working Python example.">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-201/hybrid-search/">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hybrid search with keywords and vectors — SE 201 — Clark Huang">
+  <meta name="twitter:description" content="Compare keyword, vector and hybrid retrieval on the public site and build a working Python example.">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=c83e66cba4">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="collection" type="application/json" href="/lessons.json" title="All lessons">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Hybrid search with keywords and vectors — SE 201 — Clark Huang", "description": "Compare keyword, vector and hybrid retrieval on the public site and build a working Python example.", "url": "https://clarkhuang.github.io/software-engineering-201/hybrid-search/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-201/hybrid-search/index.md"}}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <form class="global-search" role="search" aria-label="Header site search" action="/ask/">
+        <div class="search-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="Search the entire site" aria-controls="header-hits" placeholder="Search the entire site" maxlength="300" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Search</button>
+        </div>
+        <div class="global-results" id="header-hits" hidden>
+          <p role="status"></p><ol></ol><a href="/ask/">See all results</a>
+        </div>
+      </form>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/" aria-current="page">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/book/">Book</a><a href="/ask/">Search</a><a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+      <details class="ai-use">
+        <summary>Use this page with your AI</summary>
+        <div class="ai-use-body">
+          <p>Copy this prompt into your assistant. If it cannot open links, paste the Markdown text below the prompt.</p>
+          <div class="ai-prompt" data-status-scope>
+            <pre id="ai-prompt-text" tabindex="0">Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-201/hybrid-search/index.md (plus https://clarkhuang.github.io/software-engineering-201/hybrid-search/AGENTS.md). Summarize this page, then act as my guide to Clark Huang&#x27;s site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.</pre>
+            <p class="tools"><button type="button" class="btn ghost" data-copy="ai-prompt-text" hidden>Copy prompt</button><span class="status" role="status" data-status></span></p>
+          </div>
+          <p class="ai-use-links">Machine-readable: <a href="index.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+        </div>
+      </details>
+<h1 id="hybrid-search-with-keywords-and-vectors">Hybrid search with keywords and vectors</h1>
+<p><a href="/software-engineering-201/">SE 201</a> · Practical lab · 20 minutes</p>
+<p>A reader types a product name. Another describes a problem without knowing its name. Can one search box serve both? Build a tiny search engine, then compare your results with the one running on this site.</p>
+
+<section class="ask-book rank-lab" data-ask-book="lab" data-ask-book-page aria-label="Ranking experiment">
+  <h2>Compare the rankings</h2>
+  <form class="ask-book-form" action="/ask/" role="search">
+    <label for="ask-book-q">Search the public site</label>
+    <input id="ask-book-q" type="search" autocomplete="off" data-ask-q maxlength="300" placeholder="Describe a problem in your own words">
+    <label for="rank-method">Rank results by</label>
+    <select id="rank-method" data-search-mode>
+      <option value="hybrid">Hybrid</option><option value="keyword">Keyword</option><option value="vector">Vector</option>
+    </select>
+  </form>
+  <div class="example-queries">
+    <button type="button" data-example>T3 Code</button>
+    <button type="button" data-example>Temporary visitor access</button>
+    <button type="button" data-example>Network blackout</button>
+  </div>
+  <p class="ask-book-status" data-ask-status role="status"></p>
+  <ol class="ask-book-results" data-ask-results></ol>
+</section>
+
+
+<h2 id="run-the-experiment">Run the experiment</h2>
+<ol>
+<li>Search for <strong>T3 Code</strong> in Keyword mode. Copy the first link. Try Vector mode. Product names may have no representation in the model.</li>
+<li>Think of a task and describe it without using the title of its lesson. Try <strong>temporary visitor access</strong>. Switch between the three modes without editing the question. Which link would you open?</li>
+<li>Try an invented identifier by typing ten random letters and digits. An empty list can be the right answer. Never present the nearest vector as proof of relevance.</li>
+<li>The experiment skips its own page, so examples do not match these instructions. Open a result and verify the passage. Give your partner a different question. Record whether the correct page appeared in the top three before you change the ranking rules.</li>
+</ol>
+<h2 id="two-lists-one-decision">Two lists, one decision</h2>
+<p><strong>Keywords</strong> reward matching words, especially in the title. <strong>Vectors</strong> represent meaning as numbers. For each passage, combine its word vectors and normalize the result to length one. Do the same for a query. The dot product of these unit vectors is cosine similarity. A larger value indicates closer directions. It cannot tell you the probability that an answer is correct.</p>
+<p>Imagine a tiny vocabulary with two axes, connectivity and billing. A query has vector <code>[1, 0]</code>. The normalized passage vectors <code>[0.8, 0.6]</code> and <code>[0, 1]</code> score 0.8 and 0. A learned model supplies the directions in a real system. Real dimensions rarely have convenient names.</p>
+<p><strong>Reciprocal rank fusion</strong> combines positions instead of adding a word count to a cosine. We give each list up to 40 places. A missing result contributes zero. We use 10 as the smoothing constant so the first few places matter on a small site.</p>
+<div class="course-table" tabindex="0" role="region" aria-label="Rank calculation"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Keyword rank</th>
+<th>Vector rank</th>
+<th>Combined score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>1</td>
+<td>missing</td>
+<td>1/11 = 0.091</td>
+</tr>
+<tr>
+<td>B</td>
+<td>3</td>
+<td>2</td>
+<td>1/13 + 1/12 = 0.160</td>
+</tr>
+<tr>
+<td>C</td>
+<td>missing</td>
+<td>1</td>
+<td>1/11 = 0.091</td>
+</tr>
+</tbody>
+</table></div>
+<p>Page B wins. For an exact identifier you may prefer page A. Use measured search failures to decide whether to give exact matches more weight.</p>
+<h2 id="build-the-smallest-version">Build the smallest version</h2>
+<p>Run this example in Python 3. The two-dimensional vectors are teaching fixtures. Substitute your own documents and change the query to see where the keyword list fails.</p>
+<pre><code class="language-python">from math import hypot
+from collections import Counter
+
+pages = {&quot;Router&quot;: (&quot;network repair&quot;, [1, 0]),
+         &quot;Invoice&quot;: (&quot;billing help&quot;, [0, 1]),
+         &quot;Support&quot;: (&quot;network billing help&quot;, [0.8, 0.6])}
+query, vector = &quot;internet help&quot;, [1, 0]
+words = set(query.split())
+lexical, semantic = {}, {}
+for title, (body, row) in pages.items():
+    lexical[title] = len(words.intersection(body.split()))
+    dot = sum(x*y for x, y in zip(vector, row))
+    semantic[title] = dot / (hypot(*row) * hypot(*vector))
+
+scores = Counter()
+for values in (lexical, semantic):
+    hits = [k for k in values if values[k] &gt; 0]
+    for rank, key in enumerate(sorted(hits, key=values.get, reverse=True), 1):
+        scores[key] += 1 / (10 + rank)
+print(scores.most_common())
+</code></pre>
+<p><strong>Check your work.</strong> Support should win because it appears in both lists. Remove the word “help” from the query and leave the vector unchanged. Router now wins on the vector alone. Real queries need a fresh vector whenever the text changes.</p>
+<h2 id="follow-a-real-request">Follow a real request</h2>
+<ol>
+<li><strong>Publish.</strong> The <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/scripts/build_ai_index.py">index builder</a> reads public lessons, transcripts, scenes, guides and book material. It stores one compressed vector per entry in <a href="/search-index.json">search-index.json</a>.</li>
+<li><strong>Retrieve.</strong> The <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/assets/hybrid.js">browser</a> and <a href="/mcp/">Python MCP server</a> apply the same English text rules. Both normalize a few common phrases, so some improvements come from wording rules. A title hit earns seven points, a series hit three, and body matches up to three per term. We reward coverage and exact title phrases.</li>
+<li><strong>Compare.</strong> The first search loads a roughly 4 MB word table. This <a href="https://github.com/MinishLab/model2vec">Model2Vec</a> adaptation uses the first 128 dimensions of <a href="https://huggingface.co/minishlab/potion-base-8M">potion-base-8M</a>, whole English tokens and signed eight-bit compression. We weight document fields and average known query words. This loses context, word order and some vocabulary. The model and site content use <a href="/assets/search-model.LICENSE">separate licenses</a>.</li>
+<li><strong>Combine.</strong> Each page keeps the best keyword and vector evidence across its passages. We require cosine similarity of at least 0.38, or 0.45 for a single search term. These are tunable choices for this model. Raising them cuts weak matches but can hide good ones. A dash means no qualifying cosine. The interface shows the raw evidence and the reciprocal rank score used for sorting. A single-method mode uses only that list for ranking.</li>
+<li><strong>Fail safely.</strong> If the model cannot load, continue with keyword search and label it. A query with no recognized vector terms can still find a product name. Local search needs no API key. Choosing an external AI button separately can share the question with that provider.</li>
+</ol>
+<h2 id="take-it-to-production">Take it to production</h2>
+<p>Keep a test set of exact names, paraphrases, misspellings and questions with no answer. Measure top-three success, empty results, model download size and latency. Hold back new questions for a final test. Improving your own examples alone can hide regressions.</p>
+<p>For a larger collection, put public passages and their normalized vectors in a separate MongoDB collection. Run text and vector queries behind a read-only API and merge their positions with <a href="https://www.mongodb.com/docs/vector-search/hybrid-search/hybrid-search-overview/">hybrid search</a>. Apply the same visibility filters before both searches. Keep credentials server-side and exclude reader profiles, viewing history and private notes. This site uses a local scan, so the lab works without a database.</p>
+<p><strong>Finish the lab</strong> by explaining one search where the two lists disagree, showing the arithmetic for the winner and providing the link you verified. Continue with <a href="/software-engineering-201/06-quality-feedback-and-observability/">SE 201 quality and feedback</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <form class="global-search" role="search" aria-label="Footer site search" action="/ask/">
+        <div class="search-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="Search the entire site" aria-controls="footer-hits" placeholder="Search the entire site" maxlength="300" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Search</button>
+        </div>
+        <div class="global-results" id="footer-hits" hidden>
+          <p role="status"></p><ol></ol><a href="/ask/">See all results</a>
+        </div>
+      </form>
+      <div class="footer-cols">
+        <nav class="footer-col course-links" aria-label="Learn"><p class="footer-h">Learn</p><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/my-learning/">My learning</a></nav>
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/about/">About</a><a href="/book/">Book preview</a><a href="/ask/">Site search</a><a href="/contribute/">Contribute</a><a href="/contributors/">Contributors</a><a href="/credits/">Credits</a><a href="/copy-this/">Copy this project</a><a href="/mcp/">MCP server</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a><a href="/lessons.json">Lesson catalog (JSON)</a><a href="/.well-known/mcp.json">MCP manifest</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/global-search.js" defer></script>
+  <script src="/assets/ask-book.js" defer></script>
+</body>
+</html>

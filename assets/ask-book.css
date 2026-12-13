@@ -75,3 +75,22 @@ code.config{display:block;white-space:pre-wrap;background:var(--bg);border:1px s
   .ask-book{padding:16px}
   .ask-ai-row .btn{flex:1 1 calc(50% - 8px);justify-content:center}
 }
+
+/* SE 201 experiment */
+.rank-lab .ask-book-form{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:end}
+.rank-lab .ask-book-form input{grid-area:2/1}
+.rank-lab select,.example-queries button{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--dimmer);border-radius:8px;min-height:46px;padding:8px 12px}
+.rank-lab input[type=search],.rank-lab select{height:50px;font-size:1rem}
+.example-queries{display:flex;gap:8px;flex-wrap:wrap}
+.example-queries button{cursor:pointer;color:var(--accent);font-size:.94rem;font-weight:600}
+.example-queries button:hover{background:var(--hover);border-color:var(--accent)}
+.rank-lab .ask-meta{font-variant-numeric:tabular-nums}
+.rank-lab .ask-book-results{max-height:28rem;overflow:auto;overscroll-behavior:contain}
+.rank-lab .ask-book-results a:focus-visible{outline-offset:-2px}
+main:has(.rank-lab) pre{max-width:100%;overflow:auto}
+@media(max-width:640px){
+ .rank-lab .ask-book-form{display:block}
+ .rank-lab select{width:100%}
+ .rank-lab label{margin-top:10px}
+ .rank-lab.ask-book{padding:14px}
+}

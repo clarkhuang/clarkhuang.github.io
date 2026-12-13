@@ -16,6 +16,7 @@ runpy.run_path(str(Path(__file__).with_name("equipment.py")),run_name="__main__"
 runpy.run_path(str(Path(__file__).with_name("network.py")))
 base = Path("software-engineering-501")
 pages = {
+    "handbook": "Project handbook",
     "network-lab": "Remote access, UniFi and wireless cameras",
     "storyboards": "Ten video storyboards",
     "clients": "Studio web admin and Flutter calling",
@@ -29,12 +30,16 @@ pages = {
     "architecture": "Whole Life architecture atlas",
     "equipment": "Home equipment and purchasing worksheet",
 }
-grid = runpy.run_path(str(Path(__file__).parent/"films"/"publish.py"))["grid"]
+films = runpy.run_path(str(Path(__file__).parent/"films"/"publish.py"))
+from landing import publish_overview
+publish_overview(base, films)
+
 for name, title in pages.items():
+    if name == "index":
+        continue
     s = (base / (name + ".md")).read_text().replace("](index.md)", "](./)")
     for key in pages:
         s = s.replace(f"]({key}.md", f"]({key}.html")
-    if name == "index": s = re.sub("<!-- films -->.*?<!-- end films -->",lambda m:grid,s,flags=re.S)
     body = markdown.markdown(s, extensions=["tables", "toc"])
     body = body.replace("<table>", '<div style="overflow-x:auto"><table>').replace("</table>", "</table></div>")
     body = body.replace("<img ", '<img style="width:100%;height:auto" width="1440" height="900" ')

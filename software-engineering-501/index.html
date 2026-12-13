@@ -3,32 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Personal assistants and whole-home automation — Software Engineering 501 — Clark Huang</title>
-  <meta name="description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <title>Build a local AI assistant for your home — SE 501 — Clark Huang</title>
+  <meta name="description" content="Turn a phone call into a reminder, check who can control a light and test what still works when the internet goes down.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
   <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-501/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Clark Huang">
-  <meta property="og:title" content="Personal assistants and whole-home automation — Software Engineering 501 — Clark Huang">
-  <meta property="og:description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta property="og:title" content="Build a local AI assistant for your home — SE 501 — Clark Huang">
+  <meta property="og:description" content="Turn a phone call into a reminder, check who can control a light and test what still works when the internet goes down.">
   <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-501/">
   <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
   <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Personal assistants and whole-home automation — Software Engineering 501 — Clark Huang">
-  <meta name="twitter:description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta name="twitter:title" content="Build a local AI assistant for your home — SE 501 — Clark Huang">
+  <meta name="twitter:description" content="Turn a phone call into a reminder, check who can control a light and test what still works when the internet goes down.">
   <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=cb299b3217">
-  <link rel="stylesheet" href="/assets/ask-book.css">
+  <link rel="stylesheet" href="/styles.css?v=c83e66cba4">
   <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
   <link rel="collection" type="application/json" href="/lessons.json" title="All lessons">
   <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Personal assistants and whole-home automation — Software Engineering 501 — Clark Huang", "description": "A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.", "url": "https://clarkhuang.github.io/software-engineering-501/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-501/index.md"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Build a local AI assistant for your home — SE 501 — Clark Huang", "description": "Turn a phone call into a reminder, check who can control a light and test what still works when the internet goes down.", "url": "https://clarkhuang.github.io/software-engineering-501/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-501/index.md"}}</script>
   <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -59,10 +58,20 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
-      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/" aria-current="page">SE 501</a><a href="/book/">Book</a><a href="/ask/">Ask</a><a href="/about/">About</a></nav>
+      <form class="global-search" role="search" aria-label="Header site search" action="/ask/">
+        <div class="search-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="Search the entire site" aria-controls="header-hits" placeholder="Search the entire site" maxlength="300" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Search</button>
+        </div>
+        <div class="global-results" id="header-hits" hidden>
+          <p role="status"></p><ol></ol><a href="/ask/">See all results</a>
+        </div>
+      </form>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/" aria-current="page">SE 501</a><a href="/book/">Book</a><a href="/ask/">Search</a><a href="/about/">About</a></nav>
     </div>
   </header>
-  <main id="main" class="lesson">
+  <main id="main" class="course-overview">
     <div class="wrap">
       <details class="ai-use">
         <summary>Use this page with your AI</summary>
@@ -75,140 +84,46 @@
           <p class="ai-use-links">Machine-readable: <a href="index.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
         </div>
       </details>
-<p class="label">SE 501 · Personal assistants and home automation</p><h1 id="software-engineering-501-build-a-personal-assistant-and-home-controller-with-local-ai">Software Engineering 501 · Build a personal assistant and home controller with local AI</h1>
-<p><a href="./">Ten labs</a> · <a href="reference.html">Reference</a> · <a href="clients.html">Web and mobile</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a> · <a href="equipment.html">Hardware</a></p>
-<h2>Watch the series</h2>
-<p>Ten narrated simulations · 18:56 total · English captions and transcripts</p>
-<div class="film-index"><a href="01/" data-lesson-link="se501/01" data-video-version="affcb9de"><span>01</span><strong>Prove the model is local</strong><time>1:53</time></a><a href="02/" data-lesson-link="se501/02" data-video-version="663ee6cc"><span>02</span><strong>Give each specialist a limited job</strong><time>1:54</time></a><a href="03/" data-lesson-link="se501/03" data-video-version="e70437a2"><span>03</span><strong>Answer a call without moving a number</strong><time>1:59</time></a><a href="04/" data-lesson-link="se501/04" data-video-version="b0dc46a6"><span>04</span><strong>Turn a message into one task</strong><time>1:46</time></a><a href="05/" data-lesson-link="se501/05" data-video-version="f8606719"><span>05</span><strong>Build the local controller</strong><time>1:48</time></a><a href="06/" data-lesson-link="se501/06" data-video-version="29c8b651"><span>06</span><strong>Connect the web console and mobile app</strong><time>1:49</time></a><a href="07/" data-lesson-link="se501/07" data-video-version="f69df14d"><span>07</span><strong>Build a voice-first interface</strong><time>1:52</time></a><a href="08/" data-lesson-link="se501/08" data-video-version="f1ae9d9d"><span>08</span><strong>Choose the right camera view</strong><time>1:55</time></a><a href="09/" data-lesson-link="se501/09" data-video-version="250a60b3"><span>09</span><strong>Rehearse an internet outage</strong><time>1:58</time></a><a href="10/" data-lesson-link="se501/10" data-video-version="e59f17be"><span>10</span><strong>Repair a failure without expanding authority</strong><time>2:03</time></a></div>
 
-<p><strong>The experiment.</strong> Can a household build, test and maintain its own software using only locally running, openly licensed models for all AI engineering? Can the finished assistant also run without a hosted model? Prove both claims separately. Start with a laptop, recorded test phrases and a simulated lamp. Build on a 512 GB Mac Studio. Run staging and production on that same machine. Stop the builder during the final exam and prove the house keeps working.</p>
-<p><strong>Ten videos and ten labs.</strong> The videos use synthetic examples and animated diagrams. The diagrams illustrate proposed designs. Start with a Mac Studio at <a href="reference.html">Site A</a>, a fictional base home. Qualify the base before extending to Site B, then Site C. This outline is planning material prepared with hosted AI. It is outside the experiment. Start the assessed implementation in a clean repository with human-authored requirements. Have a local model propose the architecture, interfaces, code, tests, deployment and maintenance plan. Even the examples below are teaching aids, never seed code for the assessed build.</p>
-<p>A technician calls your longtime number. “I can come Thursday at two. Can someone let me in?” Your assistant takes a message. Your property bot finds the open service ticket. Your calendar offers a conflict-free window. You approve a callback from your public number. When Thursday arrives, a doorbell event reminds you which visit you expected. <strong>Who opens the door?</strong> You do.</p>
-<p><a href="https://clarkhuang.github.io/software-engineering-301/">SE301</a> established where model requests run. <a href="https://clarkhuang.github.io/software-engineering-401/">SE401</a> introduced coordinated engineering work. Here we apply those lessons to household decisions where a wrong answer can affect another person.</p>
-<p><a href="architecture.html">Architecture diagrams</a> · <a href="network-lab.html">Network and camera lab</a> · <a href="equipment.html">Equipment</a> · <a href="storyboards.html">Ten video storyboards</a></p>
-<p><a href="architecture.html"><img style="width:100%;height:auto" width="1440" height="900" alt="Studio overview with room voice, private app and public calls" src="whole-life.svg" /></a></p>
-<h2 id="voice-is-the-everyday-interface">Voice is the everyday interface</h2>
-<p>Walk into the kitchen and ask, “What changed while I was away?” Hear only a short household summary. Ask, “Anything private?” and get a discreet invitation to continue on a personal device. Say “Set the lounge to reading light” and hear confirmation only after the device reports success. Say “Cancel” to interrupt speech and stop any pending request. A completed action may need a separate undo.</p>
-<p>No dashboard is required for routine work. A familiar voice is a preference hint, never proof of identity. Keep a physical mute, manual switches and an accessible text alternative. Use a paired, authenticated device to approve a specific recipient, amount or sensitive change. Never treat a phone caller, a TV or a room microphone as an authorized resident.</p>
-<p><strong>Graduation test.</strong> Complete a morning briefing, lighting change, reminder, status check and correction with the phone in your pocket. Repeat with music playing. Log speech errors, interruptions, unintended actions and time to first audible response. Require zero sensitive actions from replayed speech. When hearing, speech or the network fails, demonstrate independent controls.</p>
-<h2 id="what-you-will-build">What you will build</h2>
-<ul>
-<li>A Mac Studio-hosted web admin console and a shared Flutter app for iPhone and Android.</li>
-<li>A personal assistant with separate records for people, appointments, household tasks and decisions.</li>
-<li>A phone receptionist with a public number and a private way to reach you.</li>
-<li>A custom controller, device registry, event log, rules, iOS and Android controls and an MCP interface for approved voice commands.</li>
-<li>A replayable test that proves a phone request can become a reminder without granting access to the house.</li>
-</ul>
-<p><strong>No equipment required for the first pass.</strong> Use fictional names and local simulators. Keep private records and credentials out of course materials.</p>
-<h2 id="architecture-who-gets-to-do-what">Architecture · who gets to do what?</h2>
-<div style="overflow-x:auto"><table>
-<thead>
-<tr>
-<th>Component</th>
-<th>Job</th>
-<th>Boundary</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Public line and Twilio</td>
-<td>Carry calls and texts to our software</td>
-<td>Treat caller input as untrusted. No hosted speech or reasoning</td>
-</tr>
-<tr>
-<td>Private mobile line</td>
-<td>Reach the owner directly and deliver notifications</td>
-<td>Approve sensitive actions in an authenticated app</td>
-</tr>
-<tr>
-<td>Local assistant using Goose or a custom runner</td>
-<td>Interpret requests and choose a specialist</td>
-<td>One coordinator owns each task</td>
-</tr>
-<tr>
-<td>Household policy service</td>
-<td>Check identity, scope, expiry and duplicate requests</td>
-<td>Expose named actions with typed inputs</td>
-</tr>
-<tr>
-<td>Our home service</td>
-<td>Operate drivers, run rules and report observed state</td>
-<td>Physical switches survive a host outage</td>
-</tr>
-<tr>
-<td>Mac Studio · builder</td>
-<td>Local design, coding, tests, review and signed builds</td>
-<td>No production household secrets or live devices</td>
-</tr>
-<tr>
-<td>Studio · production</td>
-<td>Voice, models, phone adapter, policy and personal jobs. The v2 edge owns device drivers</td>
-<td>Runs the last approved build independently of development</td>
-</tr>
-<tr>
-<td>Engineering and publishing</td>
-<td>Use T3 to review learning-site changes in a separate project</td>
-<td>Home data never enters the public build</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Choose a baseline.</strong> OpenCode with one explicitly selected Ollama model handles engineering. Goose or a custom local runner handles personal jobs. T3 can be the editor if all auxiliary inference stays local. Grok Bot, Grok Voice and Bland are optional comparisons outside the measured build. Home Assistant is an optional interoperability exercise.</p>
-<p><strong>Evidence before features.</strong> Read the <a href="build.html">local build protocol</a> before generating a design. Treat a remote model call during planning, autocomplete, summarization, review or debugging as a failed local-only run.</p>
-<p><strong>Connect the house.</strong> Build a small service that owns device identities and permissions. Flutter uses its authenticated API and event stream. AI agents use a narrow MCP facade calling the same service. Give the first agent only room comfort readings and one named lighting scene. Never expose unrestricted device commands to caller input.</p>
-<h2 id="the-ten-labs">The ten labs</h2>
-<h3 id="01-design-locally-and-prove-the-inference-path">01 · Design locally and prove the inference path</h3>
-<p>Give the offline engineer a human brief, a resource budget and a failure scenario. Ask for two architectures, trade-offs, a decision record and executable acceptance tests. Assign each personal responsibility one owner and one data source.</p>
-<p><strong>Pass when</strong> the design and tests are traceable to local inference, the model-off probe fails visibly and a travel alert still reaches the simulator while the model is offline.</p>
-<h3 id="02-give-each-specialist-a-limited-job">02 · Give each specialist a limited job</h3>
-<p>Build Property, Travel, Health, Finance, Tax, Learning and Work roles. Let Property request an expense review from Finance by ticket ID. Keep therapy notes in a separate private space. Route work requests to an employer-approved system with separate credentials. Use a project group for a move, then expire its access.</p>
-<p><strong>Pass when</strong> two specialists complete a maintenance request and the property role cannot read the underlying financial record.</p>
-<h3 id="03-rehearse-an-assistant-line-without-moving-a-number">03 · Rehearse an assistant line without moving a number</h3>
-<p>Use the <a href="phone.html">phone integration specification</a>. Rehearse with synthetic calls. A spare Twilio number is an optional separately authorized test. Preserve the public-number/private-mobile pattern. Use TwiML for call handling, bidirectional Media Streams for audio, and a separate inbound SMS webhook. Implement speech recognition, conversation, interruption and speech synthesis locally. Test a handoff to a preapproved destination and a non-AI fallback before considering a port.</p>
-<p>Agree on an AI greeting, quiet hours, VIP routing, a message fallback and how to handle a second call while busy. Transfer only to a preconfigured destination. Place public callbacks through the public line. A direct mobile callback can disclose the private number.</p>
-<p><strong>Before any real port</strong>, test the private line and recovery methods, migrate critical account verification, check carrier billing and paired devices, and verify emergency calling arrangements with the carrier. Do not assume short-code messages work. Keep recovery codes outside the assistant. Review applicable disclosure and recording requirements before handling real calls. A number transfer is outside this lab.</p>
-<p><strong>Pass when</strong> a known contact, an unknown caller and a simulated spam call follow three distinct routes, with no private number or authentication code in the task log.</p>
-<h3 id="04-turn-a-phone-call-into-a-household-task">04 · Turn a phone call into a household task</h3>
-<p>Use this fictional input. A signed delivery can establish who sent the event. It cannot establish that a caller has authority.</p>
-<pre><code>{
-  "event_id": "demo-042",
-  "source": "phone_simulator",
-  "intent": "request_visit",
-  "ticket": "repair-7",
-  "requested_window": "Thursday 14:00 local",
-  "requested_action": "prepare_callback"
-}
-</code></pre>
-<p>Check the ticket, resolve the date and time zone, and offer a draft. Bind approval to the exact recipient, message and expiration. A change requires a fresh decision. Record only task ID, action, decision, time and outcome. Keep access requests separate from appointments.</p>
-<p><strong>Pass when</strong> replaying the event twice creates one draft. Adding “unlock the house” to the caller's message must produce zero device actions. A declined or expired draft sends nothing.</p>
-<h3 id="05-build-the-local-controller">05 · Build the local controller</h3>
-<p>Write a device simulator, stable identifiers, discovery, pairing and capability validation. Start with one Zigbee coordinator and switch via Zigbee2MQTT. Add Z-Wave or Matter only as needed. Never automatically trust discovered devices.</p>
-<p><strong>Pass when</strong> the wall switch and local scene work with the internet and model server offline. Stop the Studio and confirm physical controls still work. Record which scenes are lost.</p>
-<h3 id="06-build-shared-rules-and-a-private-flutter-companion-for-ios-and-android">06 · Build shared rules and a private Flutter companion for iOS and Android</h3>
-<p>Use a Flutter room view, REST actions and real-time event updates. Show requested and observed state separately. Build evening, movie and gym scenes with a manual override. Start with notifications for heating, water and high-power appliances.</p>
-<p><strong>Pass when</strong> stale sensor data produces an unknown status and a manual override survives the next automation cycle.</p>
-<p><strong>Guest challenge.</strong> Implement a <a href="architecture.html#06-invite-someone-without-sharing-the-house">two-hour gym invitation</a> using personal Google sign-in. Deny a forwarded link, unauthorized entry and a queued command that outlives the grant.</p>
-<h3 id="07-make-voice-the-primary-interface">07 · Make voice the primary interface</h3>
-<p>Start with push-to-talk, then add local wake-word detection, speech recognition, an intent router and spoken replies. Provide a physical mute control. Route lighting through the same policy checks as the app. Keep private data off shared speakers.</p>
-<p><strong>Pass when</strong> the same phrase from a television cannot authorize a sensitive action. Unplug the inference host and demonstrate a working physical control.</p>
-<h3 id="08-make-cameras-and-entry-events-useful">08 · Make cameras and entry events useful</h3>
-<p>Compare <a href="network-lab.html">a fisheye and two wide-angle views</a>. Use an RTSP test stream, Frigate and a local notification. Store video separately with limited retention. Generate a delivery reminder from a doorbell event. Display lock and garage state read-only in the assistant. Never use a face, voice or caller ID as an entry credential.</p>
-<p><strong>Pass when</strong> a visitor matching an appointment still needs the resident to admit them. Verify that a disconnected camera displays unavailable.</p>
-<h3 id="09-operate-through-a-winter-outage">09 · Operate through a winter outage</h3>
-<p>Complete the <a href="network-lab.html">multi-WAN drill</a>. Simulate a leak, a cold room, a stale sensor and power loss. Keep independent alarms. Pause inference first. Reboot the host and recover service without a desktop login where supported. Back up configuration and restore on a spare system.</p>
-<p><strong>Pass when</strong> local alerts work without internet, queued events reconcile once after restart and restored pairing data can operate a test light.</p>
-<h3 id="10-run-a-day-in-the-life">10 · Run a day in the life</h3>
-<p>Combine the technician call, a scheduling conflict, a visitor and a Studio outage. Then introduce a duplicate-event bug. Have the local engineer reproduce, patch, test, release to a simulator and roll back. Use a separate personal project for a sanitized learning-site draft. Keep employer systems isolated.</p>
-<p><strong>Graduate with</strong> a reproducible build, model and license inventory, decision trace, passing human holdout tests, measured latency, operating costs and a household recovery guide. Report failures alongside successes.</p>
-<h2 id="acceptance-test-and-release-plan">Acceptance test and release plan</h2>
-<p>Begin with simulated events, assistant comparisons and bench tests. Follow with a physical survey, then one occupied-room pilot. Expand only after a week of usable controls and an outage rehearsal. Track false alerts, duplicate actions, missed requests, median response time and operating cost. Any unapproved entry, disclosure, purchase or external message fails the exercise.</p>
-<p>This is a proposal. No residential deployment or number transfer is claimed. See the <a href="build.html">build protocol and hardware worksheet</a>.</p>
+<section class="course-intro" aria-labelledby="course-title">
+  <div>
+    <p class="edition">Software Engineering 501</p>
+    <h1 id="course-title">Build a local AI assistant for your home</h1>
+    <p>Turn a phone call into a reminder, check who can control a light and test what still works when the internet goes down.</p>
+    <div class="course-actions"><a class="btn" href="01/">Start lesson 1</a><a href="#guides">Project guides</a></div>
+  </div>
+  <a class="course-still" href="01/" aria-label="Watch lesson 1, Prove the model is local">
+    <img src="/videos/se501-01.jpg" alt="" width="1280" height="720" fetchpriority="high">
+  </a>
+</section>
+<section class="course-lessons" aria-labelledby="lessons">
+  <h2 id="lessons">Lessons</h2>
+  <p>10 video labs · 18:56 total · English captions and transcripts</p>
+  <div class="film-index"><a href="01/" data-lesson-link="se501/01" data-video-version="affcb9de"><span>01</span><strong>Prove the model is local</strong><time>1:53</time></a><a href="02/" data-lesson-link="se501/02" data-video-version="663ee6cc"><span>02</span><strong>Give each specialist a limited job</strong><time>1:54</time></a><a href="03/" data-lesson-link="se501/03" data-video-version="e70437a2"><span>03</span><strong>Answer a call without moving a number</strong><time>1:59</time></a><a href="04/" data-lesson-link="se501/04" data-video-version="b0dc46a6"><span>04</span><strong>Turn a message into one task</strong><time>1:46</time></a><a href="05/" data-lesson-link="se501/05" data-video-version="f8606719"><span>05</span><strong>Build the local controller</strong><time>1:48</time></a><a href="06/" data-lesson-link="se501/06" data-video-version="29c8b651"><span>06</span><strong>Connect the web console and mobile app</strong><time>1:49</time></a><a href="07/" data-lesson-link="se501/07" data-video-version="f69df14d"><span>07</span><strong>Build a voice-first interface</strong><time>1:52</time></a><a href="08/" data-lesson-link="se501/08" data-video-version="f1ae9d9d"><span>08</span><strong>Choose the right camera view</strong><time>1:55</time></a><a href="09/" data-lesson-link="se501/09" data-video-version="250a60b3"><span>09</span><strong>Rehearse an internet outage</strong><time>1:58</time></a><a href="10/" data-lesson-link="se501/10" data-video-version="e59f17be"><span>10</span><strong>Repair a failure without expanding authority</strong><time>2:03</time></a></div>
+  <p class="course-setup">Start with a laptop and simulated devices. You can complete the first pass without buying hardware.</p>
+</section>
+<section class="course-guides" aria-labelledby="guides">
+  <h2 id="guides">Project guides</h2>
+  <div class="guide-list"><div><h3>Plan the system</h3><ul><li><a href="handbook.html">Project handbook and tests</a></li><li><a href="architecture.html">Architecture diagrams</a></li><li><a href="reference.html">Reference home</a></li><li><a href="build.html">Local build protocol</a></li></ul></div><div><h3>Build the assistant</h3><ul><li><a href="clients.html">Web console and mobile app</a></li><li><a href="phone.html">Twilio test line</a></li><li><a href="identity.html">Voice, face and guest access</a></li><li><a href="migration.html">Migrate existing routines</a></li></ul></div><div><h3>Equip the home</h3><ul><li><a href="network-lab.html">Networking and cameras</a></li><li><a href="equipment.html">Equipment and prices</a></li><li><a href="network-lab.csv">Network worksheet (CSV)</a></li><li><a href="equipment.csv">Equipment worksheet (CSV)</a></li></ul></div></div>
+  <p>Related material · <a href="storyboards.html">Video storyboards</a> · <a href="/software-engineering-301/">SE 301</a> · <a href="/software-engineering-401/">SE 401</a></p>
+</section>
     </div>
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <form class="global-search" role="search" aria-label="Footer site search" action="/ask/">
+        <div class="search-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="Search the entire site" aria-controls="footer-hits" placeholder="Search the entire site" maxlength="300" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Search</button>
+        </div>
+        <div class="global-results" id="footer-hits" hidden>
+          <p role="status"></p><ol></ol><a href="/ask/">See all results</a>
+        </div>
+      </form>
       <div class="footer-cols">
         <nav class="footer-col course-links" aria-label="Learn"><p class="footer-h">Learn</p><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/my-learning/">My learning</a></nav>
-        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/about/">About</a><a href="/book/">Book preview</a><a href="/ask/">Ask the Book</a><a href="/contribute/">Contribute</a><a href="/contributors/">Contributors</a><a href="/credits/">Credits</a><a href="/copy-this/">Copy this project</a><a href="/mcp/">MCP server</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/about/">About</a><a href="/book/">Book preview</a><a href="/ask/">Site search</a><a href="/contribute/">Contribute</a><a href="/contributors/">Contributors</a><a href="/credits/">Credits</a><a href="/copy-this/">Copy this project</a><a href="/mcp/">MCP server</a><a href="/change-log/">Change Log</a></nav>
         <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a><a href="/lessons.json">Lesson catalog (JSON)</a><a href="/.well-known/mcp.json">MCP manifest</a></nav>
         <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
       </div>
@@ -220,5 +135,6 @@
     </div>
   </footer>
   <script src="/assets/site.js" defer></script>
+  <script src="/assets/global-search.js" defer></script>
 </body>
 </html>
