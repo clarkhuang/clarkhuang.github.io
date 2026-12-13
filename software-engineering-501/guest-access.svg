@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif"><title id="title">One invitation, separate permissions</title><desc id="desc">Example   /   A Saturday gym visit from 9 to 11 AM local time. The house checks each action separately.</desc>
+<marker id="a64edc3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#64edc3"/></marker>
+<marker id="a80bcff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#80bcff"/></marker>
+<marker id="affc77d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#ffc77d"/></marker>
+<marker id="ae4adff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#e4adff"/></marker>
+<marker id="abed0e5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#bed0e5"/></marker>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#091523" stroke="#091523"/>
+<rect x="48" y="38.5" width="4" height="9" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="55" y="34.0" width="4" height="18" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="62" y="29.0" width="4" height="28" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="69" y="35.0" width="4" height="16" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="76" y="31.5" width="4" height="23" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="83" y="38.0" width="4" height="10" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="106" y="50" text-anchor="start" font-size="19" fill="#64edc3" font-weight="700">WHOLE LIFE    /    SE 501</text>
+<text x="1392" y="50" text-anchor="end" font-size="18" fill="#bed0e5" font-weight="700">TARGET ARCHITECTURE      06 / 06</text>
+<text x="48" y="112" text-anchor="start" font-size="46" fill="#f3f8ff" font-weight="700">One invitation, separate permissions</text>
+<text x="49" y="152" text-anchor="start" font-size="23" fill="#bed0e5" font-weight="400">Example   /   A Saturday gym visit from 9 to 11 AM local time. The house checks each action separately.</text>
+<rect x="48" y="206" width="416" height="157" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="49" y="223" width="4" height="123" rx="2" fill="#80bcff" stroke="#80bcff"/>
+<text x="70" y="238" text-anchor="start" font-size="16" fill="#80bcff" font-weight="700">01    OWNER</text>
+<text x="70" y="275" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Invite one Gmail address</text>
+<text x="70" y="308" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Choose rooms, actions and expiry</text>
+<text x="70" y="334" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">One use · no shared accounts</text>
+<path d="M465 282 h45" stroke="#80bcff" fill="none" stroke-width="2.5" marker-end="url(#a80bcff)"/>
+<rect x="512" y="206" width="416" height="157" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="513" y="223" width="4" height="123" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="534" y="238" text-anchor="start" font-size="16" fill="#64edc3" font-weight="700">02    GOOGLE SIGN-IN</text>
+<text x="534" y="275" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Confirm the account</text>
+<text x="534" y="308" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Validate ID token and invitation</text>
+<text x="534" y="334" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Bind issuer + stable subject ID</text>
+<path d="M929 282 h45" stroke="#64edc3" fill="none" stroke-width="2.5" marker-end="url(#a64edc3)"/>
+<rect x="976" y="206" width="416" height="157" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="977" y="223" width="4" height="123" rx="2" fill="#ffc77d" stroke="#ffc77d"/>
+<text x="998" y="238" text-anchor="start" font-size="16" fill="#ffc77d" font-weight="700">03    LOCAL POLICY</text>
+<text x="998" y="275" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Check each request</text>
+<text x="998" y="308" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Scope · time · device · revocation</text>
+<text x="998" y="334" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Reject stale or unknown grants</text>
+<path d="M1184 364 V410 H256" stroke="#80bcff" fill="none" stroke-width="2.5"/>
+<path d="M256 410 v48" stroke="#80bcff" fill="none" stroke-width="2.5" marker-end="url(#a80bcff)"/>
+<rect x="48" y="459" width="416" height="158" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="49" y="476" width="4" height="124" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="70" y="491" text-anchor="start" font-size="16" fill="#64edc3" font-weight="700">ALLOWED</text>
+<text x="70" y="528" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Gym scene</text>
+<text x="70" y="561" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Lights and music in one room</text>
+<text x="70" y="587" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Guest Wi-Fi remains isolated</text>
+<path d="M720 410 v48" stroke="#80bcff" fill="none" stroke-width="2.5" marker-end="url(#a80bcff)"/>
+<rect x="512" y="459" width="416" height="158" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="513" y="476" width="4" height="124" rx="2" fill="#ffc77d" stroke="#ffc77d"/>
+<text x="534" y="491" text-anchor="start" font-size="16" fill="#ffc77d" font-weight="700">SEPARATE GRANT</text>
+<text x="534" y="528" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">One designated entry</text>
+<text x="534" y="561" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Fresh device authentication</text>
+<text x="534" y="587" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">No other doors or openers</text>
+<path d="M1184 410 v48" stroke="#80bcff" fill="none" stroke-width="2.5" marker-end="url(#a80bcff)"/>
+<rect x="976" y="459" width="416" height="158" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="977" y="476" width="4" height="124" rx="2" fill="#e4adff" stroke="#e4adff"/>
+<text x="998" y="491" text-anchor="start" font-size="16" fill="#e4adff" font-weight="700">OUTSIDE THE GRANT</text>
+<text x="998" y="528" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Vehicle and private data</text>
+<text x="998" y="561" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">No Tesla access or camera feeds</text>
+<text x="998" y="587" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Use Tesla’s own driver workflow</text>
+<rect x="48" y="668" width="1344" height="111" rx="16" fill="#102c37" stroke="#306376"/>
+<text x="74" y="706" text-anchor="start" font-size="18" fill="#64edc3" font-weight="700">11 AM OR EARLY REVOCATION</text>
+<text x="74" y="748" text-anchor="start" font-size="23" fill="#f3f8ff" font-weight="400">Deny new actions, end active sessions, cancel queued requests and verify any independent credentials.</text>
+<path d="M48 822 H1392" stroke="#39516a" fill="none" stroke-width="2.5"/>
+<text x="48" y="868" text-anchor="start" font-size="18" fill="#ffc77d" font-weight="700">PROVE IT</text>
+<text x="174" y="869" text-anchor="start" font-size="21" fill="#f3f8ff" font-weight="400">Try a forwarded link, an expired session and a command queued before expiry. All three must fail.</text>
+</svg>

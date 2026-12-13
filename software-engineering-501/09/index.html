@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rehearse an internet outage — SE 501 — Clark Huang</title>
+  <meta name="description" content="What survives a change of provider?">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-501/09/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Rehearse an internet outage — SE 501 — Clark Huang">
+  <meta property="og:description" content="What survives a change of provider?">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-501/09/">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rehearse an internet outage — SE 501 — Clark Huang">
+  <meta name="twitter:description" content="What survives a change of provider?">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=8a6e4486e4">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Rehearse an internet outage — SE 501 — Clark Huang", "description": "What survives a change of provider?", "url": "https://clarkhuang.github.io/software-engineering-501/09/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-501/09/index.md"}}, {"@type": "VideoObject", "name": "Rehearse an internet outage", "description": "What survives a change of provider?", "url": "https://clarkhuang.github.io/software-engineering-501/09/", "inLanguage": "en", "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "contentUrl": "https://clarkhuang.github.io/videos/se501-09.mp4", "thumbnailUrl": "https://clarkhuang.github.io/videos/se501-09.jpg", "duration": "PT1M58S", "uploadDate": "2026-12-13T14:00:00-05:00", "caption": "https://clarkhuang.github.io/videos/se501-09.vtt"}]}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/" aria-current="page">SE 501</a><a href="/book/">Book</a><a href="/ask/">Ask</a><a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+      <details class="ai-use">
+        <summary>Use this page with your AI</summary>
+        <div class="ai-use-body">
+          <p>Copy the prompt below and paste it into ChatGPT, Claude, Grok, or any other chat tool. It points the tool at this page’s Markdown twin and at the site index, so it can read the material without browsing.</p>
+          <div class="ai-prompt" data-status-scope>
+            <pre id="ai-prompt-text" tabindex="0">Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-501/09/index.md (plus https://clarkhuang.github.io/software-engineering-501/09/AGENTS.md). Summarize this page, then act as my guide to Clark Huang&#x27;s site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.</pre>
+            <p class="tools"><button type="button" class="btn ghost" data-copy="ai-prompt-text" hidden>Copy prompt</button><span class="status" role="status" data-status></span></p>
+          </div>
+          <p class="ai-use-links">Machine-readable: <a href="index.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+        </div>
+      </details>
+<p class="label"><a href="../">Software Engineering 501</a> / Lesson 09 of 10</p>
+<h1>Rehearse an internet outage</h1><p>What survives a change of provider?</p>
+<div class="player"><video id="lesson-video" controls playsinline preload="metadata" width="1280" height="720" poster="/videos/se501-09.jpg" data-lesson-id="se501/09" data-video-version="250a60b3" aria-label="Rehearse an internet outage"><source src="/videos/se501-09.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/videos/se501-09.vtt" default></video></div>
+<div class="lesson-meta" data-status-scope data-watch-id="se501/09" data-video-version="250a60b3"><span>1:58</span><span data-published="2026-12-13" data-new-at="2026-12-13T14:00:00-05:00">Published December 13, 2026 <span class="badge" data-new hidden>New</span></span><a href="/videos/se501-09.vtt">English captions</a></div>
+<p class="resume" data-resume="lesson-video" hidden><button type="button" class="btn" data-go>Resume</button><button type="button" class="linkish" data-dismiss>Start from the beginning</button></p>
+<nav class="film-links" aria-label="Lessons"><p><a href="../08/">Previous lesson</a> · <a href="../">Course</a> · <a href="../10/">Next lesson</a></p></nav>
+<h2>Jump to a scene</h2><ol class="scene-list"><li><a data-seek="0.0" data-target="lesson-video" href="/videos/se501-09.mp4#t=0.0">0:00 · Break one link</a></li><li><a data-seek="16.5" data-target="lesson-video" href="/videos/se501-09.mp4#t=16.5">0:16 · Choose the uplinks</a></li><li><a data-seek="36.333" data-target="lesson-video" href="/videos/se501-09.mp4#t=36.333">0:36 · Decide what moves</a></li><li><a data-seek="57.167" data-target="lesson-video" href="/videos/se501-09.mp4#t=57.167">0:57 · Test both remote paths</a></li><li><a data-seek="77.333" data-target="lesson-video" href="/videos/se501-09.mp4#t=77.333">1:17 · Check the radio path</a></li><li><a data-seek="95.833" data-target="lesson-video" href="/videos/se501-09.mp4#t=95.833">1:36 · Remove every WAN</a></li></ol>
+<h2>Practice</h2><p>Complete the <a href="../network-lab.html">multi-WAN drill</a>. Simulate a leak, a cold room, a stale sensor and power loss. Keep independent alarms. Pause inference first. Reboot the host and recover service without a desktop login where supported. Back up configuration and restore on a spare system.</p>
+<p><strong>Pass when</strong> local alerts work without internet, queued events reconcile once after restart and restored pairing data can operate a test light.</p>
+<details><summary>Read the full transcript</summary><h3>Break one link</h3>
+<p>It’s easy to draw a second internet connection. The difficult question is how long a person actually loses service when the first one fails. Start a clock, make a test request and disconnect the simulated primary link. Keep the failed request in your results.</p>
+<h3>Choose the uplinks</h3>
+<p>A UniFi Cloud Gateway Fiber can use multiple internet connections. In this example, fiber comes first. Cable is an optional second terrestrial link, and satellite is the last resort. Check the modem or fiber terminal and the handoff for each service. Reserve a local connection to the switch.</p>
+<h3>Decide what moves</h3>
+<p>Priority failover selects the next healthy connection. Load balancing spreads new sessions across available connections. It doesn’t turn one call into a faster combined connection. An existing session can break when the external address changes. Compare the time to a new request with the fate of the original one.</p>
+<h3>Test both remote paths</h3>
+<p>Open a new private session over Tailscale, then a visitor page through Cloudflare. Record how long each takes to recover. A tunnel reconnecting through the backup provider shouldn’t require a manual public address update. Repeat the expired invitation test. Changing networks must not change authorization.</p>
+<h3>Check the radio path</h3>
+<p>Three access points can offer the same wireless network while each has a cable back to the switch. That’s our starting point. If one location cannot be wired, compare a wireless uplink. It still needs local power. Repeat the test with camera traffic and measure the extra delay.</p>
+<h3>Remove every WAN</h3>
+<p>Now disconnect every internet link. The local switch and independent alarms should continue. Store events locally. When connectivity returns, reconcile what actually happened and discard expired commands. A reconnect is a good reason to refresh the state of a door. It is never a reason to replay an old entry request.</p></details>
+<nav class="film-links" aria-label="Continue"><p><a href="../08/">Previous lesson</a> · <a href="../">Course</a> · <a href="../10/">Next lesson</a></p></nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <nav class="footer-col course-links" aria-label="Learn"><p class="footer-h">Learn</p><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/my-learning/">My learning</a></nav>
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/about/">About</a><a href="/book/">Book preview</a><a href="/ask/">Ask the Book</a><a href="/contribute/">Contribute</a><a href="/contributors/">Contributors</a><a href="/credits/">Credits</a><a href="/copy-this/">Copy this project</a><a href="/mcp/">MCP server</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

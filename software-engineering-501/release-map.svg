@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif"><title id="title">Build locally, release deliberately</title><desc id="desc">One 512 GB memory pool  /  Production audio gets priority  /  Staging has synthetic events and no live credentials.</desc>
+<marker id="a64edc3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#64edc3"/></marker>
+<marker id="a80bcff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#80bcff"/></marker>
+<marker id="affc77d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#ffc77d"/></marker>
+<marker id="ae4adff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#e4adff"/></marker>
+<marker id="abed0e5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#bed0e5"/></marker>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#091523" stroke="#091523"/>
+<rect x="48" y="38.5" width="4" height="9" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="55" y="34.0" width="4" height="18" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="62" y="29.0" width="4" height="28" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="69" y="35.0" width="4" height="16" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="76" y="31.5" width="4" height="23" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="83" y="38.0" width="4" height="10" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="106" y="50" text-anchor="start" font-size="19" fill="#64edc3" font-weight="700">WHOLE LIFE    /    SE 501</text>
+<text x="1392" y="50" text-anchor="end" font-size="18" fill="#bed0e5" font-weight="700">TARGET ARCHITECTURE      04 / 06</text>
+<text x="48" y="112" text-anchor="start" font-size="46" fill="#f3f8ff" font-weight="700">Build locally, release deliberately</text>
+<text x="49" y="152" text-anchor="start" font-size="23" fill="#bed0e5" font-weight="400">One 512 GB memory pool  /  Production audio gets priority  /  Staging has synthetic events and no live credentials.</text>
+<rect x="48" y="211" width="416" height="181" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="49" y="228" width="4" height="147" rx="2" fill="#80bcff" stroke="#80bcff"/>
+<text x="70" y="243" text-anchor="start" font-size="16" fill="#80bcff" font-weight="700">01    ENGINEERING</text>
+<text x="70" y="280" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Local build</text>
+<text x="70" y="313" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Prioritized ticket → OpenCode</text>
+<text x="70" y="339" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Qwen3-Coder-Next candidate</text>
+<text x="70" y="365" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Offline tests and model logs</text>
+<path d="M465 298 h45" stroke="#80bcff" fill="none" stroke-width="2.5" marker-end="url(#a80bcff)"/>
+<rect x="512" y="211" width="416" height="181" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="513" y="228" width="4" height="147" rx="2" fill="#ffc77d" stroke="#ffc77d"/>
+<text x="534" y="243" text-anchor="start" font-size="16" fill="#ffc77d" font-weight="700">02    STAGING</text>
+<text x="534" y="280" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Replay the household</text>
+<text x="534" y="313" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Simulated switches and calls</text>
+<text x="534" y="339" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Duplicate messages and outages</text>
+<text x="534" y="365" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Independent acceptance tests</text>
+<path d="M929 298 h45" stroke="#ffc77d" fill="none" stroke-width="2.5" marker-end="url(#affc77d)"/>
+<rect x="976" y="211" width="416" height="181" rx="16" fill="#14263b" stroke="#304861"/>
+<rect x="977" y="228" width="4" height="147" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="998" y="243" text-anchor="start" font-size="16" fill="#64edc3" font-weight="700">03    PRODUCTION</text>
+<text x="998" y="280" text-anchor="start" font-size="25" fill="#f3f8ff" font-weight="700">Last approved release</text>
+<text x="998" y="313" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Goose · rules · speech service</text>
+<text x="998" y="339" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Real devices and personal data</text>
+<text x="998" y="365" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">Health checks and rollback</text>
+<path d="M1184 394 V448 H256 V394" stroke="#e4adff" fill="none" stroke-width="2.5" marker-end="url(#ae4adff)"/>
+<rect x="438" y="426" width="564" height="45" rx="12" fill="#262743" stroke="#785e9b"/>
+<text x="720" y="455" text-anchor="middle" font-size="20" fill="#e4adff" font-weight="700">Failed health check → revert and file a defect</text>
+<text x="48" y="528" text-anchor="start" font-size="29" fill="#f3f8ff" font-weight="700">Proposed memory budget</text>
+<text x="1392" y="526" text-anchor="end" font-size="17" fill="#bed0e5" font-weight="700">GB   /   PLANNING ESTIMATES ONLY</text>
+<rect x="48" y="554" width="758.25" height="57" rx="5" fill="#80bcff" stroke="#80bcff"/>
+<text x="428.625" y="591" text-anchor="middle" font-size="23" fill="#091523" font-weight="700">290</text>
+<rect x="48" y="640" width="14" height="14" rx="3" fill="#80bcff" stroke="#80bcff"/>
+<text x="74" y="656" text-anchor="start" font-size="21" fill="#f3f8ff" font-weight="600">Large coding weights</text>
+<rect x="809.25" y="554" width="112.5" height="57" rx="5" fill="#64edc3" stroke="#64edc3"/>
+<text x="867.0" y="591" text-anchor="middle" font-size="23" fill="#091523" font-weight="700">44</text>
+<rect x="508" y="640" width="14" height="14" rx="3" fill="#64edc3" stroke="#64edc3"/>
+<text x="534" y="656" text-anchor="start" font-size="21" fill="#f3f8ff" font-weight="600">Voice, small model and vision</text>
+<rect x="924.75" y="554" width="123.0" height="57" rx="5" fill="#ffc77d" stroke="#ffc77d"/>
+<text x="987.75" y="591" text-anchor="middle" font-size="23" fill="#091523" font-weight="700">48</text>
+<rect x="968" y="640" width="14" height="14" rx="3" fill="#ffc77d" stroke="#ffc77d"/>
+<text x="994" y="656" text-anchor="start" font-size="21" fill="#f3f8ff" font-weight="600">Build, staging and live apps</text>
+<rect x="1050.75" y="554" width="91.5" height="57" rx="5" fill="#e4adff" stroke="#e4adff"/>
+<text x="1098.0" y="591" text-anchor="middle" font-size="23" fill="#091523" font-weight="700">36</text>
+<rect x="48" y="688" width="14" height="14" rx="3" fill="#e4adff" stroke="#e4adff"/>
+<text x="74" y="704" text-anchor="start" font-size="21" fill="#f3f8ff" font-weight="600">macOS, data and services</text>
+<rect x="1145.25" y="554" width="243.75" height="57" rx="5" fill="#a7bbd4" stroke="#a7bbd4"/>
+<text x="1268.625" y="591" text-anchor="middle" font-size="23" fill="#091523" font-weight="700">94</text>
+<rect x="508" y="688" width="14" height="14" rx="3" fill="#a7bbd4" stroke="#a7bbd4"/>
+<text x="534" y="704" text-anchor="start" font-size="21" fill="#f3f8ff" font-weight="600">Unallocated reserve</text>
+<text x="48" y="774" text-anchor="start" font-size="20" fill="#bed0e5" font-weight="400">290 GB represents the larger Qwen3-Coder 480B download. Budget separately for context and runtime overhead.</text>
+<path d="M48 822 H1392" stroke="#39516a" fill="none" stroke-width="2.5"/>
+<text x="48" y="868" text-anchor="start" font-size="18" fill="#ffc77d" font-weight="700">PROVE IT</text>
+<text x="174" y="869" text-anchor="start" font-size="21" fill="#f3f8ff" font-weight="400">Run a build during a call. Measure delay, memory pressure and dropped audio. Pause the build on regression.</text>
+</svg>

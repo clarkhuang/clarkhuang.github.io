@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:03.999
+Imagine the internet goes down while your coding assistant is
+
+00:00:03.999 --> 00:00:06.261
+fixing a bug. Can it finish?
+
+00:00:06.261 --> 00:00:09.653
+In this first lab, we’ll prove where a single request
+
+00:00:09.653 --> 00:00:11.796
+went. Open a blank project.
+
+00:00:11.796 --> 00:00:15.247
+Give it one job. Write a function that converts the
+
+00:00:15.247 --> 00:00:17.866
+temperature from Celsius to Fahrenheit.
+
+00:00:18.750 --> 00:00:22.182
+In T three, select Open Code, then choose the provider
+
+00:00:22.182 --> 00:00:24.963
+you configured for the local Ollama server.
+
+00:00:24.963 --> 00:00:27.862
+Think of those as three separate decisions.
+
+00:00:27.862 --> 00:00:30.466
+The editor gives you a place to work.
+
+00:00:30.466 --> 00:00:32.418
+The agent operates the tools.
+
+00:00:32.418 --> 00:00:35.022
+The model generates a proposed answer.
+
+00:00:35.917 --> 00:00:38.420
+Add a unique marker to the prompt.
+
+00:00:38.420 --> 00:00:41.290
+Ask the agent to put that marker in a test
+
+00:00:41.290 --> 00:00:45.137
+name. Watch the local server log and compare timestamps.
+
+00:00:45.137 --> 00:00:48.679
+Now run the test. Zero degrees Celsius should give you
+
+00:00:48.679 --> 00:00:53.137
+thirty two degrees Fahrenheit. The marker helps trace the request.
+
+00:00:53.137 --> 00:00:55.213
+The assertion checks the code.
+
+00:00:56.083 --> 00:00:58.441
+Here’s the test I care about most.
+
+00:00:58.441 --> 00:01:01.329
+In your isolated lab, stop the model server.
+
+00:01:01.329 --> 00:01:04.158
+Change the marker and run the request again.
+
+00:01:04.158 --> 00:01:06.869
+If you still get an answer, investigate.
+
+00:01:06.869 --> 00:01:08.755
+Did the agent use a cache?
+
+00:01:08.755 --> 00:01:10.994
+Was a second provider available?
+
+00:01:10.994 --> 00:01:14.707
+Even an automatic title generator can send text elsewhere.
+
+00:01:15.583 --> 00:01:19.245
+Restart the endpoint. Add a short spoken request while the
+
+00:01:19.245 --> 00:01:22.335
+coding job runs. Measure the time from the end of
+
+00:01:22.335 --> 00:01:24.967
+your sentence to the first audible reply.
+
+00:01:24.967 --> 00:01:27.885
+If the delay grows, stop admitting batch jobs.
+
+00:01:27.885 --> 00:01:31.032
+A larger computer gives you more room, but it still
+
+00:01:31.032 --> 00:01:32.863
+needs a scheduling policy.
+
+00:01:33.750 --> 00:01:37.606
+Save the provider settings without credentials, the model digest, the
+
+00:01:37.606 --> 00:01:40.085
+network observations and the test result.
+
+00:01:40.085 --> 00:01:43.169
+Repeat the experiment with the finished application.
+
+00:01:43.169 --> 00:01:46.970
+Building with local inference and operating with local inference are
+
+00:01:46.970 --> 00:01:50.165
+two different claims. By the end of this course, you
+
+00:01:50.165 --> 00:01:52.038
+should have evidence for both.

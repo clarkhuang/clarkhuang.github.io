@@ -62,7 +62,7 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [23. Chat Talks, Agents Act](https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/index.md) (1:27)
 
-- [24. Don't Obey the Paste](https://clarkhuang.github.io/ai-tips/24-dont-obey-the-paste/index.md) (1:27)
+- [24. Don't Obey the Paste](https://clarkhuang.github.io/ai-tips/24-dont-obey-the-paste/index.md) (1:26)
 
 ### Software Engineering 101
 
@@ -118,16 +118,47 @@ Public lesson playback saves progress on this device. Use the account player for
 
 ### Software Engineering 401
 
-- [1. Build the platform first](https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/index.md) (2:49)
+- [1. Build the platform first](https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/index.md) (2:48)
+
 - [2. Rehearse provisioning](https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/index.md) (1:52)
+
 - [3. Organize one repository](https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/index.md) (1:47)
+
 - [4. Encode the rules](https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/index.md) (1:53)
+
 - [5. Prepare Google Cloud](https://clarkhuang.github.io/software-engineering-401/05-prepare-google-cloud/index.md) (1:57)
+
 - [6. Build the employee console](https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/index.md) (1:56)
-- [7. Connect a data source](https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/index.md) (2:02)
+
+- [7. Connect a data source](https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/index.md) (2:01)
+
 - [8. Verify a release](https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/index.md) (1:50)
-- [9. Operate by exception](https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/index.md) (2:02)
+
+- [9. Operate by exception](https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/index.md) (2:01)
+
 - [10. Hand it to another team](https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/index.md) (2:03)
+
+### Software Engineering 501
+
+- [1. Prove the model is local](https://clarkhuang.github.io/software-engineering-501/01/index.md) (1:52)
+
+- [2. Give each specialist a limited job](https://clarkhuang.github.io/software-engineering-501/02/index.md) (1:54)
+
+- [3. Answer a call without moving a number](https://clarkhuang.github.io/software-engineering-501/03/index.md) (1:59)
+
+- [4. Turn a message into one task](https://clarkhuang.github.io/software-engineering-501/04/index.md) (1:45)
+
+- [5. Build the local controller](https://clarkhuang.github.io/software-engineering-501/05/index.md) (1:48)
+
+- [6. Connect the web console and mobile app](https://clarkhuang.github.io/software-engineering-501/06/index.md) (1:49)
+
+- [7. Build a voice-first interface](https://clarkhuang.github.io/software-engineering-501/07/index.md) (1:51)
+
+- [8. Choose the right camera view](https://clarkhuang.github.io/software-engineering-501/08/index.md) (1:55)
+
+- [9. Rehearse an internet outage](https://clarkhuang.github.io/software-engineering-501/09/index.md) (1:57)
+
+- [10. Repair a failure without expanding authority](https://clarkhuang.github.io/software-engineering-501/10/index.md) (2:02)
 
 ### Silicon Valley C Players
 
@@ -135,7 +166,7 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [Sick, Well, Fit](https://clarkhuang.github.io/book/chapters/36-sick-well-fit/index.md)
 
-[Book preview and audiobook](/book/) · [SE 301 playbook](/software-engineering-301/) · [SE 401 lessons](/software-engineering-401/)
+[Book preview and audiobook](/book/) · [SE 301 playbook](/software-engineering-301/) · [SE 401 lessons](/software-engineering-401/) · [SE 501 lessons](/software-engineering-501/)
 
 ## For agents
 

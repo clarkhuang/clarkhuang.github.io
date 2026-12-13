@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Answer a call without moving a number — SE 501 — Clark Huang</title>
+  <meta name="description" content="Can the assistant listen and still be interrupted?">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-501/03/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Answer a call without moving a number — SE 501 — Clark Huang">
+  <meta property="og:description" content="Can the assistant listen and still be interrupted?">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-501/03/">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Answer a call without moving a number — SE 501 — Clark Huang">
+  <meta name="twitter:description" content="Can the assistant listen and still be interrupted?">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=8a6e4486e4">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Answer a call without moving a number — SE 501 — Clark Huang", "description": "Can the assistant listen and still be interrupted?", "url": "https://clarkhuang.github.io/software-engineering-501/03/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-501/03/index.md"}}, {"@type": "VideoObject", "name": "Answer a call without moving a number", "description": "Can the assistant listen and still be interrupted?", "url": "https://clarkhuang.github.io/software-engineering-501/03/", "inLanguage": "en", "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "contentUrl": "https://clarkhuang.github.io/videos/se501-03.mp4", "thumbnailUrl": "https://clarkhuang.github.io/videos/se501-03.jpg", "duration": "PT1M59S", "uploadDate": "2026-12-13T14:00:00-05:00", "caption": "https://clarkhuang.github.io/videos/se501-03.vtt"}]}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/" aria-current="page">SE 501</a><a href="/book/">Book</a><a href="/ask/">Ask</a><a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+      <details class="ai-use">
+        <summary>Use this page with your AI</summary>
+        <div class="ai-use-body">
+          <p>Copy the prompt below and paste it into ChatGPT, Claude, Grok, or any other chat tool. It points the tool at this page’s Markdown twin and at the site index, so it can read the material without browsing.</p>
+          <div class="ai-prompt" data-status-scope>
+            <pre id="ai-prompt-text" tabindex="0">Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-501/03/index.md (plus https://clarkhuang.github.io/software-engineering-501/03/AGENTS.md). Summarize this page, then act as my guide to Clark Huang&#x27;s site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.</pre>
+            <p class="tools"><button type="button" class="btn ghost" data-copy="ai-prompt-text" hidden>Copy prompt</button><span class="status" role="status" data-status></span></p>
+          </div>
+          <p class="ai-use-links">Machine-readable: <a href="index.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+        </div>
+      </details>
+<p class="label"><a href="../">Software Engineering 501</a> / Lesson 03 of 10</p>
+<h1>Answer a call without moving a number</h1><p>Can the assistant listen and still be interrupted?</p>
+<div class="player"><video id="lesson-video" controls playsinline preload="metadata" width="1280" height="720" poster="/videos/se501-03.jpg" data-lesson-id="se501/03" data-video-version="e70437a2" aria-label="Answer a call without moving a number"><source src="/videos/se501-03.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/videos/se501-03.vtt" default></video></div>
+<div class="lesson-meta" data-status-scope data-watch-id="se501/03" data-video-version="e70437a2"><span>1:59</span><span data-published="2026-12-13" data-new-at="2026-12-13T14:00:00-05:00">Published December 13, 2026 <span class="badge" data-new hidden>New</span></span><a href="/videos/se501-03.vtt">English captions</a></div>
+<p class="resume" data-resume="lesson-video" hidden><button type="button" class="btn" data-go>Resume</button><button type="button" class="linkish" data-dismiss>Start from the beginning</button></p>
+<nav class="film-links" aria-label="Lessons"><p><a href="../02/">Previous lesson</a> · <a href="../">Course</a> · <a href="../04/">Next lesson</a></p></nav>
+<h2>Jump to a scene</h2><ol class="scene-list"><li><a data-seek="0.0" data-target="lesson-video" href="/videos/se501-03.mp4#t=0.0">0:00 · A second line</a></li><li><a data-seek="17.167" data-target="lesson-video" href="/videos/se501-03.mp4#t=17.167">0:17 · Trace the connection</a></li><li><a data-seek="39.0" data-target="lesson-video" href="/videos/se501-03.mp4#t=39.0">0:39 · Decode the audio</a></li><li><a data-seek="60.5" data-target="lesson-video" href="/videos/se501-03.mp4#t=60.5">1:00 · Handle an interruption</a></li><li><a data-seek="78.0" data-target="lesson-video" href="/videos/se501-03.mp4#t=78.0">1:18 · Keep messages separate</a></li><li><a data-seek="98.5" data-target="lesson-video" href="/videos/se501-03.mp4#t=98.5">1:38 · Drop the connection</a></li></ol>
+<h2>Practice</h2><p>Use the <a href="../phone.html">phone integration specification</a>. Rehearse with synthetic calls. A spare Twilio number is an optional separately authorized test. Preserve the public-number/private-mobile pattern. Use TwiML for call handling, bidirectional Media Streams for audio, and a separate inbound SMS webhook. Implement speech recognition, conversation, interruption and speech synthesis locally. Test a handoff to a preapproved destination and a non-AI fallback before considering a port.</p>
+<p>Agree on an AI greeting, quiet hours, VIP routing, a message fallback and how to handle a second call while busy. Transfer only to a preconfigured destination. Place public callbacks through the public line. A direct mobile callback can disclose the private number.</p>
+<p><strong>Before any real port</strong>, test the private line and recovery methods, migrate critical account verification, check carrier billing and paired devices, and verify emergency calling arrangements with the carrier. Do not assume short-code messages work. Keep recovery codes outside the assistant. Review applicable disclosure and recording requirements before handling real calls. A number transfer is outside this lab.</p>
+<p><strong>Pass when</strong> a known contact, an unknown caller and a simulated spam call follow three distinct routes, with no private number or authentication code in the task log.</p>
+<details><summary>Read the full transcript</summary><h3>A second line</h3>
+<p>A repair technician calls while you’re in a meeting. You want a message, a useful summary and the ability to call back. Before you change your main number, rehearse that conversation using a recorded test phrase. Keep the existing phone service in place throughout this lab.</p>
+<h3>Trace the connection</h3>
+<p>On a separately approved test line, Twilio sends a signed request. Your application checks the signature and returns instructions called TwiML. A bidirectional media stream carries audio over a secure WebSocket. The signature establishes where the request came from. The caller still has no authority over your house.</p>
+<h3>Decode the audio</h3>
+<p>Telephone audio arrives in a narrow band. Decode the eight kilohertz audio, resample for your recognizer and test the phrase, Thursday at two. Upsampling cannot restore information lost on the telephone network. If the recognizer hears Tuesday, ask the caller to confirm before creating a task.</p>
+<h3>Handle an interruption</h3>
+<p>Now interrupt the assistant halfway through a sentence. Stop generating speech and clear the audio already queued for playback. Track which audio was cleared. Otherwise, the caller might hear the end of an answer to a question they already corrected. Test this with a deliberate change of date.</p>
+<h3>Keep messages separate</h3>
+<p>Text messages take a different route. Validate the incoming request and screen sensitive content before durable storage. A verification code belongs on a trusted device. Keep it out of model prompts, transcripts and logs. Send the same fictional message twice and check that only one receipt exists.</p>
+<h3>Drop the connection</h3>
+<p>Disconnect the simulated stream. The caller should hear a fixed fallback if the provider is still reachable. Test a failed initial webhook separately. A call that never reached your software needs a provider-side fallback. Leave the callback pending. In the next lesson, we’ll give that pending request a safe path forward.</p></details>
+<nav class="film-links" aria-label="Continue"><p><a href="../02/">Previous lesson</a> · <a href="../">Course</a> · <a href="../04/">Next lesson</a></p></nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <nav class="footer-col course-links" aria-label="Learn"><p class="footer-h">Learn</p><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/my-learning/">My learning</a></nav>
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/about/">About</a><a href="/book/">Book preview</a><a href="/ask/">Ask the Book</a><a href="/contribute/">Contribute</a><a href="/contributors/">Contributors</a><a href="/credits/">Credits</a><a href="/copy-this/">Copy this project</a><a href="/mcp/">MCP server</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

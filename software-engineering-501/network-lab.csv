@@ -1,0 +1,10 @@
+Package,Product,Quantity,Unit USD,Extended USD,Source,Amazon search
+Core,Ubiquiti UCG-Fiber,1,307,307,https://store.ui.com/us/en/products/ucg-fiber,https://www.amazon.com/s?k=Ubiquiti+UCG-Fiber
+Core,Ubiquiti USW-Pro-Max-16-PoE,1,439,439,https://store.ui.com/us/en/products/usw-pro-max-16-poe,https://www.amazon.com/s?k=Ubiquiti+USW-Pro-Max-16-PoE
+Core,Ubiquiti U7-Pro,3,208,624,https://store.ui.com/us/en/products/u7-pro,https://www.amazon.com/s?k=Ubiquiti+U7-Pro
+Core,Ubiquiti UACC-DAC-SFP10-0.5M,1,13,13,https://store.ui.com/us/en/products/10gbps-direct-attach-cable?variant=uacc-dac-sfp10-05m,https://www.amazon.com/s?k=Ubiquiti+UACC-DAC-SFP10-0.5M
+Optional,Ubiquiti U-PoE+ 30W,0,15,0,https://store.ui.com/us/en/products/u-poe-plus,https://www.amazon.com/s?k=Ubiquiti+U-PoE%2B+30W
+Optional,Ubiquiti U7 Outdoor,0,219,0,https://store.ui.com/us/en/products/u7-outdoor,https://www.amazon.com/s?k=Ubiquiti+U7+Outdoor
+Pilot,Reolink FE-W,1,180,180,https://www.walmart.com/ip/5638226340,https://www.amazon.com/s?k=Reolink+FE-W
+Pilot,Tapo C120,2,35,70,https://www.tp-link.com/us/home-networking/cloud-camera/tapo-c120/fb01/,https://www.amazon.com/s?k=Tapo+C120
+Optional,Aqara G100,0,40,0,https://us.aqara.com/products/camera-g100,https://www.amazon.com/s?k=Aqara+G100

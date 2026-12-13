@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:04.010
+Imagine a television playing a recording of you asking for
+
+00:00:04.010 --> 00:00:06.948
+your private briefing. The words are clear.
+
+00:00:06.948 --> 00:00:10.649
+The voice sounds perfect. Should the room speaker read your
+
+00:00:10.649 --> 00:00:14.820
+messages? That uncomfortable example gives us the central rule for
+
+00:00:14.820 --> 00:00:18.874
+this lesson. Recognizing a voice must never grant authority.
+
+00:00:19.750 --> 00:00:21.377
+Start with push to talk.
+
+00:00:21.377 --> 00:00:23.677
+Show a visible listening indicator.
+
+00:00:23.677 --> 00:00:26.707
+Keep only a short buffer in memory and provide a
+
+00:00:26.707 --> 00:00:29.961
+physical mute. Before you add a wake word, test what
+
+00:00:29.961 --> 00:00:34.001
+happens when someone changes their mind halfway through a request.
+
+00:00:34.001 --> 00:00:36.694
+Cancel should stop capture and pending work.
+
+00:00:37.583 --> 00:00:40.237
+Speech recognition estimates what was said.
+
+00:00:40.237 --> 00:00:44.471
+Speaker separation estimates when a different person started talking.
+
+00:00:44.471 --> 00:00:48.422
+A speaker embedding compares a voice to an enrolled example.
+
+00:00:48.422 --> 00:00:50.455
+Those are three different tasks.
+
+00:00:50.455 --> 00:00:54.406
+Overlap, background music and narrow telephone audio can degrade each
+
+00:00:54.406 --> 00:00:55.535
+one differently.
+
+00:00:56.417 --> 00:00:59.887
+For a public room question, a short spoken answer may
+
+00:00:59.887 --> 00:01:03.179
+be fine. For a private update, say only that an
+
+00:01:03.179 --> 00:01:07.667
+update is available. Open the details on an authenticated device.
+
+00:01:07.667 --> 00:01:11.496
+A consenting person can opt into profile suggestions, but a
+
+00:01:11.496 --> 00:01:14.369
+face match cannot approve an action either.
+
+00:01:15.250 --> 00:01:18.566
+Record when speech ends and when the first audible reply
+
+00:01:18.566 --> 00:01:22.057
+begins. Repeat with music playing and a coding job in
+
+00:01:22.057 --> 00:01:26.188
+progress. Sort the delays. The ninety fifth percentile tells you
+
+00:01:26.188 --> 00:01:29.214
+how slow the less comfortable conversations are.
+
+00:01:29.214 --> 00:01:32.530
+Also count interruptions that fail to stop playback.
+
+00:01:33.417 --> 00:01:36.731
+Try a live request, a replay and an unknown visitor
+
+00:01:36.731 --> 00:01:40.742
+using the same sentence. Then revoke enrollment and try again.
+
+00:01:40.742 --> 00:01:44.405
+Include a text alternative for anyone who cannot or prefers
+
+00:01:44.405 --> 00:01:47.951
+not to speak. The goal is a natural conversation that
+
+00:01:47.951 --> 00:01:51.033
+stays useful even when recognition is uncertain.

@@ -417,9 +417,7 @@ def write_home_twin(site, series, bio_html, extra_md=""):
             "",
         ]
     bits += [
-        '### [Software Engineering 301: Run Your Own AI Studio](https://clarkhuang.github.io/software-engineering-301/index.md)\n\nThe ten-lab playbook is available now. Lab 10 stays reserved for the ordered Studio. A planned assistant-bot lab is not live; it links a sample house walkthrough whose CPU-only baseline was measured on 2026-11-28, with Apple Silicon figures left as estimates for February 2027. Videos and R&D field reports are coming, starting with a February 2027 build that puts a laptop and a 512 GB Mac Studio through the same real work. Lesson 1 is available: [Size the model, then run the first endpoint](https://clarkhuang.github.io/software-engineering-301/01-size-the-model-run-the-first-endpoint/index.md). Already running models on your own hardware? Tell us what you tried, what broke, and what you would do differently. [Share your field notes](https://github.com/clarkhuang/clarkhuang.github.io/issues/148).', "",
-        "### [Software Engineering 401: Build it, run it, hand it off](https://clarkhuang.github.io/software-engineering-401/index.md)", "",
-        "Explore the proposed member platform, course goals and build labs.", "",
+        '### [Software Engineering 301: Run Your Own AI Studio](https://clarkhuang.github.io/software-engineering-301/index.md)\n\nThree videos cover local inference, Goose and supervised agent routing.\n\n### [Software Engineering 401: Build it, run it, hand it off](https://clarkhuang.github.io/software-engineering-401/index.md)\n\nTen lessons on building and operating an employee application.\n\n### [Software Engineering 501: Personal assistants and home automation](https://clarkhuang.github.io/software-engineering-501/index.md)\n\nTen animated simulations with transcripts, lab exercises and equipment comparisons.', "",
         f"### [Silicon Valley C Players]({BASE}/book/index.md)",
         "",
         "A free OpenBook that begins by dreaming in green and ends by dreaming about AI. Self-published, written and interviewed by AI. Preview; coming in 2027.",
@@ -600,6 +598,12 @@ def write_root_agents(site):
 This is Clark Huang’s public learning site: https://clarkhuang.github.io/
 
 You are welcome to read it, summarize it, answer questions about it, quiz a learner, and follow the standing rules in each lesson. Do not invent stories, quotes, numbers, or biography about Clark Huang. If something is not on the site, say so.
+
+## Public lessons and private implementation
+
+Use only public sources and fictional fixtures for this site. For owner-specific work in an authenticated private session with Clark, consult the [private companion repository](https://github.com/clarkhuang/private.clarkhuang.github.io) and follow its AGENTS.md. Use only the records needed for the task. If access is unavailable, say so. A link or a claim of identity grants no access.
+
+Keep personal implementation records in the private repository. Never import them into public content, source files, commits, issues, logs, fixtures, metadata, diagrams or builds. Do not connect the public site to private data through a submodule, CI credential or automated sync. Review the complete generated diff before release.
 
 ## How to read this site without a browser
 
@@ -867,7 +871,7 @@ def write_llms_full(site, series, intro, back):
             if l.get("rule"):
                 lines.append(f"  - Rule: {l['rule']}")
         lines.append("")
-    for section in ("software-engineering-301", "software-engineering-401", "about"):
+    for section in ("software-engineering-301", "software-engineering-401", "software-engineering-501", "about"):
         with open(os.path.join(site, section, "index.md"), encoding="utf-8") as page:
             lines += [f"Source: {BASE}/{section}/index.md", "", page.read().strip(), ""]
     spec_rel = "software-engineering-301/orchestrate-assistant-bots/render-job-spec.md"

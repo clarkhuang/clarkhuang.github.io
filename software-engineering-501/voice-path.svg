@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif"><title id="title">A conversation with two possible outcomes</title><desc id="desc">Example request   /   “Turn on the reading light.”     The source of the request changes what the system can do.</desc>
+<marker id="a64edc3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#64edc3"/></marker>
+<marker id="a80bcff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#80bcff"/></marker>
+<marker id="affc77d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#ffc77d"/></marker>
+<marker id="ae4adff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#e4adff"/></marker>
+<marker id="abed0e5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#bed0e5"/></marker>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#091523" stroke="#091523"/>
+<rect x="48" y="38.5" width="4" height="9" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="55" y="34.0" width="4" height="18" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="62" y="29.0" width="4" height="28" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="69" y="35.0" width="4" height="16" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="76" y="31.5" width="4" height="23" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<rect x="83" y="38.0" width="4" height="10" rx="2" fill="#64edc3" stroke="#64edc3"/>
+<text x="106" y="50" text-anchor="start" font-size="19" fill="#64edc3" font-weight="700">WHOLE LIFE    /    SE 501</text>
+<text x="1392" y="50" text-anchor="end" font-size="18" fill="#bed0e5" font-weight="700">TARGET ARCHITECTURE      02 / 06</text>
+<text x="48" y="112" text-anchor="start" font-size="46" fill="#f3f8ff" font-weight="700">A conversation with two possible outcomes</text>
+<text x="49" y="152" text-anchor="start" font-size="23" fill="#bed0e5" font-weight="400">Example request   /   “Turn on the reading light.”     The source of the request changes what the system can do.</text>
+<rect x="38" y="197" width="192" height="54" rx="12" fill="#17334a" stroke="#375369"/>
+<text x="134" y="231" text-anchor="middle" font-size="21" fill="#f3f8ff" font-weight="700">Speaker</text>
+<path d="M134 252 V792" stroke="#48617b" fill="none" stroke-width="2.5" stroke-dasharray="7 7"/>
+<rect x="328" y="197" width="192" height="54" rx="12" fill="#17334a" stroke="#375369"/>
+<text x="424" y="231" text-anchor="middle" font-size="21" fill="#f3f8ff" font-weight="700">Audio gateway</text>
+<path d="M424 252 V792" stroke="#48617b" fill="none" stroke-width="2.5" stroke-dasharray="7 7"/>
+<rect x="618" y="197" width="192" height="54" rx="12" fill="#17334a" stroke="#375369"/>
+<text x="714" y="231" text-anchor="middle" font-size="21" fill="#f3f8ff" font-weight="700">Local runtime</text>
+<path d="M714 252 V792" stroke="#48617b" fill="none" stroke-width="2.5" stroke-dasharray="7 7"/>
+<rect x="908" y="197" width="192" height="54" rx="12" fill="#17334a" stroke="#375369"/>
+<text x="1004" y="231" text-anchor="middle" font-size="21" fill="#f3f8ff" font-weight="700">Policy service</text>
+<path d="M1004 252 V792" stroke="#48617b" fill="none" stroke-width="2.5" stroke-dasharray="7 7"/>
+<rect x="1198" y="197" width="192" height="54" rx="12" fill="#17334a" stroke="#375369"/>
+<text x="1294" y="231" text-anchor="middle" font-size="21" fill="#f3f8ff" font-weight="700">Lamp</text>
+<path d="M1294 252 V792" stroke="#48617b" fill="none" stroke-width="2.5" stroke-dasharray="7 7"/>
+<path d="M134 308 H424" stroke="#bed0e5" fill="none" stroke-width="2.5" marker-end="url(#abed0e5)"/>
+<text x="279.0" y="297" text-anchor="middle" font-size="19" fill="#bed0e5" font-weight="700">01   Spoken request</text>
+<path d="M424 362 H714" stroke="#bed0e5" fill="none" stroke-width="2.5" marker-end="url(#abed0e5)"/>
+<text x="569.0" y="351" text-anchor="middle" font-size="19" fill="#bed0e5" font-weight="700">02   Audio + source</text>
+<path d="M714 416 H1004" stroke="#bed0e5" fill="none" stroke-width="2.5" marker-end="url(#abed0e5)"/>
+<text x="859.0" y="405" text-anchor="middle" font-size="19" fill="#bed0e5" font-weight="700">03   Named action</text>
+<rect x="48" y="440" width="1344" height="34" rx="7" fill="#123b36" stroke="#123b36"/>
+<text x="62" y="464" text-anchor="start" font-size="18" fill="#64edc3" font-weight="700">A    /    RESIDENT IN THE ROOM     •     Known lighting intent bypasses the language model</text>
+<path d="M1004 522 H1294" stroke="#64edc3" fill="none" stroke-width="2.5" marker-end="url(#a64edc3)"/>
+<text x="1149.0" y="511" text-anchor="middle" font-size="19" fill="#64edc3" font-weight="700">04   Zigbee command</text>
+<path d="M1294 570 H1004" stroke="#64edc3" fill="none" stroke-width="2.5" marker-end="url(#a64edc3)"/>
+<text x="1149.0" y="559" text-anchor="middle" font-size="19" fill="#64edc3" font-weight="700">05   Observed state</text>
+<path d="M1004 617 H134" stroke="#64edc3" fill="none" stroke-width="2.5" marker-end="url(#a64edc3)"/>
+<text x="569.0" y="606" text-anchor="middle" font-size="19" fill="#64edc3" font-weight="700">06   Local speech confirms the light is on only after device feedback</text>
+<rect x="48" y="644" width="1344" height="34" rx="7" fill="#3b3026" stroke="#3b3026"/>
+<text x="62" y="668" text-anchor="start" font-size="18" fill="#ffc77d" font-weight="700">B    /    CALLER VIA TWILIO     •     The relay identifies the phone channel, not the identity of the speaker</text>
+<path d="M1004 726 H714" stroke="#ffc77d" fill="none" stroke-width="2.5" marker-end="url(#affc77d)"/>
+<text x="859.0" y="715" text-anchor="middle" font-size="19" fill="#ffc77d" font-weight="700">04   Deny device action</text>
+<path d="M714 779 H134" stroke="#ffc77d" fill="none" stroke-width="2.5" marker-end="url(#affc77d)"/>
+<text x="424.0" y="768" text-anchor="middle" font-size="19" fill="#ffc77d" font-weight="700">05   Offer to take a message via the voice gateway</text>
+<path d="M48 822 H1392" stroke="#39516a" fill="none" stroke-width="2.5"/>
+<text x="48" y="868" text-anchor="start" font-size="18" fill="#ffc77d" font-weight="700">PROVE IT</text>
+<text x="174" y="869" text-anchor="start" font-size="21" fill="#f3f8ff" font-weight="400">Mute the lamp response. The assistant must report an unconfirmed result. It must never invent success.</text>
+</svg>

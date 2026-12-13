@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:02.193
+The technician left a message.
+
+00:00:02.193 --> 00:00:04.406
+A webhook delivered it right away.
+
+00:00:04.406 --> 00:00:07.699
+Six hours later a scheduled import found the same call.
+
+00:00:07.699 --> 00:00:09.211
+Each worker did its job.
+
+00:00:09.211 --> 00:00:11.586
+Together, they created two appointments.
+
+00:00:11.586 --> 00:00:14.231
+To fix this, we need to decide what makes two
+
+00:00:14.231 --> 00:00:15.850
+deliveries the same event.
+
+00:00:16.750 --> 00:00:18.523
+Start with a stable key.
+
+00:00:18.523 --> 00:00:22.129
+Include the provider, line, call identifier and the kind of
+
+00:00:22.129 --> 00:00:25.854
+event. Two different calls from the same person must remain
+
+00:00:25.854 --> 00:00:29.637
+distinct. A ringing event and a completed call also mean
+
+00:00:29.637 --> 00:00:33.361
+different things. Matching the text alone would erase those
+
+00:00:33.361 --> 00:00:34.366
+distinctions.
+
+00:00:35.250 --> 00:00:38.536
+Store the accepted event and the work it creates in
+
+00:00:38.536 --> 00:00:42.856
+one database transaction. Imagine the process stops just after that
+
+00:00:42.856 --> 00:00:47.297
+transaction commits. On restart, the queued work is still there.
+
+00:00:47.297 --> 00:00:50.583
+If the provider tries again, the unique key lets you
+
+00:00:50.583 --> 00:00:52.530
+return the existing receipt.
+
+00:00:53.417 --> 00:00:55.409
+The caller said Thursday at two.
+
+00:00:55.409 --> 00:00:58.640
+The property and the owner are in different time zones.
+
+00:00:58.640 --> 00:01:01.601
+Resolve the date in the property’s time zone and read
+
+00:01:01.601 --> 00:01:05.424
+it back. A free calendar slot makes the appointment possible.
+
+00:01:05.424 --> 00:01:08.009
+It still doesn’t mean the owner has agreed.
+
+00:01:08.917 --> 00:01:13.375
+Prepare a callback draft with the recipient, purpose and expiration.
+
+00:01:13.375 --> 00:01:16.989
+Now change one digit in the destination after approval.
+
+00:01:16.989 --> 00:01:19.941
+The previous decision has to become invalid.
+
+00:01:19.941 --> 00:01:22.832
+Bind the confirmation to the exact request.
+
+00:01:22.832 --> 00:01:26.869
+Treat a request for entry as an entirely separate decision.
+
+00:01:27.750 --> 00:01:30.147
+Run the original pair of events again.
+
+00:01:30.147 --> 00:01:32.655
+Expect one draft and zero outgoing calls.
+
+00:01:32.655 --> 00:01:36.557
+Then simulate a timeout after a provider accepted a request.
+
+00:01:36.557 --> 00:01:38.898
+Check its receipt before trying again.
+
+00:01:38.898 --> 00:01:42.410
+A missing response tells you what your application knows.
+
+00:01:42.410 --> 00:01:45.030
+It doesn’t tell you what the provider did.

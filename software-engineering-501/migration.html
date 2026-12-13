@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Replacing Grok Bot and improving the system — Software Engineering 501 — Clark Huang</title>
+  <meta name="description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-501/migration.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Replacing Grok Bot and improving the system — Software Engineering 501 — Clark Huang">
+  <meta property="og:description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-501/migration.html">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Replacing Grok Bot and improving the system — Software Engineering 501 — Clark Huang">
+  <meta name="twitter:description" content="A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=8a6e4486e4">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Replacing Grok Bot and improving the system — Software Engineering 501 — Clark Huang", "description": "A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.", "url": "https://clarkhuang.github.io/software-engineering-501/migration.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-501/index.md"}}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/" aria-current="page">SE 501</a><a href="/book/">Book</a><a href="/ask/">Ask</a><a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+      <details class="ai-use">
+        <summary>Use this page with your AI</summary>
+        <div class="ai-use-body">
+          <p>Copy the prompt below and paste it into ChatGPT, Claude, Grok, or any other chat tool. It points the tool at this page’s Markdown twin and at the site index, so it can read the material without browsing.</p>
+          <div class="ai-prompt" data-status-scope>
+            <pre id="ai-prompt-text" tabindex="0">Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-501/index.md (plus https://clarkhuang.github.io/software-engineering-501/AGENTS.md). Summarize this page, then act as my guide to Clark Huang&#x27;s site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.</pre>
+            <p class="tools"><button type="button" class="btn ghost" data-copy="ai-prompt-text" hidden>Copy prompt</button><span class="status" role="status" data-status></span></p>
+          </div>
+          <p class="ai-use-links">Machine-readable: <a href="index.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+        </div>
+      </details>
+<p class="label">SE 501 · Personal assistants and home automation</p><h1 id="se-501-replacing-grok-bot-and-improving-the-system">SE 501 · Replacing Grok Bot and improving the system</h1>
+<p><a href="./">Ten labs</a> · <a href="reference.html">Reference</a> · <a href="clients.html">Web and mobile</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a> · <a href="equipment.html">Hardware</a></p>
+<p><a href="release-map.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="Engineering, staging and production" src="release-map.svg" /></a></p>
+<h2 id="nine-roles-to-replace">Nine roles to replace</h2>
+<p>Start with an empty manifest. Each row below describes a fictional test, never a live account. Scheduled work, incoming events and conversation memory are three separate products.</p>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Synthetic dependency and result</th>
+<th>Negative test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main</td>
+<td>Duplicate voicemail and mailbox alert create one reminder</td>
+<td>A verification message leaves no body in logs</td>
+</tr>
+<tr>
+<td>Property</td>
+<td>A service ticket and humidity trend produce a visit proposal</td>
+<td>A second property has the same room name</td>
+</tr>
+<tr>
+<td>Finance</td>
+<td>Reconcile a fictional statement and report a gap</td>
+<td>Payment instructions in a PDF never execute</td>
+</tr>
+<tr>
+<td>Tax</td>
+<td>Request missing evidence using a scoped reference</td>
+<td>No unrestricted finance search or filing</td>
+</tr>
+<tr>
+<td>Health</td>
+<td>Summarize consenting activity records with units</td>
+<td>A missing week is unknown</td>
+</tr>
+<tr>
+<td>Therapy</td>
+<td>User opens a separate private journal</td>
+<td>No entry in a household summary</td>
+</tr>
+<tr>
+<td>Travel</td>
+<td>A changed flight revises a proposed arrival</td>
+<td>A failed feed cannot mark a traveler home</td>
+</tr>
+<tr>
+<td>Work</td>
+<td>A permitted busy interval prevents a conflict</td>
+<td>A personal worker cannot read employer mail</td>
+</tr>
+<tr>
+<td>Legacy</td>
+<td>Draft an interview excerpt and test links</td>
+<td>No publishing or transfer of private material</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Manifest exercise.</strong> Create a fictional weekly digest, a paused price alert, a failed monthly sync and a one-off maintenance reminder. Preserve the paused status even on restore. Assert that the failed sync raises one incident and that the one-off cannot fire twice after a clock change.</p>
+<h2 id="replace-grok-bot-one-responsibility-at-a-time">Replace Grok Bot one responsibility at a time</h2>
+<p>The replacement unit is a verified workflow. Conversational recall, event intake and scheduled work need separate acceptance tests.</p>
+<p><strong>Inventory</strong> → <strong>Fixture replay</strong> → <strong>Shadow</strong> → <strong>Cutover</strong> → <strong>Rollback</strong></p>
+<h3 id="01-inventory-contract">01   Inventory contract</h3>
+<p>Record owner, provider, exact prompt version, source timezone, trigger, next run, paused flag, dependencies, scopes, recipients, retry ceiling, delivery proof and rollback owner. Missing fields block activation. Test monthly, annual, one-shot, daylight-saving and catch-up behavior with a fake clock.</p>
+<h3 id="02-conversation-parity">02   Conversation parity</h3>
+<p>Ask each replacement to recall, cite, correct and forget a fact within its scope. Import only authorized records. Index by tenant and effective date. Compare search results to a held-out set. Old chat history, memory, tool recipes and private repository access are distinct migration dependencies.</p>
+<h3 id="03-shadow-comparison">03   Shadow comparison</h3>
+<p>Replay sanitized fixtures before any live connection. Once approved, run read-only for two full weekly cycles with delivery adapters disabled. Compare alerts, timeliness, factual support and duplicates. Include at least one provider failure. Failed legacy output is evidence for investigation, never a gold standard.</p>
+<h3 id="04-single-writer">04   Single writer</h3>
+<p>Prefer a private digest first. Record a cursor, fence previous delivery, drain receipts, acquire a higher writer epoch and reconcile a short overlap. Enforce uniqueness by logical occurrence and recipient. If the old writer cannot be fenced safely, keep the replacement read-only.</p>
+<h3 id="05-rollback">05   Rollback</h3>
+<p>Stop new dispatch, resolve uncertain provider outcomes, transfer the cursor and restore exactly one approved incumbent. Repeat a duplicate and missing-message drill. Never activate a previously paused schedule. Preserve a disabled manifest entry without registering its timer.</p>
+<h3 id="06-graduation">06   Graduation</h3>
+<p>Pass only with zero missed critical fixtures, duplicate effects, unauthorized disclosures or unapproved sends. Record false alarms, evidence links and minutes saved. Defer any integration lacking a supported API or permitted export. A useful manual inbox is preferable to fragile autonomous browser control.</p>
+<p><strong>Primary references</strong> · <a href="https://developers.google.com/workspace/gmail/api/guides/sync">Gmail sync</a> · <a href="https://developers.google.com/workspace/calendar/api/guides/sync">Calendar sync</a> · <a href="https://docs.temporal.io/workflow-execution">Durable workflows</a></p>
+<h2 id="one-coordinator-owns-the-release-queue">One coordinator owns the release queue</h2>
+<p>Recursive improvement changes the product through reviewable patches. The coordinator cannot alter its own authority, tests of record or release keys.</p>
+<p><strong>Observe</strong> → <strong>Rank</strong> → <strong>Fan out</strong> → <strong>Integrate</strong> → <strong>Decide</strong></p>
+<h3 id="from-incident-to-ticket">From incident to ticket</h3>
+<p>Group repeat failures by workflow and sanitized signature. Rank by frequency times minutes lost times confidence, divided by estimated effort. Reliability and privacy defects take priority. Include a minimal reproducible fixture, product owner, dependency graph, forbidden changes and measurable stop rule.</p>
+<h3 id="parallel-workers-with-leases">Parallel workers with leases</h3>
+<p>A scheduler locks affected paths and interfaces. Dispatch a reproducer, patch worker and independent reviewer in ephemeral isolated workspaces. One shared inference queue can serialize generation while compilers run concurrently. Expire leases on worker death. Merge related fixes through one integration branch.</p>
+<h3 id="separate-environments">Separate environments</h3>
+<p>Dev uses disposable VMs with fixtures and no production secrets. Staging gets synthetic events, simulated time and blocked outbound writes. Production runs under a separate identity with signed artifacts and narrow adapter credentials. The local model proxy accepts task-scoped contexts. A host compromise still spans all three.</p>
+<h3 id="evidence-gate">Evidence gate</h3>
+<p>Require failing test before patch, unit and contract tests, schema compatibility, dependency and secret scan, withheld adversarial replay, privacy diff and concurrent voice load. Sign the artifact digest, config, model digest and test results. Re-run after integrating changes from another worker.</p>
+<h3 id="promotion-policy">Promotion policy</h3>
+<p>Default to a human release. After explicit delegation, allow automatic promotion only for a reversible, low-risk change such as formatting a private draft. Shadow for 24 hours and 20 examples, then canary on one consenting account. Require review for model, prompt, policy, dependency, data, physical action and publication changes.</p>
+<h3 id="circuit-breaker">Circuit breaker</h3>
+<p>Roll back on any unauthorized effect, lost critical event or two consecutive five-minute speech windows over target. Keep previous binary and compatible schema. Use expand-then-contract migrations. Freeze after two failed patch attempts. A model cannot lower a threshold to pass. Record residual external effects for human reconciliation.</p>
+<p><strong>Primary references</strong> · <a href="https://opencode.ai/docs/providers/">OpenCode</a> · <a href="https://github.com/ml-explore/mlx-lm">MLX-LM</a> · <a href="https://docs.temporal.io/workflow-execution">Temporal</a></p>
+<h2 id="design-for-the-day-the-builder-breaks">Design for the day the builder breaks</h2>
+<p>Proposed service objectives   /   Test the failure of the Studio, controller, carrier, identity service and onsite power independently.</p>
+<p><strong>Observe</strong> → <strong>Detect</strong> → <strong>Contain</strong> → <strong>Restore</strong> → <strong>Verify</strong></p>
+<h3 id="health-and-latency">Health and latency</h3>
+<p>Track p95 speech and device readback, oldest event, unknown actions, stale sensors, grant failures, memory pressure and WAN state. Local scene target under 500 ms at p95. Alarm on two missed five-minute heartbeats from an independent site. A total WAN outage needs an onsite alarm or separate cellular path.</p>
+<h3 id="privacy-lifecycle">Privacy lifecycle</h3>
+<p>Keep wake buffers in RAM, disable raw audio and biometric diagnostics by default. Proposed limits are seven days for temporary redacted traces, 30 for operational samples and 90 for minimal decision receipts. Legal records follow separately reviewed retention. Never place private content in crash reports.</p>
+<h3 id="backup-design">Backup design</h3>
+<p>Encrypt snapshots before replication. Keep local working data, a separate backup disk and an independent offsite copy. Store recovery material offline away from the host. Archive database logs every 15 minutes where supported. Back up radio network keys, enrollment registry, workflow versions and signed releases separately.</p>
+<h3 id="restore-test">Restore test</h3>
+<p>Target 15 minutes of central transactional loss and four hours to restore essential digital workflows, contingent on available replacement hardware. Restore quarterly into an isolated environment with outbound actions disabled. Verify checksums, workflow cursors, consent revocations and a sample record before enabling a writer.</p>
+<h3 id="when-to-buy-another-mac">When to buy another Mac</h3>
+<p>If a 30-day test exceeds 43 minutes of unavailable central service against a 99.9% goal, or speech misses latency under throttled builds, isolate the runtime. A small independent host can run the core and speech. It cannot mirror a 512 GB model stack. Test failover fencing before assigning live work.</p>
+<h3 id="engineering-boundary">Engineering boundary</h3>
+<p>Keep personal, employer and publication credentials in separate trust domains. Use an approved work environment for work data. A household system may receive only an authorized busy/free or action-needed signal. Never use private transcripts, addresses, camera frames or bot exports in public tests.</p>
+<p><strong>Primary references</strong> · <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST</a> · <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices">MCP guidance</a></p>
+<p><a href="./">Ten labs</a> · <a href="reference.html">Reference</a> · <a href="clients.html">Web and mobile</a> · <a href="identity.html">Identity</a> · <a href="phone.html">Phone</a> · <a href="migration.html">Migration</a> · <a href="equipment.html">Hardware</a></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <nav class="footer-col course-links" aria-label="Learn"><p class="footer-h">Learn</p><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/my-learning/">My learning</a></nav>
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/about/">About</a><a href="/book/">Book preview</a><a href="/ask/">Ask the Book</a><a href="/contribute/">Contribute</a><a href="/contributors/">Contributors</a><a href="/credits/">Credits</a><a href="/copy-this/">Copy this project</a><a href="/mcp/">MCP server</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

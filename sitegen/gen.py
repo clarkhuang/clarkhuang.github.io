@@ -119,7 +119,7 @@ FOOT_LINKS = [("GitHub","https://github.com/clarkhuang"),("LinkedIn","https://ww
 
 # Public nav only. Behind-the-scenes pages (compare, playbook, research, interview plan) are not published.
 NAV = [("Home","/",""),("AI Tips","/ai-tips/","ai-tips"),("SE 101","/software-engineering-101/","software-engineering-101"),
-       ("SE 201","/software-engineering-201/","software-engineering-201"),("SE 301","/software-engineering-301/","software-engineering-301"),("SE 401","/software-engineering-401/","software-engineering-401"),("Book","/book/","book"),("Ask","/ask/","ask")]
+       ("SE 201","/software-engineering-201/","software-engineering-201"),("SE 301","/software-engineering-301/","software-engineering-301"),("SE 401","/software-engineering-401/","software-engineering-401"),("SE 501","/software-engineering-501/","software-engineering-501"),("Book","/book/","book"),("Ask","/ask/","ask"),("About","/about/","about")]
 NAV_EXTRA = []
 
 def nav_items():
@@ -371,7 +371,7 @@ def page(path, title, desc, body, current="", main_class="", video=None, noindex
   <meta name="twitter:description" content="{E(desc)}">
   <meta name="twitter:image" content="{share}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-{font_links()}  <link rel="stylesheet" href="/styles.css">
+{font_links()}  <link rel="stylesheet" href="/styles.css?v=8a6e4486e4">
 {extra_head}{AF.head_links()}{page_jsonld(title, desc, canon, video=video) if current != "404" else ""}{analytics_head()}</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -389,7 +389,8 @@ def page(path, title, desc, body, current="", main_class="", video=None, noindex
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-cols">
-        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/contribute/">Contribute with your AI</a><a href="/copy-this/">Copy this for yourself</a><a href="/ask/">Ask the Book</a><a href="/contributors/">Contributors</a><a href="/book/">Book preview</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col course-links" aria-label="Learn"><p class="footer-h">Learn</p><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/my-learning/">My learning</a></nav>
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/about/">About</a><a href="/book/">Book preview</a><a href="/ask/">Ask the Book</a><a href="/contribute/">Contribute</a><a href="/contributors/">Contributors</a><a href="/credits/">Credits</a><a href="/copy-this/">Copy this project</a><a href="/mcp/">MCP server</a><a href="/change-log/">Change Log</a></nav>
 {AF.footer_twins()}        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p>{links}</nav>
       </div>
       <div class="footer-fine">
@@ -643,17 +644,21 @@ def build():
     body = f"""      <section class="hero" aria-labelledby="about-heading">
         <div class="hero-copy">
           <h1 id="about-heading">Clark Huang</h1>
-          <p class="hero-cta"><a class="btn" href="/ai-tips/">Start with AI Tips</a><a class="btn ghost" href="/book/">Book preview</a><a class="btn ghost" href="/book/chapters/36-sick-well-fit/">Chapter 36 (pre-release)</a></p>
+          <p class="hero-cta"><a class="btn" href="/ai-tips/">Start with AI Tips</a><a class="btn ghost" href="/book/">Book preview</a><a class="btn ghost" href="/software-engineering-501/">Explore SE 501</a></p>
           {BIO}
         </div>
         {HERO_ART}
       </section>
       <section aria-labelledby="series-heading" data-status-scope>
         <div class="section-head"><h2 id="series-heading">Learn</h2><p class="section-note">Short video lessons on AI-native software work. Your progress is remembered on this device. <button type="button" class="reset" data-reset-progress hidden>Reset progress</button><span class="status" role="status" data-status></span></p></div>
+        <div class="course-path">
+          <a href="/software-engineering-301/"><b>SE 301</b><strong>Run your own AI studio</strong><span>3 videos · Local models and coding agents</span></a>
+          <a href="/software-engineering-401/"><b>SE 401</b><strong>Build and operate an app</strong><span>10 videos · From prototype to handoff</span></a>
+          <a href="/software-engineering-501/"><b>SE 501</b><strong>Build a personal assistant</strong><span>10 videos · Voice, devices and home automation</span></a>
+        </div>
         <div class="cards">{cards}</div>
-        <h2><a href="/software-engineering-301/">Software Engineering 301: Run Your Own AI Studio</a></h2><p>The ten-lab playbook is available now. Lab 10 stays reserved for the ordered Studio. A planned assistant-bot lab is not live; it links a sample house walkthrough whose CPU-only baseline was measured on 2026-11-28, with Apple Silicon figures left as estimates for February 2027. Videos and R&amp;D field reports are coming, starting with a February 2027 build that puts a laptop and a 512 GB Mac Studio through the same real work. Lesson 1 is available: <a href="/software-engineering-301/01-size-the-model-run-the-first-endpoint/">Size the model, then run the first endpoint</a>.</p><p>Already running models on your own hardware? Tell us what you tried, what broke, and what you would do differently. <a href="https://github.com/clarkhuang/clarkhuang.github.io/issues/148">Share your field notes</a>.</p>
         <p>Learn AI engineering by building something you can use. These free courses and labs are for curious individuals, nonprofits with limited resources, sole proprietors, and small businesses. Bring a real task, such as filling a volunteer shift or tracking a booking. Clark Huang plans to fund a nonprofit foundation alongside donors so approved builders can also run what they make on shared infrastructure.</p>
-        <p class="section-note"><a href="/about/">About this project</a> · <a href="/software-engineering-401/">SE 401 goals and lab outline</a>. This site is also an open project. <a href="/contribute/">Contribute with your AI</a>, or <a href="/copy-this/">copy this for yourself</a>.</p>
+        <p class="section-note"><a href="/about/">About this project</a> · <a href="/my-learning/">My learning</a> · <a href="/change-log/">Change Log</a> · <a href="/credits/">Credits</a> · <a href="/mcp/">MCP server</a> · <a href="/software-engineering-401/">SE 401 lessons</a>. This site is also an open project. <a href="/contribute/">Contribute with your AI</a>, or <a href="/copy-this/">copy this for yourself</a>.</p>
       </section>
       <section aria-labelledby="ask-connect-heading">
         <div class="section-head"><h2 id="ask-connect-heading">Ask, connect, contribute</h2><p class="section-note">Search the lessons and the book preview, or hook your own AI to this site.</p></div>
@@ -664,7 +669,7 @@ def build():
         </div>
       </section>"""
     page("index.html", "Clark Huang — AI-native software learning",
-         "Public learning pages by Clark Huang on AI-native software workflows: AI Tips, Software Engineering 101 and 201, and Silicon Valley C Players, a free OpenBook (an embellished fictional dramatization).", body, "")
+         "Public learning pages by Clark Huang on AI-native software workflows: AI Tips, Software Engineering 101 through 501, and Silicon Valley C Players, a free OpenBook (an embellished fictional dramatization).", body, "")
     AF.write_home_twin(SITE, SERIES, BIO)
     AF.write_root_agents(SITE)
     AF.write_llms_txt(SITE, SERIES, extras=[
@@ -1187,7 +1192,7 @@ def build_involve_pages():
 MCP_SERVER_URL = BASE + "/mcp/clarkhuang_site_mcp.py"
 MCP_TOOLS = [
     ("site_info", "What the site is, lesson counts, discovery files, how watched progress is keyed, staging vs production. Call it first."),
-    ("list_lessons", "Every lesson in AI Tips, Software Engineering 101 and 201: id, status, duration, page and Markdown URLs."),
+    ("list_lessons", "Every lesson in AI Tips, Software Engineering 101 through 501: id, status, duration, page and Markdown URLs."),
     ("get_lesson", "One lesson: summary, rule, video, captions and poster URLs, chapters, video version and watched key, and the Markdown twin with the full transcript (captions and AGENTS.md on request)."),
     ("check_lesson_media", "HTTP status of a lesson's page, twin, AGENTS.md, video, captions and poster; with no id, every lesson's problems."),
     ("get_page", "Any page as Markdown, for example /, /book/ or /contribute/."),
