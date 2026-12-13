@@ -1,0 +1,66 @@
+name: SE 401 lessons 2 to 10
+on:
+  push:
+    branches: [docs/se401-hosting-boundaries-192]
+    paths: [.github/workflows/se401-series.yml]
+permissions:
+  contents: read
+jobs:
+  narration:
+    if: github.repository == 'clarkhuang/clarkhuang.github.io' && github.actor == 'clarkhuang' && github.event.head_commit.message == 'Record SE 401 lessons 2 through 10' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 97cb14e75c254d6dd820ebd7f567a4227ef3757f
+          persist-credentials: false
+          sparse-checkout: lesson-sources/se401-series
+      - name: Record the approved scripts
+        env:
+          XAI_API_KEY: ${{ secrets.GROKBOT_CLARKBOT_XAI_KEY }}
+        shell: python
+        run: |
+          import json, os, pathlib, urllib.request, time, concurrent.futures, urllib.error
+          root = pathlib.Path("lesson-sources/se401-series")
+          lessons = json.loads((root / "lessons.json").read_text())
+          assert sorted(lessons) == [f"{n:02}" for n in range(2,11)]
+          out = pathlib.Path("audio")
+          out.mkdir(exist_ok=True)
+          key = os.environ["XAI_API_KEY"]
+          assert key
+          def record(item):
+              name, line = item
+              audio = out / (name + ".mp3")
+              if audio.exists() and audio.stat().st_size > 5000:
+                  return
+              line = line.replace("T3 ", "T three ").replace("BigQuery", "Big Query")
+              payload = json.dumps(dict(text=line, voice_id="4lbl0krw73vf", speed=0.95, language="en")).encode()
+              request = urllib.request.Request("https://api.x.ai/v1/tts", data=payload,
+                  headers={"Content-Type":"application/json", "Authorization":"Bearer "+key})
+              for delay in (5, 15, 45, 90):
+                  try:
+                      with urllib.request.urlopen(request, timeout=120) as response:
+                          content = response.read()
+                      assert len(content)>5000
+                      audio.write_bytes(content)
+                      print(name, len(content), flush=True)
+                      return
+                  except urllib.error.HTTPError as exc:
+                      if exc.code != 429:
+                          raise
+                      time.sleep(delay)
+              raise RuntimeError("Rate limit")
+          items = [(f"{number}-{i}", row[-1]) for number in sorted(lessons)
+                   for i,row in enumerate(lessons[number]["scenes"],1)]
+          assert len(items)==54 and all(100<len(line)<600 for _,line in items)
+          record(items[0])
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+              list(pool.map(record,items[1:]))
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SE401-series-narration
+          path: audio/*.mp3
+          if-no-files-found: error
+          retention-days: 7

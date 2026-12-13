@@ -45,17 +45,20 @@ def render():
     def group(title, entries):
         html.append(f'<details><summary>{escape(title)} ({len(entries)})</summary><ul>')
         md.append("### " + title)
-        for label, url, key in entries:
+        for label, url, markdown_url, key, duration in entries:
             href = path(url)
             attr = f' data-local-key="{escape(key, quote=True)}"' if key else ""
-            html.append(f'<li><a href="{escape(href, quote=True)}"{attr}>{escape(label)}</a></li>')
-            md.append(f'- [{label}]({href})')
+            timing = gen.mmss(duration) if duration is not None else ""
+            suffix = f' <span class="muted">({timing})</span>' if timing else ""
+            html.append(f'<li><a href="{escape(href, quote=True)}"{attr}>{escape(label)}</a>{suffix}</li>')
+            md.append(f'- [{label}]({markdown_url})' + (f' ({timing})' if timing else ""))
         html.append('</ul></details>')
     for series in catalog("lessons.json")["series"]:
-        group(series["title"], [(f'{l["number"]}. {l["title"]}', l["page_url"], l.get("watched_key"))
+        group(series["title"], [(f'{l["number"]}. {l["title"]}', l["page_url"], l["markdown_url"],
+                                l.get("watched_key"), l.get("duration_seconds"))
                                for l in series["lessons"] if l["status"] == "available"])
     book = catalog("book.json")
-    group(book["title"], [(c["title"], c["page_url"], None) for c in book["chapters"]])
+    group(book["title"], [(c["title"], c["page_url"], c["markdown_url"], None, None) for c in book["chapters"]])
     # Book video and audio have independent positions. Keep the public directory
     # grouped by work while mapping saved playback to the matching player.
     for key, track in load_catalog(ROOT).items():
@@ -65,9 +68,9 @@ def render():
                         f' data-local-label="{escape(title, quote=True)}"></span>')
     html.append('<p><a href="/book/">Book preview and audiobook</a> · '
                 '<a href="/software-engineering-301/">SE 301 local-compute playbook</a> · '
-                '<a href="/software-engineering-401/">SE 401 outline</a></p>')
+                '<a href="/software-engineering-401/">SE 401 lessons</a></p>')
     md.append('[Book preview and audiobook](/book/) · [SE 301 playbook](/software-engineering-301/) · '
-              '[SE 401 outline](/software-engineering-401/)')
+              '[SE 401 lessons](/software-engineering-401/)')
     gen.page("my-learning/index.html", "My learning — Clark Huang", desc, "\n".join(html), current="my-learning")
     ai_friendly.write_prose_twins(str(ROOT), "my-learning/index.html", "My learning", "\n\n".join(md), desc)
 

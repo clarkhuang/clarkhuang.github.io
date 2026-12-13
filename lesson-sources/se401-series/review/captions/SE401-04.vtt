@@ -1,0 +1,107 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.476
+An employee asks an assistant to export every gift to
+
+00:00:03.476 --> 00:00:06.137
+a spreadsheet. The assistant refuses.
+
+00:00:06.137 --> 00:00:09.551
+Then the employee switches coding tools and asks again.
+
+00:00:09.551 --> 00:00:12.907
+Where does the organization keep the rule that makes both
+
+00:00:12.907 --> 00:00:15.048
+requests reach the same decision?
+
+00:00:15.888 --> 00:00:19.239
+Start with two rules. The team likes the newest records
+
+00:00:19.239 --> 00:00:22.987
+first. The organization forbids exporting restricted gifts.
+
+00:00:22.987 --> 00:00:25.202
+A user can change the sort order.
+
+00:00:25.202 --> 00:00:29.064
+Nobody can relax the export restriction by writing an instruction
+
+00:00:29.064 --> 00:00:32.813
+in a project file. Label which settings are preferences and
+
+00:00:32.813 --> 00:00:34.176
+which are mandatory.
+
+00:00:35.016 --> 00:00:38.323
+Imagine somebody belongs to finance and outreach.
+
+00:00:38.323 --> 00:00:41.508
+A finance grant allows reading assigned gifts.
+
+00:00:41.508 --> 00:00:45.060
+An outreach rule excludes donor details from exports.
+
+00:00:45.060 --> 00:00:49.163
+These are different operations. Resolve the actor, resource and
+
+00:00:49.163 --> 00:00:53.756
+requested action together. Where a mandatory restriction applies, it
+
+00:00:53.756 --> 00:00:56.328
+wins. Missing authority means stop.
+
+00:00:57.168 --> 00:01:00.972
+Write a test that calls the export operation directly, without
+
+00:01:00.972 --> 00:01:04.484
+asking a model. Send the same request from the console
+
+00:01:04.484 --> 00:01:06.298
+and through an agent tool.
+
+00:01:06.298 --> 00:01:08.522
+The data gateway must reject both.
+
+00:01:08.522 --> 00:01:12.326
+Save the decision, policy version and request identifier without
+
+00:01:12.326 --> 00:01:14.784
+copying the donor record into the log.
+
+00:01:15.624 --> 00:01:18.301
+Now switch assistants halfway through the work.
+
+00:01:18.301 --> 00:01:21.345
+The new session should find the issue, the approved scope
+
+00:01:21.345 --> 00:01:23.655
+and the failing test in the repository.
+
+00:01:23.655 --> 00:01:25.860
+It should fetch current grants again.
+
+00:01:25.860 --> 00:01:29.744
+A sentence in yesterday's conversation saying somebody approved access
+
+00:01:29.744 --> 00:01:31.896
+is never enough to grant it today.
+
+00:01:32.736 --> 00:01:35.761
+Run three checks. Read one permitted gift.
+
+00:01:35.761 --> 00:01:38.045
+Try exporting a restricted one.
+
+00:01:38.045 --> 00:01:41.749
+Revoke the original read grant and repeat the first request
+
+00:01:41.749 --> 00:01:45.577
+in both sessions. If you deny everything, the first test
+
+00:01:45.577 --> 00:01:49.096
+fails. If an old session keeps its access, the last
+
+00:01:49.096 --> 00:01:52.368
+test fails. Keep all three as release checks.
+

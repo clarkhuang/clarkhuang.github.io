@@ -22,6 +22,16 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 [Run goose on a MacBook Pro, then scale it to a Mac Studio](https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/index.md) has a 2:22 video primer and a detailed written lesson. It runs the open-source goose agent on a local model, connects this site’s read-only MCP server, saves a recipe you can rerun, and plans the move to an always-on Mac Studio. Model sizes are file sizes, and the Studio rows are plans, not measurements. The video gives no Mac timings.
 
+## Lesson 3 · Choose a route in T3 Code
+
+[Watch Lesson 3 · Trace a request through T3 Code (2:09)](https://clarkhuang.github.io/software-engineering-301/03-trace-a-request-through-t3-code/index.md)
+
+[Lesson 3 lab · Test T3 preview, native Chrome and session approvals](https://clarkhuang.github.io/software-engineering-301/computer-use/)
+
+Keep the endpoint from Lesson 1 as a control. Lesson 2 uses goose for a job you can repeat from a recipe. Use T3 when you want to choose an agent interactively and compare results across threads. These are parallel paths. You can try either without installing the other. If goose already has a model loaded, check memory before starting another runtime.
+
+[Read the written lesson, architecture diagram and routing tests](https://clarkhuang.github.io/software-engineering-301/#t3-code).
+
 Jump to a lab: [1](#1-size-the-model-before-downloading-it) · [2](#2-build-the-first-endpoint) · [3](#3-put-a-router-in-front-of-the-models) · [4](#4-choose-how-the-minis-cooperate) · [Planned: assistant bots](#planned-lab-orchestrate-assistant-bots-on-the-studio) · [5](#5-give-the-coding-worker-a-finish-line) · [6](#6-produce-one-lesson-people-can-use) · [7](#7-interview-the-author) · [8](#8-meter-a-company-pilot) · [9](#9-rehearse-the-build-and-test-the-update-loop) · [10](#10-build-the-actual-studio--february-2027-field-report). Lab 10 stays reserved for the Studio’s arrival.
 
 ## Already running local AI?
@@ -34,7 +44,7 @@ Start on the laptop with the editor, site checkout, job queue and model gateway 
 
 | Stage | On the 48 GB laptop now | On the 512 GB Studio in February |
 |---|---|---|
-| First request | Install llmster, load one model, run a short streamed answer and a structured tool call. Record the revision and memory use. | Restore the pinned configuration and replay both requests before installing larger models. |
+| First request | After separate approvals for llmster and the model, test one non-streaming reply. Record revision and memory use. Save streaming and tool calls for Lab 2. | Restore the pinned configuration and replay the baseline before installing larger models. |
 | Personal coding | Point OpenCode at a stable code-fast gateway alias. Work one real issue in a disposable worktree. Record time to an accepted patch. | Point the alias at Qwen3-Coder-Next. Keep using the laptop as your editing client. Compare the patch on the same base commit. |
 | Site worker | Keep a single queued job. Build a staging preview, interrupt it, resume it, and verify one change. | Move the durable queue and worker to the wired Studio. Rehearse reboot recovery before enabling unattended jobs. |
 | Media and interviews | Render one short scene with captions. Record one consented interview sample and check its timestamps. Keep recordings private. | Restore the approved assets, render the full lesson, and test concurrent editing while the render runs. |
@@ -74,7 +84,7 @@ On our Studio, start with Qwen3-Coder-Next MLX 4-bit for code and GLM-5.3-Flash 
 
 ## 2. Build the first endpoint
 
-On first login, record the machine inventory and free space. Set up a service account, wired networking, encrypted backups and a recovery procedure. Install a pinned llmster runtime and one supported MLX model. Bind inference to loopback. Send a completion, a streaming request, a cancelled request and a structured tool call. Save the request fixtures and outputs with the model manifest. A successful chat alone does not establish tool compatibility.
+After the single Lesson 1 check, request permission for these additional tests. On first login, record the machine inventory and free space. Set up a service account, wired networking, encrypted backups and a recovery procedure. Install a pinned llmster runtime and one supported MLX model. Bind inference to loopback. Send a completion, a streaming request, a cancelled request and a structured tool call. Save the request fixtures and outputs with the model manifest. A successful chat alone does not establish tool compatibility.
 
 ## 3. Put a router in front of the models
 
@@ -83,6 +93,66 @@ Connect OpenCode to LiteLLM through an OpenAI-compatible base URL. Give clients 
 The planned assistant-bot lab extends these aliases, per-app keys, PostgreSQL records, and the single background job. It is a design to evaluate. [Orchestrate assistant bots on the Studio](#planned-lab-orchestrate-assistant-bots-on-the-studio).
 
 [Serving daemon](https://lmstudio.ai/docs/developer/core/headless) · [Gateway keys](https://docs.litellm.ai/docs/proxy/virtual_keys) · [Coding client](https://opencode.ai/docs/providers/)
+
+### Choose a coding agent in T3 Code
+
+Suppose you want a second opinion on a failing test. T3 lets you open separate threads, choose a coding agent for each and compare replies in one window. Use a synthetic example until you know which service receives the prompt. A desktop window can still send work to a hosted model.
+
+**Install and check.** On macOS, look in Applications first. If T3 is missing, use the [official desktop download](https://github.com/pingdotgg/t3code/releases) or, with approval and Homebrew installed, run `brew install --cask t3-code`. Open Settings → Providers and select the machine where the agent will run. Enable the provider or use Add provider. Check its CLI version and authentication there. A signed-in desktop app alone does not establish a CLI session. Complete any sign-in yourself. See the [T3 installation guide](https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md).
+
+#### Who chooses the model?
+
+| T3 provider | Destination | Test |
+|---|---|---|
+| Codex | OpenAI via ChatGPT | Passed |
+| Claude Code | Anthropic | Passed |
+| Grok Build | Grok 4.7 | Passed |
+| OpenCode | llmster → local MLX | Planned |
+
+**You choose the route.** Start without a project and open the model picker beside the message box. Select an enabled provider, then a model. Check both before submitting. In our test a new thread could retain the previous selection. T3 handed the request to the selected agent. We saw no evidence of T3 reading the task and choosing the cheapest, fastest or most private service.
+
+**The agent handles the request.** Codex can use a ChatGPT subscription, Claude Code can use a Claude subscription, and Grok Build has its own account. If you choose Auto inside Grok Build, you delegate model choice to that provider. The picker alone cannot tell you which model answered. Use a named model for a reproducible comparison.
+
+**A gateway adds a separate decision.** With OpenCode, the configured base URL determines where inference goes. A direct connection uses the selected local model ID. In the planned LiteLLM setup, a name such as `code-fast` maps to a model and endpoint you configure. Keep the local route free of hosted fallbacks. If it fails, surface the error and let the user decide whether to share anything with a commercial service.
+
+#### Test one route at a time
+
+In a fresh No project thread, send `Use no tools, files or external context. Reply with only SE301-TEST-42`. Change the marker for each run. Check the assistant message, since the thread title can repeat the prompt. Record the provider, model, CLI version and exact match. This tests a round trip through the selected agent. It cannot independently attest to backend weights, coding ability or tool use.
+
+**Tested December 12, 2026** on an M4 Pro MacBook Pro with 48 GB unified memory, macOS 26.7.3 and T3 Code Beta 0.1.6. Three separate threads returned the requested markers.
+
+- **OpenAI** — Codex 0.177.3 with ChatGPT authentication, GPT-6.3-Astra returned `SE301-OAI-71`.
+- **Anthropic** — Claude Code 2.1.346 with Claude authentication, Claude Opus 5.5 returned `SE301-CLA-82` after CLI sign-in.
+- **Grok Build** — version 1.5.5 with Grok 4.7 selected explicitly returned `SE301-GB-93`.
+
+#### Grok Bot as an outside agent
+
+Grok Bot → T3 over MCP → selected coding agent. Grok Bot can ask T3 to launch a thread. The provider chosen for that thread answers it. Grok Build is a separate provider in T3’s picker.
+
+With the owner’s approval, open Settings → Sharing & access → Use in another app (MCP) → Grok Bot → Next → Copy message and open Grok Bot. Review the destination and the requested access. Let the owner complete sign-in. Use read-only access for discovery, then supervised access for a launch test. Keep pairing links private. An outside client can receive thread contents even when inference runs locally. See [T3’s outside-agent guide](https://github.com/pingdotgg/t3code/blob/main/docs/user/outside-agents.md).
+
+**Verified December 12, 2026.** Ask Grok Bot to list providers through T3, then launch one supervised Codex thread with No project and the prompt `No tools or files. Reply only SE301-MCP-37`. Grok Bot returned `SE301-MCP-37`. The T3 thread showed the same assistant reply, GPT-6.3-Astra and Supervised permissions. Repeat with a fresh marker. This verifies the MCP path to Codex. It leaves the local model route untested.
+
+#### Connect an iPhone or Android phone
+
+The phone controls the T3 environment on the Mac. The agent runs on that Mac, and the selected provider determines where inference happens. A local endpoint stays on the Mac’s loopback interface. Never enter the Mac’s loopback URL on the phone.
+
+1. On the Mac, open Settings → Sharing & access. Sign in to T3 Connect and check that the tunnel is connected. Keep the Mac awake and T3 open. Closing the last desktop window can stop the server. For unattended use, follow the [remote access guide](https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md).
+2. Install T3 Code from the [iOS App Store](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=com.t3tools.t3code). The QR codes under Settings → About → Mobile app are download links. You can skip them if you already have the app.
+3. Sign in on the phone with the same T3 Connect account. The Mac should appear automatically. If the host requires new-device approval, match the short code on a trusted device before approving. Check Settings → Environments if the Mac is missing. Leave LAN access and model ports unchanged.
+4. On the Mac, check Sharing & access → T3 Connect devices. On the phone, select the correct Mac and open a known test thread. For a two-way check, start a supervised thread without a project, choose a known provider and request a fresh marker. Verify the same reply on both screens. Revoke lost devices from the host.
+5. When adding a Studio, sign it into T3 Connect separately. Select the Studio explicitly and repeat the marker check. Confirm local requests in the Studio’s model server log before retiring the laptop route.
+
+**Observed December 12, 2026.** Same-account sign-in registered an iPhone as trusted without scanning a pairing code. The tester confirmed that the Grok Bot–created “SE301 connectivity check” thread opened on the iPhone. Starting a task from the phone and pairing Android remain untested.
+
+#### Local route to test on the laptop and Studio
+
+**Installation finding.** Adding OpenCode in T3 created an instance but left it unavailable because the CLI was missing. We later installed OpenCode 1.19.6 and llmster 0.1.5 in a temporary directory and verified the four-bit Qwen2.5-Coder-7B download. The server listened on loopback, but MLX could not access Metal in the restricted session. No local reply was verified. Use the steps below to test your own machine.
+
+1. Finish Lesson 1 first. Record the actual loopback address, model ID and HTTP 200 with a nonempty reply. Stop there until the learner requests the agent test.
+2. With approval, follow the [OpenCode installation instructions](https://opencode.ai/docs/) on the same machine. Check `opencode --version`. In T3 use Settings → Providers → Add provider → OpenCode. If necessary, set Binary path to the result of `command -v opencode`. The OpenCode Server URL field is for an OpenCode service. The model URL belongs in [OpenCode’s provider configuration](https://opencode.ai/docs/providers/).
+3. Check the LM Studio provider against the confirmed loopback base URL, typically `http://127.0.0.1:1234/v1`. Match the model in the picker to the served ID. Stop if the local model is missing. Select OpenCode and that model in a new T3 thread. Send a fresh marker and correlate the reply with a matching request in the local server log. With only the test endpoint stopped, repeat once and require a visible failure. Restore the endpoint.
+4. For the Studio, save the versions, model revision, alias mapping, short context setting and synthetic tests in a private configuration repository. Exclude credentials and session data. Run the same setup on the Studio with its own loopback address and fresh sign-ins. A laptop’s loopback still points to the laptop. Replay the checks before changing the model behind `code-fast`.
 
 ## 4. Choose how the minis cooperate
 

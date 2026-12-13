@@ -1,0 +1,59 @@
+name: SE301 Clark narration
+on:
+  push:
+    branches: [se301-t3-local-routing-dec12]
+    paths: [.github/workflows/se301-clark.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  narrate:
+    if: github.repository == 'clarkhuang/clarkhuang.github.io' && github.actor == 'clarkhuang'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: lesson-sources/se301-03
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Synthesize approved lesson text with Clark
+        env:
+          XAI_API_KEY: ${{ secrets.GROKBOT_CLARKBOT_XAI_KEY }}
+        run: |
+          python3 -I - <<'PY'
+          import hashlib,json,os,pathlib,time,urllib.request,urllib.error
+          key=os.environ.pop('XAI_API_KEY').strip()
+          if not key: raise SystemExit('Missing repository speech secret')
+          source=pathlib.Path('lesson-sources/se301-03/scenes.json').read_bytes()
+          if hashlib.sha256(source).hexdigest()!='06d23dcbd1344ebe41443b2e1ac138fb1f00b18b5fdcffe94615d4bd3d0bd8a1':
+              raise SystemExit('Review the updated script before generating speech')
+          out=pathlib.Path('clark-audio')
+          out.mkdir()
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args): return None
+          client=urllib.request.build_opener(NoRedirect)
+          for i,scene in enumerate(json.loads(source)):
+              for j,line in enumerate(scene[3:]):
+                  payload=dict(text=line.replace('T3','T three').replace('llmster','L L M ster'),voice_id='4lbl0krw73vf',speed=1.05,language='en',output_format=dict(codec='mp3',sample_rate=44100,bit_rate=128000))
+                  req=urllib.request.Request('https://api.x.ai/v1/tts',data=json.dumps(payload).encode(),headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'})
+                  for attempt in range(4):
+                      try:
+                          with client.open(req,timeout=60) as response:
+                              data=response.read()
+                          break
+                      except urllib.error.HTTPError as exc:
+                          if exc.code not in (429,500,502,503,504) or attempt==3:
+                              raise SystemExit(f'xAI speech request failed: HTTP {exc.code}')
+                          time.sleep(3**(attempt+1))
+                  if len(data)<5000 or not (data.startswith(b'ID3') or data[0]==255):
+                      raise SystemExit('Expected MP3 speech')
+                  (out/f'{i}-{j}.mp3').write_bytes(data)
+                  print(f'Scene {i+1} segment {j+1} ready',flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: se301-clark-audio
+          path: clark-audio/*.mp3
+          if-no-files-found: error
+          retention-days: 3

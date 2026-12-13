@@ -1,0 +1,65 @@
+[
+  {
+    "lesson": "02",
+    "title": "Rehearse provisioning",
+    "duration": "1:52",
+    "question": "How do you retry a build without paying twice?",
+    "sha256": "e8a2882ccc793827ed06732622b412200986fa4686afe87c80357730ae80107e"
+  },
+  {
+    "lesson": "03",
+    "title": "Organize one repository",
+    "duration": "1:47",
+    "question": "Which apps should a single change put at risk?",
+    "sha256": "e514b52f5161b8883602d47103990208ea2d74395e19e0fc4a269719658377c8"
+  },
+  {
+    "lesson": "04",
+    "title": "Encode the rules",
+    "duration": "1:53",
+    "question": "What survives when an employee switches AI tools?",
+    "sha256": "c94daec3b02f6b94b55fab0f1a4fe2656325b6a1fcc466f31b2cb52107818c09"
+  },
+  {
+    "lesson": "05",
+    "title": "Prepare Google Cloud",
+    "duration": "1:57",
+    "question": "Can you prove the pilot is private before loading data?",
+    "sha256": "af765ea5d72db0f0d5079bdabf328b95e525d08a02240d4e2d310f4243770fcb"
+  },
+  {
+    "lesson": "06",
+    "title": "Build the employee console",
+    "duration": "1:56",
+    "question": "Can an employee create a preview with only a work login?",
+    "sha256": "935e81e7395848327d817bc61c7ec211dc48360bc0c2621ae55c0a82ea46bba0"
+  },
+  {
+    "lesson": "07",
+    "title": "Connect a data source",
+    "duration": "2:02",
+    "question": "How can two people open one app and see different records?",
+    "sha256": "60d54c8a5327713a7e46b738d057a2164d183cdb91d0b0ed820cdc8197fb7b91"
+  },
+  {
+    "lesson": "08",
+    "title": "Verify a release",
+    "duration": "1:50",
+    "question": "Can your tests stop a believable wrong answer?",
+    "sha256": "3c388d220dce7f8b9e0cbee3d2ce014b16be658c7c3cadf03af02ab37102a7a6"
+  },
+  {
+    "lesson": "09",
+    "title": "Operate by exception",
+    "duration": "2:02",
+    "question": "When should an automatic release stop?",
+    "sha256": "e780497848ef2f2fab46637dff063650356a2ddf72b6517fcbb49138729575f0"
+  },
+  {
+    "lesson": "10",
+    "title": "Hand it to another team",
+    "duration": "2:03",
+    "question": "Can a second department succeed without custom infrastructure?",
+    "sha256": "34fadea50623e7f97138e8dfc18d2f51abf7c8c64560e7e6b91ff41ce9acb9af"
+  }
+]

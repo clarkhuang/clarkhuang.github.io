@@ -10,6 +10,14 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+Saturday, December 12, 2026
+
+## From a prototype to an operated employee platform
+
+SE 401 is now a complete ten-video course that takes an employee application from a first request through private access, data permissions, verified releases, exception handling and handoff to a second team. Its newer written goals continue into product ownership and one managed control plane that prioritizes work, coordinates parallel investigation, verifies combined changes and measures scheduling improvements. SE 301 adds a third video lesson and tested T3 Code routes. My learning now exposes durations and direct transcript links. The shared member-hosting service, provider adapters, foundation awards and Studio inference remain proposed or future work.
+
+[Commit a1a9358](https://github.com/clarkhuang/clarkhuang.github.io/commit/a1a9358c005dede0226d31072af381f2845341de) · [Commit 9784eab](https://github.com/clarkhuang/clarkhuang.github.io/commit/9784eabaf23fbb7a05797b50811f44de2f4d6945) · [Commit 93ecd11](https://github.com/clarkhuang/clarkhuang.github.io/commit/93ecd11ca71fd8ff7c4646b010a10046ba5e5a47) · [Commit ca76876](https://github.com/clarkhuang/clarkhuang.github.io/commit/ca7687659554a7cf8dae367453c195d3e5e7e7d5)
+
 Thursday, December 10, 2026
 
 ## Say whether the AI should answer or act

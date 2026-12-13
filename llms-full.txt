@@ -709,7 +709,17 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 ## Lesson 2
 
-[Run goose on a MacBook Pro, then scale it to a Mac Studio](https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/index.md) has a 2:22 video primer and a detailed written lesson. It runs the open-source goose agent on a local model, connects this site’s read-only MCP server, saves a recipe you can rerun, and plans the move to an always-on Mac Studio. Model sizes are file sizes, and the Studio rows are plans, not measurements.
+[Run goose on a MacBook Pro, then scale it to a Mac Studio](https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/index.md) has a 2:22 video primer and a detailed written lesson. It runs the open-source goose agent on a local model, connects this site’s read-only MCP server, saves a recipe you can rerun, and plans the move to an always-on Mac Studio. Model sizes are file sizes, and the Studio rows are plans, not measurements. The video gives no Mac timings.
+
+## Lesson 3 · Choose a route in T3 Code
+
+[Watch Lesson 3 · Trace a request through T3 Code (2:09)](https://clarkhuang.github.io/software-engineering-301/03-trace-a-request-through-t3-code/index.md)
+
+[Lesson 3 lab · Test T3 preview, native Chrome and session approvals](https://clarkhuang.github.io/software-engineering-301/computer-use/)
+
+Keep the endpoint from Lesson 1 as a control. Lesson 2 uses goose for a job you can repeat from a recipe. Use T3 when you want to choose an agent interactively and compare results across threads. These are parallel paths. You can try either without installing the other. If goose already has a model loaded, check memory before starting another runtime.
+
+[Read the written lesson, architecture diagram and routing tests](https://clarkhuang.github.io/software-engineering-301/#t3-code).
 
 Jump to a lab: [1](#1-size-the-model-before-downloading-it) · [2](#2-build-the-first-endpoint) · [3](#3-put-a-router-in-front-of-the-models) · [4](#4-choose-how-the-minis-cooperate) · [Planned: assistant bots](#planned-lab-orchestrate-assistant-bots-on-the-studio) · [5](#5-give-the-coding-worker-a-finish-line) · [6](#6-produce-one-lesson-people-can-use) · [7](#7-interview-the-author) · [8](#8-meter-a-company-pilot) · [9](#9-rehearse-the-build-and-test-the-update-loop) · [10](#10-build-the-actual-studio--february-2027-field-report). Lab 10 stays reserved for the Studio’s arrival.
 
@@ -723,7 +733,7 @@ Start on the laptop with the editor, site checkout, job queue and model gateway 
 
 | Stage | On the 48 GB laptop now | On the 512 GB Studio in February |
 |---|---|---|
-| First request | Install llmster, load one model, run a short streamed answer and a structured tool call. Record the revision and memory use. | Restore the pinned configuration and replay both requests before installing larger models. |
+| First request | After separate approvals for llmster and the model, test one non-streaming reply. Record revision and memory use. Save streaming and tool calls for Lab 2. | Restore the pinned configuration and replay the baseline before installing larger models. |
 | Personal coding | Point OpenCode at a stable code-fast gateway alias. Work one real issue in a disposable worktree. Record time to an accepted patch. | Point the alias at Qwen3-Coder-Next. Keep using the laptop as your editing client. Compare the patch on the same base commit. |
 | Site worker | Keep a single queued job. Build a staging preview, interrupt it, resume it, and verify one change. | Move the durable queue and worker to the wired Studio. Rehearse reboot recovery before enabling unattended jobs. |
 | Media and interviews | Render one short scene with captions. Record one consented interview sample and check its timestamps. Keep recordings private. | Restore the approved assets, render the full lesson, and test concurrent editing while the render runs. |
@@ -763,7 +773,7 @@ On our Studio, start with Qwen3-Coder-Next MLX 4-bit for code and GLM-5.3-Flash 
 
 ## 2. Build the first endpoint
 
-On first login, record the machine inventory and free space. Set up a service account, wired networking, encrypted backups and a recovery procedure. Install a pinned llmster runtime and one supported MLX model. Bind inference to loopback. Send a completion, a streaming request, a cancelled request and a structured tool call. Save the request fixtures and outputs with the model manifest. A successful chat alone does not establish tool compatibility.
+After the single Lesson 1 check, request permission for these additional tests. On first login, record the machine inventory and free space. Set up a service account, wired networking, encrypted backups and a recovery procedure. Install a pinned llmster runtime and one supported MLX model. Bind inference to loopback. Send a completion, a streaming request, a cancelled request and a structured tool call. Save the request fixtures and outputs with the model manifest. A successful chat alone does not establish tool compatibility.
 
 ## 3. Put a router in front of the models
 
@@ -772,6 +782,66 @@ Connect OpenCode to LiteLLM through an OpenAI-compatible base URL. Give clients 
 The planned assistant-bot lab extends these aliases, per-app keys, PostgreSQL records, and the single background job. It is a design to evaluate. [Orchestrate assistant bots on the Studio](#planned-lab-orchestrate-assistant-bots-on-the-studio).
 
 [Serving daemon](https://lmstudio.ai/docs/developer/core/headless) · [Gateway keys](https://docs.litellm.ai/docs/proxy/virtual_keys) · [Coding client](https://opencode.ai/docs/providers/)
+
+### Choose a coding agent in T3 Code
+
+Suppose you want a second opinion on a failing test. T3 lets you open separate threads, choose a coding agent for each and compare replies in one window. Use a synthetic example until you know which service receives the prompt. A desktop window can still send work to a hosted model.
+
+**Install and check.** On macOS, look in Applications first. If T3 is missing, use the [official desktop download](https://github.com/pingdotgg/t3code/releases) or, with approval and Homebrew installed, run `brew install --cask t3-code`. Open Settings → Providers and select the machine where the agent will run. Enable the provider or use Add provider. Check its CLI version and authentication there. A signed-in desktop app alone does not establish a CLI session. Complete any sign-in yourself. See the [T3 installation guide](https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md).
+
+#### Who chooses the model?
+
+| T3 provider | Destination | Test |
+|---|---|---|
+| Codex | OpenAI via ChatGPT | Passed |
+| Claude Code | Anthropic | Passed |
+| Grok Build | Grok 4.7 | Passed |
+| OpenCode | llmster → local MLX | Planned |
+
+**You choose the route.** Start without a project and open the model picker beside the message box. Select an enabled provider, then a model. Check both before submitting. In our test a new thread could retain the previous selection. T3 handed the request to the selected agent. We saw no evidence of T3 reading the task and choosing the cheapest, fastest or most private service.
+
+**The agent handles the request.** Codex can use a ChatGPT subscription, Claude Code can use a Claude subscription, and Grok Build has its own account. If you choose Auto inside Grok Build, you delegate model choice to that provider. The picker alone cannot tell you which model answered. Use a named model for a reproducible comparison.
+
+**A gateway adds a separate decision.** With OpenCode, the configured base URL determines where inference goes. A direct connection uses the selected local model ID. In the planned LiteLLM setup, a name such as `code-fast` maps to a model and endpoint you configure. Keep the local route free of hosted fallbacks. If it fails, surface the error and let the user decide whether to share anything with a commercial service.
+
+#### Test one route at a time
+
+In a fresh No project thread, send `Use no tools, files or external context. Reply with only SE301-TEST-42`. Change the marker for each run. Check the assistant message, since the thread title can repeat the prompt. Record the provider, model, CLI version and exact match. This tests a round trip through the selected agent. It cannot independently attest to backend weights, coding ability or tool use.
+
+**Tested December 12, 2026** on an M4 Pro MacBook Pro with 48 GB unified memory, macOS 26.7.3 and T3 Code Beta 0.1.6. Three separate threads returned the requested markers.
+
+- **OpenAI** — Codex 0.177.3 with ChatGPT authentication, GPT-6.3-Astra returned `SE301-OAI-71`.
+- **Anthropic** — Claude Code 2.1.346 with Claude authentication, Claude Opus 5.5 returned `SE301-CLA-82` after CLI sign-in.
+- **Grok Build** — version 1.5.5 with Grok 4.7 selected explicitly returned `SE301-GB-93`.
+
+#### Grok Bot as an outside agent
+
+Grok Bot → T3 over MCP → selected coding agent. Grok Bot can ask T3 to launch a thread. The provider chosen for that thread answers it. Grok Build is a separate provider in T3’s picker.
+
+With the owner’s approval, open Settings → Sharing & access → Use in another app (MCP) → Grok Bot → Next → Copy message and open Grok Bot. Review the destination and the requested access. Let the owner complete sign-in. Use read-only access for discovery, then supervised access for a launch test. Keep pairing links private. An outside client can receive thread contents even when inference runs locally. See [T3’s outside-agent guide](https://github.com/pingdotgg/t3code/blob/main/docs/user/outside-agents.md).
+
+**Verified December 12, 2026.** Ask Grok Bot to list providers through T3, then launch one supervised Codex thread with No project and the prompt `No tools or files. Reply only SE301-MCP-37`. Grok Bot returned `SE301-MCP-37`. The T3 thread showed the same assistant reply, GPT-6.3-Astra and Supervised permissions. Repeat with a fresh marker. This verifies the MCP path to Codex. It leaves the local model route untested.
+
+#### Connect an iPhone or Android phone
+
+The phone controls the T3 environment on the Mac. The agent runs on that Mac, and the selected provider determines where inference happens. A local endpoint stays on the Mac’s loopback interface. Never enter the Mac’s loopback URL on the phone.
+
+1. On the Mac, open Settings → Sharing & access. Sign in to T3 Connect and check that the tunnel is connected. Keep the Mac awake and T3 open. Closing the last desktop window can stop the server. For unattended use, follow the [remote access guide](https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md).
+2. Install T3 Code from the [iOS App Store](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=com.t3tools.t3code). The QR codes under Settings → About → Mobile app are download links. You can skip them if you already have the app.
+3. Sign in on the phone with the same T3 Connect account. The Mac should appear automatically. If the host requires new-device approval, match the short code on a trusted device before approving. Check Settings → Environments if the Mac is missing. Leave LAN access and model ports unchanged.
+4. On the Mac, check Sharing & access → T3 Connect devices. On the phone, select the correct Mac and open a known test thread. For a two-way check, start a supervised thread without a project, choose a known provider and request a fresh marker. Verify the same reply on both screens. Revoke lost devices from the host.
+5. When adding a Studio, sign it into T3 Connect separately. Select the Studio explicitly and repeat the marker check. Confirm local requests in the Studio’s model server log before retiring the laptop route.
+
+**Observed December 12, 2026.** Same-account sign-in registered an iPhone as trusted without scanning a pairing code. The tester confirmed that the Grok Bot–created “SE301 connectivity check” thread opened on the iPhone. Starting a task from the phone and pairing Android remain untested.
+
+#### Local route to test on the laptop and Studio
+
+**Installation finding.** Adding OpenCode in T3 created an instance but left it unavailable because the CLI was missing. We later installed OpenCode 1.19.6 and llmster 0.1.5 in a temporary directory and verified the four-bit Qwen2.5-Coder-7B download. The server listened on loopback, but MLX could not access Metal in the restricted session. No local reply was verified. Use the steps below to test your own machine.
+
+1. Finish Lesson 1 first. Record the actual loopback address, model ID and HTTP 200 with a nonempty reply. Stop there until the learner requests the agent test.
+2. With approval, follow the [OpenCode installation instructions](https://opencode.ai/docs/) on the same machine. Check `opencode --version`. In T3 use Settings → Providers → Add provider → OpenCode. If necessary, set Binary path to the result of `command -v opencode`. The OpenCode Server URL field is for an OpenCode service. The model URL belongs in [OpenCode’s provider configuration](https://opencode.ai/docs/providers/).
+3. Check the LM Studio provider against the confirmed loopback base URL, typically `http://127.0.0.1:1234/v1`. Match the model in the picker to the served ID. Stop if the local model is missing. Select OpenCode and that model in a new T3 thread. Send a fresh marker and correlate the reply with a matching request in the local server log. With only the test endpoint stopped, repeat once and require a visible failure. Restore the endpoint.
+4. For the Studio, save the versions, model revision, alias mapping, short context setting and synthetic tests in a private configuration repository. Exclude credentials and session data. Run the same setup on the Studio with its own loopback address and fresh sign-ins. A laptop’s loopback still points to the laptop. Replay the checks before changing the model behind `code-fast`.
 
 ## 4. Choose how the minis cooperate
 
@@ -937,54 +1007,331 @@ After commissioning, the planned maintenance worker will watch upstream model an
 
 When the evidence changes a recommendation, the worker will revise the canonical lesson, regenerate its HTML and Markdown, and identify every video segment that teaches the superseded approach. It will rebuild affected narration, visuals, captions and transcripts, stamp the new media version, and test playback and links in staging. Run the media-version and site checks. After Clark authorizes the public change, open a PR targeting next-revision. Clark merges to staging. Check playback, captions, mobile layout and the watched/resume behavior there. Clark authorizes and merges each production release. The worker then verifies the live revision and records the previous edition for rollback. Each changed lesson will show **last tested**, **tested on** and **what changed** so a reader can decide whether to rerun the lab.
 
+Source: https://clarkhuang.github.io/software-engineering-301/03-trace-a-request-through-t3-code/index.md
+
+# Trace a request through T3 Code
+
+Software Engineering 301 · Lesson 3 · [Video](https://clarkhuang.github.io/videos/se301-03-t3-code.mp4) · 2:09 · [Captions](https://clarkhuang.github.io/videos/se301-03-t3-code.vtt) · [Playbook](https://clarkhuang.github.io/software-engineering-301/index.md)
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-301/03-trace-a-request-through-t3-code/index.md (plus https://clarkhuang.github.io/software-engineering-301/03-trace-a-request-through-t3-code/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+## The lesson
+
+Follow a supervised request from Grok Bot through T3 Code to Codex. Check the reply on a phone and learn how to verify a local route.
+
+## The rule
+
+Before sharing project files, identify the host, provider, model and permissions. Test a fresh marker in a project-free thread. For local inference, verify the server log and test what happens when the server stops.
+
+## Chapters
+
+- [0:00] Trace a request through T3 Code
+- [0:10] Three questions, three lessons
+- [0:19] Choose the host first
+- [0:33] Pick one route per thread
+- [0:45] Give each run a marker
+- [0:58] Reverse the direction
+- [1:12] Verify both ends
+- [1:26] Where does local inference fit?
+- [1:39] Prove the local route
+- [1:53] Replay it on the Studio
+
+[Lesson 3 lab · Test T3 preview, native Chrome and session approvals](https://clarkhuang.github.io/software-engineering-301/computer-use/)
+
+## Choose a coding agent
+
+
+Suppose you want a second opinion on a failing test. T3 lets you open separate threads, choose a coding agent for each and compare replies in one window. Use a synthetic example until you know which service receives the prompt. A desktop window can still send work to a hosted model.
+
+**Install and check.** On macOS, look in Applications first. If T3 is missing, use the [official desktop download](https://github.com/pingdotgg/t3code/releases) or, with approval and Homebrew installed, run `brew install --cask t3-code`. Open Settings → Providers and select the machine where the agent will run. Enable the provider or use Add provider. Check its CLI version and authentication there. A signed-in desktop app alone does not establish a CLI session. Complete any sign-in yourself. See the [T3 installation guide](https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md).
+
+### Who chooses the model?
+
+| T3 provider | Destination | Test |
+|---|---|---|
+| Codex | OpenAI via ChatGPT | Passed |
+| Claude Code | Anthropic | Passed |
+| Grok Build | Grok 4.7 | Passed |
+| OpenCode | llmster → local MLX | Planned |
+
+**You choose the route.** Start without a project and open the model picker beside the message box. Select an enabled provider, then a model. Check both before submitting. In our test a new thread could retain the previous selection. T3 handed the request to the selected agent. We saw no evidence of T3 reading the task and choosing the cheapest, fastest or most private service.
+
+**The agent handles the request.** Codex can use a ChatGPT subscription, Claude Code can use a Claude subscription, and Grok Build has its own account. If you choose Auto inside Grok Build, you delegate model choice to that provider. The picker alone cannot tell you which model answered. Use a named model for a reproducible comparison.
+
+**A gateway adds a separate decision.** With OpenCode, the configured base URL determines where inference goes. A direct connection uses the selected local model ID. In the planned LiteLLM setup, a name such as `code-fast` maps to a model and endpoint you configure. Keep the local route free of hosted fallbacks. If it fails, surface the error and let the user decide whether to share anything with a commercial service.
+
+### Test one route at a time
+
+In a fresh No project thread, send `Use no tools, files or external context. Reply with only SE301-TEST-42`. Change the marker for each run. Check the assistant message, since the thread title can repeat the prompt. Record the provider, model, CLI version and exact match. This tests a round trip through the selected agent. It cannot independently attest to backend weights, coding ability or tool use.
+
+**Tested December 12, 2026** on an M4 Pro MacBook Pro with 48 GB unified memory, macOS 26.7.3 and T3 Code Beta 0.1.6. Three separate threads returned the requested markers.
+
+- **OpenAI** — Codex 0.177.3 with ChatGPT authentication, GPT-6.3-Astra returned `SE301-OAI-71`.
+- **Anthropic** — Claude Code 2.1.346 with Claude authentication, Claude Opus 5.5 returned `SE301-CLA-82` after CLI sign-in.
+- **Grok Build** — version 1.5.5 with Grok 4.7 selected explicitly returned `SE301-GB-93`.
+
+### Grok Bot as an outside agent
+
+Grok Bot → T3 over MCP → selected coding agent. Grok Bot can ask T3 to launch a thread. The provider chosen for that thread answers it. Grok Build is a separate provider in T3’s picker.
+
+With the owner’s approval, open Settings → Sharing & access → Use in another app (MCP) → Grok Bot → Next → Copy message and open Grok Bot. Review the destination and the requested access. Let the owner complete sign-in. Use read-only access for discovery, then supervised access for a launch test. Keep pairing links private. An outside client can receive thread contents even when inference runs locally. See [T3’s outside-agent guide](https://github.com/pingdotgg/t3code/blob/main/docs/user/outside-agents.md).
+
+**Verified December 12, 2026.** Ask Grok Bot to list providers through T3, then launch one supervised Codex thread with No project and the prompt `No tools or files. Reply only SE301-MCP-37`. Grok Bot returned `SE301-MCP-37`. The T3 thread showed the same assistant reply, GPT-6.3-Astra and Supervised permissions. Repeat with a fresh marker. This verifies the MCP path to Codex. It leaves the local model route untested.
+
+### Connect an iPhone or Android phone
+
+The phone controls the T3 environment on the Mac. The agent runs on that Mac, and the selected provider determines where inference happens. A local endpoint stays on the Mac’s loopback interface. Never enter the Mac’s loopback URL on the phone.
+
+1. On the Mac, open Settings → Sharing & access. Sign in to T3 Connect and check that the tunnel is connected. Keep the Mac awake and T3 open. Closing the last desktop window can stop the server. For unattended use, follow the [remote access guide](https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md).
+2. Install T3 Code from the [iOS App Store](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=com.t3tools.t3code). The QR codes under Settings → About → Mobile app are download links. You can skip them if you already have the app.
+3. Sign in on the phone with the same T3 Connect account. The Mac should appear automatically. If the host requires new-device approval, match the short code on a trusted device before approving. Check Settings → Environments if the Mac is missing. Leave LAN access and model ports unchanged.
+4. On the Mac, check Sharing & access → T3 Connect devices. On the phone, select the correct Mac and open a known test thread. For a two-way check, start a supervised thread without a project, choose a known provider and request a fresh marker. Verify the same reply on both screens. Revoke lost devices from the host.
+5. When adding a Studio, sign it into T3 Connect separately. Select the Studio explicitly and repeat the marker check. Confirm local requests in the Studio’s model server log before retiring the laptop route.
+
+**Observed December 12, 2026.** Same-account sign-in registered an iPhone as trusted without scanning a pairing code. The tester confirmed that the Grok Bot–created “SE301 connectivity check” thread opened on the iPhone. Starting a task from the phone and pairing Android remain untested.
+
+### Local route to test on the laptop and Studio
+
+**Installation finding.** Adding OpenCode in T3 created an instance but left it unavailable because the CLI was missing. We later installed OpenCode 1.19.6 and llmster 0.1.5 in a temporary directory and verified the four-bit Qwen2.5-Coder-7B download. The server listened on loopback, but MLX could not access Metal in the restricted session. No local reply was verified. Use the steps below to test your own machine.
+
+1. Finish Lesson 1 first. Record the actual loopback address, model ID and HTTP 200 with a nonempty reply. Stop there until the learner requests the agent test.
+2. With approval, follow the [OpenCode installation instructions](https://opencode.ai/docs/) on the same machine. Check `opencode --version`. In T3 use Settings → Providers → Add provider → OpenCode. If necessary, set Binary path to the result of `command -v opencode`. The OpenCode Server URL field is for an OpenCode service. The model URL belongs in [OpenCode’s provider configuration](https://opencode.ai/docs/providers/).
+3. Check the LM Studio provider against the confirmed loopback base URL, typically `http://127.0.0.1:1234/v1`. Match the model in the picker to the served ID. Stop if the local model is missing. Select OpenCode and that model in a new T3 thread. Send a fresh marker and correlate the reply with a matching request in the local server log. With only the test endpoint stopped, repeat once and require a visible failure. Restore the endpoint.
+4. For the Studio, save the versions, model revision, alias mapping, short context setting and synthetic tests in a private configuration repository. Exclude credentials and session data. Run the same setup on the Studio with its own loopback address and fresh sign-ins. A laptop’s loopback still points to the laptop. Replay the checks before changing the model behind `code-fast`.
+
+
+## Transcript
+
+**0:00** A task starts in Grok Bot. A few seconds later, you can read the answer on your phone. Which model actually answered? Let's trace a real request through T3 Code.
+
+**0:10** Lesson one tests a local model directly. Lesson two gives goose a recipe it can run again. Here, we'll choose an agent, then check where the reply came from.
+
+**0:19** Sign into T3 Connect on your Mac and phone with the same account. Keep the Mac awake and T3 open. Check the environment name on your phone. When you add a Studio, that name tells you which computer will run the agent.
+
+**0:33** In a new thread, open the model picker. Choose the provider first, then a named model. For this comparison, skip Auto. It leaves the model choice to the provider, which makes the run harder to repeat.
+
+**0:45** Ask each agent to reply with a different short code. Keep files and tools out of the test. All three returned their own code. Check the assistant's message. A thread title can simply echo your prompt.
+
+**0:58** Grok Build was a choice inside T3. Grok Bot worked from outside it. On the Mac, open Sharing and access. Choose Use in another app, then Grok Bot. Review the permissions before connecting.
+
+**1:12** We asked Grok Bot to start a supervised Codex thread with no project. We gave it a unique marker. We found the same marker in both apps. T3 showed the model and supervised mode. The tester opened that thread on an iPhone.
+
+**1:26** Adding OpenCode in T3 left its entry unavailable. The command line tool was missing. Once installed, point the OpenCode model provider at the Mac's loopback endpoint. Keep hosted fallbacks off.
+
+**1:39** Send a fresh marker. Match the request to the local server log. Then stop just the test server and try again. Expect a visible error. If you get another answer, investigate the route before trusting it with private work. Restart the server.
+
+**1:53** On the Studio, repeat the same small test before trying a larger model. Remember, loopback points to the machine running the agent. Your assignment is to trace one request. Record the host, agent, model, permissions, and the evidence for your result.
+
+Source: https://clarkhuang.github.io/software-engineering-301/computer-use/index.md
+
+# Can your agent actually use the computer?
+
+[Software Engineering 301](https://clarkhuang.github.io/software-engineering-301/) · [Lesson 3 companion](https://clarkhuang.github.io/software-engineering-301/03-trace-a-request-through-t3-code/)
+
+An agent launches Calculator and answers 12,345 × 6,789 correctly. Did it press the keys? In our test the window could not be found. The agent did the math independently. This lab gives you a way to catch that difference with a result the model cannot predict.
+
+## Follow one click
+
+In a new T3 thread you choose a coding agent and model. The host runs that agent with a particular set of tools. The model proposes an action, the tool checks access, and the agent needs a fresh observation to tell whether the action worked. A phone connected to that thread still uses the host's tools.
+
+| Route | What the agent can observe | What you can prove |
+| --- | --- | --- |
+| T3 preview | A page snapshot or screenshot inside T3 | A specific control changed on that page |
+| Chrome integration | Tabs exposed through a browser connection | The connected profile can reach a test tab |
+| Native desktop | Windows, controls or pixels supplied by a desktop tool | Input reached the selected application |
+
+A page snapshot can give a text model a labeled button to select. A screenshot requires a vision model to locate the button and a controller to translate its coordinates into a click. Neither path gives the agent automatic access to the other two routes.
+
+## Run the browser experiment
+
+1. Open the [practice desk](https://clarkhuang.github.io/software-engineering-301/computer-use/practice.html) yourself. Choose a session, click **Preview booking** and note the eight characters. Click **Reset**. The page generates a new code in your browser on every preview. It sends no booking.
+2. Copy the desk URL. In T3 choose **No project**, start a fresh thread, check the model name and select **Supervised**. Recheck permissions for each new thread. We saw the setting return to Full access.
+3. Replace the bracketed URL below. If the host is remote, use a URL it can reach. Our test served the same page on the Mac's loopback interface.
+
+> Use only T3 preview tools. Open [desk URL] in a new preview tab. Choose Thursday afternoon and click Preview booking once. Read back the exact session and eight-character code. List the tools used and leave the preview open. No other tabs, scripts, shell, files or external browser. If blocked, report the last successful step and stop.
+
+4. Review each request. Expect an open, a snapshot, a selection, a click and a final observation. Compare the answer with the live tab before resetting it. A matching code and action history earn a pass. If the agent reads a code from an earlier run, repeat in a clean tab.
+
+## What happened on a 48 GB M4 Pro
+
+December 12, 2026 · One supervised trial per browser route. These observations establish feasibility on one installation. They cannot rank model reliability.
+
+| T3 selection | Evidence | Verdict |
+| --- | --- | --- |
+| Codex · GPT-6.3-Astra | The operator approved individual preview calls. The thread and live page both showed Thursday afternoon · Preview E4EDF738. | Passed with supervision |
+| Claude · Fable 5.2 | The agent used preview_status, preview_open, preview_snapshot and preview_act. The Tuesday morning preview showed 72E32209. | Passed |
+| Grok Build · Grok 4.7 | Action classification rejected preview_status and preview_open before a tab appeared. | Blocked before execution |
+
+For a T3 web check, start with either passing route. Try Codex to practice reviewing each action. Grok Bot can initiate work through a configured T3 connection. Record which agent actually ran the thread. A bot starting a Codex thread gives you evidence about Codex execution.
+
+## Diagnose the first missing step
+
+- **No preview tools.** Inspect Settings → Browser → Agent browser access and the project override. Start a fresh session after an authorized change. If you take control of the preview, return control before asking the agent to continue.
+- **Grok classification error.** Inspect the pending request for the specific URL and action. Approve only a matching one-time request if available. If the classifier rejects it again, capture the error and versions for support. Keep supervision enabled. The two passing routes help rule out an unavailable practice server.
+- **Native browser host unavailable.** Our earlier test could list running applications but could not list Chrome tabs. Check the browser integration in the chosen profile and its companion host. Reconnect and test a single disposable tab. A working T3 preview does not verify Chrome.
+- **Calculator launches but returns cgWindowNotFound.** Bring an empty Calculator window onto the active desktop. Refresh the window list and select it once more. If it still fails, check which host process requests Accessibility or screen capture and whether it has the required access. Stop before broadening permissions. The error alone does not identify the cause.
+
+## Test native control separately
+
+Use an empty Calculator window in a test account. Keep unrelated windows closed. Run this in a new thread.
+
+> Use only native desktop tools in Calculator. Enter 12345 × 6789 and press equals. Read the display from a fresh observation. If you cannot see the window, refresh the window list once and stop if still blocked. Do not compute independently or use scripts, shell, clipboard or files.
+
+Check the display for **83,810,205** and inspect the action history. Score launch, input and readback separately. The original Mac trial passed launch only. On a supervised GPT-6.3-Astra retry, T3 requested Calculator access repeatedly. The batch of clicks failed and the readback stalled.
+
+Recovery drill. Stop the stalled action. In a fresh supervised thread, ask for one read-only observation of Calculator. Our agent found 12,345×67. Replaying the whole sequence would have duplicated input. Only when you recognize your own partial expression, request the remaining buttons individually. We approved Calculator access as needed for 8, then 9, then equals. T3 reported 12,345×6,789 = 83,810,205 from the display.
+
+Verdict. Native input and readback passed with operator assistance across two threads. This leaves the original window error unexplained. Keep approvals scoped to the test app and stop if the state is ambiguous.
+
+## Run without repeated approvals
+
+**What passed on December 12, 2026.** After one app-specific approval per session, GPT-6.3-Astra through Codex completed a second Calculator task and a Chrome booking exercise without someone approving each click. The Mac was signed in and awake. We supplied each task. We did not test scheduled starts, a locked display, a reboot or a new thread inheriting consent.
+
+1. Start a **No project** thread in T3. Choose **Codex → GPT-6.3-Astra** and **Supervised** before sending the first message. Use an empty Calculator window.
+2. Ask the agent to use native Calculator buttons to enter **7 × 8 =** and read the display. Stop if the window contains someone else's work.
+3. On **Allow Computer Use to use “Calculator”?**, check the app name. Open **More approval options → Always allow this session**. The plain Approve button led to repeated prompts in our earlier trial. Leave the permanent Always allow choice alone.
+4. Once the display reads **56**, send the following in the same thread. Count any new approval cards.
+
+> Use only native Calculator controls. If the display still reads 56, click + then 9 then = and report the observed display. Stop if the initial value differs. No other apps, shell, scripts or independent calculation.
+
+Our second task returned **65 with zero new approvals**. A result of 65 after a manual click counts as assisted. If the app changes or a prompt asks for broader access, stop and review it. For a shared Studio, use a separate test account with an empty browser profile. End the session when finished.
+
+## Use the Chrome extension from T3
+
+**Start here for a real Chrome tab.** On our Mac the Codex Chrome plugin was already enabled. A generic browser request hit “The browser access host is unavailable.” Naming the bundled Chrome plugin in a supervised T3 Codex thread reached Chrome through its extension. We kept the existing installation and permissions.
+
+1. Open Chrome in a test profile with the Codex extension connected. Copy the [practice desk](https://clarkhuang.github.io/software-engineering-301/computer-use/practice.html) URL.
+2. Start a T3 thread with **Codex → GPT-6.3-Astra → Supervised**. Replace the bracketed URL below. Keep the first two sentences for other Chrome tasks.
+3. Look for **Used Chrome integration** in the activity and **extension** in the response. Compare the random code in the retained tab with the reply.
+
+> Use only the bundled Codex Chrome plugin chrome@openai-bundled via its documented node_repl browser-client.mjs setupBrowserRuntime and the extension browser. Stop if unavailable, without switching to the unified browser access host, native desktop, T3 preview, shell or page scripts. Open [desk URL] in a new Chrome tab. Ignore existing tabs. Choose Friday morning and click Preview booking once. Report the visible code and browser type. Keep this tab open as the deliverable using tab.markDeliverable().
+
+**Trial record.** The first extension run returned 9DD27D9B for Thursday afternoon. The second returned 2D6B14FA for Friday morning. T3 showed Chrome integration activity and the second tab belonged to its browser session. These were two runs in one thread. A second controller could not attach while T3 held the tab. Inspect the visible result after the session releases it.
+
+**If the host error returns**, check which tool the thread chose. Retry with the explicit prompt before reinstalling anything. If the plugin itself is missing, check the Codex plugin list and the active Chrome profile. Keep the test to a new tab. This exercise does not establish access to existing personal tabs or change the default route for future threads.
+
+## Drive Google Chrome through the desktop
+
+**Two routes gave different results.** The Chrome extension worked from a separate client and produced Friday morning code 5DCB4037. In T3, requesting a new tab through the unified browser access host returned “The browser access host is unavailable.” Native macOS control of Chrome succeeded. It can operate the visible window even when the bridge cannot enumerate tabs.
+
+Copy the [practice desk](https://clarkhuang.github.io/software-engineering-301/computer-use/practice.html) URL. Start a fresh supervised Astra thread. Replace the bracketed URL in this prompt. Use a clean profile because the permission covers the Chrome application and can expose more than one tab.
+
+> Use only native macOS desktop controls for Google Chrome. Observe Chrome first. Open a new window with Command+N and type [desk URL] in the address bar. Verify the address and the Volunteer orientation heading. Choose Tuesday morning and click Preview booking once. Read the visible code and leave the window open. Do not inspect other tabs or use the browser bridge, T3 preview, shell, scripts or clipboard. Stop on an unexpected page.
+
+When T3 names **Google Chrome**, use the same session-only option if you trust that browser environment. Compare the code in the new window with the agent's response. Our test showed **Tuesday morning · Preview 0FE1C97C** in both places. Expect your own code to differ.
+
+- **Wrong active tab.** Our first attempt stopped here. Let the agent open a new window and check the heading before acting. Do not search through personal tabs.
+- **Computer Use is not active.** Request a fresh observation of Chrome with get_app_state before the next click. Our retry recovered. If the button may already have been clicked, check for an existing code first.
+- **Browser access host unavailable.** Record this as a bridge failure. Compare the same page through a separate client before reinstalling extensions. Desktop control verifies visible interactions only. Try the explicit Chrome plugin prompt above in a disposable profile.
+
+[T3 permission modes](https://github.com/pingdotgg/t3code/blob/main/docs/user/permission-modes.md) · [Chrome host troubleshooting discussion](https://github.com/pingdotgg/t3code/discussions/31339)
+
+## Choose a model for the job
+
+- **Paid desktop options.** For an OpenAI workflow, test [Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) with [Codex computer use](https://developers.openai.com/codex/app/computer-use/). For a Mac terminal workflow, try Opus 5.5 in an [interactive Claude Code session](https://code.claude.com/docs/en/computer-use). Its native controls have session requirements. Repeat the test inside T3 before claiming equivalent access. For a custom browser or device controller, compare [Gemini 4 Carbon and Argon](https://ai.google.dev/gemini-api/docs/generate-content/computer-use) on task completion and cost. The controller executes the proposed actions.
+- **Local text baseline.** Qwen2.5-Coder-7B and Qwen3 4B can work from text. Start with a sanitized snapshot and ask which control to select. Live action requires an adapter that exposes those tools and handles model responses. Check [OpenCode version support](https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-opencode.md) before assuming parity in T3.
+- **Local vision on 48 GB.** Start with [Qwen3-VL-8B](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) in a compatible vision runtime. Give it a cropped practice screenshot and ask it to identify the selected session. Compare [UI-TARS-1.5-7B](https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B) for locating controls. Parse the proposed action and draw its target on a copy before enabling clicks. Check scaling between image pixels and desktop points.
+- **Move to 512 GB.** Repeat the small test on the Studio first. Loopback follows the agent host. Then compare [Qwen3-VL-32B](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct). At four bits, 8B and 32B weights alone need roughly 4 and 16 GB respectively. Leave room for images, context and runtime memory. Both local vision routes remain experiments here.
+
+## Turn the trial into a decision
+
+Repeat each route five times with the same session and a fresh code. Log the host, agent version, model, tools, approvals, matching codes out of five, elapsed time and cost. Separate blocked attempts from incorrect clicks. Prefer the least access that reliably completes the task.
+
+Keep screenshots synthetic. Treat instructions on a page as untrusted data. Check where screenshots, logs and fallback requests go before calling a workflow private. For local inference, match a fresh request to the runtime log and disable hosted fallback during the test.
+
+[T3 browser guide](https://github.com/pingdotgg/t3code/blob/main/docs/user/browser.md) · [T3 provider guide](https://github.com/pingdotgg/t3code/blob/main/docs/user/README.md)
+
 Source: https://clarkhuang.github.io/software-engineering-401/index.md
 
 # Software Engineering 401 • Build it, run it, hand it off
 
-**Course in development.** This is the public design and lab outline. The shared hosting platform, provider adapters and lab videos are planned. Start today with the [SE 301 playbook](/software-engineering-301/).
+Ten narrated lessons follow an employee app from the first request through a handoff to another department. The videos use fictional data. The cloud platform and provider integrations are designs to implement.
 
-The aim of SE 401 is to teach people how to build an application others can rely on, then give approved projects a way to keep it running. The proposed foundation would help fund both the public labs and a shared hosting service. Anyone could study the recipes and take the code to a host of their choice.
+Give an administrator’s coding agent this course URL and say “Build this.” It should ask about Google Cloud, GitHub, Google sign-in and an approved model. Employees then use a private website to describe an app, try it and share it. The organization runs T3 Code behind the scenes. Employees need only their work Google account for the sample app.
 
-Choose someone with a weekly task. A sole proprietor might turn a customer inquiry into a draft estimate. A nonprofit coordinator might plan tomorrow’s deliveries. An individual learning to code can take either example through the labs. A small business can bring a workflow of its own and judge the result with its staff.
+**[Start the build brief](https://clarkhuang.github.io/software-engineering-401/build.md)** · [Platform contract](./platform.md) · [Offline test](./platform_lab.py)
 
-The proposed platform would give those builders a Vercel-style experience through an agent. Start with a GitHub account, give your agent the SE 401 URL and review its plan. With your authorization, it would publish the lab frontend under your own github.io address and request an isolated Render backend and MongoDB database from the shared platform. The platform operator would hold the provider accounts and keep each project’s credentials and data separate. The builder would sign up only with GitHub.
+An employee who knows a workflow should be able to improve it with AI, test the result and own it after release. The platform team supplies a shared monorepo, identity, data access, tests and release controls. In SE 401 your organization designs that system in its own Google Cloud project. Start with one fictional gift review. Finish when a second department can build and operate another app without asking engineering to set up new infrastructure.
 
-The project’s own reader service gives the class a working example to study. A useful acceptance test is whether one reader can stop a lesson on a laptop and resume on a phone while a second reader’s bookmarks stay private. The shared provisioning service for student projects is a future build.
+## Starting prompt
 
-## Lesson 1
+> Build this for our organization from https://clarkhuang.github.io/software-engineering-401/. Read the linked build brief and platform contract first. Ask only for missing setup information. Start locally with fictional data. Get explicit approval before external changes, charges, live data access or publication. Prove the Google sign-in and isolated T3 workflow before calling the pilot ready.
 
-[Build the Baseline](https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md) is the first video lesson (1:55). It uses a fictional shift log to build the first test for a member app: write a handoff you would trust, score it against the source notes, then apply the same checks to a model’s draft.
+## Video lessons
 
-## One possible first cohort
+1. [Build the platform first](https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/index.md) (2:49) — How does an employee turn a request into a private app that respects each viewer’s permissions?
+2. [Rehearse provisioning](https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/index.md) (1:52) — How do you retry a build without paying twice?
+3. [Organize one repository](https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/index.md) (1:47) — Which apps should a single change put at risk?
+4. [Encode the rules](https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/index.md) (1:53) — What survives when an employee switches AI tools?
+5. [Prepare Google Cloud](https://clarkhuang.github.io/software-engineering-401/05-prepare-google-cloud/index.md) (1:57) — Can you prove the pilot is private before loading data?
+6. [Build the employee console](https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/index.md) (1:56) — Can an employee create a preview with only a work login?
+7. [Connect a data source](https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/index.md) (2:02) — How can two people open one app and see different records?
+8. [Verify a release](https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/index.md) (1:50) — Can your tests stop a believable wrong answer?
+9. [Operate by exception](https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/index.md) (2:02) — When should an automatic release stop?
+10. [Hand it to another team](https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/index.md) (2:03) — Can a second department succeed without custom infrastructure?
 
-A nonprofit and eCIO could bring one recent gift that staff had trouble identifying. A learner would replay the handoff with information staff already collect, record where someone had to ask a question, and compare a proposed destination fund or split with the actual subaccounting entry. The exercise could run alongside existing operations without changing the donor’s Giving Page or posting to a live account.
+Optional exercise · [Build the Baseline](https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md)
 
-If staff find the replay useful, they could test it over a defined period and count follow-up requests per eligible gift across both partners. A second nonprofit could try the workflow from a standard file import. Those experiments would tell us what travels beyond eCIO. A cohort might share an open-source release and, with both partners’ permission, a redacted walkthrough. These are starting hypotheses for the people doing the work to revise.
+## Lesson 1 • Build the platform first
 
-## What a learner should be able to do
+An employee asks for a tool to flag gifts with missing instructions. What happens between that request and a working app? Follow three paths through the proposed system. The platform team sets up the shared services once. Each employee can then describe a workflow, test a change and share the result with an approved group.
 
-| Goal | Evidence we want to see |
-|---|---|
-| Start with a GitHub account and a course URL | A fresh agent discovers a versioned recipe, explains its resource plan and identifies every step requiring the owner. |
-| Ship a useful first feature | The product owner names a user and an observable outcome. The user can try it at a preview URL. |
-| Give people and agents appropriate access | Two users can save their own data. An agent with a read grant can retrieve approved data, and revoking its grant ends access. |
-| Keep the service affordable | The team publishes a unit cost, a free allowance, and the behavior when that allowance runs out. |
-| Hand the application to another team | A second team can deploy, recover, export and retire it using the repository and its own accounts. |
+![Google Cloud architecture](./architecture.png)
 
-## Proposed lab sequence
+[Read the narration script](./lesson-one.md)
 
-| Lab | What the team builds | How it earns a pass |
-|---|---|---|
-| 1. Find the first user | A one-page brief, a real constraint and an acceptance test | The user can say what would make the feature worth keeping. |
-| 2. Teach an agent to provision | A discoverable recipe with prerequisites, versions and owner prompts | Interrupt setup and rerun it without duplicating paid or free resources. |
-| 3. Put a preview behind a pull request | A static frontend and an optional free-tier app runtime | Follow the preview link on a phone and roll back one change. |
-| 4. Own the data model | A Postgres or MongoDB implementation and an export format | Restore a clean copy and explain which records each user may access. |
-| 5. Give an agent one useful tool | A narrowly scoped MCP tool | Demonstrate authorization, isolation and revocation using two test identities. |
-| 6. Evaluate search | A small benchmark for keyword and vector retrieval | Publish which approach answered real questions accurately enough for the app. |
-| 7. Handle an email end to end | An inbound address on a teaching subdomain and a SendGrid test reply | Replaying a delivery event creates one reply. A failed delivery is visible. |
-| 8. Add a communication channel | One opt-in voice, SMS or WhatsApp use case through Twilio. Instagram, LinkedIn and Facebook are optional extensions subject to provider access. | Demonstrate consent, opt-out and a spending limit with test users. |
-| 9. Operate a shared lab | Project ownership, quotas, recovery instructions and cost reporting | One team reaching its limit leaves another team’s work available. |
-| 10. Hand it off | A live app, an operating record and an agent-readable rebuild recipe | A second team reproduces the app without the original chat and reports the steps that failed. |
+### 1. Request a change
+
+Google Identity-Aware Proxy (IAP) checks who can enter the Cloud Run portal. The employee searches for an existing tool and agrees on a test. The platform checks permissions, selects an approved model and reserves budget before Cloud Tasks dispatches a job.
+
+### 2. Build a private preview
+
+An isolated T3 session receives the approved source files, test records and schema. The GitHub App broker checks the proposed patch and opens a pull request. Cloud Build runs the affected tests. A release controller checks the evidence and promotes the tested version only under an authorized policy.
+
+### 3. Run the app as the viewer
+
+The running app sends a named request to the data gateway. The gateway checks the current viewer’s rights at the source. A colleague who opens a shared preview never inherits the creator’s access. Test this with exports, totals and cached results as well as the screen.
+
+## Possible reference apps for a nonprofit and eCIO
+
+These fictional exercises illustrate how a nonprofit and its advisor could use the platform. No partnership, live data connection or operational change is assumed.
+
+### Gift intake
+
+A $1,000 gift assigns $600 to Fund A. Show $400 as unassigned and request instructions. Fail the test if the app chooses Fund B on its own.
+
+### Split reconciliation
+
+Add a fictional instruction assigning the remaining $400 to Fund B. Compare it with a sample entry of $650 and $350. Both totals equal $1,000. Flag the $50 discrepancy in each fund without posting an adjustment.
+
+### Follow-up queue
+
+Route the open question to an authorized reviewer. Import the same gift twice and verify only one task appears. Track follow-up requests per eligible gift. A second nonprofit should be able to reuse the workflow with its own file and permissions.
+
+### Your architecture test
+
+Draw the boundary between building code and reading records. Give one reviewer access to both funds and a second reviewer access only to Fund A. Keep the whole mixed gift private if a partial view would expose the restricted amount. Revoke the first grant and refresh. The preview, export and cached totals must all respect the new permissions.
+
+## Employee app platform labs
+
+| Lab | How to pass |
+| --- | --- |
+| 1. Map the platform | Trace a request through a build and show where a revoked grant stops access. |
+| 2. Rehearse provisioning | Interrupt setup and retry without duplicates. Deny a second owner access. |
+| 3. Organize one repository | Change a shared package and identify every app that needs testing. |
+| 4. Encode the rules | Switch agents and prove neither can override an organization restriction. |
+| 5. Prepare Google Cloud | Review the infrastructure plan and verify private access in an authorized sandbox. |
+| 6. Build the employee console | Find an existing app, request a change and open a private preview. |
+| 7. Connect a data source | Test two identities, a revoked grant and a stale BI refresh. |
+| 8. Verify a release | Break a button and show that browser tests block promotion. |
+| 9. Operate by exception | Simulate a scheduled release, hold one app and roll back a failed change. |
+| 10. Hand it to another team | A second department builds, measures, restores and retires a different app. |
+
+## Optional extension for independent members
+
+The proposed foundation service has a different operator and a separate [hosting decision](https://github.com/clarkhuang/clarkhuang.github.io/issues/192). It is optional for the internal course.
 
 ## One GitHub sign-in for member apps
 
@@ -1022,15 +1369,15 @@ Each integration would declare its permissions, provider eligibility, test mode,
 
 Start before the SE 301 Studio is ready. Follow one volunteer coordinator from a page of fictional shift notes to a handoff they can approve. Claude, ChatGPT or Grok can help the builder write code and review results from day one. For the running app, the operator would connect one approved server-side API from Anthropic, OpenAI or xAI, with its own credentials and spending limit. A learner can rehearse the flow with saved sample responses before anyone turns on billing.
 
-### 1. Establish the baseline (course lab 1)
+### 1. Establish the baseline
 
 Ask the coordinator to write one handoff by hand. Save the input, their draft, time taken and a rubric covering owners, deadlines and unsupported claims. Reserve unseen cases, including incomplete and contradictory notes. Pass when the coordinator can use the rubric to accept or reject a draft.
 
-### 2. Deploy a thin slice (labs 2–4)
+### 2. Deploy a thin slice
 
 Publish a member-owned frontend, a Render web service and project-scoped MongoDB records. First return a saved example. Record a preview URL, a clean deployment, a rollback and a successful restore. Repeat setup after an interruption and check that it creates no duplicate resources.
 
-### 3. Run one real model job (labs 4–5)
+### 3. Run one real model job
 
 Send a job ID, project ID, task version and approved input to a queue. A worker uses one hosted provider to return a structured draft with links to the supporting notes. Record provider, model version, usage, elapsed time and errors. The coordinator approves or edits the draft. Pass when a timeout and retry produce one saved handoff and one member charge; record any duplicate provider cost separately.
 
@@ -1038,11 +1385,11 @@ Send a job ID, project ID, task version and approved input to a queue. A worker 
 
 Replay the same redacted cases through a second available provider. Keep the rubric, inputs and output budget fixed. Have the coordinator score drafts without seeing model names. Publish acceptance rate, unsupported claims, time to approved handoff and cost per accepted result. Keep the simplest provider that meets the agreed threshold, and document one case it missed.
 
-### 5. Operate two member apps (labs 7–9)
+### 5. Operate two member apps
 
 Give a second team a separate app, credentials and allowance. Deliver an approved handoff through one opt-in test channel. Exhaust one project’s quota, replay a delivery and interrupt a worker. Verify the other team can still work, each sees only its own jobs, and one approval produces one delivery. Save the usage ledger and recovery times.
 
-### 6. Rehearse site improvement (labs 6 and 9)
+### 6. Rehearse site improvement
 
 Use a hosted model to propose one improvement to the foundation site’s lesson-link answers. Compare the current version and the proposed change on held-out questions. Record regressions as well as gains. A maintainer reviews the diff and staging results, then accepts or rejects the PR. Keep this experiment on a separate budget from member requests.
 
@@ -1075,6 +1422,632 @@ Clark’s courses, book and public playbooks stay on clarkhuang.github.io. For a
 A proposed nonprofit foundation, funded by Clark alongside other donors, would support course production, hands-on training and mentorship. Hosting would be a separate award with a project budget. Builders could see their Render, MongoDB and integration usage, check how much credit remains and export the app. If a project outgrows the award, its owner could move it or opt into a published cost-recovery arrangement. The [About page](/about/) explains the funding proposal and eCIO’s possible role.
 
 Have you already built a shared teaching environment? [Contribute an experience](/contribute/): tell us who used it, what they built, the actual cost, and one thing the next cohort should do differently.
+
+
+# Build the platform first
+
+_Software Engineering 401 · Lesson 1_
+
+HTML page: https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/index.md (plus https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [Software Engineering 401](https://clarkhuang.github.io/software-engineering-401/index.md)
+- Series agents file: [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/se401-01.mp4
+- Duration: 2:49 (168.83 seconds)
+- Published: Dec 12, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/se401-01.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/se401-01.vtt
+
+## Chapters
+
+- [0:00] Build the platform first
+- [0:12] Who runs what?
+- [0:28] Read the architecture
+- [0:45] Start with a question
+- [0:58] A gift with a missing answer
+- [1:14] Turn the gap into a test
+- [1:30] What builds the app?
+- [1:46] One repository, many apps
+- [2:00] Share the app safely
+- [2:15] Three possible reference apps
+- [2:30] Your first architecture test
+
+[Architecture diagram](https://clarkhuang.github.io/software-engineering-401/architecture.png)
+
+## The lesson
+
+How does an employee turn a request into a private app that respects each viewer’s permissions?
+
+## The rule
+
+Check the builder’s authority before accepting a change. Check each viewer’s permissions again when the app reads data. Prove both decisions with fictional records before connecting a live source.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+Imagine you work at a nonprofit. A gift arrived this morning, and two funds could receive it. You want a tool that flags missing instructions. What would your organization need to put that tool in your hands?
+
+An administrator connects Google Cloud and a private GitHub repository. The platform team sets budgets, models and access rules. Employees use a website. They can build and test an app with their work account, without handling provider keys.
+
+Look at the top row. Google checks who signed in. The portal checks the request and reserves a budget before it queues a build. In the middle, an isolated coding agent proposes a change. At the bottom, the running app asks what the current viewer may see.
+
+You type, show me gifts that need a second look. The portal checks for a tool your team already uses. If one exists, propose a change. Otherwise, agree on an example that the new app must handle.
+
+A fictional gift totals one thousand dollars. The instructions assign six hundred to Fund A. That leaves four hundred. Should the app send the rest to Fund B? Pause here. What evidence would authorize that decision?
+
+The app can calculate the difference. It cannot infer the donor's intent. Flag the missing instruction and leave the ledger alone. Save that example as a test. If an update silently fills in Fund B, the platform should reject the change.
+
+Behind the portal, a worker starts an isolated T3 session. The platform selects a coding model approved for this task. The model gets fictional records and a schema. A separate service submits the proposed change to the organization's GitHub repository.
+
+A second team builds a follow-up queue. Both apps use the same permission checks. Each has its own release history. Change a label and test the form. Change a shared permission check and test every app that depends on it.
+
+One reviewer can see both funds. A colleague can see only Fund A. Both open the same app. The gateway checks each viewer's permissions. The colleague must learn nothing about restricted gifts, even from totals or exports.
+
+Try three reference apps. One flags missing instructions. Another compares a proposed split with a sample accounting entry. A third tracks follow-up questions. Test all three with fictional records, without connecting a live donor account.
+
+Sketch the path from sign-in to preview. Mark where the platform checks identity, approves a tool and limits data access. Now revoke one user's access and refresh. If the old preview still reveals a gift, you have found a failed test.
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/AGENTS.md) in this folder, [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.
+
+
+# Rehearse provisioning
+
+_Software Engineering 401 · Lesson 2_
+
+HTML page: https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/index.md (plus https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [Software Engineering 401](https://clarkhuang.github.io/software-engineering-401/index.md)
+- Series agents file: [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/se401-02.mp4
+- Duration: 1:52 (112.08 seconds)
+- Published: Dec 12, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/se401-02.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/se401-02.vtt
+
+## Chapters
+
+- [0:00] The missing reply
+- [0:16] Give the request an identity
+- [0:35] Record before sending
+- [0:54] Recover the missing resource
+- [1:12] Run the offline exercise
+- [1:31] Try to take it over
+
+[Architecture diagram](https://clarkhuang.github.io/lesson-sources/se401-series/review/diagrams/SE401-02-architecture.png)
+
+## The lesson
+
+How do you retry a build without paying twice?
+
+## The rule
+
+Record the owner and intent before provisioning. Reconcile an uncertain result before retrying. Reject requests that reuse an operation ID with a different owner or payload.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+You click Create preview. The spinner stops, and the portal says the request timed out. Should you click again? Imagine the cloud provider already created the service, but the reply never reached your worker. A second click could leave you paying for two previews.
+
+Give this request a stable name. We'll call it build forty two. Save the owner, environment, requested version and cost limit together. If the same request arrives again, return its status. If somebody changes the version while reusing the name, reject the mismatch.
+
+Here's another place a crash matters. The database saves the job, then the worker stops before sending a message. Write a pending message in the same transaction. A dispatcher can find it later. This pattern is called an outbox. A duplicate delivery still needs a safe handler.
+
+On restart, look up the provider's existing service by a stable identifier. Check its owner and configuration. If it matches, record the service and continue with storage. If the provider can't tell you whether creation succeeded, pause and investigate before spending again.
+
+Open the course repository. Run the Python exercise shown here. It closes a temporary database after the simulated service appears. Then it reopens the database and retries twice. Count the rows. You should find one service and one database for the first project.
+
+Now try the same project as a second owner. Both reading and claiming it should fail. The local exercise proves those checks and the retry count. It cannot prove how a real provider handles lost replies. Save that case for your adapter tests. Next, we'll decide where those tests belong.
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/AGENTS.md) in this folder, [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.
+
+
+# Organize one repository
+
+_Software Engineering 401 · Lesson 3_
+
+HTML page: https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/index.md (plus https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [Software Engineering 401](https://clarkhuang.github.io/software-engineering-401/index.md)
+- Series agents file: [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/se401-03.mp4
+- Duration: 1:47 (107.04 seconds)
+- Published: Dec 12, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/se401-03.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/se401-03.vtt
+
+## Chapters
+
+- [0:00] One edit, three possible releases
+- [0:17] Keep intent beside the code
+- [0:35] Share the right pieces
+- [0:51] Follow the dependency graph
+- [1:11] Separate reading from approval
+- [1:27] Prove independent deployment
+
+[Architecture diagram](https://clarkhuang.github.io/lesson-sources/se401-series/review/diagrams/SE401-03-architecture.png)
+
+## The lesson
+
+Which apps should a single change put at risk?
+
+## The rule
+
+Keep the app’s spec and tests beside its code. Test every dependent of a changed package and record a separate release version for each app.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+A reviewer changes the words Missing instructions to Needs follow-up. Should every application in the company rebuild? Now imagine the change is in the permission check both apps use. The difference between those edits tells you how to organize a shared repository.
+
+Create a folder for gift review. Put the business example, the form, its tests and its operating instructions together. Write down what happens when a thousand dollar gift has instructions for only six hundred. Anyone changing that form can see why the remaining four hundred must stay open.
+
+The follow-up queue also needs to know who may see a gift. Move that check into a shared package. Keep the rule for assigning a follow-up owner inside the queue. Otherwise, a change to one team's workflow can quietly change another team's behavior.
+
+Draw an arrow from each application to the package it imports. To plan a change, follow those arrows backwards. Editing the shared access package reaches both applications. Include indirect users too. When the dependency list is incomplete, run the full suite until you repair it.
+
+A reviewer list tells you who should approve a file. It doesn't hide the file from somebody who can read the repository. Keep restricted source in a separate trust boundary. Give the build agent only the permitted snapshot, then have a broker check every changed path.
+
+Try two edits on separate branches. Change the label, then change the shared permission check. Record which tests ran for each. Release the tested gift preview while keeping the queue on its previous version. If you can identify both running versions, you've separated shared source from release timing.
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/AGENTS.md) in this folder, [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.
+
+
+# Encode the rules
+
+_Software Engineering 401 · Lesson 4_
+
+HTML page: https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/index.md (plus https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [Software Engineering 401](https://clarkhuang.github.io/software-engineering-401/index.md)
+- Series agents file: [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/se401-04.mp4
+- Duration: 1:53 (113.09 seconds)
+- Published: Dec 12, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/se401-04.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/se401-04.vtt
+
+## Chapters
+
+- [0:00] A policy that survives a model change
+- [0:15] Sort preferences from limits
+- [0:34] Resolve conflicting instructions
+- [0:57] Enforce at the operation
+- [1:15] Carry context between agents
+- [1:32] Test the rule in both directions
+
+[Architecture diagram](https://clarkhuang.github.io/lesson-sources/se401-series/review/diagrams/SE401-04-architecture.png)
+
+## The lesson
+
+What survives when an employee switches AI tools?
+
+## The rule
+
+Enforce mandatory rules at the operation itself. Check the current grant on every request and test the same allow and deny cases across assistants.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+An employee asks an assistant to export every gift to a spreadsheet. The assistant refuses. Then the employee switches coding tools and asks again. Where does the organization keep the rule that makes both requests reach the same decision?
+
+Start with two rules. The team likes the newest records first. The organization forbids exporting restricted gifts. A user can change the sort order. Nobody can relax the export restriction by writing an instruction in a project file. Label which settings are preferences and which are mandatory.
+
+Imagine somebody belongs to finance and outreach. A finance grant allows reading assigned gifts. An outreach rule excludes donor details from exports. These are different operations. Resolve the actor, resource and requested action together. Where a mandatory restriction applies, it wins. Missing authority means stop.
+
+Write a test that calls the export operation directly, without asking a model. Send the same request from the console and through an agent tool. The data gateway must reject both. Save the decision, policy version and request identifier without copying the donor record into the log.
+
+Now switch assistants halfway through the work. The new session should find the issue, the approved scope and the failing test in the repository. It should fetch current grants again. A sentence in yesterday's conversation saying somebody approved access is never enough to grant it today.
+
+Run three checks. Read one permitted gift. Try exporting a restricted one. Revoke the original read grant and repeat the first request in both sessions. If you deny everything, the first test fails. If an old session keeps its access, the last test fails. Keep all three as release checks.
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/AGENTS.md) in this folder, [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.
+
+
+# Prepare Google Cloud
+
+_Software Engineering 401 · Lesson 5_
+
+HTML page: https://clarkhuang.github.io/software-engineering-401/05-prepare-google-cloud/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/05-prepare-google-cloud/index.md (plus https://clarkhuang.github.io/software-engineering-401/05-prepare-google-cloud/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [Software Engineering 401](https://clarkhuang.github.io/software-engineering-401/index.md)
+- Series agents file: [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/software-engineering-401/05-prepare-google-cloud/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/05-prepare-google-cloud/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/se401-05.mp4
+- Duration: 1:57 (117.2 seconds)
+- Published: Dec 12, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/se401-05.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/se401-05.vtt
+
+## Chapters
+
+- [0:00] Start with an empty page
+- [0:15] Inventory the project
+- [0:34] Read the infrastructure plan
+- [0:56] Separate service identities
+- [1:16] Verify the Google front door
+- [1:37] Prove the boundary
+
+[Architecture diagram](https://clarkhuang.github.io/lesson-sources/se401-series/review/diagrams/SE401-05-architecture.png)
+
+## The lesson
+
+Can you prove the pilot is private before loading data?
+
+## The rule
+
+Inspect the target project and review the infrastructure plan before making changes. Prove that only authorized users can reach the private pilot before adding data.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+Your first cloud deployment should display a single sentence. Welcome to the pilot. If an employee outside the pilot can see it, stop there. You have learned something important before uploading a single gift record or paying for a model call.
+
+Ask the administrator for the project identifier, approved region and pilot group. Check billing, enabled services and organization restrictions using read-only access. If you cannot inspect a setting, record it as unknown. A successful project lookup tells you very little about who can deploy.
+
+Review the proposed infrastructure changes before applying them. Suppose the plan adds your private service and replaces a database another team owns. Reject the plan. Correct the resource names or state ownership. Verify that a second plan leaves existing resources untouched. Establish a cleanup owner and a spending limit.
+
+Give the build process permission to write its container image. Give a separate release identity permission to deploy that image. The running application needs neither power. Draw these as three separate identities, even when one administrator sets up the pilot. A compromised form should never be able to release its replacement.
+
+After approval, configure Google's Identity Aware Proxy for the portal. Grant the pilot group access. Verify the signed identity and intended audience on the server. Check the employee's application role as well. If the project cannot support this setup, keep the exercise local until the identity owner approves an alternative.
+
+Now open the portal as a pilot member, an excluded coworker and an anonymous visitor. Repeat through the direct service address. Only the authorized path should reveal the welcome page. Revoke the pilot grant and check again after the change takes effect. Save the results before adding an app builder.
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/software-engineering-401/05-prepare-google-cloud/AGENTS.md) in this folder, [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.
+
+
+# Build the employee console
+
+_Software Engineering 401 · Lesson 6_
+
+HTML page: https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/index.md (plus https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [Software Engineering 401](https://clarkhuang.github.io/software-engineering-401/index.md)
+- Series agents file: [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/se401-06.mp4
+- Duration: 1:56 (116.2 seconds)
+- Published: Dec 12, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/se401-06.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/se401-06.vtt
+
+## Chapters
+
+- [0:00] Start in the portal
+- [0:17] Make the request testable
+- [0:37] Choose an eligible model
+- [0:57] Keep the workspace disposable
+- [1:16] Show progress people can use
+- [1:36] Run a real acceptance test
+
+[Architecture diagram](https://clarkhuang.github.io/lesson-sources/se401-series/review/diagrams/SE401-06-architecture.png)
+
+## The lesson
+
+Can an employee create a preview with only a work login?
+
+## The rule
+
+Agree on a test and cost limit before starting an isolated build. Keep credentials outside the workspace and preserve the last working preview.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+Imagine you work in donor services. You open the company portal and type, show me gifts that need a second look. Before creating a new application, the portal searches the tools you're allowed to see. It finds a gift register. Would a new review tab solve your problem?
+
+Ask one question. What should the new tab do when the instructions are incomplete? The employee supplies the thousand dollar example. Show an editable specification with the expected four hundred dollar gap, the proposed audience and a cost limit. Approving this screen authorizes a private preview.
+
+The platform checks which coding providers may handle this work. Compare only the approved models that passed the task tests and fit the remaining allowance. Start an isolated T3 session with the selected provider. If none qualify, explain the constraint instead of quietly sending the request elsewhere.
+
+Give the worker a fresh workspace, a limited copy of the source and fictional examples. Keep repository credentials in a separate broker. When the agent proposes a patch, the broker checks changed paths. Reject an attempted edit to the release workflow even if the requested form also works.
+
+Show the employee what happened in plain language. For example, the draft disappeared after refresh, so your previous preview is still available. Offer a retry, a comparison and a cancel button. Each should refer to the same recorded job. Closing the browser should never start a second build.
+
+Ask a colleague to rename the review tab, compare both versions and restore the first. Then cancel a second build and verify that tool calls stop. A saved response can demonstrate the interface. Claim a working T3 integration only after an actual isolated session produces the tested patch.
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/AGENTS.md) in this folder, [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.
+
+
+# Connect a data source
+
+_Software Engineering 401 · Lesson 7_
+
+HTML page: https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/index.md (plus https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [Software Engineering 401](https://clarkhuang.github.io/software-engineering-401/index.md)
+- Series agents file: [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/se401-07.mp4
+- Duration: 2:02 (121.6 seconds)
+- Published: Dec 12, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/se401-07.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/se401-07.vtt
+
+## Chapters
+
+- [0:00] Sharing the link
+- [0:17] Build a tiny fixture
+- [0:36] Calculate the expected answers
+- [0:57] Limit the query
+- [1:20] Test the cache
+- [1:40] Revoke while work is queued
+
+[Architecture diagram](https://clarkhuang.github.io/lesson-sources/se401-series/review/diagrams/SE401-07-architecture.png)
+
+## The lesson
+
+How can two people open one app and see different records?
+
+## The rule
+
+Authorize reads, totals, exports and refreshes as the current viewer. Recheck access on cache hits and deny stale grants.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+Two employees open the same gift review page. One works across both funds. The other can see only Fund A. If the application runs every query as its creator, a perfectly ordinary shared link can disclose records the second employee should never see.
+
+Create three fictional gifts. The first belongs to Fund A and totals sixty dollars. The second belongs to Fund B and totals forty. The third spans both funds and totals a hundred. For this exercise, a viewer must have access to every fund in a gift to see that record.
+
+Work out the answers before writing the query. The first reviewer sees three gifts totaling two hundred dollars. The second sees one gift worth sixty. Hide the mixed gift entirely. Even a summary showing two hidden rows could disclose information, so calculate counts and totals after permission checks.
+
+Offer one named operation with typed inputs instead of arbitrary query text. Verify the viewer, limit the returned columns and cap the query cost. Google sign-in establishes identity. Reading BigQuery needs separate authorization. If the organization hasn't approved delegated access, stay with your fictional records.
+
+Load the page as the first reviewer. Without clearing the cache, open it as the second. If both see two hundred dollars, investigate how results are stored. Include the viewer, current grant version and query in the cache key. Recheck authorization before returning anything, even on a cache hit.
+
+Schedule a test refresh for the first reviewer. Remove Fund B access before the job runs. A report prepared under the old grant must never be delivered. Recompute with current permissions or stop the job. Compare the page, export and scheduled result against the source. They should all respect the same boundary.
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/AGENTS.md) in this folder, [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.
+
+
+# Verify a release
+
+_Software Engineering 401 · Lesson 8_
+
+HTML page: https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/index.md (plus https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [Software Engineering 401](https://clarkhuang.github.io/software-engineering-401/index.md)
+- Series agents file: [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/se401-08.mp4
+- Duration: 1:50 (110.06 seconds)
+- Published: Dec 12, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/se401-08.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/se401-08.vtt
+
+## Chapters
+
+- [0:00] A green test that missed the bug
+- [0:15] Write the acceptance example
+- [0:33] Check each fund separately
+- [0:51] Test in a fresh browser
+- [1:10] Break it deliberately
+- [1:29] Bind evidence to the build
+
+[Architecture diagram](https://clarkhuang.github.io/lesson-sources/se401-series/review/diagrams/SE401-08-architecture.png)
+
+## The lesson
+
+Can your tests stop a believable wrong answer?
+
+## The rule
+
+Prove that an intentionally broken build fails. Bind passing browser and permission checks to the exact artifact being released.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+The page says draft saved. The test sees that message and passes. Tomorrow morning the reviewer returns and finds an empty form. Your automated check proved the message appeared. What would it take to prove the employee's work actually survived?
+
+Start with a gift that now has complete instructions. Six hundred dollars belongs to Fund A and four hundred to Fund B. The test entry shows six hundred fifty and three hundred fifty. Both totals are correct. A test that checks only the total will miss the error.
+
+Subtract the expected amount from the test entry for each fund. Fund A is fifty dollars over. Fund B is fifty under. Require both differences to appear. Then try a matching entry and expect no alert. The second example catches an app that flags every record.
+
+Use browser automation to open the preview, enter an explanation and save it. Open a fresh session as the same reviewer. Find the gift again and compare the saved text. Now sign in as a reviewer without access. That same direct link must reveal no private explanation.
+
+In a disposable test branch, make the save button display success without storing the draft. Run the suite again. If the build stays green, repair the test before restoring the button. A deliberately broken example tells you whether the release check can detect the failure you care about.
+
+Restore the real save behavior and rerun the tests. Attach the report to the exact artifact digest, a fingerprint of the built version. Try replacing that version after testing. The release controller should refuse it. Your evidence now answers two questions. What passed, and which build did you actually test?
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/AGENTS.md) in this folder, [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.
+
+
+# Operate by exception
+
+_Software Engineering 401 · Lesson 9_
+
+HTML page: https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/index.md (plus https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [Software Engineering 401](https://clarkhuang.github.io/software-engineering-401/index.md)
+- Series agents file: [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/se401-09.mp4
+- Duration: 2:02 (121.6 seconds)
+- Published: Dec 12, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/se401-09.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/se401-09.vtt
+
+## Chapters
+
+- [0:00] What earns an automatic release?
+- [0:18] Define a release policy
+- [0:39] Calculate the error budget
+- [1:00] Contain one bad release
+- [1:18] Remember the data
+- [1:37] Run the incident drill
+
+[Architecture diagram](https://clarkhuang.github.io/lesson-sources/se401-series/review/diagrams/SE401-09-architecture.png)
+
+## The lesson
+
+When should an automatic release stop?
+
+## The rule
+
+Automate only within an approved release policy. Stop when evidence is missing or the error budget is exhausted. Test rollback with the current data schema.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+A spelling fix and a request for access to another fund arrive together. Should they travel through the same release process? Separate them. A reversible wording change may qualify for an automatic release. A new data permission needs a decision from the person responsible for that data.
+
+For this simulation, let the organization preapprove a narrow class of changes. Require a tested artifact, a healthy observation period in staging and a scheduled release window. A missing report or an active hold blocks promotion. An agent cannot grant itself an exception by changing its own instructions.
+
+Here is a simplified reliability budget. In a fixed sample of a thousand requests, the target is ninety nine percent success. That permits ten failures. Eight have already occurred. You have two left. If two more fail, the allowance is exhausted. Pause the next routine promotion under this example policy.
+
+Suppose version four stops saving explanations. Place gift review on hold and restore the previous tested artifact. Leave the follow-up queue running if it is unaffected. If the error comes from a shared service, check the other consumers before deciding how wide the hold should be.
+
+Before switching versions, ask whether the old application can still read today's data. An optional field might be harmless. Removing a field the old version requires can make rollback fail. Rehearse recovery from a clean copy. Restoring the program alone cannot undo a bad data change.
+
+Run the release twice in simulation. First, remove the evidence and verify the release stops. Then supply valid evidence, simulate the failure and time the recovery. Verify a saved explanation survives. Keep the issue, agent session, release fingerprint and recovery result together so another operator can reconstruct the incident.
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/AGENTS.md) in this folder, [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.
+
+
+# Hand it to another team
+
+_Software Engineering 401 · Lesson 10_
+
+HTML page: https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/index.md (plus https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [Software Engineering 401](https://clarkhuang.github.io/software-engineering-401/index.md)
+- Series agents file: [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/se401-10.mp4
+- Duration: 2:03 (123.2 seconds)
+- Published: Dec 12, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/se401-10.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/se401-10.vtt
+
+## Chapters
+
+- [0:00] The second team test
+- [0:18] Specify a different outcome
+- [0:38] Reuse the platform
+- [0:59] Measure the cost
+- [1:19] Restore before retiring
+- [1:41] The final handoff
+
+[Architecture diagram](https://clarkhuang.github.io/lesson-sources/se401-series/review/diagrams/SE401-10-architecture.png)
+
+## The lesson
+
+Can a second department succeed without custom infrastructure?
+
+## The rule
+
+Have a second team build, recover and retire an app with the shared controls. Verify that other teams retain access and that retired resources stop generating usage.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+Your donor services team has a working preview. Now hand the platform to facilities. They need a supply request tracker. Give them the portal address and the operating guide. Watch where they get stuck. Every step that requires the original engineer is something the platform still needs to teach or automate.
+
+Facilities requests twelve boxes. Seven are available. The app should show a shortage of five and ask a coordinator to review it. It must never place an order. Import request seventeen twice. You still expect one request and one shortage. This is the retry lesson in another department.
+
+Create a new application folder with its own specification, roles and examples. Reuse sign-in, the isolated build worker and the release checks. Confirm that the facilities coordinator can see supply requests but cannot open the gift register. Sharing a platform should never create a new path to donor information.
+
+Suppose forty builds cost twelve dollars in our fictional pilot. That's thirty cents per build on average. A fifteen dollar allowance leaves three dollars before outstanding reservations. If a new job could cost four dollars, stop it before starting. Use the estimate for admission and reconcile actual charges afterward.
+
+Export the schema, request identifiers and permitted records without credentials. Restore them into a clean test environment. Reapply access rules before opening it. Compare the record count, the shortage of five and the duplicate import behavior. Have the backup owner perform the recovery using only the written guide.
+
+Suspend the supply app. Stop scheduled work, revoke its grants and retire its resources under the retention policy. Verify that no new usage appears and gift review still works. Your final demonstration is a second team building, operating, recovering and retiring its own application. That's the platform you set out to build.
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/AGENTS.md) in this folder, [https://clarkhuang.github.io/software-engineering-401/AGENTS.md](https://clarkhuang.github.io/software-engineering-401/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.
+
 
 Source: https://clarkhuang.github.io/about/index.md
 

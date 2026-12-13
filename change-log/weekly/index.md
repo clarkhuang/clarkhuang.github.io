@@ -12,11 +12,11 @@ Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
 Week of December 7, 2026
 
-## Choose the model, define the action and save the workflow
+## From controlled prompts to continuous engineering
 
-AI Tips 22 teaches learners to match a fast or thinking model to the job and verify the result. AI Tips 23 then asks them to decide whether they want an answer or an action, keeping a chat read-only or requiring an agent to show its plan and wait for approval. SE 301 now has two published lessons; the second connects the open-source goose agent and a local model to the site's read-only MCP server, saves a reusable recipe and plans the same work for the ordered Studio without presenting unmeasured Mac results. The first SE 401 lesson is discoverable through the public catalogs and site MCP. The shared hosting platform remains a proposal.
+AI Tips 22 and 23 help learners choose the right model, verify the result and distinguish an answer from an authorized action. SE 301 now has three video lessons, adding a tested T3 Code route alongside the goose and local-endpoint paths. SE 401 is a complete ten-video course about building, operating and handing off a private employee application platform, then improving that system through product ownership, independent verification, reversible releases and measured scheduling changes. My learning exposes durations and transcript links, while the About exercise and weekly analytics review shorten the path from guidance to evidence. The shared member-hosting platform, provider adapters, foundation awards and Studio inference remain proposals or future measurements.
 
-[Commit 127b74f](https://github.com/clarkhuang/clarkhuang.github.io/commit/127b74fad4b2715b697e5503949f86241044224a) · [Commit dd67e11](https://github.com/clarkhuang/clarkhuang.github.io/commit/dd67e11bcb34c9cf7224f6afcfc3b4764068c2d8) · [Commit 7dc6dbe](https://github.com/clarkhuang/clarkhuang.github.io/commit/7dc6dbee577c2b9f6a5d859fc09c99d2bc76c341)
+[Commit 127b74f](https://github.com/clarkhuang/clarkhuang.github.io/commit/127b74fad4b2715b697e5503949f86241044224a) · [Commit dd67e11](https://github.com/clarkhuang/clarkhuang.github.io/commit/dd67e11bcb34c9cf7224f6afcfc3b4764068c2d8) · [Commit 7dc6dbe](https://github.com/clarkhuang/clarkhuang.github.io/commit/7dc6dbee577c2b9f6a5d859fc09c99d2bc76c341) · [Commit a1a9358](https://github.com/clarkhuang/clarkhuang.github.io/commit/a1a9358c005dede0226d31072af381f2845341de) · [Commit 9784eab](https://github.com/clarkhuang/clarkhuang.github.io/commit/9784eabaf23fbb7a05797b50811f44de2f4d6945) · [Commit 93ecd11](https://github.com/clarkhuang/clarkhuang.github.io/commit/93ecd11ca71fd8ff7c4646b010a10046ba5e5a47) · [Commit ca76876](https://github.com/clarkhuang/clarkhuang.github.io/commit/ca7687659554a7cf8dae367453c195d3e5e7e7d5)
 
 Week of November 30, 2026
 

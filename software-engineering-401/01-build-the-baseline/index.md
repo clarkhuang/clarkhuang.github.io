@@ -1,6 +1,6 @@
 # Build the Baseline
 
-_Software Engineering 401 · Lesson 1_
+_Software Engineering 401 · Optional exercise_
 
 HTML page: https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/
 

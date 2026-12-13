@@ -100,6 +100,12 @@ def all_lessons():
 
 def find_lesson(lesson_id):
     key = lesson_id.strip().strip("/").lower()
+    # Accept links copied from either the reader page or its Markdown twin.
+    key = key.split("#", 1)[0].split("?", 1)[0].rstrip("/")
+    for index in ("/index.md", "/index.html"):
+        if key.endswith(index):
+            key = key[:-len(index)]
+            break
     for s, l in all_lessons():
         page = l.get("page_url", "").rstrip("/")
         if key in (l["id"].lower(), page.lower(), page.split("/")[-1].lower()) or page.lower().endswith("/" + key):
@@ -306,7 +312,7 @@ TOOLS = [
      {"series": {"type": "string", "description": "Optional series id: ai-tips, se101, se201, se301 or se401."},
       "status": {"type": "string", "description": "Optional: available or 'coming soon'."}}, [], t_list_lessons),
     ("get_lesson", "Everything about one lesson: summary, standing rule, video/captions/poster URLs, duration, chapters, the watched-progress key (lesson id @ video version), and, by default, the Markdown twin with the full transcript.",
-     {"id": {"type": "string", "description": "Lesson id such as 'se201/10', 'se401/01' or 'ai-tips/01', or the lesson's page URL or slug."},
+     {"id": {"type": "string", "description": "Lesson id such as 'se201/10', 'se401/01' or 'ai-tips/01', or the lesson's HTML URL, Markdown URL, or slug."},
       "include": {"type": "array", "items": {"type": "string", "enum": ["transcript", "chapters", "captions", "agents"]},
                   "description": "What to add beyond the metadata. Default: transcript and chapters."}}, ["id"], t_get_lesson),
     ("check_lesson_media", "Check that a lesson's page, Markdown twin, AGENTS.md, video, captions and poster all load (HTTP status). With no id, checks every lesson with a video and returns only the problems.",

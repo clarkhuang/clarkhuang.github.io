@@ -1,0 +1,434 @@
+{
+  "10": {
+    "title": "Hand it to another team",
+    "question": "Can a second department succeed without custom infrastructure?",
+    "scenes": [
+      [
+        "The second team test",
+        "Donor services>Shared platform>Facilities",
+        "Original app / Gift review",
+        "New app / Supply requests",
+        "Your donor services team has a working preview. Now hand the platform to facilities. They need a supply request tracker. Give them the portal address and the operating guide. Watch where they get stuck. Every step that requires the original engineer is something the platform still needs to teach or automate."
+      ],
+      [
+        "Specify a different outcome",
+        "Request 17>Stock check>Shortage of 5",
+        "Requested / 12 boxes",
+        "Available / 7 boxes",
+        "Facilities requests twelve boxes. Seven are available. The app should show a shortage of five and ask a coordinator to review it. It must never place an order. Import request seventeen twice. You still expect one request and one shortage. This is the retry lesson in another department."
+      ],
+      [
+        "Reuse the platform",
+        "New app folder>Shared controls>Private preview",
+        "Reuse / Sign-in, build worker and release checks",
+        "Change / Fields, roles and acceptance tests",
+        "Create a new application folder with its own specification, roles and examples. Reuse sign-in, the isolated build worker and the release checks. Confirm that the facilities coordinator can see supply requests but cannot open the gift register. Sharing a platform should never create a new path to donor information."
+      ],
+      [
+        "Measure the cost",
+        "40 builds>$12 total>$0.30 per build",
+        "Example budget / $15 for the pilot",
+        "Remaining / $3 before pending reservations",
+        "Suppose forty builds cost twelve dollars in our fictional pilot. That's thirty cents per build on average. A fifteen dollar allowance leaves three dollars before outstanding reservations. If a new job could cost four dollars, stop it before starting. Use the estimate for admission and reconcile actual charges afterward."
+      ],
+      [
+        "Restore before retiring",
+        "Portable export>Clean environment>Compare results",
+        "Export / Schema, request IDs and records",
+        "Restore / One request with a shortage of five",
+        "Export the schema, request identifiers and permitted records without credentials. Restore them into a clean test environment. Reapply access rules before opening it. Compare the record count, the shortage of five and the duplicate import behavior. Have the backup owner perform the recovery using only the written guide."
+      ],
+      [
+        "The final handoff",
+        "Suspend>Revoke and retire>Verify cleanup",
+        "Facilities / No jobs, access or stray resources",
+        "Gift review / Still available to its owners",
+        "Suspend the supply app. Stop scheduled work, revoke its grants and retire its resources under the retention policy. Verify that no new usage appears and gift review still works. Your final demonstration is a second team building, operating, recovering and retiring its own application. That's the platform you set out to build."
+      ]
+    ]
+  },
+  "02": {
+    "title": "Rehearse provisioning",
+    "question": "How do you retry a build without paying twice?",
+    "scenes": [
+      [
+        "The missing reply",
+        "Employee portal>Build worker>Cloud service",
+        "First request / Create a gift review preview",
+        "Reply / Timed out after creation",
+        "You click Create preview. The spinner stops, and the portal says the request timed out. Should you click again? Imagine the cloud provider already created the service, but the reply never reached your worker. A second click could leave you paying for two previews."
+      ],
+      [
+        "Give the request an identity",
+        "Owner A>Intent record>Job queue",
+        "Request / gift-review · preview · revision 3",
+        "Operation / build-042",
+        "Give this request a stable name. We'll call it build forty two. Save the owner, environment, requested version and cost limit together. If the same request arrives again, return its status. If somebody changes the version while reusing the name, reject the mismatch."
+      ],
+      [
+        "Record before sending",
+        "Database transaction>Outbox>Dispatcher",
+        "Commit together / Job plus pending delivery",
+        "Dispatch later / Retry an unsent message",
+        "Here's another place a crash matters. The database saves the job, then the worker stops before sending a message. Write a pending message in the same transaction. A dispatcher can find it later. This pattern is called an outbox. A duplicate delivery still needs a safe handler."
+      ],
+      [
+        "Recover the missing resource",
+        "Worker restarts>Look up build-042>Resume setup",
+        "Found / One matching service",
+        "Still missing / One database allocation",
+        "On restart, look up the provider's existing service by a stable identifier. Check its owner and configuration. If it matches, record the service and continue with storage. If the provider can't tell you whether creation succeeded, pause and investigate before spending again."
+      ],
+      [
+        "Run the offline exercise",
+        "Temporary SQLite>Close and reopen>Retry twice",
+        "From the repository root / python3 -I",
+        "Exercise / software-engineering-401/platform_lab.py",
+        "Open the course repository. Run the Python exercise shown here. It closes a temporary database after the simulated service appears. Then it reopens the database and retries twice. Count the rows. You should find one service and one database for the first project."
+      ],
+      [
+        "Try to take it over",
+        "Owner B>Ownership check>Access denied",
+        "Expected / Read and takeover both denied",
+        "Next test / Lose a real adapter response",
+        "Now try the same project as a second owner. Both reading and claiming it should fail. The local exercise proves those checks and the retry count. It cannot prove how a real provider handles lost replies. Save that case for your adapter tests. Next, we'll decide where those tests belong."
+      ]
+    ]
+  },
+  "03": {
+    "title": "Organize one repository",
+    "question": "Which apps should a single change put at risk?",
+    "scenes": [
+      [
+        "One edit, three possible releases",
+        "Gift review>Shared access>Follow-up queue",
+        "Shared package / packages/access",
+        "Independent releases / deploy per app",
+        "A reviewer changes the words Missing instructions to Needs follow-up. Should every application in the company rebuild? Now imagine the change is in the permission check both apps use. The difference between those edits tells you how to organize a shared repository."
+      ],
+      [
+        "Keep intent beside the code",
+        "apps/gift-review>spec.md>tests/",
+        "Example / A gift is short $400 in instructions",
+        "Expected / Ask before assigning the balance",
+        "Create a folder for gift review. Put the business example, the form, its tests and its operating instructions together. Write down what happens when a thousand dollar gift has instructions for only six hundred. Anyone changing that form can see why the remaining four hundred must stay open."
+      ],
+      [
+        "Share the right pieces",
+        "apps/follow-up>packages/access>Source permissions",
+        "Reuse / Viewer checks and typed contracts",
+        "Keep local / Fund review and queue rules",
+        "The follow-up queue also needs to know who may see a gift. Move that check into a shared package. Keep the rule for assigning a follow-up owner inside the queue. Otherwise, a change to one team's workflow can quietly change another team's behavior."
+      ],
+      [
+        "Follow the dependency graph",
+        "Access package>Two dependents>Both test suites",
+        "Change A / Form label tests gift review",
+        "Change B / Access tests both apps",
+        "Draw an arrow from each application to the package it imports. To plan a change, follow those arrows backwards. Editing the shared access package reaches both applications. Include indirect users too. When the dependency list is incomplete, run the full suite until you repair it."
+      ],
+      [
+        "Separate reading from approval",
+        "Scoped snapshot>Agent patch>Path review",
+        "Allowed / apps/gift-review/form",
+        "Denied / policy or production workflow",
+        "A reviewer list tells you who should approve a file. It doesn't hide the file from somebody who can read the repository. Keep restricted source in a separate trust boundary. Give the build agent only the permitted snapshot, then have a broker check every changed path."
+      ],
+      [
+        "Prove independent deployment",
+        "Two test suites>One pilot release>Observe",
+        "Exercise / Pin the queue to its old version",
+        "Proof / Record both deployed digests",
+        "Try two edits on separate branches. Change the label, then change the shared permission check. Record which tests ran for each. Release the tested gift preview while keeping the queue on its previous version. If you can identify both running versions, you've separated shared source from release timing."
+      ]
+    ]
+  },
+  "04": {
+    "title": "Encode the rules",
+    "question": "What survives when an employee switches AI tools?",
+    "scenes": [
+      [
+        "A policy that survives a model change",
+        "Employee>AI assistant>Export request",
+        "Request / Export all gifts to a spreadsheet",
+        "Policy / Restricted records stay private",
+        "An employee asks an assistant to export every gift to a spreadsheet. The assistant refuses. Then the employee switches coding tools and asks again. Where does the organization keep the rule that makes both requests reach the same decision?"
+      ],
+      [
+        "Sort preferences from limits",
+        "Organization>Team>User",
+        "Preference / Order newest records first",
+        "Sealed rule / No restricted exports",
+        "Start with two rules. The team likes the newest records first. The organization forbids exporting restricted gifts. A user can change the sort order. Nobody can relax the export restriction by writing an instruction in a project file. Label which settings are preferences and which are mandatory."
+      ],
+      [
+        "Resolve conflicting instructions",
+        "Team grants>Policy resolver>Effective scope",
+        "Finance / Read assigned gifts",
+        "Outreach / No donor details in exports",
+        "Imagine somebody belongs to finance and outreach. A finance grant allows reading assigned gifts. An outreach rule excludes donor details from exports. These are different operations. Resolve the actor, resource and requested action together. Where a mandatory restriction applies, it wins. Missing authority means stop."
+      ],
+      [
+        "Enforce at the operation",
+        "Agent request>Data gateway>Decision log",
+        "Request / export · restricted · reviewer",
+        "Result / Denied under policy version 7",
+        "Write a test that calls the export operation directly, without asking a model. Send the same request from the console and through an agent tool. The data gateway must reject both. Save the decision, policy version and request identifier without copying the donor record into the log."
+      ],
+      [
+        "Carry context between agents",
+        "Issue>Approved plan>New session",
+        "Pass on / Scope, examples and failed tests",
+        "Exclude / Keys and private conversation",
+        "Now switch assistants halfway through the work. The new session should find the issue, the approved scope and the failing test in the repository. It should fetch current grants again. A sentence in yesterday's conversation saying somebody approved access is never enough to grant it today."
+      ],
+      [
+        "Test the rule in both directions",
+        "Allowed view>Blocked export>Revoke grant",
+        "Positive test / Reviewer reads one allowed gift",
+        "Negative test / Both agents lose access",
+        "Run three checks. Read one permitted gift. Try exporting a restricted one. Revoke the original read grant and repeat the first request in both sessions. If you deny everything, the first test fails. If an old session keeps its access, the last test fails. Keep all three as release checks."
+      ]
+    ]
+  },
+  "05": {
+    "title": "Prepare Google Cloud",
+    "question": "Can you prove the pilot is private before loading data?",
+    "scenes": [
+      [
+        "Start with an empty page",
+        "Pilot employee>Google sign-in>Private page",
+        "Allowed / Pilot group member",
+        "Denied / Signed-in colleague outside the pilot",
+        "Your first cloud deployment should display a single sentence. Welcome to the pilot. If an employee outside the pilot can see it, stop there. You have learned something important before uploading a single gift record or paying for a model call."
+      ],
+      [
+        "Inventory the project",
+        "Project ID>Read-only checks>Owner checklist",
+        "Inspect / Billing, region, quotas and policy",
+        "Record / Ready, missing or unknown",
+        "Ask the administrator for the project identifier, approved region and pilot group. Check billing, enabled services and organization restrictions using read-only access. If you cannot inspect a setting, record it as unknown. A successful project lookup tells you very little about who can deploy."
+      ],
+      [
+        "Read the infrastructure plan",
+        "Terraform plan>Owner review>Approved changes",
+        "Expected / One private Cloud Run service",
+        "Stop / Existing database replacement",
+        "Review the proposed infrastructure changes before applying them. Suppose the plan adds your private service and replaces a database another team owns. Reject the plan. Correct the resource names or state ownership. Verify that a second plan leaves existing resources untouched. Establish a cleanup owner and a spending limit."
+      ],
+      [
+        "Separate service identities",
+        "Build identity>Release identity>Runtime identity",
+        "Build / Write an image to Artifact Registry",
+        "Run / Read only required application resources",
+        "Give the build process permission to write its container image. Give a separate release identity permission to deploy that image. The running application needs neither power. Draw these as three separate identities, even when one administrator sets up the pilot. A compromised form should never be able to release its replacement."
+      ],
+      [
+        "Verify the Google front door",
+        "Work account>Google IAP>Cloud Run",
+        "IAP / Identity-Aware Proxy",
+        "Check / Audience, signature and app role",
+        "After approval, configure Google's Identity Aware Proxy for the portal. Grant the pilot group access. Verify the signed identity and intended audience on the server. Check the employee's application role as well. If the project cannot support this setup, keep the exercise local until the identity owner approves an alternative."
+      ],
+      [
+        "Prove the boundary",
+        "Pilot user>Direct URL>Revoked user",
+        "Try / Anonymous, excluded and authorized",
+        "Save / Redacted results and a clean second plan",
+        "Now open the portal as a pilot member, an excluded coworker and an anonymous visitor. Repeat through the direct service address. Only the authorized path should reveal the welcome page. Revoke the pilot grant and check again after the change takes effect. Save the results before adding an app builder."
+      ]
+    ]
+  },
+  "06": {
+    "title": "Build the employee console",
+    "question": "Can an employee create a preview with only a work login?",
+    "scenes": [
+      [
+        "Start in the portal",
+        "Google sign-in>App catalog>Describe a job",
+        "Employee request / Flag incomplete gifts",
+        "First choice / Extend an existing tool",
+        "Imagine you work in donor services. You open the company portal and type, show me gifts that need a second look. Before creating a new application, the portal searches the tools you're allowed to see. It finds a gift register. Would a new review tab solve your problem?"
+      ],
+      [
+        "Make the request testable",
+        "Employee>Editable spec>Scope approval",
+        "Input / $1,000 gift with $600 assigned",
+        "Output / $400 open and no ledger change",
+        "Ask one question. What should the new tab do when the instructions are incomplete? The employee supplies the thousand dollar example. Show an editable specification with the expected four hundred dollar gap, the proposed audience and a cost limit. Approving this screen authorizes a private preview."
+      ],
+      [
+        "Choose an eligible model",
+        "Policy checks>Model broker>T3 session",
+        "Filter / Data class, region and allowance",
+        "No eligible model / Stop with a reason",
+        "The platform checks which coding providers may handle this work. Compare only the approved models that passed the task tests and fit the remaining allowance. Start an isolated T3 session with the selected provider. If none qualify, explain the constraint instead of quietly sending the request elsewhere."
+      ],
+      [
+        "Keep the workspace disposable",
+        "Scoped source>Isolated worker>Patch broker",
+        "Workspace / Schema and fictional examples",
+        "Broker / Validate paths and open a pull request",
+        "Give the worker a fresh workspace, a limited copy of the source and fictional examples. Keep repository credentials in a separate broker. When the agent proposes a patch, the broker checks changed paths. Reject an attempted edit to the release workflow even if the requested form also works."
+      ],
+      [
+        "Show progress people can use",
+        "Planning>Testing>Private preview",
+        "Failure / Save button did not persist a draft",
+        "Recovery / Keep the last working preview",
+        "Show the employee what happened in plain language. For example, the draft disappeared after refresh, so your previous preview is still available. Offer a retry, a comparison and a cancel button. Each should refer to the same recorded job. Closing the browser should never start a second build."
+      ],
+      [
+        "Run a real acceptance test",
+        "Employee change>Preview>Restore",
+        "Ask / Rename the review tab",
+        "Prove / Restore it without a developer login",
+        "Ask a colleague to rename the review tab, compare both versions and restore the first. Then cancel a second build and verify that tool calls stop. A saved response can demonstrate the interface. Claim a working T3 integration only after an actual isolated session produces the tested patch."
+      ]
+    ]
+  },
+  "07": {
+    "title": "Connect a data source",
+    "question": "How can two people open one app and see different records?",
+    "scenes": [
+      [
+        "Sharing the link",
+        "Reviewer A>Shared app>Reviewer B",
+        "Reviewer A / Funds A and B",
+        "Reviewer B / Fund A only",
+        "Two employees open the same gift review page. One works across both funds. The other can see only Fund A. If the application runs every query as its creator, a perfectly ordinary shared link can disclose records the second employee should never see."
+      ],
+      [
+        "Build a tiny fixture",
+        "Gift 101>Fund A>$60",
+        "Gift 102 / Fund B only · $40",
+        "Gift 103 / Mixed funds · $100",
+        "Create three fictional gifts. The first belongs to Fund A and totals sixty dollars. The second belongs to Fund B and totals forty. The third spans both funds and totals a hundred. For this exercise, a viewer must have access to every fund in a gift to see that record."
+      ],
+      [
+        "Calculate the expected answers",
+        "Source policy>Allowed rows>Visible total",
+        "A and B / 3 gifts · $200",
+        "A only / 1 gift · $60",
+        "Work out the answers before writing the query. The first reviewer sees three gifts totaling two hundred dollars. The second sees one gift worth sixty. Hide the mixed gift entirely. Even a summary showing two hidden rows could disclose information, so calculate counts and totals after permission checks."
+      ],
+      [
+        "Limit the query",
+        "Named operation>Data gateway>BigQuery view",
+        "Operation / list_open_gifts(date, team)",
+        "Limits / Approved columns, rows and bytes",
+        "Offer one named operation with typed inputs instead of arbitrary query text. Verify the viewer, limit the returned columns and cap the query cost. Google sign-in establishes identity. Reading BigQuery needs separate authorization. If the organization hasn't approved delegated access, stay with your fictional records."
+      ],
+      [
+        "Test the cache",
+        "Reviewer A loads>Cache lookup>Reviewer B loads",
+        "Unsafe key / Date alone",
+        "Safer key / Actor, scope, version and query",
+        "Load the page as the first reviewer. Without clearing the cache, open it as the second. If both see two hundred dollars, investigate how results are stored. Include the viewer, current grant version and query in the cache key. Recheck authorization before returning anything, even on a cache hit."
+      ],
+      [
+        "Revoke while work is queued",
+        "Scheduled refresh>Grant check>Stop delivery",
+        "Revoke / Remove Fund B access",
+        "Compare / Screen, export and queued report",
+        "Schedule a test refresh for the first reviewer. Remove Fund B access before the job runs. A report prepared under the old grant must never be delivered. Recompute with current permissions or stop the job. Compare the page, export and scheduled result against the source. They should all respect the same boundary."
+      ]
+    ]
+  },
+  "08": {
+    "title": "Verify a release",
+    "question": "Can your tests stop a believable wrong answer?",
+    "scenes": [
+      [
+        "A green test that missed the bug",
+        "Gift form>Save draft>Success message",
+        "Screen / Draft saved",
+        "After refresh / Draft missing",
+        "The page says draft saved. The test sees that message and passes. Tomorrow morning the reviewer returns and finds an empty form. Your automated check proved the message appeared. What would it take to prove the employee's work actually survived?"
+      ],
+      [
+        "Write the acceptance example",
+        "Source instruction>Compare split>Flag mismatch",
+        "Instructions / Fund A $600 · Fund B $400",
+        "Test entry / Fund A $650 · Fund B $350",
+        "Start with a gift that now has complete instructions. Six hundred dollars belongs to Fund A and four hundred to Fund B. The test entry shows six hundred fifty and three hundred fifty. Both totals are correct. A test that checks only the total will miss the error."
+      ],
+      [
+        "Check each fund separately",
+        "Expected split>Subtract expected>Review differences",
+        "Fund A / $650 minus $600 = +$50",
+        "Fund B / $350 minus $400 = −$50",
+        "Subtract the expected amount from the test entry for each fund. Fund A is fifty dollars over. Fund B is fifty under. Require both differences to appear. Then try a matching entry and expect no alert. The second example catches an app that flags every record."
+      ],
+      [
+        "Test in a fresh browser",
+        "Save the draft>Reopen the app>Compare fields",
+        "Browser one / Save the review explanation",
+        "Browser two / Same user, new session",
+        "Use browser automation to open the preview, enter an explanation and save it. Open a fresh session as the same reviewer. Find the gift again and compare the saved text. Now sign in as a reviewer without access. That same direct link must reveal no private explanation."
+      ],
+      [
+        "Break it deliberately",
+        "Disable test save>Run the suite>Block release",
+        "Negative control / Show success without storing",
+        "Expected / Persistence check fails",
+        "In a disposable test branch, make the save button display success without storing the draft. Run the suite again. If the build stays green, repair the test before restoring the button. A deliberately broken example tells you whether the release check can detect the failure you care about."
+      ],
+      [
+        "Bind evidence to the build",
+        "Tested digest>Evidence record>Release decision",
+        "Record / Issue, revision, tests and digest",
+        "Reject / Different artifact or missing report",
+        "Restore the real save behavior and rerun the tests. Attach the report to the exact artifact digest, a fingerprint of the built version. Try replacing that version after testing. The release controller should refuse it. Your evidence now answers two questions. What passed, and which build did you actually test?"
+      ]
+    ]
+  },
+  "09": {
+    "title": "Operate by exception",
+    "question": "When should an automatic release stop?",
+    "scenes": [
+      [
+        "What earns an automatic release?",
+        "Change request>Risk policy>Release route",
+        "Routine / Reversible label change",
+        "Exception / New data permission",
+        "A spelling fix and a request for access to another fund arrive together. Should they travel through the same release process? Separate them. A reversible wording change may qualify for an automatic release. A new data permission needs a decision from the person responsible for that data."
+      ],
+      [
+        "Define a release policy",
+        "Verified build>Staging checks>Scheduled window",
+        "Required / Current evidence and healthy tests",
+        "Stop / Hold, missing checks or exhausted budget",
+        "For this simulation, let the organization preapprove a narrow class of changes. Require a tested artifact, a healthy observation period in staging and a scheduled release window. A missing report or an active hold blocks promotion. An agent cannot grant itself an exception by changing its own instructions."
+      ],
+      [
+        "Calculate the error budget",
+        "1,000 requests>99% success target>10 failures allowed",
+        "Observed / 8 failures so far",
+        "Remaining / 2 failures in this window",
+        "Here is a simplified reliability budget. In a fixed sample of a thousand requests, the target is ninety nine percent success. That permits ten failures. Eight have already occurred. You have two left. If two more fail, the allowance is exhausted. Pause the next routine promotion under this example policy."
+      ],
+      [
+        "Contain one bad release",
+        "Gift review v4>Health check fails>Restore v3",
+        "Gift review / Pause promotions",
+        "Follow-up queue / Continue if independent",
+        "Suppose version four stops saving explanations. Place gift review on hold and restore the previous tested artifact. Leave the follow-up queue running if it is unaffected. If the error comes from a shared service, check the other consumers before deciding how wide the hold should be."
+      ],
+      [
+        "Remember the data",
+        "Old application>Current schema>Restore drill",
+        "Compatible / Added optional field",
+        "Incompatible / Removed required field",
+        "Before switching versions, ask whether the old application can still read today's data. An optional field might be harmless. Removing a field the old version requires can make rollback fail. Rehearse recovery from a clean copy. Restoring the program alone cannot undo a bad data change."
+      ],
+      [
+        "Run the incident drill",
+        "Alert>Containment>Evidence",
+        "Test / Remove the report and try promotion",
+        "Save / Timeline, owner and recovery result",
+        "Run the release twice in simulation. First, remove the evidence and verify the release stops. Then supply valid evidence, simulate the failure and time the recovery. Verify a saved explanation survives. Keep the issue, agent session, release fingerprint and recovery result together so another operator can reconstruct the incident."
+      ]
+    ]
+  }
+}

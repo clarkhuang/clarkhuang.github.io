@@ -1,4 +1,4 @@
-# AGENTS.md — Software Engineering 401, lesson 1: Build the Baseline
+# AGENTS.md — Software Engineering 401, Optional exercise: Build the Baseline
 
 This folder is the public lesson “Build the Baseline” on Clark Huang’s learning site.
 

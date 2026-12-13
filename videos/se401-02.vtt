@@ -1,0 +1,101 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.680
+You click Create preview. The spinner stops, and the portal
+
+00:00:03.680 --> 00:00:05.432
+says the request timed out.
+
+00:00:05.432 --> 00:00:09.388
+Should you click again? Imagine the cloud provider already created
+
+00:00:09.388 --> 00:00:12.609
+the service, but the reply never reached your worker.
+
+00:00:12.609 --> 00:00:16.056
+A second click could leave you paying for two previews.
+
+00:00:16.896 --> 00:00:19.273
+Give this request a stable name.
+
+00:00:19.273 --> 00:00:21.462
+We'll call it build forty two.
+
+00:00:21.462 --> 00:00:25.340
+Save the owner, environment, requested version and cost limit
+
+00:00:25.340 --> 00:00:29.781
+together. If the same request arrives again, return its status.
+
+00:00:29.781 --> 00:00:32.971
+If somebody changes the version while reusing the
+
+00:00:32.971 --> 00:00:34.848
+name, reject the mismatch.
+
+00:00:35.688 --> 00:00:38.208
+Here's another place a crash matters.
+
+00:00:38.208 --> 00:00:41.550
+The database saves the job, then the worker stops before
+
+00:00:41.550 --> 00:00:45.242
+sending a message. Write a pending message in the same
+
+00:00:45.242 --> 00:00:48.408
+transaction. A dispatcher can find it later.
+
+00:00:48.408 --> 00:00:50.694
+This pattern is called an outbox.
+
+00:00:50.694 --> 00:00:53.976
+A duplicate delivery still needs a safe handler.
+
+00:00:54.816 --> 00:00:58.435
+On restart, look up the provider's existing service by a
+
+00:00:58.435 --> 00:01:01.938
+stable identifier. Check its owner and configuration.
+
+00:01:01.938 --> 00:01:05.791
+If it matches, record the service and continue with storage.
+
+00:01:05.791 --> 00:01:09.644
+If the provider can't tell you whether creation succeeded, pause
+
+00:01:09.644 --> 00:01:12.096
+and investigate before spending again.
+
+00:01:12.936 --> 00:01:17.248
+Open the course repository. Run the Python exercise shown here.
+
+00:01:17.248 --> 00:01:21.806
+It closes a temporary database after the simulated service appears.
+
+00:01:21.806 --> 00:01:25.009
+Then it reopens the database and retries twice.
+
+00:01:25.009 --> 00:01:28.396
+Count the rows. You should find one service and one
+
+00:01:28.396 --> 00:01:30.552
+database for the first project.
+
+00:01:31.392 --> 00:01:34.582
+Now try the same project as a second owner.
+
+00:01:34.582 --> 00:01:37.516
+Both reading and claiming it should fail.
+
+00:01:37.516 --> 00:01:41.535
+The local exercise proves those checks and the retry count.
+
+00:01:41.535 --> 00:01:45.618
+It cannot prove how a real provider handles lost replies.
+
+00:01:45.618 --> 00:01:48.298
+Save that case for your adapter tests.
+
+00:01:48.298 --> 00:01:51.360
+Next, we'll decide where those tests belong.
+

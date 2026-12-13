@@ -1,0 +1,107 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:01.778
+The page says draft saved.
+
+00:00:01.778 --> 00:00:04.100
+The test sees that message and passes.
+
+00:00:04.100 --> 00:00:07.803
+Tomorrow morning the reviewer returns and finds an empty form.
+
+00:00:07.803 --> 00:00:10.732
+Your automated check proved the message appeared.
+
+00:00:10.732 --> 00:00:13.220
+What would it take to prove the employee's
+
+00:00:13.220 --> 00:00:14.712
+work actually survived?
+
+00:00:15.552 --> 00:00:19.023
+Start with a gift that now has complete instructions.
+
+00:00:19.023 --> 00:00:22.435
+Six hundred dollars belongs to Fund A and four hundred
+
+00:00:22.435 --> 00:00:25.671
+to Fund B. The test entry shows six hundred fifty
+
+00:00:25.671 --> 00:00:28.966
+and three hundred fifty. Both totals are correct.
+
+00:00:28.966 --> 00:00:31.378
+A test that checks only the total will
+
+00:00:31.378 --> 00:00:32.496
+miss the error.
+
+00:00:33.336 --> 00:00:36.816
+Subtract the expected amount from the test entry for each
+
+00:00:36.816 --> 00:00:39.516
+fund. Fund A is fifty dollars over.
+
+00:00:39.516 --> 00:00:41.256
+Fund B is fifty under.
+
+00:00:41.256 --> 00:00:43.656
+Require both differences to appear.
+
+00:00:43.656 --> 00:00:46.836
+Then try a matching entry and expect no alert.
+
+00:00:46.836 --> 00:00:50.616
+The second example catches an app that flags every record.
+
+00:00:51.456 --> 00:00:55.700
+Use browser automation to open the preview, enter an explanation
+
+00:00:55.700 --> 00:00:58.994
+and save it. Open a fresh session as the same
+
+00:00:58.994 --> 00:01:03.048
+reviewer. Find the gift again and compare the saved text.
+
+00:01:03.048 --> 00:01:06.152
+Now sign in as a reviewer without access.
+
+00:01:06.152 --> 00:01:10.080
+That same direct link must reveal no private explanation.
+
+00:01:10.920 --> 00:01:14.475
+In a disposable test branch, make the save button display
+
+00:01:14.475 --> 00:01:16.690
+success without storing the draft.
+
+00:01:16.690 --> 00:01:20.071
+Run the suite again. If the build stays green, repair
+
+00:01:20.071 --> 00:01:22.461
+the test before restoring the button.
+
+00:01:22.461 --> 00:01:26.424
+A deliberately broken example tells you whether the release check
+
+00:01:26.424 --> 00:01:28.872
+can detect the failure you care about.
+
+00:01:29.712 --> 00:01:32.945
+Restore the real save behavior and rerun the tests.
+
+00:01:32.945 --> 00:01:36.765
+Attach the report to the exact artifact digest, a fingerprint
+
+00:01:36.765 --> 00:01:40.939
+of the built version. Try replacing that version after testing.
+
+00:01:40.939 --> 00:01:43.525
+The release controller should refuse it.
+
+00:01:43.525 --> 00:01:46.111
+Your evidence now answers two questions.
+
+00:01:46.111 --> 00:01:49.344
+What passed, and which build did you actually test?
+

@@ -5,7 +5,7 @@ This folder is the method for the weekly recursive self-improvement pass on http
 ## Each run
 
 1. Start from a fresh `next-revision`. Read `AGENTS.md`, `REBUILD.md`, this file, and `rsi/LOG.md`.
-2. Look at the site three ways:
+2. Review production GA4 using the procedure below, then look at the site three ways:
    - As a reader: Impeccable audit of one or two pages the log has not covered yet. Rotate through the home page, a series page, a lesson page, and the book.
    - As an agent: `llms.txt`, `lessons.json`, `AGENTS.md`, the `index.md` twins, the search index, and the site MCP. An agent should be able to find everything a person can find from the home page.
    - As the content owner: stale counts, durations, the Change Log, the roadmap, open GitHub issues, and unfinished items in `rsi/LOG.md`.
@@ -13,6 +13,14 @@ This folder is the method for the weekly recursive self-improvement pass on http
 4. Each fix gets its own branch and a pull request into `next-revision`. Put `Fixes #N` in the body, as the weekly pass asks. GitHub only closes that issue when the commit reaches `main`, so the issue stays open while the change is on staging. That matches the issue lifecycle in `REBUILD.md`.
 5. After the Pages deploy, check the staging URL at about 390px and about 1440px.
 6. Append one dated entry to `rsi/LOG.md`, then add one lesson to the section below if this run learned something the next run should do differently.
+
+## Using GA4 to choose and revisit improvements
+
+Open the **clarkhuang.github.io** property in Google Analytics. Use Pages and screens with page path, filter to the production hostname, and exclude paths beginning with `/staging/`. Compare the last seven complete days in the property timezone with the previous seven. Use 28 days when a page has few visits. Record the dates, aggregate views, active users and, where useful, engagement time. Keep private account identifiers and individual activity out of the repository.
+
+Choose a reader task on a page people actually visit. Reproduce the difficulty on a phone and desktop before proposing a fix. Low engagement can mean someone quickly found an answer. Page views alone cannot tell whether a learner played a video, completed it, or followed a particular link.
+
+In the run log, record the page, baseline, hypothesis, and a check to repeat after a full post-release week. Compare equivalent periods and report the counts. Mark small samples or missing events as inconclusive. If property access is unavailable, record that gap and continue with browser evidence.
 
 ## Scoring
 
