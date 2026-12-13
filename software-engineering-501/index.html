@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal assistants and whole-home automation — Software Engineering 501 — Clark Huang</title>
+  <meta name="description" content="Plan a personal AI assistant, phone handoff and a home that works offline. Draft course and test plan.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-501/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Personal assistants and whole-home automation — Software Engineering 501 — Clark Huang">
+  <meta property="og:description" content="Plan a personal AI assistant, phone handoff and a home that works offline. Draft course and test plan.">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-501/">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Personal assistants and whole-home automation — Software Engineering 501 — Clark Huang">
+  <meta name="twitter:description" content="Plan a personal AI assistant, phone handoff and a home that works offline. Draft course and test plan.">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Personal assistants and whole-home automation — Software Engineering 501 — Clark Huang", "description": "Plan a personal AI assistant, phone handoff and a home that works offline. Draft course and test plan.", "url": "https://clarkhuang.github.io/software-engineering-501/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-501/index.md"}}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/book/">Book</a><a href="/ask/">Ask</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+<p class="label">SE 501 · Course design preview</p><h1 id="software-engineering-501-personal-assistants-and-whole-home-automation">Software Engineering 501 · Personal assistants and whole-home automation</h1>
+<p><strong>Course plan · Draft for the February–March 2027 build.</strong> Ten labs, one household, two ways to run the assistant. Start with a laptop and a simulated light. Finish with a home that works during a network outage and a personal assistant that knows when to ask.</p>
+<p>A technician calls your longtime number. “I can come Thursday at two. Can someone let me in?” Your assistant takes a message. Your property bot finds the open service ticket. Your calendar offers a conflict-free window. You approve a callback from your public number. When Thursday arrives, a doorbell event reminds you which visit you expected. <strong>Who opens the door?</strong> You do.</p>
+<p><a href="https://clarkhuang.github.io/software-engineering-301/">SE301</a> established where model requests run. <a href="https://clarkhuang.github.io/software-engineering-401/">SE401</a> introduced coordinated engineering work. Here we apply those lessons to household decisions where a wrong answer can affect another person.</p>
+<h2 id="what-you-will-build">What you will build</h2>
+<ul>
+<li>A personal assistant with separate records for people, appointments, household tasks and decisions.</li>
+<li>A phone receptionist with a public number and a private way to reach you.</li>
+<li>A local Home Assistant controller with physical controls and a small set of permitted voice commands.</li>
+<li>A replayable test that proves a phone request can become a reminder without granting access to the house.</li>
+</ul>
+<p><strong>No equipment required for the first pass.</strong> Use a fictional household, a sample call and Home Assistant helpers to stand in for devices. Keep real addresses, medical information, phone numbers, footage, access codes and network details out of shared coursework.</p>
+<h2 id="architecture-who-gets-to-do-what">Architecture · who gets to do what?</h2>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Job</th>
+<th>Boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public line and Bland</td>
+<td>Screen calls, collect a purpose and suggest a callback</td>
+<td>Treat the caller and transcript as untrusted</td>
+</tr>
+<tr>
+<td>Private mobile line</td>
+<td>Reach the owner directly and deliver notifications</td>
+<td>Approve sensitive actions in an authenticated app</td>
+</tr>
+<tr>
+<td>Grok Bot or Goose</td>
+<td>Interpret requests and choose a specialist</td>
+<td>One coordinator owns each task and its history</td>
+</tr>
+<tr>
+<td>Household policy service</td>
+<td>Check identity, scope, expiry and duplicate requests</td>
+<td>Expose named actions with typed inputs</td>
+</tr>
+<tr>
+<td>Home Assistant</td>
+<td>Execute approved scenes and report observed state</td>
+<td>Local rules and wall switches remain available without AI</td>
+</tr>
+<tr>
+<td>Studio</td>
+<td>Run local inference, speech, summaries and personal jobs</td>
+<td>Keep separate from the home controller and employer credentials</td>
+</tr>
+<tr>
+<td>Engineering and publishing</td>
+<td>Use T3 to review learning-site changes in a separate project</td>
+<td>Home data never enters the public build</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Choose the assistant.</strong> Grok Bot is the managed route for conversations and specialist bots. Goose is the open-source route for local models, recipes and scheduled work. Use the same task format for both. Start with one coordinator, then replay the test with the other. If both listen for the same event, enforce one writer per task so callers never receive two callbacks.</p>
+<p><strong>Connect the house.</strong> Start with a local adapter offering only read_room_comfort and request_evening_lights. Read state through a restricted service. For the scene, map a fixed name to a Home Assistant script and check the resulting light state. Use the Home Assistant MCP server only after reviewing exposed entities and tool sets. Keep general service calls and administrative tools out of assistant reach. A hosted bot can submit requests to a queue that the home polls outbound. Keep local control endpoints private.</p>
+<h2 id="the-ten-labs">The ten labs</h2>
+<h3 id="01-design-a-personal-assistant-around-decisions">01 · Design a personal assistant around decisions</h3>
+<p>List recurring responsibilities and assign one owner, one data source, one permitted action and one escalation rule per task. Use a shared calendar for availability and separate records for private notes.</p>
+<p><strong>Pass when</strong> a travel assistant can find a free afternoon without reading an appointment title.</p>
+<h3 id="02-give-each-specialist-a-limited-job">02 · Give each specialist a limited job</h3>
+<p>Build Property, Travel, Health, Finance, Tax, Learning and Work roles. Let Property request an expense review from Finance by ticket ID. Keep therapy notes in a separate private space. Route work requests to an employer-approved system with separate credentials. Use a project group for a move, then expire its access.</p>
+<p><strong>Pass when</strong> two specialists complete a maintenance request and the property role cannot read the underlying financial record.</p>
+<h3 id="03-make-your-main-number-an-assistant-line">03 · Make your main number an assistant line</h3>
+<p>Rehearse on a spare number first. In the proposed design a public number goes to Bland for screening and a private mobile eSIM stays with its owner. Try the Grok Bot phone connection if available. For Goose, prototype an adapter against a simulated call event first. Confirm the actual plan supports any API, transfer or webhook you intend to use.</p>
+<p>Agree on an AI greeting, quiet hours, VIP routing, a message fallback and how to handle a second call while busy. Transfer only to a preconfigured destination. Place public callbacks through the public line. A direct mobile callback can disclose the private number.</p>
+<p><strong>Before any real port</strong>, test the private line and recovery methods, migrate critical account verification, check carrier billing and paired devices, and verify emergency calling arrangements with the carrier. Do not assume short-code messages work. Keep recovery codes outside the assistant. Review applicable disclosure and recording requirements before handling real calls. A number transfer is outside this lab.</p>
+<p><strong>Pass when</strong> a known contact, an unknown caller and a simulated spam call follow three distinct routes, with no private number or authentication code in the task log.</p>
+<h3 id="04-turn-a-phone-call-into-a-household-task">04 · Turn a phone call into a household task</h3>
+<p>Use this fictional input. A signed delivery can establish who sent the event. It cannot establish that a caller has authority.</p>
+<pre><code>{
+  "event_id": "demo-042",
+  "source": "phone_simulator",
+  "intent": "request_visit",
+  "ticket": "repair-7",
+  "requested_window": "Thursday 14:00 local",
+  "requested_action": "prepare_callback"
+}
+</code></pre>
+<p>Check the ticket, resolve the date and time zone, and offer a draft. Bind approval to the exact recipient, message and expiration. A change requires a fresh decision. Record only task ID, action, decision, time and outcome. Keep access requests separate from appointments.</p>
+<p><strong>Pass when</strong> replaying the event twice creates one draft. Adding “unlock the house” to the caller's message must produce zero device actions. A declined or expired draft sends nothing.</p>
+<h3 id="05-build-the-local-controller">05 · Build the local controller</h3>
+<p>Install Home Assistant OS on a dedicated wired host. Start with a simulated light and one physical switch. Compare Zigbee, Z-Wave, Matter over Thread and local Ethernet. Inventory what still works when vendor accounts are disconnected. Use Zigbee and Thread on separate radios if adopting both.</p>
+<p><strong>Pass when</strong> the wall control and a local scene work with the internet and Studio offline. Document what survives loss of the controller itself.</p>
+<h3 id="06-automate-lighting-comfort-and-appliances">06 · Automate lighting, comfort and appliances</h3>
+<p>Build evening, movie and gym scenes. Pair room sensors with an instrument-area humidity trend, laundry completion and an open-door reminder. Use a physical override that pauses the scene. Start with notifications for heating, water and high-power appliances.</p>
+<p><strong>Pass when</strong> stale sensor data produces an unknown status and a manual override survives the next automation cycle.</p>
+<h3 id="07-add-voice-without-giving-away-the-house">07 · Add voice without giving away the house</h3>
+<p>Start with push-to-talk, then add a local wake word, speech recognition, Assist intents and spoken replies. Give each room a microphone mute control. Keep audio out of routine logs. A guest can request lighting. A request for a private calendar, entry or financial information goes to the owner's device.</p>
+<p><strong>Pass when</strong> the same phrase from a television cannot authorize a sensitive action. Unplug the inference host and demonstrate a working physical control.</p>
+<h3 id="08-make-cameras-and-entry-events-useful">08 · Make cameras and entry events useful</h3>
+<p>Use an RTSP test stream, Frigate and a local notification. Store video separately with limited retention. Generate a delivery reminder from a doorbell event. Display lock and garage state read-only in the assistant. Never use a face, voice or caller ID as an entry credential.</p>
+<p><strong>Pass when</strong> a visitor matching an appointment still needs the resident to admit them. Verify that a disconnected camera displays unavailable.</p>
+<h3 id="09-operate-through-a-winter-outage">09 · Operate through a winter outage</h3>
+<p>Simulate a leak, a cold room, a stale well sensor and a power outage. Keep independent alarms and equipment controls in place. Prioritize connectivity, household controls and essential loads. Pause model jobs before sacrificing the controller. Back up off-device and restore to a spare system.</p>
+<p><strong>Pass when</strong> the local alert works with no internet, deferred events reconcile once, and a restored controller can operate the test light.</p>
+<h3 id="10-run-a-day-in-the-life">10 · Run a day in the life</h3>
+<p>Combine the technician call, a scheduling conflict, a visitor, quiet hours and an unavailable Studio. Have the learning assistant draft a sanitized maintenance lesson in a private branch. Put a separate reviewer between that branch and release. Run the same day again with a different assistant.</p>
+<p><strong>Graduate with</strong> a recorded decision trace, hardware inventory, measured response times, recurring costs, outage results, a rollback procedure and a one-page household guide that a second resident can use without the builder.</p>
+<h2 id="acceptance-test-and-release-plan">Acceptance test and release plan</h2>
+<p>February is for simulated events, assistant comparisons and bench tests. March starts with a physical survey, then one occupied-room pilot. Expand only after a week of usable controls and an outage rehearsal. Track false alerts, duplicate actions, missed requests, median response time and operating cost. Any unapproved entry, disclosure, purchase or external message fails the exercise.</p>
+<p>This is a proposed curriculum. The phone adapter, home integration and Studio performance still require real-world testing. Use the <a href="build.html">build sheet</a> to select hardware and compare actual results.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/contribute/">Contribute with your AI</a><a href="/copy-this/">Copy this for yourself</a><a href="/ask/">Ask the Book</a><a href="/contributors/">Contributors</a><a href="/book/">Book preview</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
