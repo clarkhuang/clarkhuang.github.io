@@ -119,7 +119,7 @@ FOOT_LINKS = [("GitHub","https://github.com/clarkhuang"),("LinkedIn","https://ww
 
 # Public nav only. Behind-the-scenes pages (compare, playbook, research, interview plan) are not published.
 NAV = [("Home","/",""),("AI Tips","/ai-tips/","ai-tips"),("SE 101","/software-engineering-101/","software-engineering-101"),
-       ("SE 201","/software-engineering-201/","software-engineering-201"),("SE 301","/software-engineering-301/","software-engineering-301"),("SE 401","/software-engineering-401/","software-engineering-401"),("SE 501","/software-engineering-501/","software-engineering-501"),("Book","/book/","book"),("Ask","/ask/","ask"),("About","/about/","about")]
+       ("SE 201","/software-engineering-201/","software-engineering-201"),("SE 301","/software-engineering-301/","software-engineering-301"),("SE 401","/software-engineering-401/","software-engineering-401"),("SE 501","/software-engineering-501/","software-engineering-501"),("Book","/book/","book"),("Search","/ask/","ask"),("About","/about/","about")]
 NAV_EXTRA = []
 
 def nav_items():
@@ -224,6 +224,7 @@ def write_robots_and_sitemap(series):
     guest_urls = GUEST.sitemap_urls(site=SITE)
     # Dedup while keeping a stable order; guest pages follow the book pages.
     urls = [BASE + "/", BASE + "/book/", BASE + "/book/editorial-policy/", BASE + "/book/story-arc/", BASE + "/book/guest/"]
+    urls.append(BASE + "/software-engineering-201/hybrid-search/")
     urls.append(BASE + "/my-learning/")
     urls += [BASE + "/change-log/" + suffix for suffix in ("", "daily/", "weekly/", "monthly/", "archive/")]
     for u in guest_urls:
@@ -342,7 +343,7 @@ def page(path, title, desc, body, current="", main_class="", video=None, noindex
     extra_head = extra_js = ""
     if current in {"book", "ask", "credits", "contribute"} or main_class == "lesson":
         extra_head = '  <link rel="stylesheet" href="/assets/ask-book.css">\n'
-    if current in {"book", "ask"}:
+    if current in {"book", "ask"} or path == "software-engineering-201/hybrid-search/index.html":
         extra_js = '  <script src="/assets/ask-book.js" defer></script>\n'
     if noindex:
         extra_head += '  <meta name="robots" content="noindex, nofollow">\n'
@@ -390,7 +391,7 @@ def page(path, title, desc, body, current="", main_class="", video=None, noindex
     <div class="wrap">
       <div class="footer-cols">
         <nav class="footer-col course-links" aria-label="Learn"><p class="footer-h">Learn</p><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/my-learning/">My learning</a></nav>
-        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/about/">About</a><a href="/book/">Book preview</a><a href="/ask/">Ask the Book</a><a href="/contribute/">Contribute</a><a href="/contributors/">Contributors</a><a href="/credits/">Credits</a><a href="/copy-this/">Copy this project</a><a href="/mcp/">MCP server</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/about/">About</a><a href="/book/">Book preview</a><a href="/ask/">Site search</a><a href="/contribute/">Contribute</a><a href="/contributors/">Contributors</a><a href="/credits/">Credits</a><a href="/copy-this/">Copy this project</a><a href="/mcp/">MCP server</a><a href="/change-log/">Change Log</a></nav>
 {AF.footer_twins()}        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p>{links}</nav>
       </div>
       <div class="footer-fine">
@@ -598,12 +599,14 @@ def build():
             status = '<span class="badge">In progress</span>'
         else:
             status = '<span class="badge soon">Coming soon</span>'
+        hybrid_link = '<p class="lab-link"><strong>Practical lab</strong> · <a href="/software-engineering-201/hybrid-search/">Build hybrid search with keywords and vectors</a> · 20 min</p>' if skey == "software-engineering-201" else ""
         total = len(s["lessons"]) + len(s["soon"])
         body = f"""      <p class="crumbs"><a href="/">Home</a> / {E(s['title'])}</p>
       <h1>{E(s['title'])} {status}</h1>
       {('<p class="label">' + E(s['subtitle']) + '</p>') if s.get('subtitle') else ''}
       <p class="lede">{E(s['intro'])}</p>
       <div class="rule-line"></div>
+      {hybrid_link}
       <div class="section-head"><h2>Lessons</h2><p class="section-note">{len(avail)} of {total} available</p></div>
       {prog}
       <ol class="lessons">{rows}</ol>"""
@@ -661,14 +664,14 @@ def build():
       </section>
       <section class="finder" hidden aria-label="Lesson finder" data-catalog="/lessons.json">
         <div class="find-row" role="search">
-          <label for="lesson-query">Find a lesson</label>
+          <label for="lesson-query">Search the site</label>
           <input id="lesson-query" type="search" placeholder="Try local models, voice or testing" maxlength="100" aria-controls="lesson-results">
-          <select aria-label="Filter by course" id="course-filter"><option value="">All courses</option></select>
+          <select aria-label="Filter by course" id="course-filter"><option value="">Entire site</option></select>
           <button type="button" class="reset" disabled>Clear</button>
         </div>
         <p role="status"></p><ol id="lesson-results"></ol>
       </section>
-      <script src="/assets/finder.js" defer></script>
+      <script src="/assets/finder.js?v=hybrid1" defer></script>
       <section aria-labelledby="series-heading" data-status-scope>
         <div class="section-head"><h2 id="series-heading">Explore the courses</h2><p class="section-note">Short video lessons on AI-native software work. Your progress is remembered on this device. <button type="button" class="reset" data-reset-progress hidden>Reset progress</button><span class="status" role="status" data-status></span></p></div>
         <div class="course-path">
@@ -1042,7 +1045,7 @@ def build_book():
       </div>
       <section aria-labelledby="ask-connect-book-h" style="margin-top:36px">
         <h2 id="ask-connect-book-h">Ask, connect, contribute</h2>
-        <p>Search this preview, or send a question to your own AI, from <a href="/ask/">Ask the Book</a>. For book questions, you can ask the tool to answer in the tone of Charlie Hack, the book's fictional narrator. Story chapters are an embellished fictional dramatization; they are not facts about real people.</p>
+        <p>Search this preview, or send a question to your own AI, from <a href="/ask/">Site search</a>. For book questions, you can ask the tool to answer in the tone of Charlie Hack, the book's fictional narrator. Story chapters are an embellished fictional dramatization; they are not facts about real people.</p>
         <p>Connect an AI assistant with the public, read-only GitMCP endpoint <code>https://gitmcp.io/clarkhuang/clarkhuang.github.io</code>. Config snippets for Claude Code, Claude Desktop, Cursor, and ChatGPT are on the <a href="/contribute/#mcp">Contribute</a> and <a href="/ask/#mcp">Ask the Book</a> pages. GitMCP is a free third-party service and cannot change the book; contributions go through GitHub issues. <a href="/contributors/">Contributors</a> are listed by public GitHub display name when the profile has one, otherwise by GitHub handle.</p>
         <div data-ask-book-mount></div>
       </section>"""
@@ -1216,7 +1219,7 @@ MCP_TOOLS = [
     ("get_lesson", "One lesson: summary, rule, video, captions and poster URLs, chapters, video version and watched key, and the Markdown twin with the full transcript (captions and AGENTS.md on request)."),
     ("check_lesson_media", "HTTP status of a lesson's page, twin, AGENTS.md, video, captions and poster; with no id, every lesson's problems."),
     ("get_page", "Any page as Markdown, for example /, /book/ or /contribute/."),
-    ("search", "Keyword search over the site's own search-index.json, with URLs to cite."),
+    ("search", "Search public lessons, transcripts and book pages. Set mode to hybrid (default), keyword or vector. Results include scores and source URLs."),
     ("how_to_contribute", "Issue templates, labels, branches, checks, and who merges."),
     ("draft_issue", "A contributor-style issue (steps, expected, actual) with a prefilled GitHub URL and a gh command. It never files anything."),
 ]

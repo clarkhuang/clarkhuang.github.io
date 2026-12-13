@@ -35,7 +35,7 @@ A small, read-only MCP server for this site. It is one Python file with no depen
 - `get_lesson`: One lesson: summary, rule, video, captions and poster URLs, chapters, video version and watched key, and the Markdown twin with the full transcript (captions and AGENTS.md on request).
 - `check_lesson_media`: HTTP status of a lesson's page, twin, AGENTS.md, video, captions and poster; with no id, every lesson's problems.
 - `get_page`: Any page as Markdown, for example /, /book/ or /contribute/.
-- `search`: Keyword search over the site's own search-index.json, with URLs to cite.
+- `search`: Search public lessons, transcripts and book pages. Set mode to hybrid (default), keyword or vector. Results include scores and source URLs.
 - `how_to_contribute`: Issue templates, labels, branches, checks, and who merges.
 - `draft_issue`: A contributor-style issue (steps, expected, actual) with a prefilled GitHub URL and a gh command. It never files anything.
 

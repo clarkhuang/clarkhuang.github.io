@@ -1,4 +1,4 @@
-// Read the same public catalog as the agent tools. Never transmit search terms.
+// The course selector works without downloading any vectors.
 (() => {
   const box = document.querySelector('.finder');
   if (!box) return;
@@ -7,65 +7,82 @@
   const clear = box.querySelector('button');
   const status = box.querySelector('[role=status]');
   const results = box.querySelector('ol');
-  const normalize = value => value.toLowerCase().replace(/se\s+(\d{3})/g,'se$1').trim();
-  function show(lessons) {
-    const terms = normalize(input.value).split(/\s+/).map(word =>
-      word.length > 4 && /[^s]s$/.test(word) ? word.slice(0,-1) : word);
+  const engineURL = new URL('hybrid.js',document.currentScript.src);
+  const catalog = new URL(box.dataset.catalog,location.href);
+  const lessons = new Map();
+  let engine, loading, vectors = 'loading';
+  function start() {
+    if (loading) return;
+    loading = import(engineURL).then(async api => {
+      engine = await api.load();
+      show();
+      await api.enableVectors();
+      vectors = 'ready';
+    }).catch(() => { vectors = 'offline'; }).finally(show);
+  }
+  function show() {
+    const query = input.value.trim();
     results.replaceChildren();
     clear.disabled = !input.value && !course.value;
     status.textContent = '';
-    if (!terms[0] && !course.value) return;
-    const matches = lessons.filter(item => (!course.value || item.course === course.value)
-      && terms.every(word => item.text.includes(word)));
-    status.textContent = matches.length ? matches.length + (matches.length === 1 ? ' lesson' : ' lessons')
-      : 'No matches. Try fewer words or choose All courses.';
+    if (!query && !course.value) return;
+    let matches;
+    if (query) {
+      if (!engine && !loading) start();
+      if (!engine && vectors !== 'offline') {
+        status.textContent = 'Searching the public catalog…';
+        return;
+      }
+      const allowed = e => !course.value || e.id.startsWith(course.value + '/');
+      matches = engine ? engine.search(query,'hybrid',allowed).slice(0,12).map(hit=>hit.entry)
+        : [...lessons.values()].filter(e => allowed(e) && e.title.toLowerCase().includes(query.toLowerCase()));
+    } else {
+      matches = [...lessons.values()].filter(e => e.course === course.value);
+    }
+    const mode = !query ? '' : !engine ? 'Titles only' : vectors === 'ready' ? 'Hybrid' :
+      vectors === 'offline' ? 'Keyword · vectors unavailable' : 'Keyword · loading vectors';
+    status.textContent = [mode, matches.length ? matches.length + (matches.length === 1 ? ' result' : ' results')
+      : 'No matches. Try fewer words or choose Entire site.'].filter(Boolean).join(' · ');
     for (const item of matches) {
-      const li = document.createElement('li');
+      const lesson = lessons.get(item.id);
       const link = document.createElement('a');
+      const url = new URL(item.url || item.page_url,location.href);
+      if (url.origin !== location.origin && url.origin !== 'https://clarkhuang.github.io') continue;
+      link.href = new URL(url.pathname.replace(/^\/(?:staging\/)?/, '') + url.hash,catalog).href;
       const prefix = document.createElement('span');
-      const duration = document.createElement('time');
-      link.href = item.href;
-      prefix.textContent = item.label + ' · ' + item.number;
-      const seconds = Math.round(item.duration_seconds);
-      duration.textContent = Math.floor(seconds/60) + ':' + String(seconds%60).padStart(2,'0');
-      link.append(prefix, item.title, duration);
+      const detail = document.createElement('small');
+      prefix.textContent = lesson ? lesson.label + ' · ' + lesson.number : item.series;
+      if (lesson) {
+        const seconds = Math.round(lesson.duration_seconds);
+        detail.textContent = Math.floor(seconds/60) + ':' + String(seconds%60).padStart(2,'0');
+      } else detail.textContent = item.type;
+      link.append(prefix,item.title,detail);
+      const li = document.createElement('li');
       li.append(link);
       results.append(li);
     }
   }
-  fetch(box.dataset.catalog).then(response => {
+  box.hidden = false;
+  status.textContent = 'Loading lessons…';
+  fetch(catalog).then(response => {
     if (!response.ok) throw Error();
     return response.json();
   }).then(data => {
-    const lessons = [];
     for (const series of data.series) {
       const label = series.id === 'ai-tips' ? 'AI Tips' : series.id.replace('se','SE ');
-      course.add(new Option(label, series.id));
+      course.add(new Option(label,series.id));
       for (const item of series.lessons) {
-        if (!item.page_url || item.status !== 'available') continue;
-        const url = new URL(item.page_url, location.href);
-        if (url.origin !== location.origin && url.origin !== 'https://clarkhuang.github.io') continue;
-        const path = url.pathname.replace(/^\/staging\//,'/');
-        const href = new URL(path.slice(1), new URL(box.dataset.catalog, location.href)).href;
-        const text = normalize([label, item.title, item.summary, item.rule].join(' '));
-        lessons.push({...item, course:series.id, label, text, href});
+        if (item.page_url && item.status === 'available') lessons.set(item.id,{...item,course:series.id,label});
       }
     }
-    if (!lessons.length) throw Error();
-    input.addEventListener('input', () => show(lessons));
-    course.addEventListener('change', () => show(lessons));
-    clear.addEventListener('click', () => {
+  }).catch(() => { course.disabled = true; }).finally(() => {
+    input.addEventListener('input',show);
+    course.addEventListener('change',show);
+    clear.addEventListener('click',() => {
       input.value = course.value = '';
-      show(lessons);
+      show();
       input.focus();
     });
-    box.querySelector('.find-row').hidden = false;
-    show(lessons);
-  }).catch(() => {
-    box.querySelector('.find-row').hidden = true;
-    status.textContent = 'Search is unavailable. Browse the courses below or reload to try again.';
+    show();
   });
-  box.querySelector('.find-row').hidden = true;
-  box.hidden = false;
-  status.textContent = 'Loading lessons…';
 })();

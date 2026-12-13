@@ -6,7 +6,7 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 > Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/ask/index.md (plus https://clarkhuang.github.io/ask/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
 
-Search the lessons, the OpenBook preview, and the transcripts on this site. Instant search runs in your browser over [search-index.json](https://clarkhuang.github.io/search-index.json) and never leaves this page. Each hit is a cited link.
+Search the lessons, the OpenBook preview, and the transcripts on this site. Hybrid search combines keyword and vector rankings. [Practical lab · Build hybrid search with keywords and vectors](https://clarkhuang.github.io/software-engineering-201/hybrid-search/index.md). Search runs in your browser over [search-index.json](https://clarkhuang.github.io/search-index.json) and never leaves this page. Each hit is a cited link.
 
 To have your own AI answer a question, use the “Ask your AI” buttons on the HTML page, or copy the prompt below, add your question, and paste it into ChatGPT, Claude, Grok, Perplexity, or any other chat tool.
 

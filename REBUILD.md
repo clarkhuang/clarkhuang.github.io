@@ -139,3 +139,18 @@ Keep course descriptions aligned with the mission in About. Preserve recorded le
 2. **Verified on staging.** The releasing agent checks the actual staging page, API or workflow. Add a ticket comment with the implementation PR, deployed commit, staging link or workflow run and what passed. Keep the ticket open. Record missing checks or partial delivery explicitly.
 3. **Verified on production.** The agent promoting the release owns reconciliation. After deployment, check each ticket against its acceptance criteria on the production system. For changes spanning Pages and Reader, verify both deployments. Comment with the release PR, deployed commit or workflow run, live evidence and verification result. Close fully delivered tickets as completed. A merge, green CI or a staging URL alone is insufficient.
 4. **Exceptions and retries.** Keep blocked, partial, editorial-decision and ongoing feedback tickets open until their own completion conditions are met. Preserve the author’s reserved issues. If a release rolls back delivered work, reopen the affected ticket and link the rollback. Before retrying a release update, check the thread for the same deployment evidence to avoid duplicate comments.
+
+### SE 201 hybrid search
+
+Run these commands at the repository root with Python 3, Python-Markdown for the lab renderer, and Node 22.12+ for the cross-runtime regression check.
+
+```sh
+python3 sitegen/hybrid_lab.py
+python3 scripts/build_ai_index.py --search-only
+python3 scripts/check_hybrid.py
+python3 sitegen/check_site.py .
+```
+
+The committed model is a compressed, whole-word adaptation of [MinishLab potion-base-8M](https://huggingface.co/minishlab/potion-base-8M), derived from [Model2Vec](https://github.com/MinishLab/model2vec). See assets/search-model.LICENSE. Normal reindexing works offline. Only to recreate the model, run `python3 scripts/pack_search_model.py` with network access. It pins the revision and verifies both SHA-256 hashes. For model changes, bump the identifier in the packer and both rankers, then regenerate the index. Never add reader records, private sources or query logs to the build. The optional MongoDB design in the lab is for a larger dataset.
+
+MCP clients using a saved copy need the updated mcp/clarkhuang_site_mcp.py (1.1.0) and a process restart. The server reads and caches the public index and word table in memory. Browser clients download the table on their first hybrid or vector search. If the table is unavailable they can still search by keyword.

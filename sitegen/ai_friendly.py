@@ -333,6 +333,7 @@ def write_series_twins(site, skey, series):
         "",
         f"{len(avail)} of {len(series['lessons']) + len(series.get('soon') or [])} lessons available.",
         "",
+        *(['[Practical lab · Build hybrid search with keywords and vectors](https://clarkhuang.github.io/software-engineering-201/hybrid-search/index.md)', ""] if skey == "software-engineering-201" else []),
         "## Lessons",
         "",
     ]
@@ -703,9 +704,10 @@ Any outside contribution that lands on the site must be credited on the [Contrib
 
 ## Ask, connect, and credits
 
-- **Ask the Book:** https://clarkhuang.github.io/ask/ — instant in-browser search over https://clarkhuang.github.io/search-index.json, plus “Ask your AI” buttons that open ChatGPT, Claude, Grok, or Perplexity with a prefilled prompt. The prompt points at https://clarkhuang.github.io/llms-full.txt and the GitMCP URL, and asks the tool to answer only from this site with citations. For book questions, it may use the tone of Charlie Hack, the OpenBook's fictional narrator. There is a copy-prompt fallback. A compact version of this widget also appears on the book page and on lesson pages.
+- **Ask the Book:** https://clarkhuang.github.io/ask/ — in-browser hybrid keyword and vector search over https://clarkhuang.github.io/search-index.json, plus “Ask your AI” buttons that open ChatGPT, Claude, Grok, or Perplexity with a prefilled prompt. The prompt points at https://clarkhuang.github.io/llms-full.txt and the GitMCP URL, and asks the tool to answer only from this site with citations. For book questions, it may use the tone of Charlie Hack, the OpenBook's fictional narrator. There is a copy-prompt fallback. A compact version of this widget also appears on the book page and on lesson pages.
 - **Full site text:** https://clarkhuang.github.io/llms-full.txt
 - **Contributors:** https://clarkhuang.github.io/contributors/ (JSON: https://clarkhuang.github.io/contributors.json). People are listed by public GitHub display name when the profile has one, otherwise by GitHub handle. The previous address, https://clarkhuang.github.io/credits/, redirects there.
+- **Search modes:** The first-party MCP search tool accepts hybrid, keyword or vector mode. Cite the returned URL and verify the passage in Markdown. The SE 201 lab is at https://clarkhuang.github.io/software-engineering-201/hybrid-search/index.md.
 - **Site MCP server (first-party, read-only):** one Python file, no dependencies, stdio. Tools: `site_info`, `list_lessons`, `get_lesson` (transcript, chapters, captions, watched key), `check_lesson_media`, `get_page`, `search`, `how_to_contribute`, `draft_issue` (drafts only; never files). Claude Code: `claude mcp add clarkhuang-site -- uv run https://clarkhuang.github.io/mcp/clarkhuang_site_mcp.py`. Other clients: command `uv`, args `["run", "https://clarkhuang.github.io/mcp/clarkhuang_site_mcp.py"]`, or download the file and run it with `python3`. Set `CLARKHUANG_SITE=https://clarkhuang.github.io/staging` to read staging. Docs: https://clarkhuang.github.io/mcp/index.md · manifest: https://clarkhuang.github.io/.well-known/mcp.json
 - **Connect your AI (MCP):** public, read-only GitMCP endpoint at `https://gitmcp.io/clarkhuang/clarkhuang.github.io`. GitMCP is a free third-party service. It prefers `llms.txt`. It cannot open issues or merge pull requests; contributions still go through GitHub issues, and only Clark Huang approves and merges.
 
@@ -744,6 +746,7 @@ def write_llms_txt(site, series, extras=None, book_extra_lines=None):
         "",
         "## Site",
         "",
+        f"- [Practical lab · Build hybrid search with keywords and vectors]({BASE}/software-engineering-201/hybrid-search/index.md)",
         f"- [My learning]({BASE}/my-learning/index.md): public directory of lessons and chapters; private profile and saved bookmarks open in the reader service.",
         f"- [Change Log]({BASE}/change-log/index.md): daily, weekly and monthly editorial summaries; [release history JSON]({BASE}/change-log/history.json)",
         f"- [Home]({BASE}/index.md): about Clark Huang and the series on this site",
