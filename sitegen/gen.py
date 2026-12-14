@@ -239,7 +239,7 @@ def write_robots_and_sitemap(series):
     # Independent course publishers maintain their own pages and guides.
     with open(os.path.join(SITE, "sitemap.xml"), encoding="utf-8") as previous:
         for url in re.findall(r"<loc>([^<]+)</loc>", previous.read()):
-            if url.startswith(tuple(BASE + f"/software-engineering-{n}/" for n in (301, 401, 501))):
+            if url.startswith(tuple(BASE + f"/software-engineering-{n}/" for n in (301, 401, 501, 601))):
                 if url not in urls and os.path.exists(SITE + url[len(BASE):]):
                     urls.append(url)
     spec = "/software-engineering-301/orchestrate-assistant-bots/render-job-spec.md"
@@ -428,9 +428,9 @@ def page(path, title, desc, body, current="", main_class="", video=None, noindex
 {extra_js}</body>
 </html>
 """
-    if path.startswith("software-engineering-501/") and not path.endswith("/index.html"):
+    if path.startswith(("software-engineering-501/", "software-engineering-601/")) and not path.endswith("/index.html"):
         twin = os.path.basename(path)[:-5] + ".md"
-        doc = doc.replace('href="index.md"', f'href="{twin}"').replace('>index.md</a>', f'>{twin}</a>').replace('/software-engineering-501/index.md', '/software-engineering-501/' + twin)
+        doc = doc.replace('href="index.md"', f'href="{twin}"').replace('>index.md</a>', f'>{twin}</a>').replace('/' + current + '/index.md', '/' + current + '/' + twin)
     full = os.path.join(SITE, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, "w").write(doc)
@@ -693,6 +693,9 @@ def build():
           <a href="/software-engineering-401/"><b>SE 401</b><strong>Build and operate an app</strong><span>10 videos · From prototype to handoff</span></a>
           <a href="/software-engineering-501/"><b>SE 501</b><strong>Build a personal assistant</strong><span>10 videos · Voice, devices and home automation</span></a>
         </div>
+        <div class="course-path" style="grid-template-columns:1fr">
+          <a href="/software-engineering-601/"><b>SE 601</b><strong>Build the builder</strong><span>12 videos · Local computer use and a software factory</span></a>
+        </div>
         <details class="author-note">
           <summary>Progress and next lessons for AI Tips, SE 101 and SE 201</summary>
           <div class="cards">{cards}</div>
@@ -721,7 +724,7 @@ def build():
         </div>
       </section>"""
     page("index.html", "Clark Huang — AI-native software learning",
-         "Public learning pages by Clark Huang on AI-native software workflows: AI Tips, Software Engineering 101 through 501, and Silicon Valley C Players, a free OpenBook (an embellished fictional dramatization).", body, "")
+         "Public learning pages by Clark Huang on AI-native software workflows: AI Tips, Software Engineering 101 through 601, and Silicon Valley C Players, a free OpenBook (an embellished fictional dramatization).", body, "")
     AF.write_home_twin(SITE, SERIES, BIO)
     AF.write_root_agents(SITE)
     AF.write_llms_txt(SITE, SERIES, extras=[
@@ -1243,7 +1246,7 @@ def build_involve_pages():
 MCP_SERVER_URL = BASE + "/mcp/clarkhuang_site_mcp.py"
 MCP_TOOLS = [
     ("site_info", "What the site is, lesson counts, discovery files, how watched progress is keyed, staging vs production. Call it first."),
-    ("list_lessons", "Every lesson in AI Tips, Software Engineering 101 through 501: id, status, duration, page and Markdown URLs."),
+    ("list_lessons", "Every lesson in AI Tips, Software Engineering 101 through 601: id, status, duration, page and Markdown URLs."),
     ("get_lesson", "One lesson: summary, rule, video, captions and poster URLs, chapters, video version and watched key, and the Markdown twin with the full transcript (captions and AGENTS.md on request)."),
     ("check_lesson_media", "HTTP status of a lesson's page, twin, AGENTS.md, video, captions and poster; with no id, every lesson's problems."),
     ("get_page", "Any page as Markdown, for example /, /book/ or /contribute/."),

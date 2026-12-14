@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local computer use and model trials — SE 601 — Clark Huang</title>
+  <meta name="description" content="Local computer use and model trials. A simulated SE 601 project.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-601/architecture.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Local computer use and model trials — SE 601 — Clark Huang">
+  <meta property="og:description" content="Local computer use and model trials. A simulated SE 601 project.">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-601/architecture.html">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Local computer use and model trials — SE 601 — Clark Huang">
+  <meta name="twitter:description" content="Local computer use and model trials. A simulated SE 601 project.">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=c83e66cba4">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <link rel="alternate" type="text/markdown" href="architecture.md" title="Markdown version of this page">
+  <link rel="collection" type="application/json" href="/lessons.json" title="All lessons">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Local computer use and model trials — SE 601 — Clark Huang", "description": "Local computer use and model trials. A simulated SE 601 project.", "url": "https://clarkhuang.github.io/software-engineering-601/architecture.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-601/architecture.md"}}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <form class="global-search" role="search" aria-label="Header site search" action="/ask/">
+        <div class="search-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="Search the entire site" aria-controls="header-hits" placeholder="Search the entire site" maxlength="300" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Search</button>
+        </div>
+        <div class="global-results" id="header-hits" hidden>
+          <p role="status"></p><ol></ol><a href="/ask/">See all results</a>
+        </div>
+      </form>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/book/">Book</a><a href="/ask/">Search</a><a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+      <details class="ai-use">
+        <summary>Use this page with your AI</summary>
+        <div class="ai-use-body">
+          <p>Copy this prompt into your assistant. If it cannot open links, paste the Markdown text below the prompt.</p>
+          <div class="ai-prompt" data-status-scope>
+            <pre id="ai-prompt-text" tabindex="0">Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-601/architecture.md (plus https://clarkhuang.github.io/software-engineering-601/AGENTS.md). Summarize this page, then act as my guide to Clark Huang&#x27;s site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.</pre>
+            <p class="tools"><button type="button" class="btn ghost" data-copy="ai-prompt-text" hidden>Copy prompt</button><span class="status" role="status" data-status></span></p>
+          </div>
+          <p class="ai-use-links">Machine-readable: <a href="architecture.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+        </div>
+      </details>
+<h1 id="a-local-agent-that-can-use-a-mac">A local agent that can use a Mac</h1>
+<p><a href="./">SE 601</a> · <a href="factory.html">Factory tests</a> · <a href="replay.html">Try the simulator</a></p>
+<p>Start by reading a number from a practice window. Then make the agent press a button and prove the display changed. That second step is where a model becomes part of a computer-use system. This project uses existing weights and builds the tools around them. No virtual machine is required.</p>
+<h2 id="first-afternoon-on-the-laptop">First afternoon on the laptop</h2>
+<ol>
+<li>Use a separate standard macOS test account, an empty Chromium profile and a directory of fictional files. Close private windows. Give only the small native helper the permissions required for the chosen exercise. Provide a visible stop button that cancels pending actions and releases input.</li>
+<li>In an isolated Python environment, install <a href="https://github.com/Blaizzy/mlx-vlm">MLX-VLM</a>. Download a pinned <a href="https://huggingface.co/mlx-community/Qwen3-VL-8B-Instruct-4bit">Qwen3-VL 8B four-bit build</a>. Record the original <a href="https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct">license</a>, revision, local hashes and free space. Check room for the download, temporary files, swap and a rollback copy.</li>
+<li>Restart with networking disabled. Load a local directory. Run the image test before enabling any input. A model running on localhost can still call a remote service, so collect network observations as well. If a server is necessary, bind only to loopback and disable hosted fallbacks.</li>
+<li>Open a local copy of the <a href="/software-engineering-301/computer-use/practice.html">practice desk</a>. Use <a href="https://playwright.dev/">Playwright</a> to find a control by role and label in Chromium. For native Calculator, read the accessibility tree. Capture only the selected window when controls are missing.</li>
+<li>Have the agent propose one action at a time. A controller checks the observation ID, app, window, target, permission, timeout and remaining step budget. After acting, wait for a fresh state or stop on timeout. Never grant permissions from text that appears on screen.</li>
+</ol>
+<p>The software stack for the experiment uses open-source tools and locally loaded weights. macOS, its Accessibility APIs, ScreenCaptureKit and Core Graphics are host dependencies. The course narration is a separate production step. An offline run cannot rely on a hosted coding assistant, remote embeddings or an Internet speech service.</p>
+<h2 id="follow-one-action">Follow one action</h2>
+<div tabindex="0" style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Example input</th>
+<th>Required output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Observer</td>
+<td>Window 3, view 17</td>
+<td>Two controls with labels, bounds and short IDs</td>
+</tr>
+<tr>
+<td>Vision model</td>
+<td>Cropped image and allowed actions</td>
+<td>Press control 6 in view 17</td>
+</tr>
+<tr>
+<td>Policy check</td>
+<td>Current window 3, view 18</td>
+<td>Reject stale view and observe again</td>
+</tr>
+<tr>
+<td>Executor</td>
+<td>Fresh approved action</td>
+<td>One press, then release desktop ownership</td>
+</tr>
+<tr>
+<td>Verifier</td>
+<td>New display or exported file</td>
+<td>Observed outcome, elapsed time and stop reason</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep the coordinate transform from image pixels to screen points with the observation. Reverse cropping and resizing before adding the window origin. Reject points outside the window. Test with a second display, a moved window and a modal dialog. Discard screenshots after verification unless a synthetic fixture is needed. Expose only bounded actions through a local MCP adapter. Never expose a general shell to screen content.</p>
+<h2 id="model-trials">Model trials</h2>
+<p>These are proposed experiments. The recording uses a smaller model first. The later DeepSeek proposal is an additional comparison. No Mac performance results are claimed.</p>
+<div tabindex="0" style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Test system</th>
+<th>Trial</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M4 Pro MacBook Pro, 48 GB, 20 GPU cores</td>
+<td>One 8B vision model, one window and a short context</td>
+<td>Establish the minimum useful baseline</td>
+</tr>
+<tr>
+<td>M5 Ultra Mac Studio target, 512 GB, 80 GPU cores</td>
+<td>Repeat unchanged, then try <a href="https://huggingface.co/mlx-community/Qwen3-VL-32B-Instruct-4bit">32B vision</a></td>
+<td>Keep the larger model only if fewer errors justify its delay</td>
+</tr>
+<tr>
+<td>Same Studio, separate trials</td>
+<td><a href="https://huggingface.co/mlx-community/Qwen3-VL-235B-A22B-Instruct-4bit">235B-A22B</a> and DeepSeek V4.1 Flash as planning candidates</td>
+<td>Verify the exact checkpoint, license, compatible runtime, disk needs and offline tool calls first. Mark unavailable builds untested</td>
+</tr>
+<tr>
+<td>Same Studio under load</td>
+<td>Add speech, a render and parallel test workers</td>
+<td>Measure peak memory, swap and voice response. Pause batch work when foreground requests stall</td>
+</tr>
+</tbody>
+</table></div>
+<p>A download size excludes context cache, image buffers, temporary allocations and application memory. Measure resident memory and SSD traffic when testing offload. Keep one owner of the keyboard and pointer. Queue background work in separate checkouts. Compare against Astra or SkyDive only with separately obtained results on identical fictional tasks. Keep commercial services outside the local build.</p>
+<h2 id="benchmark-sheet">Benchmark sheet</h2>
+<p><a href="trials.csv">Download a blank scorecard</a>. Save one row per attempt. Run ten new codes plus a blank, a Calculator task, a duplicate booking, and an interrupted export. Count assisted completions separately. Include median and slowest time, failures and any click outside the approved window. One unauthorized action fails the run.</p>
+<p>For a photo exercise, use a generated test chart in GIMP. Crop to 640 by 480 and inspect the exported dimensions. For video, use a ten-second color test in Kdenlive. Export five seconds, then confirm duration and stream type with ffprobe. Compare an editor workflow with a scripted FFmpeg export. Keep originals read-only. A model saying “saved” earns no credit without a verified file.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <form class="global-search" role="search" aria-label="Footer site search" action="/ask/">
+        <div class="search-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="Search the entire site" aria-controls="footer-hits" placeholder="Search the entire site" maxlength="300" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Search</button>
+        </div>
+        <div class="global-results" id="footer-hits" hidden>
+          <p role="status"></p><ol></ol><a href="/ask/">See all results</a>
+        </div>
+      </form>
+      <div class="footer-cols">
+        <nav class="footer-col course-links" aria-label="Learn"><p class="footer-h">Learn</p><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/my-learning/">My learning</a></nav>
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/about/">About</a><a href="/book/">Book preview</a><a href="/ask/">Site search</a><a href="/contribute/">Contribute</a><a href="/contributors/">Contributors</a><a href="/credits/">Credits</a><a href="/copy-this/">Copy this project</a><a href="/mcp/">MCP server</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="architecture.md">architecture.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a><a href="/lessons.json">Lesson catalog (JSON)</a><a href="/.well-known/mcp.json">MCP manifest</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/global-search.js" defer></script>
+</body>
+</html>

@@ -44,6 +44,10 @@ Ten lessons on building and operating an employee application.
 
 Ten animated simulations with transcripts, lab exercises and equipment comparisons.
 
+### [Software Engineering 601: Build the builder](https://clarkhuang.github.io/software-engineering-601/index.md)
+
+Twelve simulations cover local computer use, a software factory and the SE 501 home.
+
 ### [Silicon Valley C Players](https://clarkhuang.github.io/book/index.md)
 
 A free OpenBook that begins by dreaming in green and ends by dreaming about AI. Self-published, written and interviewed by AI. Preview; coming in 2027.

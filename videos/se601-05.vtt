@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.824
+Give the agent a human written requirement.
+
+00:00:02.824 --> 00:00:07.263
+When the same fictional call arrives twice, show one draft reminder.
+
+00:00:07.263 --> 00:00:10.088
+Start in a clean repository with no
+
+00:00:10.088 --> 00:00:12.912
+household records and no course example code.
+
+00:00:13.512 --> 00:00:16.656
+Ask the local planner to describe the input,
+
+00:00:16.656 --> 00:00:19.407
+the stored record, and the expected screen.
+
+00:00:19.407 --> 00:00:21.765
+Reserve a surprise test for yourself.
+
+00:00:21.765 --> 00:00:26.088
+Two different calls with identical words should still produce two records.
+
+00:00:26.688 --> 00:00:31.083
+Let the builder edit one checkout through a restricted file tool.
+
+00:00:31.083 --> 00:00:33.080
+Give it named test commands.
+
+00:00:33.080 --> 00:00:36.676
+Use the desktop agent to exercise the resulting interface.
+
+00:00:36.676 --> 00:00:40.272
+Keep general shell access out of the desktop controls.
+
+00:00:40.872 --> 00:00:44.455
+Start a fresh review session. Give it the requirement,
+
+00:00:44.455 --> 00:00:47.639
+the patch, and the failing and passing tests.
+
+00:00:47.639 --> 00:00:50.028
+Ask which behavior the tests missed.
+
+00:00:50.028 --> 00:00:52.416
+Run your held back example independently.
+
+00:00:53.016 --> 00:00:56.756
+Open the diff and compare the observed screen with the requirement.
+
+00:00:56.756 --> 00:00:58.796
+Approve a specific revision for staging.
+
+00:00:58.796 --> 00:01:01.856
+Keep the previous package so you can restore it.
+
+00:01:01.856 --> 00:01:05.256
+The builder has no authority to promote its own work.

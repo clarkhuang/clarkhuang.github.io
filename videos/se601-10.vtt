@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.792
+Start with a recorded request for reading light.
+
+00:00:02.792 --> 00:00:05.933
+Transcribe it locally with whisper dot C P P.
+
+00:00:05.933 --> 00:00:09.422
+Route the intent through the same controller as the app.
+
+00:00:09.422 --> 00:00:12.912
+Speak the result only after the lamp reports its state.
+
+00:00:13.512 --> 00:00:16.617
+Say cancel while a request is still pending.
+
+00:00:16.617 --> 00:00:20.886
+Stop the spoken reply and check whether the command already ran.
+
+00:00:20.886 --> 00:00:23.991
+If the lamp changed, offer a separate undo.
+
+00:00:23.991 --> 00:00:27.096
+Silencing the speaker cannot reverse a completed action.
+
+00:00:27.696 --> 00:00:31.549
+Play a recorded request for private information through a television.
+
+00:00:31.549 --> 00:00:34.631
+The shared speaker should offer a private handoff.
+
+00:00:34.631 --> 00:00:36.943
+Test mute and text entry too.
+
+00:00:36.943 --> 00:00:39.255
+A familiar voice helps personalize a
+
+00:00:39.255 --> 00:00:41.952
+reply but cannot approve a sensitive action.
+
+00:00:42.571 --> 00:00:46.219
+Use fictional video feeds to compare one fisheye view
+
+00:00:46.219 --> 00:00:50.678
+with two wide views. Move a sample package through the scene.
+
+00:00:50.678 --> 00:00:54.326
+Score missed deliveries and unwanted views of neighboring space.
+
+00:00:54.326 --> 00:00:57.163
+Mask those areas before retaining any clip.
+
+00:00:57.779 --> 00:01:01.410
+Connect a simulated doorbell event to the expected visit.
+
+00:01:01.410 --> 00:01:04.234
+Show a reminder with the event time.
+
+00:01:04.234 --> 00:01:06.252
+Keep entry controls read only.
+
+00:01:06.252 --> 00:01:08.269
+Repeat with the wrong visitor.
+
+00:01:08.269 --> 00:01:12.707
+The assistant can describe the appointment. A person decides who enters.

@@ -23,17 +23,20 @@ for series in catalog["series"]:
                 assert 'rel="collection" type="application/json" href="/lessons.json"' in html, path
             assert path.is_file(), path
         assert lesson["markdown_url"] in index, lesson["id"]
-for guide in (root / "software-engineering-501").glob("*.html"):
-    twin = guide.with_suffix(".md")
-    html = guide.read_text()
-    assert twin.is_file() and f'type="text/markdown" href="{twin.name}"' in html, guide
-    assert f"/software-engineering-501/{twin.name}" in html, guide
-# Pages in the header and on the SE 501 course page must be reachable from llms.txt (and the sitemap for HTML pages).
 sitemap = (root / "sitemap.xml").read_text()
 assert f"{catalog['site']}/about/index.md" in index, "About missing from llms.txt"
 assert f"<loc>{catalog['site']}/about/</loc>" in sitemap, "About missing from sitemap.xml"
-for guide in (root / "software-engineering-501").glob("*.md"):
-    if guide.name in ("index.md", "AGENTS.md"):
-        continue
-    assert f"{catalog['site']}/software-engineering-501/{guide.name}" in index, f"{guide.name} missing from llms.txt"
-print(f"Validated {len(identifiers)} lesson records and SE 501 Markdown alternates, About and SE 501 guides in llms.txt.")
+for course in ("software-engineering-501", "software-engineering-601"):
+    directory = root / course
+    assert directory.is_dir(), course
+    for guide in directory.glob("*.html"):
+        twin = guide.with_suffix(".md")
+        html = guide.read_text()
+        assert twin.is_file() and f'type="text/markdown" href="{twin.name}"' in html, guide
+        assert f"/{course}/{twin.name}" in html, guide
+    for guide in directory.glob("*.md"):
+        if guide.name == "AGENTS.md":
+            continue
+        assert f"{catalog['site']}/{course}/{guide.name}" in index, guide
+        assert guide.with_suffix(".html").is_file(), guide
+print(f"Validated {len(identifiers)} lesson records, About and SE 501/601 guides.")
