@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scan purchases and track food — SE 601 — Clark Huang</title>
+  <meta name="description" content="Scan purchases and track food. A simulated SE 601 project.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-601/inventory.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Scan purchases and track food — SE 601 — Clark Huang">
+  <meta property="og:description" content="Scan purchases and track food. A simulated SE 601 project.">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-601/inventory.html">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Scan purchases and track food — SE 601 — Clark Huang">
+  <meta name="twitter:description" content="Scan purchases and track food. A simulated SE 601 project.">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=c83e66cba4">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <link rel="alternate" type="text/markdown" href="inventory.md" title="Markdown version of this page">
+  <link rel="collection" type="application/json" href="/lessons.json" title="All lessons">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Scan purchases and track food — SE 601 — Clark Huang", "description": "Scan purchases and track food. A simulated SE 601 project.", "url": "https://clarkhuang.github.io/software-engineering-601/inventory.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-601/inventory.md"}}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <form class="global-search" role="search" aria-label="Header site search" action="/ask/">
+        <div class="search-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="Search the entire site" aria-controls="header-hits" placeholder="Search the entire site" maxlength="300" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Search</button>
+        </div>
+        <div class="global-results" id="header-hits" hidden>
+          <p role="status"></p><ol></ol><a href="/ask/">See all results</a>
+        </div>
+      </form>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/book/">Book</a><a href="/ask/">Search</a><a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+      <details class="ai-use">
+        <summary>Use this page with your AI</summary>
+        <div class="ai-use-body">
+          <p>Copy this prompt into your assistant. If it cannot open links, paste the Markdown text below the prompt.</p>
+          <div class="ai-prompt" data-status-scope>
+            <pre id="ai-prompt-text" tabindex="0">Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-601/inventory.md (plus https://clarkhuang.github.io/software-engineering-601/AGENTS.md). Summarize this page, then act as my guide to Clark Huang&#x27;s site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.</pre>
+            <p class="tools"><button type="button" class="btn ghost" data-copy="ai-prompt-text" hidden>Copy prompt</button><span class="status" role="status" data-status></span></p>
+          </div>
+          <p class="ai-use-links">Machine-readable: <a href="inventory.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+        </div>
+      </details>
+<h1 id="scan-purchases-and-track-food">Scan purchases and track food</h1>
+<p><a href="./">SE 601</a> · <a href="replay.html">Run a sample receipt</a> · <a href="systems.html">Home equipment</a></p>
+<p>A receipt lists two cartons of milk. You scan both cartons as you put them away. How many should the fridge show? Two. The receipt describes the purchase and the scans confirm it. Treating them as separate deliveries would double the stock.</p>
+<h2 id="set-up-a-receiving-station">Set up a receiving station</h2>
+<p>Start with <a href="https://grocy.info/">Grocy</a> on a local server and <a href="https://github.com/Forceu/barcodebuddy-documentation/blob/master/docs/usage.rst">Barcode Buddy</a> in purchase mode. A USB keyboard scanner such as the <a href="https://www.zebra.com/content/dam/support-dam/en/documentation/unrestricted/guide/product/ds2208-qsg-en.pdf">Zebra DS2208</a> can send codes to a focused input on a small computer. A Raspberry Pi, hands-free stand, scale, touchscreen and overhead camera are optional. Accept digits and expected code formats only. Never open a scanned URL or run a QR payload.</p>
+<ol>
+<li>Start a shopping trip with a unique receipt ID. Use local OCR such as PaddleOCR to propose store, date, item descriptions, quantities, prices, discounts, tax and total. Reconcile the total before forwarding a summary to Finance. Keep payment details out of inventory.</li>
+<li>Match a scan against a local product catalog. A retail barcode usually identifies a product type. It rarely supplies the price paid, expiration date or number already on the shelf. Confirm pack size, units and storage location. For an unknown code, create a reviewed local mapping. An optional offline product dataset needs its own license review.</li>
+<li>Give every physical scan a unique event ID. A retry keeps its old ID. A second carton has the same product code and a new event ID. For loose produce, subtract the empty container weight and confirm the variety and unit.</li>
+<li>Reconcile each receipt line once. Hold missing, substituted or excess items for review. Post confirmed quantities to one stock ledger. Record consumption, returns, transfers and spoilage separately. A transfer from freezer to fridge changes location without adding another unit.</li>
+</ol>
+<h2 id="see-inside-the-refrigerator-and-freezer">See inside the refrigerator and freezer</h2>
+<p>Start with a camera outside the opening aimed at the transfer area. Trigger a short observation when the door opens, and compare it with the last clear view. Test a shelf camera separately. For a drawer freezer, use a labeled bin and a scale to catch changes that a camera misses. Keep the computer and power supply outside the compartment.</p>
+<p>Check the entire assembly for its rated operating and startup temperature, condensation, food-area suitability and cleaning requirements. Frost can obscure a lens. Do not drill into the appliance or pinch cables through its seal. Use an approved removable installation or keep the camera external. Maintain independent temperature alarms.</p>
+<p>For the lab, move a yogurt behind a box, remove one carton and add an opaque container. Mark a hidden item as unobserved. Ask for confirmation on the container. A photo cannot establish food safety. Treat dates as label information and keep inferred amounts separate from verified counts.</p>
+<h2 id="extend-the-ledger">Extend the ledger</h2>
+<div tabindex="0" style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Useful fields</th>
+<th>Next action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Food lot</td>
+<td>Product, amount, unit, location, label date, confidence</td>
+<td>Suggest meals from confirmed ingredients and draft a shopping list</td>
+</tr>
+<tr>
+<td>Consumable</td>
+<td>Detergent, filter, pet food, batteries, remaining quantity</td>
+<td>Flag a reorder after a confirmed threshold crossing</td>
+</tr>
+<tr>
+<td>Durable item</td>
+<td>Internal QR label, location, receipt reference, warranty</td>
+<td>Find the manual or open a maintenance ticket</td>
+</tr>
+<tr>
+<td>Supplies</td>
+<td>Paint code, spare part, emergency stock, inspection date</td>
+<td>Check stock before buying another package</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep grocery suggestions separate from orders. Ask the operator to review substitutions, quantities and spending before any purchase. In this course every order stays a draft. Use a fictional receipt and discard the image after reconciliation.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <form class="global-search" role="search" aria-label="Footer site search" action="/ask/">
+        <div class="search-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="Search the entire site" aria-controls="footer-hits" placeholder="Search the entire site" maxlength="300" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Search</button>
+        </div>
+        <div class="global-results" id="footer-hits" hidden>
+          <p role="status"></p><ol></ol><a href="/ask/">See all results</a>
+        </div>
+      </form>
+      <div class="footer-cols">
+        <nav class="footer-col course-links" aria-label="Learn"><p class="footer-h">Learn</p><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/my-learning/">My learning</a></nav>
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/about/">About</a><a href="/book/">Book preview</a><a href="/ask/">Site search</a><a href="/contribute/">Contribute</a><a href="/contributors/">Contributors</a><a href="/credits/">Credits</a><a href="/copy-this/">Copy this project</a><a href="/mcp/">MCP server</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="inventory.md">inventory.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a><a href="/lessons.json">Lesson catalog (JSON)</a><a href="/.well-known/mcp.json">MCP manifest</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/global-search.js" defer></script>
+</body>
+</html>

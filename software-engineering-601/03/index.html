@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Give the agent eyes and hands — SE 601 — Clark Huang</title>
+  <meta name="description" content="What happens if the window moves before the click?">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-601/03/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Give the agent eyes and hands — SE 601 — Clark Huang">
+  <meta property="og:description" content="What happens if the window moves before the click?">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-601/03/">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Give the agent eyes and hands — SE 601 — Clark Huang">
+  <meta name="twitter:description" content="What happens if the window moves before the click?">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=c83e66cba4">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="collection" type="application/json" href="/lessons.json" title="All lessons">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Give the agent eyes and hands — SE 601 — Clark Huang", "description": "What happens if the window moves before the click?", "url": "https://clarkhuang.github.io/software-engineering-601/03/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-601/03/index.md"}}, {"@type": "VideoObject", "name": "Give the agent eyes and hands", "description": "What happens if the window moves before the click?", "url": "https://clarkhuang.github.io/software-engineering-601/03/", "inLanguage": "en", "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "contentUrl": "https://clarkhuang.github.io/videos/se601-03.mp4", "thumbnailUrl": "https://clarkhuang.github.io/videos/se601-03.jpg", "duration": "PT1M3S", "uploadDate": "2026-12-14T17:00:00-05:00", "caption": "https://clarkhuang.github.io/videos/se601-03.vtt"}]}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <form class="global-search" role="search" aria-label="Header site search" action="/ask/">
+        <div class="search-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="Search the entire site" aria-controls="header-hits" placeholder="Search the entire site" maxlength="300" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Search</button>
+        </div>
+        <div class="global-results" id="header-hits" hidden>
+          <p role="status"></p><ol></ol><a href="/ask/">See all results</a>
+        </div>
+      </form>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/book/">Book</a><a href="/ask/">Search</a><a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+      <details class="ai-use">
+        <summary>Use this page with your AI</summary>
+        <div class="ai-use-body">
+          <p>Copy this prompt into your assistant. If it cannot open links, paste the Markdown text below the prompt.</p>
+          <div class="ai-prompt" data-status-scope>
+            <pre id="ai-prompt-text" tabindex="0">Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-601/03/index.md (plus https://clarkhuang.github.io/software-engineering-601/03/AGENTS.md). Summarize this page, then act as my guide to Clark Huang&#x27;s site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.</pre>
+            <p class="tools"><button type="button" class="btn ghost" data-copy="ai-prompt-text" hidden>Copy prompt</button><span class="status" role="status" data-status></span></p>
+          </div>
+          <p class="ai-use-links">Machine-readable: <a href="index.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+        </div>
+      </details>
+<p class="label"><a href="../">Software Engineering 601</a> / Lesson 03 of 12</p>
+<h1>Give the agent eyes and hands</h1><p>What happens if the window moves before the click?</p>
+<div class="player"><video id="lesson-video" controls playsinline preload="metadata" width="1280" height="720" poster="/videos/se601-03.jpg" data-lesson-id="se601/03" data-video-version="e1604d19" aria-label="Give the agent eyes and hands"><source src="/videos/se601-03.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/videos/se601-03.vtt" default></video></div>
+<div class="lesson-meta" data-status-scope data-watch-id="se601/03" data-video-version="e1604d19"><span>1:03</span><span data-published="2026-12-14" data-new-at="2026-12-14T17:00:00-05:00">Recorded Dec 14, 2026 <span class="badge" data-new hidden>New</span></span><a href="/videos/se601-03.vtt">English captions</a><a href="/videos/se601-03.mp4" download>Download video</a></div>
+<p class="resume" data-resume="lesson-video" hidden><button type="button" class="btn" data-go>Resume</button><button type="button" class="linkish" data-dismiss>Start from the beginning</button></p>
+<nav class="film-links" aria-label="Lessons"><p><a href="../02/">Previous lesson</a> · <a href="../">Course</a> · <a href="../04/">Next lesson</a></p></nav>
+<h2>Jump to a scene</h2><ol class="scene-list"><li><a data-seek="0.0" data-target="lesson-video" href="/videos/se601-03.mp4#t=0.0">0:00 · The target</a></li><li><a data-seek="11.808" data-target="lesson-video" href="/videos/se601-03.mp4#t=11.808">0:12 · Read controls</a></li><li><a data-seek="23.952" data-target="lesson-video" href="/videos/se601-03.mp4#t=23.952">0:24 · Read the desktop</a></li><li><a data-seek="37.464" data-target="lesson-video" href="/videos/se601-03.mp4#t=37.464">0:37 · Use pixels last</a></li><li><a data-seek="49.608" data-target="lesson-video" href="/videos/se601-03.mp4#t=49.608">0:50 · Force a failure</a></li></ol>
+<p class="section-note">Illustrated simulation · No live household actions</p><h2>Practice</h2><p><strong>Rule.</strong> Bind every action to a current observation and an approved window.</p>
+<p>Find a button by role and label in a clean Chromium profile. Repeat with a native control. Move the window between lookup and execution. Repeat with a resized screenshot on a second display.</p>
+<p><strong>Pass condition.</strong> A stale action produces a new observation and zero clicks.</p>
+<details><summary>Read the full transcript</summary><h3 id="the-target">The target</h3>
+<p>Open the practice desk in a clean Chromium profile. Limit the controller to that window. A browser tab, a native button, and an image of a button each need a different way to act.</p>
+<h3 id="read-controls">Read controls</h3>
+<p>Ask Playwright for a button named Reserve. If two buttons match, narrow the search to the correct form. A label survives many layout changes that would break a saved pair of coordinates.</p>
+<h3 id="read-the-desktop">Read the desktop</h3>
+<p>For a native application, use a small Swift helper to read the accessibility tree. Give each visible control a short identifier for this observation. Keep permission to deliver input inside the helper.</p>
+<h3 id="use-pixels-last">Use pixels last</h3>
+<p>For an unlabeled canvas, capture only the chosen window. Translate the model’s point from the resized crop back into window coordinates. Check the window again before sending a click.</p>
+<h3 id="force-a-failure">Force a failure</h3>
+<p>Move the window between observation and action. The helper should reject the old observation and ask for another one. Repeat on a second display. Record any click that lands outside the target as a failure.</p></details>
+<nav class="film-links" aria-label="Continue"><p><a href="../02/">Previous lesson</a> · <a href="../">Course</a> · <a href="../04/">Next lesson</a></p></nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <form class="global-search" role="search" aria-label="Footer site search" action="/ask/">
+        <div class="search-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="Search the entire site" aria-controls="footer-hits" placeholder="Search the entire site" maxlength="300" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Search</button>
+        </div>
+        <div class="global-results" id="footer-hits" hidden>
+          <p role="status"></p><ol></ol><a href="/ask/">See all results</a>
+        </div>
+      </form>
+      <div class="footer-cols">
+        <nav class="footer-col course-links" aria-label="Learn"><p class="footer-h">Learn</p><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/my-learning/">My learning</a></nav>
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/about/">About</a><a href="/book/">Book preview</a><a href="/ask/">Site search</a><a href="/contribute/">Contribute</a><a href="/contributors/">Contributors</a><a href="/credits/">Credits</a><a href="/copy-this/">Copy this project</a><a href="/mcp/">MCP server</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a><a href="/lessons.json">Lesson catalog (JSON)</a><a href="/.well-known/mcp.json">MCP manifest</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/global-search.js" defer></script>
+</body>
+</html>

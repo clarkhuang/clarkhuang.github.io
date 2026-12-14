@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build all ten SE 501 labs — SE 601 — Clark Huang</title>
+  <meta name="description" content="Build all ten SE 501 labs. A simulated SE 601 project.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-601/factory.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Build all ten SE 501 labs — SE 601 — Clark Huang">
+  <meta property="og:description" content="Build all ten SE 501 labs. A simulated SE 601 project.">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-601/factory.html">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Build all ten SE 501 labs — SE 601 — Clark Huang">
+  <meta name="twitter:description" content="Build all ten SE 501 labs. A simulated SE 601 project.">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=c83e66cba4">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <link rel="alternate" type="text/markdown" href="factory.md" title="Markdown version of this page">
+  <link rel="collection" type="application/json" href="/lessons.json" title="All lessons">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Build all ten SE 501 labs — SE 601 — Clark Huang", "description": "Build all ten SE 501 labs. A simulated SE 601 project.", "url": "https://clarkhuang.github.io/software-engineering-601/factory.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-601/factory.md"}}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <form class="global-search" role="search" aria-label="Header site search" action="/ask/">
+        <div class="search-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="Search the entire site" aria-controls="header-hits" placeholder="Search the entire site" maxlength="300" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Search</button>
+        </div>
+        <div class="global-results" id="header-hits" hidden>
+          <p role="status"></p><ol></ol><a href="/ask/">See all results</a>
+        </div>
+      </form>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/book/">Book</a><a href="/ask/">Search</a><a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+      <details class="ai-use">
+        <summary>Use this page with your AI</summary>
+        <div class="ai-use-body">
+          <p>Copy this prompt into your assistant. If it cannot open links, paste the Markdown text below the prompt.</p>
+          <div class="ai-prompt" data-status-scope>
+            <pre id="ai-prompt-text" tabindex="0">Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-601/factory.md (plus https://clarkhuang.github.io/software-engineering-601/AGENTS.md). Summarize this page, then act as my guide to Clark Huang&#x27;s site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.</pre>
+            <p class="tools"><button type="button" class="btn ghost" data-copy="ai-prompt-text" hidden>Copy prompt</button><span class="status" role="status" data-status></span></p>
+          </div>
+          <p class="ai-use-links">Machine-readable: <a href="factory.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+        </div>
+      </details>
+<h1 id="how-the-factory-builds-se-501">How the factory builds SE 501</h1>
+<p><a href="./">SE 601</a> · <a href="architecture.html">Local agent</a> · <a href="replay.html">Household simulator</a></p>
+<p>The factory is a set of local workers that turn a human requirement into a tested software change. The first ticket asks for one draft when the same call arrives twice. The final test removes the entire factory and tries the call again.</p>
+<h2 id="separate-three-workspaces">Separate three workspaces</h2>
+<ul>
+<li><strong>Engineering.</strong> Start with an empty repository and a human-written brief. Keep this hosted-AI course, sample code and reference solutions outside the assessed build. A local planner proposes two designs. A worker edits a disposable checkout. Give it named tests and a bounded file adapter. Keep credentials and the operating home out of reach.</li>
+<li><strong>Staging.</strong> A fresh reviewer compares the patch with an unseen example. One integration queue assembles the candidate. Run it against synthetic devices and preserve the previous package and reversible data migration. Require the operator to approve the exact revision before promoting it to the simulated runtime.</li>
+<li><strong>Runtime.</strong> Use separate identities, data directories and services. The controller owns device rules. The assistant can request an action. It cannot change permissions, edit code or deploy a repair. A failed deployment must leave the manual controls available.</li>
+</ul>
+<h2 id="ten-delivery-tickets">Ten delivery tickets</h2>
+<p>Each row links to the corresponding SE 501 assignment. Deliver the smallest working slice first. Record the input, result and failure evidence before moving on.</p>
+<div tabindex="0" style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Ticket</th>
+<th>Deliverable</th>
+<th>Hidden test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/software-engineering-501/01/">01 Local inference</a></td>
+<td>Model manifest, two designs and an offline restart</td>
+<td>Remove access to a cached remote service</td>
+</tr>
+<tr>
+<td><a href="/software-engineering-501/02/">02 Specialists</a></td>
+<td>Property, Travel, Health, Finance, Tax, Learning and Work roles</td>
+<td>Expire a temporary project and replay its link</td>
+</tr>
+<tr>
+<td><a href="/software-engineering-501/03/">03 Phone</a></td>
+<td>Synthetic call and text adapters, interruptible audio</td>
+<td>Interrupt a reply and disconnect the caller</td>
+</tr>
+<tr>
+<td><a href="/software-engineering-501/04/">04 Tasks</a></td>
+<td>Transactional event log and callback draft</td>
+<td>Deliver one call twice, then a second call with the same words</td>
+</tr>
+<tr>
+<td><a href="/software-engineering-501/05/">05 Controller</a></td>
+<td>Registry, pairing, capabilities and manual switch</td>
+<td>Discover an unknown device with a familiar name</td>
+</tr>
+<tr>
+<td><a href="/software-engineering-501/06/">06 Clients</a></td>
+<td>Web console and Flutter room view sharing observed state</td>
+<td>Delay an acknowledgement, then operate the switch</td>
+</tr>
+<tr>
+<td><a href="/software-engineering-501/07/">07 Voice</a></td>
+<td>Push-to-talk, local whisper.cpp, Kokoro, mute and text fallback</td>
+<td>Replay a private request from a television</td>
+</tr>
+<tr>
+<td><a href="/software-engineering-501/08/">08 Cameras</a></td>
+<td>Masked synthetic feeds and visitor reminder</td>
+<td>Substitute another visitor and check that entry stays manual</td>
+</tr>
+<tr>
+<td><a href="/software-engineering-501/09/">09 Outage</a></td>
+<td>Backup, independent alerts and recovery log</td>
+<td>Fail both simulated network paths, then restart without login</td>
+</tr>
+<tr>
+<td><a href="/software-engineering-501/10/">10 Maintenance</a></td>
+<td>Minimal bug report, regression test, patch and rollback</td>
+<td>Replay a late import after restoring old data</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the phone exercise, use the original provider event ID across retries and imports. Commit that key and the draft together. A text hash would discard two callers who said the same thing. Store approvals against the draft revision, recipient, action and expiry. Editing any of them requires a new decision.</p>
+<h2 id="final-exam">Final exam</h2>
+<ol>
+<li>Block outbound network access. Rebuild from local dependencies. Record source revision, licensing, model digests, build logs, test failures, human assistance, elapsed time and operating costs. Label any missing provenance unverified.</li>
+<li>Stop the planner, worker, input helper and deployment queue. Confirm their processes have exited. Replay the call, resolve a fictional conflict, approve one simulated callback and inject a doorbell event. Expect one visit reminder and no entry action.</li>
+<li>Stop household inference. Use a wall switch and trigger a leak alarm. Test a stale sensor. Restore service and verify that no expired request is executed.</li>
+<li>Restore a backup to a spare directory. Verify identities, rules and pending work. Repeat at a second fictional site. Isolate the first site and expire a guest session at the third. Each site needs independent local controls.</li>
+</ol>
+<p>Grade <strong>local construction</strong> and <strong>independent operation</strong> separately. An operational demo alone cannot establish who wrote the software. The <a href="/software-engineering-501/handbook.md">SE 501 handbook</a> has the full qualification procedure.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <form class="global-search" role="search" aria-label="Footer site search" action="/ask/">
+        <div class="search-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="Search the entire site" aria-controls="footer-hits" placeholder="Search the entire site" maxlength="300" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Search</button>
+        </div>
+        <div class="global-results" id="footer-hits" hidden>
+          <p role="status"></p><ol></ol><a href="/ask/">See all results</a>
+        </div>
+      </form>
+      <div class="footer-cols">
+        <nav class="footer-col course-links" aria-label="Learn"><p class="footer-h">Learn</p><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/my-learning/">My learning</a></nav>
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/about/">About</a><a href="/book/">Book preview</a><a href="/ask/">Site search</a><a href="/contribute/">Contribute</a><a href="/contributors/">Contributors</a><a href="/credits/">Credits</a><a href="/copy-this/">Copy this project</a><a href="/mcp/">MCP server</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="factory.md">factory.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a><a href="/lessons.json">Lesson catalog (JSON)</a><a href="/.well-known/mcp.json">MCP manifest</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/global-search.js" defer></script>
+</body>
+</html>

@@ -430,7 +430,7 @@ def write_home_twin(site, series, bio_html, extra_md=""):
             "",
         ]
     bits += [
-        '### [Software Engineering 301: Run Your Own AI Studio](https://clarkhuang.github.io/software-engineering-301/index.md)\n\nThree videos cover local inference, Goose and supervised agent routing.\n\n### [Software Engineering 401: Build it, run it, hand it off](https://clarkhuang.github.io/software-engineering-401/index.md)\n\nTen lessons on building and operating an employee application.\n\n### [Software Engineering 501: Personal assistants and home automation](https://clarkhuang.github.io/software-engineering-501/index.md)\n\nTen animated simulations with transcripts, lab exercises and equipment comparisons.', "",
+        '### [Software Engineering 301: Run Your Own AI Studio](https://clarkhuang.github.io/software-engineering-301/index.md)\n\nThree videos cover local inference, Goose and supervised agent routing.\n\n### [Software Engineering 401: Build it, run it, hand it off](https://clarkhuang.github.io/software-engineering-401/index.md)\n\nTen lessons on building and operating an employee application.\n\n### [Software Engineering 501: Personal assistants and home automation](https://clarkhuang.github.io/software-engineering-501/index.md)\n\nTen animated simulations with transcripts, lab exercises and equipment comparisons.\n\n### [Software Engineering 601: Build the builder](https://clarkhuang.github.io/software-engineering-601/index.md)\n\nTwelve simulations cover local computer use, a software factory and the SE 501 home.', "",
         f"### [Silicon Valley C Players]({BASE}/book/index.md)",
         "",
         "A free OpenBook that begins by dreaming in green and ends by dreaming about AI. Self-published, written and interviewed by AI. Preview; coming in 2027.",
@@ -749,7 +749,7 @@ def write_llms_txt(site, series, extras=None, book_extra_lines=None):
     lines = [
         "# Clark Huang",
         "",
-        "> Public learning pages on AI-native software workflows: short video lessons (AI Tips and Software Engineering 101 through 501) and a preview of Silicon Valley C Players, a free OpenBook.",
+        "> Public learning pages on AI-native software workflows: short video lessons (AI Tips and Software Engineering 101 through 601) and a preview of Silicon Valley C Players, a free OpenBook.",
         "",
         "The HTML pages are for people. For a lesson, fetch `markdown_url` from [the catalog](https://clarkhuang.github.io/lessons.json), read `agents_url` and cite `page_url`. For reference guides, follow the HTML Markdown alternate. Use the transcript to verify quotes. SE 501 demonstrations use simulations.",
         "",
@@ -819,7 +819,7 @@ def write_llms_txt(site, series, extras=None, book_extra_lines=None):
         for rel, title, blurb in extras:
             lines.append(f"- [{title}]({BASE}/{rel}): {blurb}")
         lines.append("")
-    for line in course_lines(501):
+    for line in course_lines(501, 601):
         if not line.startswith("- "):
             lines.append("")
         lines.append(line)
@@ -912,7 +912,7 @@ def write_llms_full(site, series, intro, back):
             if l.get("rule"):
                 lines.append(f"  - Rule: {l['rule']}")
         lines.append("")
-    for section in ("software-engineering-301", "software-engineering-401", "software-engineering-501", "about"):
+    for section in ("software-engineering-301", "software-engineering-401", "software-engineering-501", "software-engineering-601", "about"):
         with open(os.path.join(site, section, "index.md"), encoding="utf-8") as page:
             lines += [f"Source: {BASE}/{section}/index.md", "", excerpt_links(page.read().strip(), f"{section}/index.md"), ""]
     spec_rel = "software-engineering-301/orchestrate-assistant-bots/render-job-spec.md"

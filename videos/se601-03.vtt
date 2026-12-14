@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.967
+Open the practice desk in a clean Chromium profile.
+
+00:00:02.967 --> 00:00:04.945
+Limit the controller to that window.
+
+00:00:04.945 --> 00:00:07.912
+A browser tab, a native button, and an image
+
+00:00:07.912 --> 00:00:11.208
+of a button each need a different way to act.
+
+00:00:11.808 --> 00:00:14.333
+Ask Playwright for a button named Reserve.
+
+00:00:14.333 --> 00:00:18.302
+If two buttons match, narrow the search to the correct form.
+
+00:00:18.302 --> 00:00:20.827
+A label survives many layout changes that
+
+00:00:20.827 --> 00:00:23.352
+would break a saved pair of coordinates.
+
+00:00:23.952 --> 00:00:27.180
+For a native application, use a small Swift
+
+00:00:27.180 --> 00:00:29.601
+helper to read the accessibility tree.
+
+00:00:29.601 --> 00:00:33.636
+Give each visible control a short identifier for this observation.
+
+00:00:33.636 --> 00:00:36.864
+Keep permission to deliver input inside the helper.
+
+00:00:37.464 --> 00:00:41.047
+For an unlabeled canvas, capture only the chosen window.
+
+00:00:41.047 --> 00:00:45.027
+Translate the model’s point from the resized crop back into
+
+00:00:45.027 --> 00:00:49.008
+window coordinates. Check the window again before sending a click.
+
+00:00:49.608 --> 00:00:52.190
+Move the window between observation and action.
+
+00:00:52.190 --> 00:00:55.511
+The helper should reject the old observation and ask
+
+00:00:55.511 --> 00:00:58.462
+for another one. Repeat on a second display.
+
+00:00:58.462 --> 00:01:02.520
+Record any click that lands outside the target as a failure.

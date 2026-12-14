@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.019
+Ask the factory to build a simulated lamp,
+
+00:00:03.019 --> 00:00:06.037
+a web console, and a Flutter room view.
+
+00:00:06.037 --> 00:00:09.811
+Give the lamp a stable identifier. Discovery adds a candidate.
+
+00:00:09.811 --> 00:00:13.584
+An explicit pairing step decides whether the controller trusts it.
+
+00:00:14.184 --> 00:00:18.144
+Publish the lamp’s supported operations. Have the web client request
+
+00:00:18.144 --> 00:00:21.708
+forty percent brightness. Try an unsupported command as well.
+
+00:00:21.708 --> 00:00:26.064
+The controller should reject it before the device driver receives anything.
+
+00:00:26.684 --> 00:00:29.587
+Freeze the simulator before it reports back.
+
+00:00:29.587 --> 00:00:33.319
+Show the pending request beside the last observed value.
+
+00:00:33.319 --> 00:00:37.465
+Let the observation expire. Both screens should now say unknown.
+
+00:00:37.465 --> 00:00:41.612
+A successful network response cannot prove the room got brighter.
+
+00:00:42.226 --> 00:00:45.106
+Release the simulator and start an evening scene.
+
+00:00:45.106 --> 00:00:48.706
+Then use the simulated wall switch. The manual change wins.
+
+00:00:48.706 --> 00:00:51.586
+Watch the event reach both clients and check
+
+00:00:51.586 --> 00:00:54.466
+that the scene does not immediately undo it.
+
+00:00:55.066 --> 00:00:58.386
+Turn off the model server and disconnect the internet.
+
+00:00:58.386 --> 00:01:01.706
+Repeat the switch test. Save the event order and
+
+00:01:01.706 --> 00:01:04.658
+both screen readings. This is why the controller
+
+00:01:04.658 --> 00:01:07.978
+owns ordinary rules and the model only proposes requests.

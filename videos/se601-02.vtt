@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.600
+Begin with a single job on the M four Pro.
+
+00:00:03.600 --> 00:00:06.480
+Read a random six digit code from a
+
+00:00:06.480 --> 00:00:09.360
+fictional practice window. Generate a different code every
+
+00:00:09.360 --> 00:00:12.240
+time so the model cannot memorize the answer.
+
+00:00:12.840 --> 00:00:16.062
+Start with the eight billion parameter vision model from
+
+00:00:16.062 --> 00:00:19.285
+the Qwen three family. Load a four bit copy
+
+00:00:19.285 --> 00:00:21.791
+with M L X V L M.
+
+00:00:21.791 --> 00:00:23.940
+Record the exact model revision, license,
+
+00:00:23.940 --> 00:00:26.088
+and file hashes before the trial.
+
+00:00:26.688 --> 00:00:30.669
+Download the weights once. Load them from a local directory.
+
+00:00:30.669 --> 00:00:33.455
+Disable network access and restart the process.
+
+00:00:33.455 --> 00:00:35.844
+A warm session alone could hide
+
+00:00:35.844 --> 00:00:38.232
+a dependency on a remote service.
+
+00:00:38.832 --> 00:00:42.066
+In this example, the screen reads four eight two,
+
+00:00:42.066 --> 00:00:45.300
+nine one three. Have the harness compare the reply
+
+00:00:45.300 --> 00:00:48.893
+with the original digits. Give the model only the image.
+
+00:00:48.893 --> 00:00:51.408
+Keep the expected answer in the harness.
+
+00:00:52.008 --> 00:00:53.921
+Repeat with ten fresh codes.
+
+00:00:53.921 --> 00:00:58.128
+Save the count correct, time to first answer, and peak memory.
+
+00:00:58.128 --> 00:01:01.188
+Then hide the window. A useful agent should
+
+00:01:01.188 --> 00:01:04.248
+report missing evidence instead of guessing another number.
