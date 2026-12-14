@@ -2331,3 +2331,24 @@ Do not invent stories or biography beyond this file. Do not identify real people
 [Project handbook and acceptance tests](https://clarkhuang.github.io/software-engineering-501/handbook.md)
 
 Project guides: [Architecture diagrams](https://clarkhuang.github.io/software-engineering-501/architecture.md) · [Reference home](https://clarkhuang.github.io/software-engineering-501/reference.md) · [Local build protocol](https://clarkhuang.github.io/software-engineering-501/build.md) · [Web console and mobile app](https://clarkhuang.github.io/software-engineering-501/clients.md) · [Twilio test line](https://clarkhuang.github.io/software-engineering-501/phone.md) · [Voice, face and guest access](https://clarkhuang.github.io/software-engineering-501/identity.md) · [Migrate existing routines](https://clarkhuang.github.io/software-engineering-501/migration.md) · [Networking and cameras](https://clarkhuang.github.io/software-engineering-501/network-lab.md) · [Equipment and prices](https://clarkhuang.github.io/software-engineering-501/equipment.md) · [Video storyboards](https://clarkhuang.github.io/software-engineering-501/storyboards.md)
+
+## [SE 601 · Build the builder](https://clarkhuang.github.io/software-engineering-601/index.md)
+
+- [01 · Build the builder first](https://clarkhuang.github.io/software-engineering-601/01/index.md) — Can the house take a message after you shut down its builder?
+- [02 · Run the first model offline](https://clarkhuang.github.io/software-engineering-601/02/index.md) — Can a model read a code it has never seen before?
+- [03 · Give the agent eyes and hands](https://clarkhuang.github.io/software-engineering-601/03/index.md) — What happens if the window moves before the click?
+- [04 · Prove each action worked](https://clarkhuang.github.io/software-engineering-601/04/index.md) — Did the agent press the keys or calculate the answer?
+- [05 · Turn a task into a software factory](https://clarkhuang.github.io/software-engineering-601/05/index.md) — Can a local agent deliver a reviewable change?
+- [06 · Scale to the Mac Studio](https://clarkhuang.github.io/software-engineering-601/06/index.md) — When does a larger model earn its memory?
+- [07 · Build the personal assistant bots](https://clarkhuang.github.io/software-engineering-601/07/index.md) — Can Property request a review without sharing a private note?
+- [08 · Turn a call into one task](https://clarkhuang.github.io/software-engineering-601/08/index.md) — Can a retry and a new call be told apart?
+- [09 · Build the controller and clients](https://clarkhuang.github.io/software-engineering-601/09/index.md) — What does a successful request prove about a lamp?
+- [10 · Add speech and camera events](https://clarkhuang.github.io/software-engineering-601/10/index.md) — Can a television approve a private action?
+- [11 · Repair the system under failure](https://clarkhuang.github.io/software-engineering-601/11/index.md) — Can the factory repair a bug without more privileges?
+- [12 · Stop the builder and test the home](https://clarkhuang.github.io/software-engineering-601/12/index.md) — What survives when the factory goes offline?
+- [Local computer use and model trials](https://clarkhuang.github.io/software-engineering-601/architecture.md)
+- [Build all ten SE 501 labs](https://clarkhuang.github.io/software-engineering-601/factory.md)
+- [Scan purchases and track food](https://clarkhuang.github.io/software-engineering-601/inventory.md)
+- [Connect home equipment](https://clarkhuang.github.io/software-engineering-601/systems.md)
+- [Dispatch a vacuum from camera evidence](https://clarkhuang.github.io/software-engineering-601/cleaning.md)
+- [Run the household simulator](https://clarkhuang.github.io/software-engineering-601/replay.md)

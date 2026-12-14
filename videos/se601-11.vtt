@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.375
+Disconnect the simulated internet link. Inject a leak,
+
+00:00:03.375 --> 00:00:06.749
+a cold room, and an expired sensor reading.
+
+00:00:06.749 --> 00:00:09.280
+Check which local alerts still arrive.
+
+00:00:09.280 --> 00:00:13.920
+Keep independent alarms available and treat an old reading as unknown.
+
+00:00:14.520 --> 00:00:18.302
+Pause inference first. Reboot the test host and
+
+00:00:18.302 --> 00:00:21.611
+check which services recover before desktop login.
+
+00:00:21.611 --> 00:00:25.865
+Restore a configuration backup into a spare test directory.
+
+00:00:25.865 --> 00:00:30.120
+Compare device identifiers and rules before reconnecting any simulator.
+
+00:00:30.728 --> 00:00:33.732
+During the outage the phone service retries.
+
+00:00:33.732 --> 00:00:38.453
+Later, an import delivers the same call through a second path.
+
+00:00:38.453 --> 00:00:41.887
+Two drafts appear. Give the factory a minimal
+
+00:00:41.887 --> 00:00:45.320
+fictional reproduction that preserves the original event identifier.
+
+00:00:45.937 --> 00:00:48.735
+Watch the test fail before accepting a patch.
+
+00:00:48.735 --> 00:00:52.582
+Ask the reviewer to send two genuinely different calls as well.
+
+00:00:52.582 --> 00:00:55.379
+A fix that drops every second message would
+
+00:00:55.379 --> 00:00:58.177
+pass the first test and fail the second.
+
+00:00:58.777 --> 00:01:01.209
+Release the patch to the simulator.
+
+00:01:01.209 --> 00:01:05.668
+Restore the previous package and verify that the data remains readable.
+
+00:01:05.668 --> 00:01:10.126
+Repeat the repair without granting the engineer access to private messages.
+
+00:01:10.126 --> 00:01:13.369
+Record the rollback time and any missing events.

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect home equipment — SE 601 — Clark Huang</title>
+  <meta name="description" content="Connect home equipment. A simulated SE 601 project.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-601/systems.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Connect home equipment — SE 601 — Clark Huang">
+  <meta property="og:description" content="Connect home equipment. A simulated SE 601 project.">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-601/systems.html">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Connect home equipment — SE 601 — Clark Huang">
+  <meta name="twitter:description" content="Connect home equipment. A simulated SE 601 project.">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=c83e66cba4">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <link rel="alternate" type="text/markdown" href="systems.md" title="Markdown version of this page">
+  <link rel="collection" type="application/json" href="/lessons.json" title="All lessons">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Connect home equipment — SE 601 — Clark Huang", "description": "Connect home equipment. A simulated SE 601 project.", "url": "https://clarkhuang.github.io/software-engineering-601/systems.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-601/systems.md"}}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <form class="global-search" role="search" aria-label="Header site search" action="/ask/">
+        <div class="search-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="Search the entire site" aria-controls="header-hits" placeholder="Search the entire site" maxlength="300" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Search</button>
+        </div>
+        <div class="global-results" id="header-hits" hidden>
+          <p role="status"></p><ol></ol><a href="/ask/">See all results</a>
+        </div>
+      </form>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/book/">Book</a><a href="/ask/">Search</a><a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+      <details class="ai-use">
+        <summary>Use this page with your AI</summary>
+        <div class="ai-use-body">
+          <p>Copy this prompt into your assistant. If it cannot open links, paste the Markdown text below the prompt.</p>
+          <div class="ai-prompt" data-status-scope>
+            <pre id="ai-prompt-text" tabindex="0">Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-601/systems.md (plus https://clarkhuang.github.io/software-engineering-601/AGENTS.md). Summarize this page, then act as my guide to Clark Huang&#x27;s site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.</pre>
+            <p class="tools"><button type="button" class="btn ghost" data-copy="ai-prompt-text" hidden>Copy prompt</button><span class="status" role="status" data-status></span></p>
+          </div>
+          <p class="ai-use-links">Machine-readable: <a href="systems.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+        </div>
+      </details>
+<h1 id="connect-household-equipment-locally">Connect household equipment locally</h1>
+<p><a href="./">SE 601</a> · <a href="inventory.html">Inventory</a> · <a href="cleaning.html">Camera and vacuum</a> · <a href="replay.html">Outage exercise</a></p>
+<p>Start with one observation per device. A thermostat reading, a battery percentage and a leak alarm can appear on one dashboard even when they use different protocols. Control is a separate capability. Verify the exact equipment, firmware, region and permissions before promising it.</p>
+<h2 id="how-a-reading-reaches-the-assistant">How a reading reaches the assistant</h2>
+<p>A local adapter translates a device message into a site ID, device ID, quantity, unit, value, observation time, expiry and quality flag. Send events to a local controller through Mosquitto MQTT or a restricted API. Use Home Assistant as the integration layer or implement a small adapter against the same contract. Give each adapter access only to its topics. Reject expired commands and never replay retained control messages.</p>
+<p>Display the last known reading with its age. Expired or missing data is unknown. Keep requested, acknowledged and observed state separate. Store a time series locally for trends. The assistant may draft a ticket from a change in behavior. Ordinary rules, alarms and physical controls must continue without the Mac, internet or model.</p>
+<h2 id="equipment-worksheet">Equipment worksheet</h2>
+<p>These examples are integration candidates. An open interface does not make the appliance firmware open source. The labs use simulators exclusively.</p>
+<div tabindex="0" style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Candidate interface</th>
+<th>First acceptance test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thermostat and relative humidity</td>
+<td><a href="https://www.home-assistant.io/integrations/venstar/">Venstar ColorTouch T7900</a> has a local API and humidity controls. Check HVAC compatibility, zones and humidification equipment first</td>
+<td>Read temperature, mode, setpoint and humidity offline. Simulate an override and verify it wins</td>
+</tr>
+<tr>
+<td>Propane supply</td>
+<td><a href="https://www.home-assistant.io/integrations/mopeka/">Mopeka Pro Plus M1015</a> via Bluetooth and a nearby receiver. Confirm tank geometry and compatibility with the supplier</td>
+<td>Compare with a fictional gauge. Reject a stale sample and distinguish a refill from consumption. This measures inventory, not gas leakage</td>
+</tr>
+<tr>
+<td>Solar and battery</td>
+<td><a href="https://www.home-assistant.io/integrations/victron_gx/">Victron GX</a> over MQTT or <a href="https://www.home-assistant.io/integrations/enphase_envoy/">Enphase Envoy</a> for supported data. Identify the inverter, gateway, battery and firmware before selecting an adapter</td>
+<td>Compare PV power, load, grid direction and charge level to the local display. Verify offline behavior, including authentication renewal</td>
+</tr>
+<tr>
+<td>Water consumption</td>
+<td><a href="https://www.home-assistant.io/docs/energy/water/">Compatible meter pulse or optical reader</a> with ESPHome</td>
+<td>Calibrate pulses per unit. Compare a known volume, simulate a counter reset and check overnight flow</td>
+</tr>
+<tr>
+<td>Water heater</td>
+<td><a href="https://github.com/esphome-econet/esphome-econet">Community ESPHome EcoNet adapter</a> for compatible Rheem models</td>
+<td>Read mode, requested setpoint, available temperatures and fault state. Rehearse changes only on a simulator</td>
+</tr>
+<tr>
+<td>Leak detection</td>
+<td><a href="https://aeotec.com/products/water-sensor-8/">Aeotec Water Sensor 8</a> via Z-Wave or compatible local probes</td>
+<td>Simulate water near a washer, sink, heater and sump. Test the audible alarm, low battery and missing heartbeat</td>
+</tr>
+<tr>
+<td>Freeze warning</td>
+<td>Rated local temperature probes for vulnerable pipes and cold rooms, plus an independent alarm</td>
+<td>Replay a falling temperature, a disconnected probe and a normal recovery. A silent sensor must never report all clear</td>
+</tr>
+</tbody>
+</table></div>
+<p>For fuel planning, divide usable estimated fuel above the reserve by recent daily use in the same units. Mark the estimate unavailable after a refill, with insufficient history or when consumption is zero. Report the date and confidence alongside the estimate. Never treat an estimate as a delivery guarantee.</p>
+<p>For water, combine persistent flow with individual wet probes. A running toilet can cause continuous flow without a wet floor. A failed pipe can wet a sensor while the meter feed is offline. Test both cases. Keep any automatic shutoff separate from AI decisions. Have a qualified installer verify domestic branches, fire protection, heating, manual override and local requirements before considering a live valve. Leave water temperature limits and electrical, combustion and freeze protections with the equipment and qualified professionals.</p>
+<h2 id="additional-factory-tickets">Additional factory tickets</h2>
+<ul>
+<li><strong>Laundry and dishes.</strong> Detect a cycle from power or a supported status feed. Remind once after completion. A door opening clears the pending reminder. Test a pause halfway through a cycle.</li>
+<li><strong>Air and comfort.</strong> Correlate room humidity, particulates and occupancy with purifier, exhaust and dehumidifier status. Test a missing sensor before proposing a change.</li>
+<li><strong>Energy.</strong> Compare EV charging, solar surplus, tariff periods and battery reserve. Draft a schedule and show which loads would move. Never let an optimizer override backup requirements.</li>
+<li><strong>Property maintenance.</strong> Track refrigerator duty cycle, dryer duration, filter use, softener salt and sump cycling. Compare like seasons. Open a review ticket for unexplained changes instead of diagnosing a fault.</li>
+<li><strong>Other appliances.</strong> Use reminders for ovens, coffee machines, pet feeders and trash pickup. Simulate irrigation, pool equipment and lawn mowing with occupancy and manual lockouts. No unattended actuation is part of the exercise.</li>
+</ul>
+<h2 id="before-accepting-an-adapter">Before accepting an adapter</h2>
+<p><a href="devices.csv">Download the qualification worksheet</a>. Record setup account requirements separately from normal operation. Disconnect the simulated WAN, restart the gateway, expire a token, remove a sensor and restore the network. Record which functions survived and which still need a vendor service. Keep actual device identifiers and household layouts out of public results.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <form class="global-search" role="search" aria-label="Footer site search" action="/ask/">
+        <div class="search-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="Search the entire site" aria-controls="footer-hits" placeholder="Search the entire site" maxlength="300" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Search</button>
+        </div>
+        <div class="global-results" id="footer-hits" hidden>
+          <p role="status"></p><ol></ol><a href="/ask/">See all results</a>
+        </div>
+      </form>
+      <div class="footer-cols">
+        <nav class="footer-col course-links" aria-label="Learn"><p class="footer-h">Learn</p><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/my-learning/">My learning</a></nav>
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/about/">About</a><a href="/book/">Book preview</a><a href="/ask/">Site search</a><a href="/contribute/">Contribute</a><a href="/contributors/">Contributors</a><a href="/credits/">Credits</a><a href="/copy-this/">Copy this project</a><a href="/mcp/">MCP server</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="systems.md">systems.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a><a href="/lessons.json">Lesson catalog (JSON)</a><a href="/.well-known/mcp.json">MCP manifest</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/global-search.js" defer></script>
+</body>
+</html>

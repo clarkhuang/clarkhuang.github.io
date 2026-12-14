@@ -1,0 +1,9 @@
+<section id="home-lab" aria-labelledby="lab-name" hidden>
+<h2 id="lab-name">Test bench</h2>
+<p>Each button delivers one fictional event. Reset starts a fresh run.</p>
+<div id="lab-actions"></div>
+<p role="status" id="lab-state"></p>
+<h3>Last eight events</h3>
+<ol id="lab-log"></ol>
+</section>
+<script src="replay.js" defer></script>

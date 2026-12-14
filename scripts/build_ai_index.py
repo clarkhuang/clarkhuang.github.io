@@ -425,6 +425,8 @@ def extra_pages() -> list[dict]:
         Path("change-log/monthly/index.md"),
         Path("change-log/weekly/index.md"),
         Path("software-engineering-401/index.md"),
+        *(page.relative_to(ROOT).with_suffix(".md")
+          for page in sorted((ROOT / "software-engineering-601").glob("*.html"))),
         Path("software-engineering-501/index.md"),
         *(page.relative_to(ROOT).with_suffix(".md")
           for page in sorted((ROOT / "software-engineering-501").glob("*.html"))

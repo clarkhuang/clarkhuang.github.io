@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turn a call into one task — SE 601 — Clark Huang</title>
+  <meta name="description" content="Can a retry and a new call be told apart?">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-601/08/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Turn a call into one task — SE 601 — Clark Huang">
+  <meta property="og:description" content="Can a retry and a new call be told apart?">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-601/08/">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Turn a call into one task — SE 601 — Clark Huang">
+  <meta name="twitter:description" content="Can a retry and a new call be told apart?">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=c83e66cba4">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="collection" type="application/json" href="/lessons.json" title="All lessons">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Turn a call into one task — SE 601 — Clark Huang", "description": "Can a retry and a new call be told apart?", "url": "https://clarkhuang.github.io/software-engineering-601/08/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-601/08/index.md"}}, {"@type": "VideoObject", "name": "Turn a call into one task", "description": "Can a retry and a new call be told apart?", "url": "https://clarkhuang.github.io/software-engineering-601/08/", "inLanguage": "en", "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "contentUrl": "https://clarkhuang.github.io/videos/se601-08.mp4", "thumbnailUrl": "https://clarkhuang.github.io/videos/se601-08.jpg", "duration": "PT1M11S", "uploadDate": "2026-12-14T17:00:00-05:00", "caption": "https://clarkhuang.github.io/videos/se601-08.vtt"}]}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <form class="global-search" role="search" aria-label="Header site search" action="/ask/">
+        <div class="search-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="Search the entire site" aria-controls="header-hits" placeholder="Search the entire site" maxlength="300" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Search</button>
+        </div>
+        <div class="global-results" id="header-hits" hidden>
+          <p role="status"></p><ol></ol><a href="/ask/">See all results</a>
+        </div>
+      </form>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/book/">Book</a><a href="/ask/">Search</a><a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+      <details class="ai-use">
+        <summary>Use this page with your AI</summary>
+        <div class="ai-use-body">
+          <p>Copy this prompt into your assistant. If it cannot open links, paste the Markdown text below the prompt.</p>
+          <div class="ai-prompt" data-status-scope>
+            <pre id="ai-prompt-text" tabindex="0">Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-601/08/index.md (plus https://clarkhuang.github.io/software-engineering-601/08/AGENTS.md). Summarize this page, then act as my guide to Clark Huang&#x27;s site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.</pre>
+            <p class="tools"><button type="button" class="btn ghost" data-copy="ai-prompt-text" hidden>Copy prompt</button><span class="status" role="status" data-status></span></p>
+          </div>
+          <p class="ai-use-links">Machine-readable: <a href="index.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+        </div>
+      </details>
+<p class="label"><a href="../">Software Engineering 601</a> / Lesson 08 of 12</p>
+<h1>Turn a call into one task</h1><p>Can a retry and a new call be told apart?</p>
+<div class="player"><video id="lesson-video" controls playsinline preload="metadata" width="1280" height="720" poster="/videos/se601-08.jpg" data-lesson-id="se601/08" data-video-version="e64160b3" aria-label="Turn a call into one task"><source src="/videos/se601-08.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/videos/se601-08.vtt" default></video></div>
+<div class="lesson-meta" data-status-scope data-watch-id="se601/08" data-video-version="e64160b3"><span>1:11</span><span data-published="2026-12-14" data-new-at="2026-12-14T17:00:00-05:00">Recorded Dec 14, 2026 <span class="badge" data-new hidden>New</span></span><a href="/videos/se601-08.vtt">English captions</a><a href="/videos/se601-08.mp4" download>Download video</a></div>
+<p class="resume" data-resume="lesson-video" hidden><button type="button" class="btn" data-go>Resume</button><button type="button" class="linkish" data-dismiss>Start from the beginning</button></p>
+<nav class="film-links" aria-label="Lessons"><p><a href="../07/">Previous lesson</a> · <a href="../">Course</a> · <a href="../09/">Next lesson</a></p></nav>
+<h2>Jump to a scene</h2><ol class="scene-list"><li><a data-seek="0.0" data-target="lesson-video" href="/videos/se601-08.mp4#t=0.0">0:00 · SE 501  /  03 + 04</a></li><li><a data-seek="15.208" data-target="lesson-video" href="/videos/se601-08.mp4#t=15.208">0:15 · The request</a></li><li><a data-seek="29.728" data-target="lesson-video" href="/videos/se601-08.mp4#t=29.728">0:30 · The draft</a></li><li><a data-seek="43.912" data-target="lesson-video" href="/videos/se601-08.mp4#t=43.912">0:44 · The decision</a></li><li><a data-seek="57.76" data-target="lesson-video" href="/videos/se601-08.mp4#t=57.76">0:58 · The challenge</a></li></ol>
+<p class="section-note">Illustrated simulation · No live household actions</p><h2>Practice</h2><p><strong>Rule.</strong> Deduplicate by source identity and bind approval to the exact proposed action.</p>
+<p>Complete labs <a href="/software-engineering-501/03/">03</a> and <a href="/software-engineering-501/04/">04</a>. Replay call 42 via two paths, then send call 43 with identical text. Introduce a conflict and edit an approved recipient.</p>
+<p><strong>Pass condition.</strong> Two drafts remain, the conflict stays unresolved and changing the recipient invalidates approval.</p>
+<details><summary>Read the full transcript</summary><h3 id="se-501-03-04">SE 501  /  03 + 04</h3>
+<p>Build a local phone simulator. Feed it a synthetic call, a stream of recorded speech, and a separate text message event. Leave the actual phone number alone. A simulated delivery lets us repeat the same mistake on demand.</p>
+<h3 id="the-request">The request</h3>
+<p>The technician says, “I can come Thursday at two.” Set a fictional date and time zone before interpreting Thursday. Check the calendar. If another visit overlaps, ask for clarification and leave the calendar unchanged.</p>
+<h3 id="the-draft">The draft</h3>
+<p>Store the source event identifier with the draft in one transaction. In this example, call forty two creates draft seventeen. Deliver the event again and reopen the list. You should still see one draft.</p>
+<h3 id="the-decision">The decision</h3>
+<p>A valid delivery tells us which service sent the event. It cannot authorize a callback. Show the proposed recipient and message on a paired test device. Change the recipient and require fresh approval.</p>
+<h3 id="the-challenge">The challenge</h3>
+<p>Now play the same words with a new call identifier. Expect a second item for review. If the system drops it, the factory deduplicated the transcript instead of the event. Add both cases to the regression suite.</p></details>
+<nav class="film-links" aria-label="Continue"><p><a href="../07/">Previous lesson</a> · <a href="../">Course</a> · <a href="../09/">Next lesson</a></p></nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <form class="global-search" role="search" aria-label="Footer site search" action="/ask/">
+        <div class="search-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="Search the entire site" aria-controls="footer-hits" placeholder="Search the entire site" maxlength="300" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Search</button>
+        </div>
+        <div class="global-results" id="footer-hits" hidden>
+          <p role="status"></p><ol></ol><a href="/ask/">See all results</a>
+        </div>
+      </form>
+      <div class="footer-cols">
+        <nav class="footer-col course-links" aria-label="Learn"><p class="footer-h">Learn</p><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/my-learning/">My learning</a></nav>
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/about/">About</a><a href="/book/">Book preview</a><a href="/ask/">Site search</a><a href="/contribute/">Contribute</a><a href="/contributors/">Contributors</a><a href="/credits/">Credits</a><a href="/copy-this/">Copy this project</a><a href="/mcp/">MCP server</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a><a href="/lessons.json">Lesson catalog (JSON)</a><a href="/.well-known/mcp.json">MCP manifest</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/global-search.js" defer></script>
+</body>
+</html>

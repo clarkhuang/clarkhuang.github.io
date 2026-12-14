@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.840
+Build a local phone simulator. Feed it a synthetic call,
+
+00:00:03.840 --> 00:00:08.064
+a stream of recorded speech, and a separate text message event.
+
+00:00:08.064 --> 00:00:10.368
+Leave the actual phone number alone.
+
+00:00:10.368 --> 00:00:14.592
+A simulated delivery lets us repeat the same mistake on demand.
+
+00:00:15.208 --> 00:00:18.893
+The technician says, “I can come Thursday at two.”
+
+00:00:18.893 --> 00:00:22.987
+Set a fictional date and time zone before interpreting Thursday.
+
+00:00:22.987 --> 00:00:25.853
+Check the calendar. If another visit overlaps,
+
+00:00:25.853 --> 00:00:29.128
+ask for clarification and leave the calendar unchanged.
+
+00:00:29.728 --> 00:00:34.123
+Store the source event identifier with the draft in one transaction.
+
+00:00:34.123 --> 00:00:37.719
+In this example, call forty two creates draft seventeen.
+
+00:00:37.719 --> 00:00:40.915
+Deliver the event again and reopen the list.
+
+00:00:40.915 --> 00:00:43.312
+You should still see one draft.
+
+00:00:43.912 --> 00:00:47.927
+A valid delivery tells us which service sent the event.
+
+00:00:47.927 --> 00:00:49.934
+It cannot authorize a callback.
+
+00:00:49.934 --> 00:00:54.350
+Show the proposed recipient and message on a paired test device.
+
+00:00:54.350 --> 00:00:57.160
+Change the recipient and require fresh approval.
+
+00:00:57.760 --> 00:01:01.250
+Now play the same words with a new call identifier.
+
+00:01:01.250 --> 00:01:03.344
+Expect a second item for review.
+
+00:01:03.344 --> 00:01:05.786
+If the system drops it, the factory
+
+00:01:05.786 --> 00:01:08.229
+deduplicated the transcript instead of the event.
+
+00:01:08.229 --> 00:01:10.672
+Add both cases to the regression suite.

@@ -160,13 +160,39 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [10. Repair a failure without expanding authority](https://clarkhuang.github.io/software-engineering-501/10/index.md) (2:02)
 
+### Software Engineering 601
+
+- [1. Build the builder first](https://clarkhuang.github.io/software-engineering-601/01/index.md) (1:03)
+
+- [2. Run the first model offline](https://clarkhuang.github.io/software-engineering-601/02/index.md) (1:04)
+
+- [3. Give the agent eyes and hands](https://clarkhuang.github.io/software-engineering-601/03/index.md) (1:03)
+
+- [4. Prove each action worked](https://clarkhuang.github.io/software-engineering-601/04/index.md) (1:01)
+
+- [5. Turn a task into a software factory](https://clarkhuang.github.io/software-engineering-601/05/index.md) (1:05)
+
+- [6. Scale to the Mac Studio](https://clarkhuang.github.io/software-engineering-601/06/index.md) (1:08)
+
+- [7. Build the personal assistant bots](https://clarkhuang.github.io/software-engineering-601/07/index.md) (1:09)
+
+- [8. Turn a call into one task](https://clarkhuang.github.io/software-engineering-601/08/index.md) (1:11)
+
+- [9. Build the controller and clients](https://clarkhuang.github.io/software-engineering-601/09/index.md) (1:08)
+
+- [10. Add speech and camera events](https://clarkhuang.github.io/software-engineering-601/10/index.md) (1:13)
+
+- [11. Repair the system under failure](https://clarkhuang.github.io/software-engineering-601/11/index.md) (1:13)
+
+- [12. Stop the builder and test the home](https://clarkhuang.github.io/software-engineering-601/12/index.md) (1:16)
+
 ### Silicon Valley C Players
 
 - [Building Blocks](https://clarkhuang.github.io/book/chapters/17b-building-blocks/index.md)
 
 - [Sick, Well, Fit](https://clarkhuang.github.io/book/chapters/36-sick-well-fit/index.md)
 
-[Book preview and audiobook](/book/) · [SE 301 playbook](/software-engineering-301/) · [SE 401 lessons](/software-engineering-401/) · [SE 501 lessons](/software-engineering-501/)
+[Book preview and audiobook](/book/) · [SE 301 playbook](/software-engineering-301/) · [SE 401 lessons](/software-engineering-401/) · [SE 501 lessons](/software-engineering-501/) · [SE 601 lessons](/software-engineering-601/)
 
 ## For agents
 

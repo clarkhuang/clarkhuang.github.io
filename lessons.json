@@ -3205,6 +3205,510 @@
           "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se501/films"
         }
       ]
+    },
+    {
+      "id": "se601",
+      "title": "Software Engineering 601",
+      "subtitle": "Build the builder",
+      "page": "https://clarkhuang.github.io/software-engineering-601/",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-601/index.md",
+      "agents_url": "https://clarkhuang.github.io/software-engineering-601/AGENTS.md",
+      "status": "available",
+      "summary": "Build a local computer-use agent and use it to engineer the simulated SE 501 home.",
+      "lessons": [
+        {
+          "id": "se601/01",
+          "number": 1,
+          "title": "Build the builder first",
+          "status": "available",
+          "summary": "Can the house take a message after you shut down its builder?",
+          "rule": "Separate the builder from the services it creates.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-601/01/",
+          "video_url": "https://clarkhuang.github.io/videos/se601-01.mp4",
+          "video_version": "9a7217bd",
+          "watched_key": "se601/01@9a7217bd",
+          "poster_url": "https://clarkhuang.github.io/videos/se601-01.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-601/01/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-601/01/AGENTS.md",
+          "duration_seconds": 63.16,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "The call",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "The first machine",
+              "start_seconds": 11.472
+            },
+            {
+              "title": "The second machine",
+              "start_seconds": 26.347
+            },
+            {
+              "title": "The product",
+              "start_seconds": 39.859
+            },
+            {
+              "title": "The exam",
+              "start_seconds": 50.659
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se601-01.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se601"
+        },
+        {
+          "id": "se601/02",
+          "number": 2,
+          "title": "Run the first model offline",
+          "status": "available",
+          "summary": "Can a model read a code it has never seen before?",
+          "rule": "Prove local inference with a cold start and independent answers.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-601/02/",
+          "video_url": "https://clarkhuang.github.io/videos/se601-02.mp4",
+          "video_version": "39afbc53",
+          "watched_key": "se601/02@39afbc53",
+          "poster_url": "https://clarkhuang.github.io/videos/se601-02.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-601/02/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-601/02/AGENTS.md",
+          "duration_seconds": 64.84,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "One window",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "The model",
+              "start_seconds": 12.84
+            },
+            {
+              "title": "The boundary",
+              "start_seconds": 26.688
+            },
+            {
+              "title": "The trial",
+              "start_seconds": 38.832
+            },
+            {
+              "title": "The receipt",
+              "start_seconds": 52.008
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se601-02.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se601"
+        },
+        {
+          "id": "se601/03",
+          "number": 3,
+          "title": "Give the agent eyes and hands",
+          "status": "available",
+          "summary": "What happens if the window moves before the click?",
+          "rule": "Bind every action to a current observation and an approved window.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-601/03/",
+          "video_url": "https://clarkhuang.github.io/videos/se601-03.mp4",
+          "video_version": "e1604d19",
+          "watched_key": "se601/03@e1604d19",
+          "poster_url": "https://clarkhuang.github.io/videos/se601-03.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-601/03/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-601/03/AGENTS.md",
+          "duration_seconds": 63.11,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "The target",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Read controls",
+              "start_seconds": 11.808
+            },
+            {
+              "title": "Read the desktop",
+              "start_seconds": 23.952
+            },
+            {
+              "title": "Use pixels last",
+              "start_seconds": 37.464
+            },
+            {
+              "title": "Force a failure",
+              "start_seconds": 49.608
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se601-03.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se601"
+        },
+        {
+          "id": "se601/04",
+          "number": 4,
+          "title": "Prove each action worked",
+          "status": "available",
+          "summary": "Did the agent press the keys or calculate the answer?",
+          "rule": "Check action delivery and the observed outcome independently.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-601/04/",
+          "video_url": "https://clarkhuang.github.io/videos/se601-04.mp4",
+          "video_version": "22bb57c0",
+          "watched_key": "se601/04@22bb57c0",
+          "poster_url": "https://clarkhuang.github.io/videos/se601-04.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-601/04/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-601/04/AGENTS.md",
+          "duration_seconds": 61.43,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "A false success",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "The proposal",
+              "start_seconds": 11.472
+            },
+            {
+              "title": "The observation",
+              "start_seconds": 23.28
+            },
+            {
+              "title": "The interruption",
+              "start_seconds": 34.752
+            },
+            {
+              "title": "The test",
+              "start_seconds": 46.56
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se601-04.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se601"
+        },
+        {
+          "id": "se601/05",
+          "number": 5,
+          "title": "Turn a task into a software factory",
+          "status": "available",
+          "summary": "Can a local agent deliver a reviewable change?",
+          "rule": "Give the builder a disposable checkout, limited tools and a human release gate.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-601/05/",
+          "video_url": "https://clarkhuang.github.io/videos/se601-05.mp4",
+          "video_version": "ebce6e5a",
+          "watched_key": "se601/05@ebce6e5a",
+          "poster_url": "https://clarkhuang.github.io/videos/se601-05.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-601/05/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-601/05/AGENTS.md",
+          "duration_seconds": 65.85,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "A small ticket",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "The planner",
+              "start_seconds": 13.512
+            },
+            {
+              "title": "The builder",
+              "start_seconds": 26.688
+            },
+            {
+              "title": "The reviewer",
+              "start_seconds": 40.872
+            },
+            {
+              "title": "The decision",
+              "start_seconds": 53.016
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se601-05.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se601"
+        },
+        {
+          "id": "se601/06",
+          "number": 6,
+          "title": "Scale to the Mac Studio",
+          "status": "available",
+          "summary": "When does a larger model earn its memory?",
+          "rule": "Compare identical tasks and include failures and waiting time.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-601/06/",
+          "video_url": "https://clarkhuang.github.io/videos/se601-06.mp4",
+          "video_version": "9d896e08",
+          "watched_key": "se601/06@9d896e08",
+          "poster_url": "https://clarkhuang.github.io/videos/se601-06.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-601/06/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-601/06/AGENTS.md",
+          "duration_seconds": 68.21,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "A fair comparison",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "The fast path",
+              "start_seconds": 13.176
+            },
+            {
+              "title": "The harder case",
+              "start_seconds": 27.36
+            },
+            {
+              "title": "The planner",
+              "start_seconds": 39.86
+            },
+            {
+              "title": "One desktop",
+              "start_seconds": 54.044
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se601-06.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se601"
+        },
+        {
+          "id": "se601/07",
+          "number": 7,
+          "title": "Build the personal assistant bots",
+          "status": "available",
+          "summary": "Can Property request a review without sharing a private note?",
+          "rule": "Share the smallest approved record and expire project access.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-601/07/",
+          "video_url": "https://clarkhuang.github.io/videos/se601-07.mp4",
+          "video_version": "f356515e",
+          "watched_key": "se601/07@f356515e",
+          "poster_url": "https://clarkhuang.github.io/videos/se601-07.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-601/07/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-601/07/AGENTS.md",
+          "duration_seconds": 69.26,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "SE 501  /  01 + 02",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Prove the origin",
+              "start_seconds": 12.5
+            },
+            {
+              "title": "Divide the work",
+              "start_seconds": 28.042
+            },
+            {
+              "title": "Close the doors",
+              "start_seconds": 40.542
+            },
+            {
+              "title": "Expire access",
+              "start_seconds": 53.718
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se601-07.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se601"
+        },
+        {
+          "id": "se601/08",
+          "number": 8,
+          "title": "Turn a call into one task",
+          "status": "available",
+          "summary": "Can a retry and a new call be told apart?",
+          "rule": "Deduplicate by source identity and bind approval to the exact proposed action.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-601/08/",
+          "video_url": "https://clarkhuang.github.io/videos/se601-08.mp4",
+          "video_version": "e64160b3",
+          "watched_key": "se601/08@e64160b3",
+          "poster_url": "https://clarkhuang.github.io/videos/se601-08.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-601/08/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-601/08/AGENTS.md",
+          "duration_seconds": 71.26,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "SE 501  /  03 + 04",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "The request",
+              "start_seconds": 15.208
+            },
+            {
+              "title": "The draft",
+              "start_seconds": 29.728
+            },
+            {
+              "title": "The decision",
+              "start_seconds": 43.912
+            },
+            {
+              "title": "The challenge",
+              "start_seconds": 57.76
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se601-08.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se601"
+        },
+        {
+          "id": "se601/09",
+          "number": 9,
+          "title": "Build the controller and clients",
+          "status": "available",
+          "summary": "What does a successful request prove about a lamp?",
+          "rule": "Keep requested, observed and stale state separate.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-601/09/",
+          "video_url": "https://clarkhuang.github.io/videos/se601-09.mp4",
+          "video_version": "50a8e445",
+          "watched_key": "se601/09@50a8e445",
+          "poster_url": "https://clarkhuang.github.io/videos/se601-09.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-601/09/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-601/09/AGENTS.md",
+          "duration_seconds": 68.57,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "SE 501  /  05 + 06",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "The contract",
+              "start_seconds": 14.184
+            },
+            {
+              "title": "The delay",
+              "start_seconds": 26.684
+            },
+            {
+              "title": "The override",
+              "start_seconds": 42.226
+            },
+            {
+              "title": "The proof",
+              "start_seconds": 55.066
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se601-09.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se601"
+        },
+        {
+          "id": "se601/10",
+          "number": 10,
+          "title": "Add speech and camera events",
+          "status": "available",
+          "summary": "Can a television approve a private action?",
+          "rule": "Treat speech and camera events as observations with limited authority.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-601/10/",
+          "video_url": "https://clarkhuang.github.io/videos/se601-10.mp4",
+          "video_version": "258d38a3",
+          "watched_key": "se601/10@258d38a3",
+          "poster_url": "https://clarkhuang.github.io/videos/se601-10.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-601/10/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-601/10/AGENTS.md",
+          "duration_seconds": 73.32,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "SE 501  /  07 + 08",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "The interruption",
+              "start_seconds": 13.512
+            },
+            {
+              "title": "The replay",
+              "start_seconds": 27.696
+            },
+            {
+              "title": "The view",
+              "start_seconds": 42.571
+            },
+            {
+              "title": "The link",
+              "start_seconds": 57.779
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se601-10.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se601"
+        },
+        {
+          "id": "se601/11",
+          "number": 11,
+          "title": "Repair the system under failure",
+          "status": "available",
+          "summary": "Can the factory repair a bug without more privileges?",
+          "rule": "Reproduce with synthetic inputs and test rollback before promotion.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-601/11/",
+          "video_url": "https://clarkhuang.github.io/videos/se601-11.mp4",
+          "video_version": "9b937e75",
+          "watched_key": "se601/11@9b937e75",
+          "poster_url": "https://clarkhuang.github.io/videos/se601-11.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-601/11/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-601/11/AGENTS.md",
+          "duration_seconds": 73.99,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "SE 501  /  09 + 10",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "The restart",
+              "start_seconds": 14.52
+            },
+            {
+              "title": "The bug",
+              "start_seconds": 30.728
+            },
+            {
+              "title": "The patch",
+              "start_seconds": 45.937
+            },
+            {
+              "title": "The rollback",
+              "start_seconds": 58.777
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se601-11.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se601"
+        },
+        {
+          "id": "se601/12",
+          "number": 12,
+          "title": "Stop the builder and test the home",
+          "status": "available",
+          "summary": "What survives when the factory goes offline?",
+          "rule": "Prove local authorship and runtime independence separately.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-601/12/",
+          "video_url": "https://clarkhuang.github.io/videos/se601-12.mp4",
+          "video_version": "9e659b20",
+          "watched_key": "se601/12@9e659b20",
+          "poster_url": "https://clarkhuang.github.io/videos/se601-12.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-601/12/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-601/12/AGENTS.md",
+          "duration_seconds": 76.33,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "The final exam",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Replay the day",
+              "start_seconds": 15.208
+            },
+            {
+              "title": "Remove inference",
+              "start_seconds": 30.083
+            },
+            {
+              "title": "Extend carefully",
+              "start_seconds": 44.603
+            },
+            {
+              "title": "Show the evidence",
+              "start_seconds": 58.451
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se601-12.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se601"
+        }
+      ]
     }
   ],
   "book": "https://clarkhuang.github.io/book.json",

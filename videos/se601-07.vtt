@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.970
+Give the local factory its first home assignment.
+
+00:00:02.970 --> 00:00:05.940
+Ask for two designs for handling a repair
+
+00:00:05.940 --> 00:00:08.168
+request while the internet is down.
+
+00:00:08.168 --> 00:00:11.880
+Compare a single assistant with specialists that exchange small tickets.
+
+00:00:12.500 --> 00:00:16.232
+For each generated change, save the local model revision,
+
+00:00:16.232 --> 00:00:19.964
+input digest, and test result. Restart offline and repeat.
+
+00:00:19.964 --> 00:00:23.696
+Test the finished assistant separately. A locally running product
+
+00:00:23.696 --> 00:00:27.428
+tells you nothing about where its code was written.
+
+00:00:28.042 --> 00:00:32.002
+Property needs an expense review. Send Finance a ticket identifier
+
+00:00:32.002 --> 00:00:36.358
+and the amount to review. Keep the visitor message in Property.
+
+00:00:36.358 --> 00:00:39.922
+Open the Finance view and inspect exactly what arrived.
+
+00:00:40.542 --> 00:00:44.599
+Give Travel, Health, Tax, Learning, and Work their own records.
+
+00:00:44.599 --> 00:00:48.250
+Keep therapy notes separate. Use a fictional work destination.
+
+00:00:48.250 --> 00:00:50.684
+Try to read a health note
+
+00:00:50.684 --> 00:00:53.118
+from Travel and require a denial.
+
+00:00:53.718 --> 00:00:56.397
+Create a temporary project for a move.
+
+00:00:56.397 --> 00:00:59.077
+Let Property and Travel share one checklist.
+
+00:00:59.077 --> 00:01:01.756
+Advance the test clock past moving day.
+
+00:01:01.756 --> 00:01:05.201
+Reopen the saved link. The project should deny access,
+
+00:01:05.201 --> 00:01:08.646
+even if the old window still shows a button.

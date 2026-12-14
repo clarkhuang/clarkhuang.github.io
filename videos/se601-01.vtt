@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.156
+A technician calls. “Can I come Thursday at two?”
+
+00:00:03.156 --> 00:00:05.261
+By the end of this course,
+
+00:00:05.261 --> 00:00:08.768
+a home assistant should turn that message into one reminder.
+
+00:00:08.768 --> 00:00:10.872
+But first, who builds the assistant?
+
+00:00:11.472 --> 00:00:15.036
+Start with a MacBook Pro. Give an openly licensed vision
+
+00:00:15.036 --> 00:00:18.600
+model a way to inspect a window, choose a control,
+
+00:00:18.600 --> 00:00:22.164
+and check the result. We are building the software around
+
+00:00:22.164 --> 00:00:25.728
+existing weights. Training a foundation model is outside this project.
+
+00:00:26.347 --> 00:00:29.477
+Once the agent can operate a development workspace,
+
+00:00:29.477 --> 00:00:32.216
+ask it to build a software factory.
+
+00:00:32.216 --> 00:00:35.738
+The factory takes a small requirement, proposes a change,
+
+00:00:35.738 --> 00:00:39.259
+runs tests, and brings the evidence back to you.
+
+00:00:39.859 --> 00:00:42.409
+Use that factory to implement every lab in
+
+00:00:42.409 --> 00:00:44.003
+Software Engineering five oh one.
+
+00:00:44.003 --> 00:00:46.872
+Keep the finished home assistant in a separate process.
+
+00:00:46.872 --> 00:00:50.059
+It has no reason to edit its own source code.
+
+00:00:50.659 --> 00:00:53.899
+Draw a line between the builder and the home.
+
+00:00:53.899 --> 00:00:55.699
+Now cross out the builder.
+
+00:00:55.699 --> 00:00:59.299
+Can the home still take a message? Save that drawing.
+
+00:00:59.299 --> 00:01:02.539
+Every arrow that crosses the line needs an explanation.
