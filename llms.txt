@@ -13,6 +13,7 @@ Optional: start with [https://clarkhuang.github.io/AGENTS.md](https://clarkhuang
 - [My learning](https://clarkhuang.github.io/my-learning/index.md): public directory of lessons and chapters; private profile and saved bookmarks open in the reader service.
 - [Change Log](https://clarkhuang.github.io/change-log/index.md): daily, weekly and monthly editorial summaries; [release history JSON](https://clarkhuang.github.io/change-log/history.json)
 - [Home](https://clarkhuang.github.io/index.md): about Clark Huang and the series on this site
+- [About this project](https://clarkhuang.github.io/about/index.md): the mission, who the courses are for, what you can use today, and the proposed nonprofit foundation
 - [AGENTS.md](https://clarkhuang.github.io/AGENTS.md): how to navigate and what not to invent
 - [llms-full.txt](https://clarkhuang.github.io/llms-full.txt): fuller text of the book preview, cover description, and lesson catalog
 - [lessons.json](https://clarkhuang.github.io/lessons.json): machine-readable catalog of every lesson, with rules, video URLs, durations, and publish dates
@@ -129,6 +130,8 @@ Optional: start with [https://clarkhuang.github.io/AGENTS.md](https://clarkhuang
 ## [SE 501 · Whole Life](https://clarkhuang.github.io/software-engineering-501/index.md)
 
 [Project handbook and acceptance tests](https://clarkhuang.github.io/software-engineering-501/handbook.md)
+
+Project guides: [Architecture diagrams](https://clarkhuang.github.io/software-engineering-501/architecture.md) · [Reference home](https://clarkhuang.github.io/software-engineering-501/reference.md) · [Local build protocol](https://clarkhuang.github.io/software-engineering-501/build.md) · [Web console and mobile app](https://clarkhuang.github.io/software-engineering-501/clients.md) · [Twilio test line](https://clarkhuang.github.io/software-engineering-501/phone.md) · [Voice, face and guest access](https://clarkhuang.github.io/software-engineering-501/identity.md) · [Migrate existing routines](https://clarkhuang.github.io/software-engineering-501/migration.md) · [Networking and cameras](https://clarkhuang.github.io/software-engineering-501/network-lab.md) · [Equipment and prices](https://clarkhuang.github.io/software-engineering-501/equipment.md) · [Video storyboards](https://clarkhuang.github.io/software-engineering-501/storyboards.md)
 
 - [01 · Prove the model is local](https://clarkhuang.github.io/software-engineering-501/01/index.md) — Where did the request actually go?
 - [02 · Give each specialist a limited job](https://clarkhuang.github.io/software-engineering-501/02/index.md) — How much should a repair assistant know?
