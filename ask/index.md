@@ -1,4 +1,4 @@
-# Ask the Book
+# Search the site
 
 HTML page: https://clarkhuang.github.io/ask/
 
@@ -8,7 +8,7 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Search the lessons, the OpenBook preview, and the transcripts on this site. Hybrid search combines keyword and vector rankings. [Practical lab · Build hybrid search with keywords and vectors](https://clarkhuang.github.io/software-engineering-201/hybrid-search/index.md). Search runs in your browser over [search-index.json](https://clarkhuang.github.io/search-index.json) and never leaves this page. Each hit is a cited link.
 
-To have your own AI answer a question, use the “Ask your AI” buttons on the HTML page, or copy the prompt below, add your question, and paste it into ChatGPT, Claude, Grok, Perplexity, or any other chat tool.
+Under “Ask your AI” on the HTML page, choose a service to share your question and prompt. It may run immediately. To edit the prompt first, copy the text below, add your question and paste it into your AI tool.
 
 > You are helping a reader of Clark Huang's site (https://clarkhuang.github.io/).
 >
