@@ -81,7 +81,7 @@ def split_sections(md: str) -> dict[str, str]:
 
 
 def parse_story(path: Path) -> dict | None:
-    if path.name.lower() in {"readme.md", "index.md"}:
+    if path.name.lower() in {"readme.md", "index.md", "agents.md"}:
         return None
     if path.suffix.lower() != ".md" or path.name.startswith("."):
         return None

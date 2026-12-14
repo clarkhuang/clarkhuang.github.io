@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import re
+import textwrap
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -59,9 +60,15 @@ def strip_md(text: str) -> str:
     text = re.sub(r"!\[[^\]]*\]\([^)]+\)", " ", text)
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
     text = re.sub(r"^#+\s+", "", text, flags=re.M)
-    text = re.sub(r"[*_>]{1,3}", "", text)
+    # Keep underscores in filenames and URLs while removing emphasis delimiters.
+    text = re.sub(r"[*>]{1,3}|(?<!\w)_+|_+(?!\w)", "", text)
     text = re.sub(r"\s+", " ", text)
     return text.strip()
+
+
+def excerpt(text: str, limit: int) -> str:
+    """Never present the first half of a URL as a citation."""
+    return textwrap.shorten(text, width=limit, placeholder=" …")
 
 
 def section_after(text: str, heading: str) -> str:
@@ -216,7 +223,7 @@ def book_entries() -> list[dict]:
                 "series": "OpenBook",
                 "url": book_url,
                 "markdown_url": book_md,
-                "summary": para[:180],
+                "summary": excerpt(para, 180),
                 "text": para,
             }
         )
@@ -450,7 +457,7 @@ def extra_pages() -> list[dict]:
                         page_url(rel.with_suffix(".html")) if path.with_suffix(".html").is_file()
                         else md_url(rel)),
                 "markdown_url": md_url(rel),
-                "summary": strip_md(raw)[:240],
+                "summary": excerpt(strip_md(raw), 240),
                 "text": strip_md(raw),
             }
         )

@@ -18,9 +18,18 @@ The published pages are static HTML. The generator lives in `sitegen/` (and, on 
 From a checkout of this repository:
 
 ```bash
-# Rebuild the public pages into the current tree
+# Run in a disposable checkout with full history and published files
 SITE="$PWD" python3 sitegen/gen.py
+python3 sitegen/archive_indexes.py
+python3 sitegen/check_discovery.py
+python3 sitegen/check_site.py .
+python3 scripts/check_hybrid.py
+git diff --stat
 ```
+
+The general generator owns AI Tips and SE 101–201. SE 301–501 have independent publishers. Keep their checked-in catalog records, Markdown, discovery sections and sitemap in the checkout. For older recordings without a local render script, the published transcript and chapters supply the fallback. Review the diff before copying back intended outputs. Pages composes the checked-in files directly.
+
+The archive index command adds navigation alongside the frozen preview sources. It leaves recordings and historical documents intact. Use the numbered scene files as inputs, excluding the index and agent instructions.
 
 On the build machine used for narration and video:
 

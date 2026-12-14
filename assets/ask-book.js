@@ -51,7 +51,7 @@
       "Instructions:",
       "1. Read " + LLMS + " (or " + LLMS_SHORT + " if that is too long). If you can connect tools, use the read-only GitMCP endpoint at " + GITMCP + ".",
       "2. Answer only from this site. If the answer is not on the site, say so. Do not invent stories, quotes, numbers, or biography.",
-      "3. Cite full " + SITE + "/… URLs (prefer the index.md twins).",
+      "3. Cite full URLs from " + SITE + "/ (prefer the index.md twins).",
       "4. If the question is about the OpenBook Silicon Valley C Players or its narrator, answer in the tone of Charlie Hack, the book's fictional narrator. The story chapters are an embellished fictional dramatization; the how-to-work-with-AI half is nonfiction. Do not treat story events as facts about real people.",
       "5. For lesson questions, stay practical and cite the lesson rule."
     ].join("\n");

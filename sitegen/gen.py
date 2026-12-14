@@ -236,12 +236,14 @@ def write_robots_and_sitemap(series):
         urls.append(f"{BASE}/{skey}/")
         for l in s["lessons"]:
             urls.append(f"{BASE}/{skey}/{l['slug']}/")
-    # The SE 301 playbook is prose, not a content.json series. Keep its Lesson 1 page in the sitemap.
-    for extra in ("/software-engineering-301/", "/software-engineering-301/01-size-the-model-run-the-first-endpoint/"):
-        if os.path.isdir(os.path.join(SITE, extra.strip("/"))):
-            urls.append(BASE + extra)
+    # Independent course publishers maintain their own pages and guides.
+    with open(os.path.join(SITE, "sitemap.xml"), encoding="utf-8") as previous:
+        for url in re.findall(r"<loc>([^<]+)</loc>", previous.read()):
+            if url.startswith(tuple(BASE + f"/software-engineering-{n}/" for n in (301, 401, 501))):
+                if url not in urls and os.path.exists(SITE + url[len(BASE):]):
+                    urls.append(url)
     spec = "/software-engineering-301/orchestrate-assistant-bots/render-job-spec.md"
-    if os.path.isfile(os.path.join(SITE, spec.lstrip("/"))):
+    if BASE + spec not in urls and os.path.isfile(os.path.join(SITE, spec.lstrip("/"))):
         urls.append(BASE + spec)
     parts = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -449,12 +451,11 @@ def upnext(lessons, href, cls="upnext"):
     links = "".join(f'<a href="{href(l)}" data-lesson-link="{l["id"]}" hidden>Lesson {l["n"]}: {E(l["title"])}</a>' for l in lessons)
     return f'<p class="{cls}" data-next hidden>Up next: {links}</p>'
 
-def old_lessons_json():
-    try:
-        d = json.load(open(os.path.join(SITE, "lessons.json")))
-        return {l["id"]: l for s in d.get("series", []) for l in s.get("lessons", [])}
-    except (OSError, ValueError):
-        return {}
+def published_series():
+    # Independent publishers own their catalog records. Fail before writing any
+    # pages if their shared input is unreadable.
+    with open(os.path.join(SITE, "lessons.json"), encoding="utf-8") as source:
+        return json.load(source)["series"]
 
 def media_info(l, old):
     """Duration, chapters and poster for a video lesson. Missing media are reported, not fatal."""
@@ -466,14 +467,20 @@ def media_info(l, old):
     if dur is None: dur = l.get("duration")
     if dur is None: dur = (old.get(l["id"]) or {}).get("duration_seconds")
     if dur is None: warn(f"{l['id']}: no duration (ffprobe failed and no 'duration' given)")
-    return vpath, poster, (float(dur) if dur is not None else None), chapters(l)
+    ch = chapters(l)
+    if not ch and "chapters" not in l:
+        ch = [(c["start_seconds"], c["title"]) for c in old.get(l["id"], {}).get("chapters", [])]
+    return vpath, poster, (float(dur) if dur is not None else None), ch
 
 def build():
     global BIO
     SERIES = load_content(CONTENT)
     src = open(f"{SITE}/index.html").read()
     BIO = re.search(r'<p class="bio">.*?</p>', src, re.S).group(0)
-    old = old_lessons_json()
+    published = published_series()
+    old = {l["id"]: l for group in published for l in group["lessons"]}
+    if len(old) != sum(len(group["lessons"]) for group in published):
+        raise ValueError("Duplicate lesson ID in lessons.json")
     lessons_json = {"site": BASE, "generated_by": "AI processes, directed by Clark Huang", "series": []}
 
     for skey, s in SERIES.items():
@@ -641,9 +648,6 @@ def build():
         outlines = [l for l in s["lessons"] if not l["video"]]
         total = len(s["lessons"]) + len(s["soon"])
         complete = bool(avail) and not outlines and not s["soon"]
-        thumb = ""
-        if avail and avail[0].get("_poster"):
-            thumb = (f'<div class="card-thumb"><img src="{avail[0]["_poster"]}" alt="" width="1280" height="720" loading="lazy" decoding="async"></div>')
         latest = media_dates.latest(l.get("_dates") for l in avail) if avail else None
         date_bit = (f'<span class="dates" {media_dates.attrs(latest)}>{media_dates.label_html(latest, kind="latest")}</span>'
                     if latest else "")
@@ -657,22 +661,16 @@ def build():
             meta = '<span class="card-num">Next series</span><span class="badge soon">Coming soon</span>'
             prog = f'<p class="progress">{count_word(len(outlines))} lesson{"" if len(outlines)==1 else "s"} coming soon</p>' if outlines else '<p class="progress">In planning</p>'
             links = ""
-        cards += (f'<div class="card">{thumb}<a class="card-body-link" href="/{skey}/"><div class="card-meta">{meta}</div><h3>{E(s["title"])}</h3>'
+        cards += (f'<div class="card"><a class="card-body-link" href="/{skey}/"><div class="card-meta">{meta}</div><h3>{E(s["title"])}</h3>'
                   f'<p>{E(s["blurb"])}</p>{prog}<span class="card-cta">{"Start watching" if avail else "See the plan"}</span></a>{links}</div>')
     book_dates = media_dates.dates_for("videos/book-preview.mp4", site=SITE)
     book_date_bit = (f'<span class="dates" {media_dates.attrs(book_dates)}>{media_dates.label_html(book_dates)}</span>'
                      if book_dates else "")
-    cards += ('<div class="card"><div class="card-thumb cover-thumb"><img src="/book/cover.jpg" alt="' + E(COVER_ALT) + '" width="864" height="1152" loading="lazy" decoding="async"></div>'
-              + '<a class="card-body-link" href="/book/"><div class="card-meta"><span class="card-num">OpenBook · Preview</span><span class="badge soon">Coming 2027</span>'
-              + book_date_bit + '</div>'
-              + '<h3>Silicon Valley C Players</h3><p>A free OpenBook that begins by dreaming in green and ends by dreaming about AI. Written and interviewed by AI.</p>'
-              + '<p class="progress">Videobook and audio preview</p><span class="card-cta">Watch the preview</span></a>'
-              + '<p class="card-extra">Chapter 17b, <a href="/book/chapters/17b-building-blocks/">Building Blocks</a>, and Chapter 36, <a href="/book/chapters/36-sick-well-fit/">Sick, Well, Fit</a>, are pre-released in full.</p></div>')
     body = f"""      <section class="hero field-guide" aria-labelledby="about-heading">
         <div class="hero-copy">
           <p class="edition">Free video courses by Clark Huang</p>
           <h1 id="about-heading">Build software with AI.</h1>
-          <p class="deck">Start with a task you do every week. Learn to automate it, check the results and run your own AI at home.</p>
+          <p class="deck">Learn how to work with AI from the first question to a running app. Six free courses and hands-on labs show you how to check the result at every step.</p>
           <p class="hero-cta"><a class="btn" href="/ai-tips/">Start with AI Tips</a><a href="#series-heading">Browse courses</a></p>
           <details class="author-note"><summary>About Clark Huang</summary>{BIO}</details>
         </div>
@@ -684,15 +682,35 @@ def build():
         </a>
       </section>
       <section aria-labelledby="series-heading" data-status-scope>
-        <div class="section-head"><h2 id="series-heading">Explore the courses</h2><p class="section-note">Short video lessons on AI-native software work. Your progress is remembered on this device. <button type="button" class="reset" data-reset-progress hidden>Reset progress</button><span class="status" role="status" data-status></span></p></div>
+        <div class="section-head"><h2 id="series-heading">Explore the courses</h2><p class="section-note">Start with AI Tips or choose the task you want to tackle. Your progress is remembered on this device. <button type="button" class="reset" data-reset-progress hidden>Reset progress</button><span class="status" role="status" data-status></span></p></div>
+        <div class="course-path">
+          <a href="/ai-tips/"><b>AI Tips</b><strong>Check an AI answer</strong><span>24 videos · Prompts, sources and proof</span></a>
+          <a href="/software-engineering-101/"><b>SE 101</b><strong>Make one software change</strong><span>10 videos · Plan, build and test a fix</span></a>
+          <a href="/software-engineering-201/"><b>SE 201</b><strong>Design a whole system</strong><span>10 videos · Data, agents and integration</span></a>
+        </div>
         <div class="course-path">
           <a href="/software-engineering-301/"><b>SE 301</b><strong>Run your own AI studio</strong><span>3 videos · Local models and coding agents</span></a>
           <a href="/software-engineering-401/"><b>SE 401</b><strong>Build and operate an app</strong><span>10 videos · From prototype to handoff</span></a>
           <a href="/software-engineering-501/"><b>SE 501</b><strong>Build a personal assistant</strong><span>10 videos · Voice, devices and home automation</span></a>
         </div>
-        <div class="cards">{cards}</div>
+        <details class="author-note">
+          <summary>Progress and next lessons for AI Tips, SE 101 and SE 201</summary>
+          <div class="cards">{cards}</div>
+        </details>
+      </section>
+      <section aria-labelledby="book-heading">
+        <div class="section-head"><h2 id="book-heading">Silicon Valley C Players</h2><p class="section-note">Free OpenBook preview · Full edition planned for 2027 {book_date_bit}</p></div>
+        <p>In Silicon Valley C Players, fictional career stories lead into the engineering behind this site. Explore the OpenBook preview, then see how to adapt the site for your own project.</p>
+        <div class="course-path">
+          <a href="/book/"><b>Preview</b><strong>Silicon Valley C Players</strong><span>Watch the video or listen to the audiobook preview</span></a>
+          <a href="/book/chapters/17b-building-blocks/"><b>Chapter 17b</b><strong>Building Blocks</strong><span>Read or watch the full chapter</span></a>
+          <a href="/book/chapters/36-sick-well-fit/"><b>Chapter 36</b><strong>Sick, Well, Fit</strong><span>Read or watch the full chapter</span></a>
+        </div>
+      </section>
+      <section aria-labelledby="project-heading">
+        <h2 id="project-heading">About the project</h2>
         <p>Learn AI engineering by building something you can use. These free courses and labs are for curious individuals, nonprofits with limited resources, sole proprietors, and small businesses. Bring a real task, such as filling a volunteer shift or tracking a booking. Clark Huang plans to fund a nonprofit foundation alongside donors so approved builders can also run what they make on shared infrastructure.</p>
-        <p class="section-note"><a href="/about/">About this project</a> · <a href="/my-learning/">My learning</a> · <a href="/change-log/">Change Log</a> · <a href="/credits/">Credits</a> · <a href="/mcp/">MCP server</a> · <a href="/software-engineering-401/">SE 401 lessons</a>. This site is also an open project. <a href="/contribute/">Contribute with your AI</a>, or <a href="/copy-this/">copy this for yourself</a>.</p>
+        <p class="section-note"><a href="/about/">About this project</a> · <a href="/my-learning/">My learning</a> · <a href="/change-log/">Change Log</a> · <a href="/credits/">Credits</a> · <a href="/mcp/">MCP server</a>. This site is also an open project. <a href="/contribute/">Contribute with your AI</a>, or <a href="/copy-this/">copy this for yourself</a>.</p>
       </section>
       <section aria-labelledby="ask-connect-heading">
         <div class="section-head"><h2 id="ask-connect-heading">Ask, connect, contribute</h2><p class="section-note">Search the lessons and the book preview, or hook your own AI to this site.</p></div>
@@ -724,12 +742,11 @@ def build():
                                "video_position": "vpos=<lesson id>@<version>:<seconds>[,...] (resume offer, cleared when the video ends)",
                                "last_visit": "last_visit=<unix seconds> (start of the most recent visit; first-party only)",
                                "visit_ref": "visit_ref=<unix seconds|first> (session cookie: frozen cutoff so New tags do not vanish mid-visit; a first visit shows no New tags)"}
-    # SE 301 is a hand-maintained playbook, not a content.json series.
-    _se301 = os.path.join(os.path.dirname(HERE), "lesson-sources", "se301-01")
-    if _se301 not in sys.path:
-        sys.path.insert(0, _se301)
-    import publish_page as se301_publish
-    se301_publish.update_lessons_json(lessons_json, write=False)
+    generated = {g["id"] for g in lessons_json["series"]}
+    lessons_json["series"].extend(g for g in published if g["id"] not in generated)
+    ids = [l["id"] for group in lessons_json["series"] for l in group["lessons"]]
+    if len(ids) != len(set(ids)) or old.keys() - set(ids):
+        raise ValueError("Rebuild would duplicate or remove published lessons")
     json.dump(lessons_json, open(f"{SITE}/lessons.json", "w"), indent=2, ensure_ascii=False)
     build_book()
     AF.write_llms_full(SITE, SERIES, INTRO, BACK)
@@ -749,7 +766,7 @@ def build():
     idx = os.path.join(HERE, "..", "scripts", "build_ai_index.py")
     if os.path.isfile(idx):
         subprocess.check_call([sys.executable, idx, "--search-only"], cwd=SITE)
-    print(f"ok: {sum(len(s['lessons']) for s in SERIES.values())} lesson pages in {SITE}" + (f", {len(WARN)} warning(s)" if WARN else ""))
+    print(f"ok: {len(ids)} lessons in the catalog at {SITE}" + (f", {len(WARN)} warning(s)" if WARN else ""))
 
 INTRO = [
  "Fair warning. This is an embellished fictional dramatization that may or may not be based on true stories. The narrator is a guy named Charlie Hack, and any resemblance to me is mostly coincidental. Names, characters, companies and events are fictitious, or used fictitiously.",

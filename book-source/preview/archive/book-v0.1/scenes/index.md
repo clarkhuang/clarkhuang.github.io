@@ -1,0 +1,17 @@
+# book-v0.1 scene scripts
+
+- [01 · Fair warning](01_disclaimer.md)
+- [02 · Silicon Valley C Players](02_title.md)
+- [03 · CS150](03_cs150.md)
+- [04 · Dreaming in green](04_dream.md)
+- [05 · The same dream](05_same_dream.md)
+- [06 · Math 1A](06_math1a.md)
+- [07 · The grades](07_grades.md)
+- [08 · The A-minus](08_lab_partner.md)
+- [09 · I just kept going](09_kept_going.md)
+- [10 · First job](10_first_job.md)
+- [11 · Ground level](11_ground_level.md)
+- [12 · Also in the book](12_teasers.md)
+- [13 · AI came for the code writers first](13_thesis.md)
+- [14 · How to work now](14_how_to_work.md)
+- [15 · A free OpenBook](15_bookend.md)

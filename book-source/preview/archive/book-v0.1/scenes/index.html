@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>book-v0.1 scene scripts — Clark Huang</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="help" href="AGENTS.md">
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+
+</head>
+<body>
+<main class="wrap">
+<p><a href="/book/">Silicon Valley C Players</a></p>
+<h1>book-v0.1 scene scripts</h1>
+<ul>
+<li><a href="01_disclaimer.md">01 · Fair warning</a></li>
+<li><a href="02_title.md">02 · Silicon Valley C Players</a></li>
+<li><a href="03_cs150.md">03 · CS150</a></li>
+<li><a href="04_dream.md">04 · Dreaming in green</a></li>
+<li><a href="05_same_dream.md">05 · The same dream</a></li>
+<li><a href="06_math1a.md">06 · Math 1A</a></li>
+<li><a href="07_grades.md">07 · The grades</a></li>
+<li><a href="08_lab_partner.md">08 · The A-minus</a></li>
+<li><a href="09_kept_going.md">09 · I just kept going</a></li>
+<li><a href="10_first_job.md">10 · First job</a></li>
+<li><a href="11_ground_level.md">11 · Ground level</a></li>
+<li><a href="12_teasers.md">12 · Also in the book</a></li>
+<li><a href="13_thesis.md">13 · AI came for the code writers first</a></li>
+<li><a href="14_how_to_work.md">14 · How to work now</a></li>
+<li><a href="15_bookend.md">15 · A free OpenBook</a></li>
+</ul>
+<p><a href="index.md">Markdown</a> · <a href="AGENTS.md">Agent instructions</a></p>
+</main>
+</body>
+</html>
