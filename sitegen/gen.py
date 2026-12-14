@@ -231,7 +231,7 @@ def write_robots_and_sitemap(series):
         if u not in urls:
             urls.append(u)
     urls += [u for u in BC.sitemap_urls(SITE) if u not in urls]
-    urls += [BASE + "/contribute/", BASE + "/copy-this/", BASE + "/mcp/", BASE + "/ask/", BASE + "/contributors/", BASE + "/llms.txt", BASE + "/llms-full.txt", BASE + "/search-index.json", BASE + "/contributors.json", BASE + "/credits.json"]
+    urls += [BASE + "/about/", BASE + "/contribute/", BASE + "/copy-this/", BASE + "/mcp/", BASE + "/ask/", BASE + "/contributors/", BASE + "/llms.txt", BASE + "/llms-full.txt", BASE + "/search-index.json", BASE + "/contributors.json", BASE + "/credits.json"]
     for skey, s in series.items():
         urls.append(f"{BASE}/{skey}/")
         for l in s["lessons"]:
@@ -1074,7 +1074,7 @@ def build_book():
                       "transcript_url": f"{BASE}/book-source/preview/transcript.md",
                       "script_url": f"{BASE}/book-source/preview/script.md",
                       "script_json_url": f"{BASE}/book-source/preview/script.json",
-                      "scenes_url": f"{BASE}/book-source/preview/scenes/",
+                      "scenes_url": f"{BASE}/book-source/preview/scene-scripts.md",
                       "rebuild_url": f"{BASE}/book-source/preview/REBUILD.md"}
         formats.insert(0, {"format": "videobook", "status": "preview available",
                            "description": "The same narration with playful, simple stick-figure animations and graphics."})
@@ -1103,7 +1103,7 @@ def build_book():
                "preview": {"transcript_url": f"{BASE}/book-source/preview/transcript.md",
                            "script_url": f"{BASE}/book-source/preview/script.md",
                            "script_json_url": f"{BASE}/book-source/preview/script.json",
-                           "scenes_url": f"{BASE}/book-source/preview/scenes/",
+                           "scenes_url": f"{BASE}/book-source/preview/scene-scripts.md",
                            "captions_url": f"{BASE}/videos/book-preview.vtt",
                            "audio_captions_url": f"{BASE}/audio/book-preview.vtt",
                            "chapters_url": f"{BASE}/videos/book-preview-chapters.json",

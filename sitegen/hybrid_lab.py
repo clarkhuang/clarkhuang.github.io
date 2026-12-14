@@ -31,6 +31,8 @@ demo = """
 source = (ROOT / path).with_suffix(".md").read_text()
 body = markdown.markdown(source, extensions=["tables", "fenced_code", "toc"])
 body = body.replace("<!-- demo -->", demo).replace("<table>",'<div class="course-table" tabindex="0" role="region" aria-label="Rank calculation"><table>').replace("</table>", "</table></div>")
+body = body.replace('<pre><code class="language-python">',
+                    '<pre tabindex="0" role="region" aria-label="Python example"><code class="language-python">')
 gen.page(path, "Hybrid search with keywords and vectors — SE 201 — Clark Huang",
          "Compare keyword, vector and hybrid retrieval on the public site and build a working Python example.",
          body, "software-engineering-201", main_class="lesson")

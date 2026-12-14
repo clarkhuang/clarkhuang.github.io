@@ -80,12 +80,12 @@ Silicon Valley C Players. Written and interviewed by AI, from Clark Huang's own 
 
 
 Captions: https://clarkhuang.github.io/videos/book-preview.vtt
-Scene scripts: https://clarkhuang.github.io/book-source/preview/scenes/
+Scene scripts: https://clarkhuang.github.io/book-source/preview/scene-scripts.md
 How to rebuild the preview: https://clarkhuang.github.io/book-source/preview/REBUILD.md
 
 # Silicon Valley C Players — preview transcript
 
-Spoken transcript of the start-to-finish preview, with speech tags stripped. Chapter times match [chapters.json](chapters.json) and the videobook. The performance script is in [script.md](script.md). An original instrumental music bed plays under the voice; see [MUSIC.md](music/MUSIC.md).
+Spoken transcript of the start-to-finish preview, with speech tags stripped. Chapter times match [chapters.json](https://clarkhuang.github.io/book-source/preview/chapters.json) and the videobook. The performance script is in [script.md](https://clarkhuang.github.io/book-source/preview/script.md). An original instrumental music bed plays under the voice; see [MUSIC.md](https://clarkhuang.github.io/book-source/preview/music/MUSIC.md).
 
 Duration: 3:02 (182.4 seconds, including a short music tail after the last line). Spoken narration is 2:59 (179.904 seconds).
 
@@ -863,7 +863,7 @@ For one model spread across machines, start with two minis, direct Thunderbolt 5
 
 Assistant bots are AI assistants, such as a render bot or a site bot. Each bot runs in its own cloud environment. Keep private details off this page. Describe the bots as AI assistant bots.
 
-The sample fixture is a sample house walkthrough: [render-job-spec.md](orchestrate-assistant-bots/render-job-spec.md). Its CPU-only baseline was measured on 2026-11-28. Its Apple Silicon figures are estimates to measure in February 2027.
+The sample fixture is a sample house walkthrough: [render-job-spec.md](https://clarkhuang.github.io/software-engineering-301/orchestrate-assistant-bots/render-job-spec.md). Its CPU-only baseline was measured on 2026-11-28. Its Apple Silicon figures are estimates to measure in February 2027.
 
 ### How a bot reaches the Studio
 
@@ -884,7 +884,7 @@ PostgreSQL holds job state and usage, as in Lab 3. A bot’s own memory holds it
 
 ### The sample job spec
 
-Use the sample house walkthrough fields as the job spec example. The full inputs, command templates, acceptance checks, and resume rules are in [render-job-spec.md](orchestrate-assistant-bots/render-job-spec.md).
+Use the sample house walkthrough fields as the job spec example. The full inputs, command templates, acceptance checks, and resume rules are in [render-job-spec.md](https://clarkhuang.github.io/software-engineering-301/orchestrate-assistant-bots/render-job-spec.md).
 
 ```
 job_id            uuid
@@ -1255,7 +1255,7 @@ Ten narrated lessons follow an employee app from the first request through a han
 
 Give an administrator’s coding agent this course URL and say “Build this.” It should ask about Google Cloud, GitHub, Google sign-in and an approved model. Employees then use a private website to describe an app, try it and share it. The organization runs T3 Code behind the scenes. Employees need only their work Google account for the sample app.
 
-**[Start the build brief](https://clarkhuang.github.io/software-engineering-401/build.md)** · [Platform contract](./platform.md) · [Offline test](./platform_lab.py)
+**[Start the build brief](https://clarkhuang.github.io/software-engineering-401/build.md)** · [Platform contract](https://clarkhuang.github.io/software-engineering-401/platform.md) · [Offline test](https://clarkhuang.github.io/software-engineering-401/platform_lab.py)
 
 An employee who knows a workflow should be able to improve it with AI, test the result and own it after release. The platform team supplies a shared monorepo, identity, data access, tests and release controls. In SE 401 your organization designs that system in its own Google Cloud project. Start with one fictional gift review. Finish when a second department can build and operate another app without asking engineering to set up new infrastructure.
 
@@ -1282,9 +1282,9 @@ Optional exercise · [Build the Baseline](https://clarkhuang.github.io/software-
 
 An employee asks for a tool to flag gifts with missing instructions. What happens between that request and a working app? Follow three paths through the proposed system. The platform team sets up the shared services once. Each employee can then describe a workflow, test a change and share the result with an approved group.
 
-![Google Cloud architecture](./architecture.png)
+![Google Cloud architecture](https://clarkhuang.github.io/software-engineering-401/architecture.png)
 
-[Read the narration script](./lesson-one.md)
+[Read the narration script](https://clarkhuang.github.io/software-engineering-401/lesson-one.md)
 
 ### 1. Request a change
 
@@ -2327,3 +2327,7 @@ Do not invent stories or biography beyond this file. Do not identify real people
 - [08 · Choose the right camera view](https://clarkhuang.github.io/software-engineering-501/08/index.md) — Can you read the chart at the edge?
 - [09 · Rehearse an internet outage](https://clarkhuang.github.io/software-engineering-501/09/index.md) — What survives a change of provider?
 - [10 · Repair a failure without expanding authority](https://clarkhuang.github.io/software-engineering-501/10/index.md) — What should the engineering agent be allowed to change?
+
+[Project handbook and acceptance tests](https://clarkhuang.github.io/software-engineering-501/handbook.md)
+
+Project guides: [Architecture diagrams](https://clarkhuang.github.io/software-engineering-501/architecture.md) · [Reference home](https://clarkhuang.github.io/software-engineering-501/reference.md) · [Local build protocol](https://clarkhuang.github.io/software-engineering-501/build.md) · [Web console and mobile app](https://clarkhuang.github.io/software-engineering-501/clients.md) · [Twilio test line](https://clarkhuang.github.io/software-engineering-501/phone.md) · [Voice, face and guest access](https://clarkhuang.github.io/software-engineering-501/identity.md) · [Migrate existing routines](https://clarkhuang.github.io/software-engineering-501/migration.md) · [Networking and cameras](https://clarkhuang.github.io/software-engineering-501/network-lab.md) · [Equipment and prices](https://clarkhuang.github.io/software-engineering-501/equipment.md) · [Video storyboards](https://clarkhuang.github.io/software-engineering-501/storyboards.md)

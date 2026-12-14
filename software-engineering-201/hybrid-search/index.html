@@ -153,7 +153,7 @@
 <p>Page B wins. For an exact identifier you may prefer page A. Use measured search failures to decide whether to give exact matches more weight.</p>
 <h2 id="build-the-smallest-version">Build the smallest version</h2>
 <p>Run this example in Python 3. The two-dimensional vectors are teaching fixtures. Substitute your own documents and change the query to see where the keyword list fails.</p>
-<pre><code class="language-python">from math import hypot
+<pre tabindex="0" role="region" aria-label="Python example"><code class="language-python">from math import hypot
 from collections import Counter
 
 pages = {&quot;Router&quot;: (&quot;network repair&quot;, [1, 0]),
@@ -178,8 +178,8 @@ print(scores.most_common())
 <h2 id="follow-a-real-request">Follow a real request</h2>
 <ol>
 <li><strong>Publish.</strong> The <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/scripts/build_ai_index.py">index builder</a> reads public lessons, transcripts, scenes, guides and book material. It stores one compressed vector per entry in <a href="/search-index.json">search-index.json</a>.</li>
-<li><strong>Retrieve.</strong> The <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/assets/hybrid.js">browser</a> and <a href="/mcp/">Python MCP server</a> apply the same English text rules. Both normalize a few common phrases, so some improvements come from wording rules. A title hit earns seven points, a series hit three, and body matches up to three per term. We reward coverage and exact title phrases.</li>
-<li><strong>Compare.</strong> The first search loads a roughly 4 MB word table. This <a href="https://github.com/MinishLab/model2vec">Model2Vec</a> adaptation uses the first 128 dimensions of <a href="https://huggingface.co/minishlab/potion-base-8M">potion-base-8M</a>, whole English tokens and signed eight-bit compression. We weight document fields and average known query words. This loses context, word order and some vocabulary. The model and site content use <a href="/assets/search-model.LICENSE">separate licenses</a>.</li>
+<li><strong>Retrieve.</strong> The <a href="https://clarkhuang.github.io/assets/hybrid.js">browser</a> and <a href="/mcp/">Python MCP server</a> apply the same English text rules. Both normalize a few common phrases, so some improvements come from wording rules. A title hit earns seven points, a series hit three, and body matches up to three per term. We reward coverage and exact title phrases.</li>
+<li><strong>Compare.</strong> The first search loads a roughly 4 MB word table. This <a href="https://github.com/MinishLab/model2vec">Model2Vec</a> adaptation uses the first 128 dimensions of <a href="https://huggingface.co/minishlab/potion-base-8M">potion-base-8M</a>, whole English tokens and signed eight-bit compression. We weight document fields and average known query words. This loses context, word order and some vocabulary. The model and site content use <a href="https://clarkhuang.github.io/assets/search-model.LICENSE">separate licenses</a>.</li>
 <li><strong>Combine.</strong> Each page keeps the best keyword and vector evidence across its passages. We require cosine similarity of at least 0.38, or 0.45 for a single search term. These are tunable choices for this model. Raising them cuts weak matches but can hide good ones. A dash means no qualifying cosine. The interface shows the raw evidence and the reciprocal rank score used for sorting. A single-method mode uses only that list for ranking.</li>
 <li><strong>Fail safely.</strong> If the model cannot load, continue with keyword search and label it. A query with no recognized vector terms can still find a product name. Local search needs no API key. Choosing an external AI button separately can share the question with that provider.</li>
 </ol>

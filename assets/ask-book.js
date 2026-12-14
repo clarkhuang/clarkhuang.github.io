@@ -222,7 +222,7 @@
 
   function widgetHTML(compact) {
     var buttons = PROVIDERS.map(function (p) {
-      return '<a class="btn ghost" data-ask-provider="' + p.id + '" href="' + p.url + '" rel="noopener noreferrer">' + p.label + "</a>";
+      return '<a class="btn ghost" aria-describedby="ask-sharing" data-ask-provider="' + p.id + '" href="' + p.url + '" rel="noopener noreferrer">' + p.label + "</a>";
     }).join("");
     return (
       (compact
@@ -235,13 +235,14 @@
       '<p class="ask-book-status" data-ask-status role="status">Loading the search index…</p>' +
       '<ul class="ask-book-results" data-ask-results></ul>' +
       '<p class="label">Ask your AI</p>' +
+      '<p class="ask-book-note" id="ask-sharing">Choosing a service shares your question and the prompt with it. The service may run the prompt immediately. To edit it first, copy the prompt and paste it into your AI tool.</p>' +
       '<div class="ask-ai-row">' + buttons + "</div>" +
       '<div class="ai-prompt" data-status-scope>' +
         '<pre class="ask-prompt-preview" data-ask-prompt tabindex="0"></pre>' +
         '<p class="tools"><button type="button" class="btn ghost" data-ask-copy hidden>Copy prompt</button> ' +
         '<span class="status" role="status" data-ask-copy-status></span></p>' +
       "</div>" +
-      '<p class="ask-book-note">The buttons open ChatGPT, Claude, Grok, or Perplexity with the prompt already filled in. You review it before it runs (Grok and Claude wait; ChatGPT and Perplexity may send it). Nothing is sent from this page. <a href="/ask/">Full Ask the Book page</a>.</p>'
+      '<p class="ask-book-note"><a href="/ask/">Open the search page</a>.</p>'
     );
   }
 

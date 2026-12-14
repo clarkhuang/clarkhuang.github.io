@@ -29,7 +29,7 @@ Every page has a Markdown twin (`index.md`) and an `AGENTS.md`. Start at [`llms.
 
 Issues, pull requests, and tagged editions work like a software project. Anyone can open an issue from day one. Only Clark Huang approves work, starts the build agents, and merges. See [CONTRIBUTING.md](CONTRIBUTING.md), [DISCLAIMER.md](DISCLAIMER.md), [TAKEDOWN.md](TAKEDOWN.md), and [book-source/VERSIONING.md](book-source/VERSIONING.md).
 
-The live site is static: plain HTML, CSS, and a small script (`assets/site.js`), served from the `main` branch root. The generator is in [`sitegen/`](sitegen/). Watched progress and bookmarks are first-party cookies in your browser. There are no analytics and no third-party scripts.
+The live site is static: plain HTML, CSS, and a small script (`assets/site.js`), served from the `main` branch root. The generator is in [`sitegen/`](sitegen/README.md). Watched progress and bookmarks are first-party cookies in your browser. Production uses Google Analytics 4. See the [privacy note](https://clarkhuang.github.io/book/editorial-policy/#analytics).
 
 This entire site and its content were created by AI processes, directed by Clark Huang.
 
