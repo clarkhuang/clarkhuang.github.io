@@ -751,6 +751,7 @@ def write_llms_txt(site, series, extras=None, book_extra_lines=None):
         f"- [My learning]({BASE}/my-learning/index.md): public directory of lessons and chapters; private profile and saved bookmarks open in the reader service.",
         f"- [Change Log]({BASE}/change-log/index.md): daily, weekly and monthly editorial summaries; [release history JSON]({BASE}/change-log/history.json)",
         f"- [Home]({BASE}/index.md): about Clark Huang and the series on this site",
+        f"- [About this project]({BASE}/about/index.md): the mission, who the courses are for, what you can use today, and the proposed nonprofit foundation",
         f"- [AGENTS.md]({BASE}/AGENTS.md): how to navigate and what not to invent",
         f"- [llms-full.txt]({BASE}/llms-full.txt): fuller text of the book preview, cover description, and lesson catalog",
         f"- [lessons.json]({BASE}/lessons.json): machine-readable catalog of every lesson, with rules, video URLs, durations, and publish dates",
