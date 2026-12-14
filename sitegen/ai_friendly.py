@@ -4,6 +4,7 @@
 Imported by gen.py and gen_extra.py. No secrets, no network.
 """
 import html, json, os, re
+from urllib.parse import urljoin
 
 BASE = "https://clarkhuang.github.io"
 E = html.escape
@@ -525,7 +526,7 @@ def write_book_twin(site, intro, back, audio_meta, video_meta=None):
         "",
         "## How to cite this preview",
         "",
-        "Quote the [transcript](https://clarkhuang.github.io/book-source/preview/transcript.md) or a [scene file](https://clarkhuang.github.io/book-source/preview/scenes/), and give a timestamp or chapter title from [chapters.json](https://clarkhuang.github.io/videos/book-preview-chapters.json). For a web citation, use https://clarkhuang.github.io/book/ plus a media timestamp (`#t=58.9`) when you mean a videobook beat. Charlie Hack is the fictional narrator; Clark Huang is the author. The claim that AI writes essentially all of the code is about Clark’s own workflow: in his work, AI writes essentially all of the code he ships, not a measured team result or a general industry figure. Do not identify real people or companies behind the fictional names.",
+        "Quote the [transcript](https://clarkhuang.github.io/book-source/preview/transcript.md) or a [scene file](https://clarkhuang.github.io/book-source/preview/scene-scripts.md), and give a timestamp or chapter title from [chapters.json](https://clarkhuang.github.io/videos/book-preview-chapters.json). For a web citation, use https://clarkhuang.github.io/book/ plus a media timestamp (`#t=58.9`) when you mean a videobook beat. Charlie Hack is the fictional narrator; Clark Huang is the author. The claim that AI writes essentially all of the code is about Clark’s own workflow: in his work, AI writes essentially all of the code he ships, not a measured team result or a general industry figure. Do not identify real people or companies behind the fictional names.",
         "",
         "## For agents",
         "",
@@ -556,7 +557,7 @@ def write_book_twin(site, intro, back, audio_meta, video_meta=None):
         f"- Full transcript of the preview: {BASE}/book-source/preview/transcript.md",
         f"- Captions: {BASE}/videos/book-preview.vtt",
         f"- Chapters: {BASE}/videos/book-preview-chapters.json",
-        f"- Scene scripts: {BASE}/book-source/preview/scenes/",
+        f"- Scene scripts: {BASE}/book-source/preview/scene-scripts.md",
         f"- Cover brief: {BASE}/book-source/cover/PROMPT.md",
         f"- Site index: {u['llms']}",
         f"- Full site text: {BASE}/llms-full.txt",
@@ -785,7 +786,7 @@ def write_llms_txt(site, series, extras=None, book_extra_lines=None):
         f"- [Preview transcript]({BASE}/book-source/preview/transcript.md): full spoken text, with timestamps",
         f"- [Preview captions]({BASE}/videos/book-preview.vtt): WebVTT for the videobook",
         f"- [Preview chapters]({BASE}/videos/book-preview-chapters.json): chapter titles and start times",
-        f"- [Preview scene scripts]({BASE}/book-source/preview/scenes/): one markdown file per scene",
+        f"- [Preview scene scripts]({BASE}/book-source/preview/scene-scripts.md): one markdown file per scene",
         *_chapter_llms_lines(site),
         f"- [Cover brief]({BASE}/book-source/cover/PROMPT.md): how to describe or rebuild the cover",
         f"- [How this book is edited]({BASE}/book/editorial-policy/index.md): editorial policy — conflicting recollections, how claims and sources are tracked, a per-edition changelog of changed claims and sources, and a privacy note for Google Analytics 4 on the site",
@@ -805,6 +806,23 @@ def write_llms_txt(site, series, extras=None, book_extra_lines=None):
             lines.append(f"- [{title}]({BASE}/{rel}): {blurb}")
         lines.append("")
     write(site, "llms.txt", "\n".join(lines) + "\n")
+
+def excerpt_links(text, source):
+    """Keep inline Markdown file links usable when moving an excerpt to the site root."""
+    return re.sub(r"\]\((?![#/])([^()\s]+)\)",
+                  lambda match: "](" + urljoin(f"{BASE}/{source}", match[1]) + ")", text)
+
+
+def write_scene_index(site, chapters):
+    lines = ["# Preview scene scripts", ""]
+    for chapter in chapters:
+        path = f"book-source/preview/scenes/{chapter['id']}.md"
+        if not os.path.isfile(os.path.join(site, path)):
+            raise FileNotFoundError(path)
+        minutes, seconds = divmod(int(chapter["start_seconds"]), 60)
+        lines.append(f"- {minutes}:{seconds:02d} [{chapter['title']}]({BASE}/{path})")
+    write(site, "book-source/preview/scene-scripts.md", "\n".join(lines))
+
 
 def write_llms_full(site, series, intro, back):
     """A longer, still public, index: cover, intro, transcript, lesson list. Staging is omitted."""
@@ -846,6 +864,7 @@ def write_llms_full(site, series, intro, back):
     for para in back or []:
         lines += [para, ""]
     if chapters:
+        write_scene_index(site, chapters)
         lines += ["## Preview chapters", ""]
         for ch in chapters:
             start = ch.get("start_seconds", 0)
@@ -854,12 +873,12 @@ def write_llms_full(site, series, intro, back):
         lines.append("")
         lines += [
             f"Captions: {BASE}/videos/book-preview.vtt",
-            f"Scene scripts: {BASE}/book-source/preview/scenes/",
+            f"Scene scripts: {BASE}/book-source/preview/scene-scripts.md",
             f"How to rebuild the preview: {BASE}/book-source/preview/REBUILD.md",
             "",
         ]
     if transcript:
-        lines += [transcript, ""]
+        lines += [excerpt_links(transcript, "book-source/preview/transcript.md"), ""]
     chapter_text = _book_chapters().llms_full_md(site)
     if chapter_text:
         lines += [chapter_text.rstrip(), ""]
@@ -877,12 +896,12 @@ def write_llms_full(site, series, intro, back):
         lines.append("")
     for section in ("software-engineering-301", "software-engineering-401", "software-engineering-501", "about"):
         with open(os.path.join(site, section, "index.md"), encoding="utf-8") as page:
-            lines += [f"Source: {BASE}/{section}/index.md", "", page.read().strip(), ""]
+            lines += [f"Source: {BASE}/{section}/index.md", "", excerpt_links(page.read().strip(), f"{section}/index.md"), ""]
     spec_rel = "software-engineering-301/orchestrate-assistant-bots/render-job-spec.md"
     spec_path = os.path.join(site, spec_rel)
     if os.path.isfile(spec_path):
         with open(spec_path, encoding="utf-8") as page:
-            lines += [f"Source: {BASE}/{spec_rel}", "", page.read().strip(), ""]
+            lines += [f"Source: {BASE}/{spec_rel}", "", excerpt_links(page.read().strip(), spec_rel), ""]
     lines += [
         "## Also on this site",
         "",
