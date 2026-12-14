@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>book-v0.3 scene scripts — Clark Huang</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="help" href="AGENTS.md">
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+
+</head>
+<body>
+<main class="wrap">
+<p><a href="/book/">Silicon Valley C Players</a></p>
+<h1>book-v0.3 scene scripts</h1>
+<ul>
+<li><a href="01_disclaimer.md">01 · Fair warning</a></li>
+<li><a href="02_title.md">02 · Silicon Valley C Players</a></li>
+<li><a href="03_middle.md">03 · The middle of the book</a></li>
+<li><a href="04_myth.md">04 · The A-player myth</a></li>
+<li><a href="05_outside.md">05 · What people saw</a></li>
+<li><a href="05_straight.md">05 · The straight-line myth</a></li>
+<li><a href="06_c_player.md">06 · A C player</a></li>
+<li><a href="07_platforms.md">07 · Platforms, not products</a></li>
+<li><a href="08_blocks.md">08 · Building blocks</a></li>
+<li><a href="09_kept_going.md">09 · I just kept going</a></li>
+<li><a href="10_turn.md">10 · The turn</a></li>
+<li><a href="11_ladder.md">11 · The abstraction ladder</a></li>
+<li><a href="11_thesis.md">11 · The thesis</a></li>
+<li><a href="12_how_to.md">12 · How to work now</a></li>
+<li><a href="13_bookend.md">13 · The story is still being written</a></li>
+<li><a href="14_close.md">14 · Coming in 2027</a></li>
+</ul>
+<p><a href="index.md">Markdown</a> · <a href="AGENTS.md">Agent instructions</a></p>
+</main>
+</body>
+</html>

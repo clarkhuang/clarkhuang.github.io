@@ -210,13 +210,13 @@ This replaces the [original hardware exercise](equipment.md) for v2. Never add t
 | [Inovelli Blue VZM31-SN](https://www.di-techo.com/products/vzm31-sn) | 18 | 67 | 1206 | R | Pilot two, confirm loads and neutral |
 | [SONOFF S31 Lite ZB US](https://sonoff.tech/en-us/products/sonoff-s31-lite-zb-smart-plug-us-type-zigbee-version) | 5 | 13 | 65 | V | Lamp loads and mesh routing |
 | Zigbee scene button SNZB-01P | 5 | 15 | 75 | A | Manual scene shortcuts |
-| [Aqara T1 temperature RH](https://www.wellbots.com/products/aqara-smart-home-temperature-and-humidity-sensor-t1) | 8 | 21 | 168 | R | Indoor dry locations |
-| [SONOFF motion SNZB-03P](https://www.lowes.com/pd/SONOFF-SNZB-03P-Zigbee-Motion-Sensor-3-Years-Battery-Life-for-Alert-System-and-Automations-Wireless-Motion-Detector/5019557241) | 6 | 15 | 90 | R | Shared spaces only |
+| [Aqara T1 temperature RH](https://www.aqara.com/en/product/temperature-and-humidity-sensor-t1/) | 8 | 21 | 168 | R | Indoor dry locations |
+| [SONOFF motion SNZB-03P](https://sonoff.tech/products/sonoff-zigbee-motion-sensor-snzb-03p) | 6 | 15 | 90 | R | Shared spaces only |
 | [SONOFF contact SNZB-04P](https://sonoff.tech/products/sonoff-zigbee-door-window-sensor-snzb-04p) | 12 | 16 | 192 | A | Check mounting clearance |
 | [Zooz ZSE42 water detector](https://www.thesmartesthouse.com/products/zooz-z-wave-plus-700-series-xs-water-leak-sensor-zse42) | 10 | 26 | 260 | R | Basins and leak points |
 | ESP32 SCD41 CO2 kit | 2 | 65 | 130 | A | Office and gym |
 | ESP32 DS18B20 probe kit | 2 | 30 | 60 | A | Appliance trend only |
-| [Schlage Connect BE469ZP](https://www.wayfair.com/Schlage--Schlage-Connect-ZWave-Plus-Smart-Deadbolt-with-Camelot-Trim-BE469ZPCAM605-L7400-K~XSJ10674.html) | 2 | 247 | 494 | R | Fit, egress and user-code checks |
+| [Schlage Connect BE469ZP](https://www.schlage.com/en/home/products/BE469ZPCAMFFF.html) | 2 | 247 | 494 | R | Fit, egress and user-code checks |
 | [Zooz ZSE43 tilt](https://www.di-techo.com/products/zse43-800lr) | 3 | 51 | 153 | R | Overhead door status only |
 | [Reolink RLC-810A](https://reolink.com/product/rlc-810a/) | 5 | 100 | 500 | V | Outdoor. No audio |
 | [Reolink D340P PoE](https://www.bhphotovideo.com/c/product/1959836-REG/reolink_vdb2k01wd_d340p_smart_2k_wired.html/reviews) | 1 | 129 | 129 | R | Cable and chime check |
