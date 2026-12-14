@@ -409,6 +409,8 @@ def write_home_twin(site, series, bio_html, extra_md=""):
         f"HTML page: {u['page']}",
         "",
         md_prompt_blurb(path),
+        "Learn how to work with AI from the first question to a running app. Six free courses and hands-on labs show you how to check the result at every step. In Silicon Valley C Players, fictional career stories lead into the engineering behind this site. Explore the OpenBook preview, then see how to adapt the site for your own project.",
+        "",
         bio,
         "",
         "Learn AI engineering by building something you can use. These free courses and labs are for curious individuals, nonprofits with limited resources, sole proprietors, and small businesses. Bring a real task, such as filling a volunteer shift or tracking a booking. Clark Huang plans to fund a nonprofit foundation alongside donors so approved builders can also run what they make on shared infrastructure. [Follow the project from today’s courses to the proposed foundation.](/about/)",
