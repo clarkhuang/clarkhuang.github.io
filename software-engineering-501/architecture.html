@@ -107,7 +107,7 @@
 <p><strong>Port and power check.</strong> Use one SFP+ port for the gateway link. Three APs use three multigigabit ports. Five cameras plus the doorbell use six ports. One Studio, a recorder if needed and two wired desks bring the total to 13 of 16 copper ports. Three APs at 21 W plus six illustrative 12 W camera loads give 135 W against the 180 W switch budget. Confirm actual maximum camera consumption, including infrared, and UPS runtime under load. The gateway and switch remain common failure points. Active calls may drop during a WAN change. Test a fresh call and outbound relay reconnection.</p>
 <h3 id="private-addressing-and-dns">Private addressing and DNS</h3>
 <p>Use UniFi DHCP reservations for infrastructure and a client pool such as .100–.219. Each illustrative /24 uses .1 for the gateway. Check VPN subnet overlap first. Apply equivalent IPv4 and IPv6 restrictions. Default to denying traffic between zones. Add only documented exceptions, including required DHCP, DNS and time services.</p>
-<div style="overflow-x:auto"><table>
+<div tabindex="0" style="overflow-x:auto"><table>
 <thead>
 <tr>
 <th>Zone</th>
@@ -157,7 +157,7 @@
 <h2 id="06-invite-someone-without-sharing-the-house">06 · Invite someone without sharing the house</h2>
 <p><a href="guest-access.svg"><img style="width:100%;height:auto" width="1440" height="900" alt="Owner invites a Gmail account. A matching account gets only specified actions until expiry, with car access handled separately." src="guest-access.svg" /></a></p>
 <p>Use Google OpenID Connect for personal accounts. Ask for identity and email only. Create a one-time invitation with a random token, store its hash and expire unused invites. Use the authorization code flow with PKCE, state and nonce. Check the Google signature, issuer, audience, expiry and nonce server-side. Require the verified Gmail address to match the invitation, then bind the local identity to issuer and subject. A forwarded link alone grants nothing. Google authenticates the account. Our service grants each permission.</p>
-<div style="overflow-x:auto"><table>
+<div tabindex="0" style="overflow-x:auto"><table>
 <thead>
 <tr>
 <th>Example role</th>
