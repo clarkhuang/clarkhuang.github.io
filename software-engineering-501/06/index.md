@@ -10,7 +10,7 @@ Use a Flutter room view, REST actions and real-time event updates. Show requeste
 
 **Pass when** stale sensor data produces an unknown status and a manual override survives the next automation cycle.
 
-**Guest challenge.** Implement a [two-hour gym invitation](../architecture.md#06-invite-someone-without-sharing-the-house) using personal Google sign-in. Deny a forwarded link, unauthorized entry and a queued command that outlives the grant.
+**Guest challenge.** Implement a [two-hour gym invitation](../architecture.html#06-invite-someone-without-sharing-the-house) using personal Google sign-in. Deny a forwarded link, unauthorized entry and a queued command that outlives the grant.
 
 ## Transcript
 

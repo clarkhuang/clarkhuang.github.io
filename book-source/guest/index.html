@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Guest story sources — Clark Huang</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="help" href="AGENTS.md">
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+
+</head>
+<body>
+<main class="wrap">
+<p><a href="/book/">Silicon Valley C Players</a></p>
+<h1>Guest story sources</h1>
+<ul>
+<li><a href="README.md">Submission guide</a></li>
+<li><a href="../../book/guest/index.html">Published guest stories</a></li>
+</ul>
+<p><a href="index.md">Markdown</a> · <a href="AGENTS.md">Agent instructions</a></p>
+</main>
+</body>
+</html>

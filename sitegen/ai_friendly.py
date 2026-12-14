@@ -287,6 +287,14 @@ def write_lesson_twins(site, skey, series, lesson):
     if link := lesson.get("further_reading"):
         bits += ["", f'[{link["title"]}]({BASE}{link["path"]})']
     tr = transcript_md(lesson.get("script"))
+    if not tr:
+        # Render scripts for early recordings only exist on the build machine.
+        twin = os.path.join(site, skey, lesson["slug"], "index.md")
+        if os.path.isfile(twin):
+            with open(twin, encoding="utf-8") as source:
+                prior = re.search(r"^## Transcript$.*?(?=^## |\Z)", source.read(), re.M | re.S)
+            if prior:
+                tr = prior.group()
     if tr:
         bits += ["", tr.rstrip()]
     rel = _related_lessons({**series, "_skey": skey}, lesson)
@@ -774,13 +782,16 @@ def write_llms_txt(site, series, extras=None, book_extra_lines=None):
         for k, t in enumerate(s.get("soon") or [], start=len(s["lessons"]) + 1):
             lines.append(f"- Lesson {k}: {t} (coming soon)")
         lines.append("")
+    # These course publishers maintain their own summaries, labs and guides.
+    with open(os.path.join(site, "llms.txt"), encoding="utf-8") as source:
+        prior = source.read()
+    def course_lines(*numbers):
+        prefixes = [f"{BASE}/software-engineering-{n}/" for n in numbers]
+        return [line for line in prior.splitlines() if any(url in line for url in prefixes)]
+
+    lines.extend(course_lines(301, 401))
+    lines.append("")
     lines += [
-        '- [SE 301 local AI playbook](https://clarkhuang.github.io/software-engineering-301/index.md): Ten numbered local AI labs. Lab 10 stays reserved for the Studio’s arrival. A planned assistant-bot lab is not live. Try a real job on your current machine and measure its cost and usefulness before upgrading.',
-        '- [SE 301 planned lab: Orchestrate assistant bots on the Studio](https://clarkhuang.github.io/software-engineering-301/index.md#planned-lab-orchestrate-assistant-bots-on-the-studio): Planned, not live. Candidate ways for assistant bots to reach the ordered M5 Ultra Mac Studio, with one gateway key per bot, shared job state in PostgreSQL, and a queue that protects one interactive slot. The sample house walkthrough has a CPU-only baseline measured on 2026-11-28. Apple Silicon figures are estimates to measure in February 2027.',
-        '- [SE 301 sample house walkthrough](https://clarkhuang.github.io/software-engineering-301/orchestrate-assistant-bots/render-job-spec.md): Generic GPU and media job spec for the planned Studio lab. CPU-only baseline measured 2026-11-28 on a separate host. Apple Silicon numbers are estimates for February 2027.',
-        '- [SE 301 Lesson 1: Size the model, then run the first endpoint](https://clarkhuang.github.io/software-engineering-301/01-size-the-model-run-the-first-endpoint/index.md): Weight floor, one local loopback endpoint, and a copy-paste install prompt for Apple silicon and for Windows or Linux.',
-        "",
-        '- [SE 401 goals and lab outline](https://clarkhuang.github.io/software-engineering-401/index.md): Proposed course in building, running and handing off applications.', "",
         "## Book",
         "",
         f"- [Silicon Valley C Players (preview)]({BASE}/book/index.md): a free OpenBook (audiobook and videobook preview), coming in 2027. An embellished fictional dramatization; the narrator is Charlie Hack; the how-to-work-with-AI half is nonfiction. Written and interviewed by AI. Greg Glassman noticed that the fittest person on earth might rank only in the 75th percentile at any single event. Good at everything beats best at one thing. That's a C player, and it's why C players, the ones who keep stacking fundamentals and never stop, end up outlasting the A players.",
@@ -806,6 +817,10 @@ def write_llms_txt(site, series, extras=None, book_extra_lines=None):
         for rel, title, blurb in extras:
             lines.append(f"- [{title}]({BASE}/{rel}): {blurb}")
         lines.append("")
+    for line in course_lines(501):
+        if not line.startswith("- "):
+            lines.append("")
+        lines.append(line)
     write(site, "llms.txt", "\n".join(lines) + "\n")
 
 def excerpt_links(text, source):

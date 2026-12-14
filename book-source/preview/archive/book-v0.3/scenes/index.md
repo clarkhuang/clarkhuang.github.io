@@ -1,0 +1,18 @@
+# book-v0.3 scene scripts
+
+- [01 · Fair warning](01_disclaimer.md)
+- [02 · Silicon Valley C Players](02_title.md)
+- [03 · The middle of the book](03_middle.md)
+- [04 · The A-player myth](04_myth.md)
+- [05 · What people saw](05_outside.md)
+- [05 · The straight-line myth](05_straight.md)
+- [06 · A C player](06_c_player.md)
+- [07 · Platforms, not products](07_platforms.md)
+- [08 · Building blocks](08_blocks.md)
+- [09 · I just kept going](09_kept_going.md)
+- [10 · The turn](10_turn.md)
+- [11 · The abstraction ladder](11_ladder.md)
+- [11 · The thesis](11_thesis.md)
+- [12 · How to work now](12_how_to.md)
+- [13 · The story is still being written](13_bookend.md)
+- [14 · Coming in 2027](14_close.md)

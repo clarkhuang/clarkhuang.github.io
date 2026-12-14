@@ -171,19 +171,20 @@ def catalog_series(dur=None, dates=None, chapters=None):
 
 
 def update_lessons_json(data=None, write=True):
-    """Insert or replace the SE 301 series in lessons.json. Used by this script and by gen.py."""
+    """Insert or replace the SE 301 series in lessons.json. Preserve independently published siblings."""
     path = os.path.join(site_root(), "lessons.json")
     if data is None:
         data = json.load(open(path, encoding="utf-8"))
     series = catalog_series()
     if not series:
         return data
-    data["series"] = [s for s in data.get("series", []) if s.get("id") != "se301"]
-    ids = [s.get("id") for s in data["series"]]
-    if "se201" in ids:
-        data["series"].insert(ids.index("se201") + 1, series)
+    groups = data.setdefault("series", [])
+    ids = [group["id"] for group in groups]
+    if "se301" in ids:
+        rows = groups[ids.index("se301")]["lessons"]
+        rows[:] = series["lessons"] + [row for row in rows if row["id"] != "se301/01"]
     else:
-        data["series"].append(series)
+        groups.insert(ids.index("se201") + 1 if "se201" in ids else len(groups), series)
     if write:
         with open(path, "w", encoding="utf-8") as handle:
             json.dump(data, handle, indent=2, ensure_ascii=False)

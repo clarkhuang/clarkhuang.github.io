@@ -236,12 +236,14 @@ def write_robots_and_sitemap(series):
         urls.append(f"{BASE}/{skey}/")
         for l in s["lessons"]:
             urls.append(f"{BASE}/{skey}/{l['slug']}/")
-    # The SE 301 playbook is prose, not a content.json series. Keep its Lesson 1 page in the sitemap.
-    for extra in ("/software-engineering-301/", "/software-engineering-301/01-size-the-model-run-the-first-endpoint/"):
-        if os.path.isdir(os.path.join(SITE, extra.strip("/"))):
-            urls.append(BASE + extra)
+    # Independent course publishers maintain their own pages and guides.
+    with open(os.path.join(SITE, "sitemap.xml"), encoding="utf-8") as previous:
+        for url in re.findall(r"<loc>([^<]+)</loc>", previous.read()):
+            if url.startswith(tuple(BASE + f"/software-engineering-{n}/" for n in (301, 401, 501))):
+                if url not in urls and os.path.exists(SITE + url[len(BASE):]):
+                    urls.append(url)
     spec = "/software-engineering-301/orchestrate-assistant-bots/render-job-spec.md"
-    if os.path.isfile(os.path.join(SITE, spec.lstrip("/"))):
+    if BASE + spec not in urls and os.path.isfile(os.path.join(SITE, spec.lstrip("/"))):
         urls.append(BASE + spec)
     parts = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -449,12 +451,11 @@ def upnext(lessons, href, cls="upnext"):
     links = "".join(f'<a href="{href(l)}" data-lesson-link="{l["id"]}" hidden>Lesson {l["n"]}: {E(l["title"])}</a>' for l in lessons)
     return f'<p class="{cls}" data-next hidden>Up next: {links}</p>'
 
-def old_lessons_json():
-    try:
-        d = json.load(open(os.path.join(SITE, "lessons.json")))
-        return {l["id"]: l for s in d.get("series", []) for l in s.get("lessons", [])}
-    except (OSError, ValueError):
-        return {}
+def published_series():
+    # Independent publishers own their catalog records. Fail before writing any
+    # pages if their shared input is unreadable.
+    with open(os.path.join(SITE, "lessons.json"), encoding="utf-8") as source:
+        return json.load(source)["series"]
 
 def media_info(l, old):
     """Duration, chapters and poster for a video lesson. Missing media are reported, not fatal."""
@@ -466,14 +467,20 @@ def media_info(l, old):
     if dur is None: dur = l.get("duration")
     if dur is None: dur = (old.get(l["id"]) or {}).get("duration_seconds")
     if dur is None: warn(f"{l['id']}: no duration (ffprobe failed and no 'duration' given)")
-    return vpath, poster, (float(dur) if dur is not None else None), chapters(l)
+    ch = chapters(l)
+    if not ch and "chapters" not in l:
+        ch = [(c["start_seconds"], c["title"]) for c in old.get(l["id"], {}).get("chapters", [])]
+    return vpath, poster, (float(dur) if dur is not None else None), ch
 
 def build():
     global BIO
     SERIES = load_content(CONTENT)
     src = open(f"{SITE}/index.html").read()
     BIO = re.search(r'<p class="bio">.*?</p>', src, re.S).group(0)
-    old = old_lessons_json()
+    published = published_series()
+    old = {l["id"]: l for group in published for l in group["lessons"]}
+    if len(old) != sum(len(group["lessons"]) for group in published):
+        raise ValueError("Duplicate lesson ID in lessons.json")
     lessons_json = {"site": BASE, "generated_by": "AI processes, directed by Clark Huang", "series": []}
 
     for skey, s in SERIES.items():
@@ -724,12 +731,11 @@ def build():
                                "video_position": "vpos=<lesson id>@<version>:<seconds>[,...] (resume offer, cleared when the video ends)",
                                "last_visit": "last_visit=<unix seconds> (start of the most recent visit; first-party only)",
                                "visit_ref": "visit_ref=<unix seconds|first> (session cookie: frozen cutoff so New tags do not vanish mid-visit; a first visit shows no New tags)"}
-    # SE 301 is a hand-maintained playbook, not a content.json series.
-    _se301 = os.path.join(os.path.dirname(HERE), "lesson-sources", "se301-01")
-    if _se301 not in sys.path:
-        sys.path.insert(0, _se301)
-    import publish_page as se301_publish
-    se301_publish.update_lessons_json(lessons_json, write=False)
+    generated = {g["id"] for g in lessons_json["series"]}
+    lessons_json["series"].extend(g for g in published if g["id"] not in generated)
+    ids = [l["id"] for group in lessons_json["series"] for l in group["lessons"]]
+    if len(ids) != len(set(ids)) or old.keys() - set(ids):
+        raise ValueError("Rebuild would duplicate or remove published lessons")
     json.dump(lessons_json, open(f"{SITE}/lessons.json", "w"), indent=2, ensure_ascii=False)
     build_book()
     AF.write_llms_full(SITE, SERIES, INTRO, BACK)
@@ -749,7 +755,7 @@ def build():
     idx = os.path.join(HERE, "..", "scripts", "build_ai_index.py")
     if os.path.isfile(idx):
         subprocess.check_call([sys.executable, idx, "--search-only"], cwd=SITE)
-    print(f"ok: {sum(len(s['lessons']) for s in SERIES.values())} lesson pages in {SITE}" + (f", {len(WARN)} warning(s)" if WARN else ""))
+    print(f"ok: {len(ids)} lessons in the catalog at {SITE}" + (f", {len(WARN)} warning(s)" if WARN else ""))
 
 INTRO = [
  "Fair warning. This is an embellished fictional dramatization that may or may not be based on true stories. The narrator is a guy named Charlie Hack, and any resemblance to me is mostly coincidental. Names, characters, companies and events are fictitious, or used fictitiously.",
