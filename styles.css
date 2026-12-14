@@ -259,7 +259,7 @@ blockquote{margin:0 0 18px;padding:0;border:0;color:var(--text);font-family:var(
 .fmt{display:block;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;color:var(--text)}
 a.fmt:hover{border-color:var(--accent-line);text-decoration:none}
 .fmt p{color:var(--dim);font-size:14px;margin:0}
-.disclaimer{margin:0 0 18px;font-size:15px;color:var(--amber);font-style:italic}
+.disclaimer{margin:0 0 18px;max-width:var(--measure);font-size:15px;color:var(--amber);font-style:italic}
 .preview-lead{margin:0 0 22px}
 
 /* footer */
