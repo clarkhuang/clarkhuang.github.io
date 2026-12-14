@@ -43,7 +43,9 @@ for num,lesson in films.items():
     (dest/'index.md').write_text(md)
     (dest/'AGENTS.md').write_text('# SE 501 · '+title+'\n\nUse synthetic exercises only. Read ../AGENTS.md and index.md.\n\n'+rule+'\n')
     links=''.join(f'<li><a data-seek="{c["start_seconds"]}" data-target="lesson-video" href="{v}.mp4#t={c["start_seconds"]}">{clock(c["start_seconds"])} · {escape(c["title"])}</a></li>' for c in chapters)
-    def html(s):return markdown.markdown(s.replace('.md)','.html)').replace('.md#','.html#'))
+    def html(s):
+        rendered = markdown.markdown(s.replace('.md)', '.html)').replace('.md#', '.html#'))
+        return rendered.replace('<pre><code>', '<pre tabindex="0"><code>')
     body=f"""<p class="label"><a href="../">Software Engineering 501</a> / Lesson {num} of 10</p>
 <h1>{escape(title)}</h1><p>{escape(question)}</p>
 <div class="player"><video id="lesson-video" controls playsinline preload="metadata" width="1280" height="720" poster="{v}.jpg" data-lesson-id="{ident}" data-video-version="{version}" aria-label="{escape(title)}"><source src="{v}.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="{v}.vtt" default></video></div>

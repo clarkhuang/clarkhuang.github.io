@@ -41,7 +41,8 @@ for name, title in pages.items():
     for key in pages:
         s = s.replace(f"]({key}.md", f"]({key}.html")
     body = markdown.markdown(s, extensions=["tables", "toc"])
-    body = body.replace("<table>", '<div style="overflow-x:auto"><table>').replace("</table>", "</table></div>")
+    body = body.replace("<table>", '<div tabindex="0" style="overflow-x:auto"><table>').replace("</table>", "</table></div>")
+    body = body.replace('<pre><code>', '<pre tabindex="0"><code>')
     body = body.replace("<img ", '<img style="width:100%;height:auto" width="1440" height="900" ')
     gen.page(str(base / (name + ".html")), title + " — Software Engineering 501 — Clark Huang",
              "A voice-first home on one Mac Studio. Local engineering, dual internet connections and guest access.",

@@ -103,7 +103,7 @@ def md_to_html(md, indent="      "):
             while i < len(lines) and lines[i].strip().startswith("|"):
                 rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
                 i += 1
-            t = [f'{indent}<div class="table-wrap"><table class="chapter-list chapter-table">',
+            t = [f'{indent}<div class="table-wrap" tabindex="0"><table class="chapter-list chapter-table">',
                  f'{indent}  <thead><tr>' + "".join(f'<th scope="col">{_inline(h)}</th>' for h in head) + "</tr></thead>",
                  f"{indent}  <tbody>"]
             for r in rows:

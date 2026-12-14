@@ -136,7 +136,7 @@ def table_html(section):
     if has_lessons:
         heads.append("Site lessons")
     heads.append("Status")
-    rows = ["        <div class=\"table-wrap\">",
+    rows = ["        <div class=\"table-wrap\" tabindex=\"0\">",
             "        <table class=\"chapter-list\">",
             "          <thead><tr>" + "".join(f"<th>{E(h)}</th>" for h in heads) + "</tr></thead>",
             "          <tbody>"]
