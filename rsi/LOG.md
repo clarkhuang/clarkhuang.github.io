@@ -2,6 +2,57 @@
 
 One entry per weekly pass. Newest first.
 
+## 2026-12-14 — lesson transcripts, agent discovery gaps, book disclaimer measure
+
+### What I looked at
+
+- GA4 (production hostname, `/staging/` excluded, property timezone America/Detroit): Dec 7–13 had 151 views and 79 active users, against 64 and 35 for Nov 30–Dec 6. The top pages were home (26 views, 12 users), the SE 401 overview (21, 15), About (18, 18, with 28 seconds of total engagement), Chat Talks, Agents Act (16, 15), SE 501 (11, 4) and SE 301 (10, 3). The superseded `/software-engineering-401/01-build-the-baseline/` page still drew 10 views from 10 users; the current SE 401 Lesson 1 drew 5. These samples are small. GA4 chose the audit targets: SE 401 and SE 501 lessons share the transcript fix, and About is the most-visited page that agents could not find from `llms.txt`. Hypothesis to check after a full week in production: SE 401 and SE 501 lesson engagement time does not fall, and agent referrals to About appear. Page views alone cannot show transcript use.
+- Reader: Impeccable on SE 501 Lesson 4 (no earlier entry covered an SE 501 lesson) and the book page (earlier runs only ran the detector on it). I measured in headless Chrome (puppeteer-core with axe-core, from the shell) at 390px and 1440px against a local copy of `next-revision` on a free port, then against staging.
+- Agent: `llms.txt`, `llms-full.txt`, `sitemap.xml`, `search-index.json`, `lessons.json`, `check_discovery.py` and the SE 501 `index.md` guide list. A script compared every public HTML page (redirect and noindex pages skipped) against those four catalogs.
+- Content owner: open issues. `#291`, `#293`, `#294` and `#296` were filed today and already have fixes on `next-revision` (they stay open until `main`). `#298` (full regeneration shrinks the catalog to 45 lessons) and `#299` (archived preview links) need a decision from Clark and were left alone. I also worked through last week's "look at next time" list. Ask box placeholder contrast is fixed (`--dimmer` #5c6972 on #fffcf7, about 5.6:1). The home page no longer stacks three hero buttons on a phone. The Impeccable `line-length` hit on chapter 36 is gone.
+
+`npx impeccable` detector rules matched the playbook (cream palette advisory only). `claude -p --model fable` answered and was not rate-limited, but it was not needed for these patches. It warned that its sign-in expires between Dec 16 and Dec 19, 2026.
+
+### Scores
+
+Audited page: SE 501 Lesson 4. The book page was audited with it.
+
+| | Before | After |
+|---|---:|---:|
+| Accessibility | 3 | 4 |
+| Performance | 3 | 3 |
+| Theming | 3 | 4 |
+| Responsive design | 3 | 4 |
+| Implementation integrity | 3 | 3 |
+| **Impeccable audit** | **15/20** | **18/20** |
+| `check_site.py` errors | 0 | 0 |
+| Broken internal links | 0 | 0 |
+
+The SE 401 and SE 501 transcript summary was 28px tall at both widths, now 44px. The open transcript paragraph was 1064px wide at 1440px (about 130 characters a line), now 612px (about 75). Implementation integrity stays at 3 because those 20 pages still use a bare `<details>` from `lesson-sources/se401-series/package.py` and `lesson-sources/se501/films/publish.py`, not the shared `.transcript-wrap` markup. The fix is CSS that targets the bare element. The book page went from 17/20 to 18/20 (responsive 3 → 4). The detector's `line-length` hits there dropped from 1 to 0. Its `nested-cards` hit (the NEW banners and the preview panel) is a design call and was left alone. `test_watched_versions.py` passed 29 cases after every merge. `about_state.py --check`, `stamp_versions.py --check` and `check_discovery.py` are clean on the combined branch. axe at 390px and 1440px found no violations locally. On staging it reports only `region` on the skip link next to the staging banner.
+
+### What changed
+
+1. SE 401 and SE 501 lesson transcripts get the shared transcript panel, a 44px summary, a forced-colors marker and `--measure`. The change is CSS only. [Issue #300](https://github.com/clarkhuang/clarkhuang.github.io/issues/300). [PR #303](https://github.com/clarkhuang/clarkhuang.github.io/pull/303), merged.
+2. About is in `llms.txt` and `sitemap.xml`. It was in every header but in neither file. The ten SE 501 project guides are in `llms.txt` and `llms-full.txt`. `gen.py` and `ai_friendly.py` carry the About entry. `check_discovery.py` now fails if either gap returns: it failed before the patch and passes after. [Issue #301](https://github.com/clarkhuang/clarkhuang.github.io/issues/301). [PR #304](https://github.com/clarkhuang/clarkhuang.github.io/pull/304), merged.
+3. The book page's Fair warning paragraph is held to `--measure`. It had run about 96 characters a line at 1440px. [Issue #302](https://github.com/clarkhuang/clarkhuang.github.io/issues/302). [PR #305](https://github.com/clarkhuang/clarkhuang.github.io/pull/305), merged.
+
+No other session merged into `next-revision` during this pass. Staging deploy [49282911768](https://github.com/clarkhuang/clarkhuang.github.io/actions/runs/49282911768) succeeded. On https://clarkhuang.github.io/staging/ at 390px and 1440px I checked the home page, the book page, SE 501 Lesson 4 and SE 401 Lesson 2. None has horizontal scroll, and the transcript measurements above match. Over HTTP, staging serves the new stylesheet, plus About and the guides in `llms.txt` and `llms-full.txt`. Staging has no `sitemap.xml` (404, by design), so the sitemap change shows only after `main`. `main` was not touched.
+
+### Look at next time
+
+- SE 501 Lesson 4 shows 1:46 in the meta row and in `lessons.json`, but the player shows 1:45. Check how durations round across SE 401 and SE 501 (media length against the catalog) before changing anything.
+- Move SE 401 and SE 501 transcripts to the shared `.transcript-wrap` markup in their two lesson-source templates and pages. Then drop the bare-`details` CSS.
+- The phone header is 226px at 390px (brand, search and two rows of links). It scrolls away (`position: static`), and another session chose that layout on purpose. Only revisit it with GA4 evidence or Clark's say.
+- `styles.css?v=c83e66cba4` has not changed through several stylesheet edits. Confirm with Clark whether the cache key should be bumped when CSS changes.
+- `#298` and `#299` still need Clark.
+- The old SE 401 baseline page (`01-build-the-baseline`) got twice the views of the current Lesson 1 last week. Find where readers come from and whether that page points clearly to the current lesson.
+
+## 2026-12-12 — GA4-guided learner navigation review
+
+GA4 Home, Last 7 days as displayed on December 12, showed 48 active users and 65 views across the property. About had 16 views and Chat Talks, Agents Act had 11. These title-level counts guided page selection. They do not measure movement between the two pages. The About introduction mentioned a free lesson without linking to one. The proposed edit gives new readers a direct route to the potluck exercise. Check About and lesson views after the first full week in production. Verify the link directly while traffic remains small.
+
+At 390px and 1440px, Chrome opened the lesson from the revised About link. The home, About, Ask, AI Tips and lesson pages fit both viewports. Keyboard activation of a chapter sought and played the video at both widths. The chapter row already measured 44.75px high; its selected styling shifted the timestamp and title sideways. The CSS change removes that shift.
+
 ## 2026-12-07 — catalog gap, meta-row separators, reading measure
 
 ### What I looked at
@@ -140,9 +191,3 @@ Staging deploy run [46418197077](https://github.com/clarkhuang/clarkhuang.github
 - The book page, for a real contrast check rather than the detector’s player false positives.
 - Open issues that need Clark (`#65`, `#66`, `#192`) were not touched.
 - Do not run a full `gen.py` to finish the catalog. See the lesson in `rsi/PLAYBOOK.md`.
-
-## 2026-12-12 — GA4-guided learner navigation review
-
-GA4 Home, Last 7 days as displayed on December 12, showed 48 active users and 65 views across the property. About had 16 views and Chat Talks, Agents Act had 11. These title-level counts guided page selection. They do not measure movement between the two pages. The About introduction mentioned a free lesson without linking to one. The proposed edit gives new readers a direct route to the potluck exercise. Check About and lesson views after the first full week in production. Verify the link directly while traffic remains small.
-
-At 390px and 1440px, Chrome opened the lesson from the revised About link. The home, About, Ask, AI Tips and lesson pages fit both viewports. Keyboard activation of a chapter sought and played the video at both widths. The chapter row already measured 44.75px high; its selected styling shifted the timestamp and title sideways. The CSS change removes that shift.
