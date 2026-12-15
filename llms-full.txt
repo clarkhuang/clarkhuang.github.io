@@ -2352,3 +2352,17 @@ Project guides: [Architecture diagrams](https://clarkhuang.github.io/software-en
 - [Connect home equipment](https://clarkhuang.github.io/software-engineering-601/systems.md)
 - [Dispatch a vacuum from camera evidence](https://clarkhuang.github.io/software-engineering-601/cleaning.md)
 - [Run the household simulator](https://clarkhuang.github.io/software-engineering-601/replay.md)
+
+## [SE 701 · Ambient intelligence](https://clarkhuang.github.io/software-engineering-701/index.md)
+- [01 · Draw the boundary of an aware home](https://clarkhuang.github.io/software-engineering-701/01/index.md) — At 7:10 a kitchen sensor reports water. The Mac Studio is restarting. What should still happen?
+- [02 · Give each observation an expiry time](https://clarkhuang.github.io/software-engineering-701/02/index.md) — The kitchen reported a dry floor at 07:00. Its next update never arrived. Can the dashboard still show green at 07:10?
+- [03 · Listen for an event without keeping a conversation](https://clarkhuang.github.io/software-engineering-701/03/index.md) — A short sound in the kitchen resembles an alarm. A television in the next room plays the same tone. What evidence belongs in the household log?
+- [04 · Give the house a limited view](https://clarkhuang.github.io/software-engineering-701/04/index.md) — A package disappears from a camera image when someone opens the door. Has it been collected?
+- [05 · Detect presence without identifying people](https://clarkhuang.github.io/software-engineering-701/05/index.md) — A reading chair is occupied, but the person sitting there has hardly moved. Should the lights turn off?
+- [06 · Remember incidents without inventing a story](https://clarkhuang.github.io/software-engineering-701/06/index.md) — Three microphones report a tone, a resident presses a help button and a controller restarts. How many incidents should the assistant summarize?
+- [07 · Respond to a possible emergency](https://clarkhuang.github.io/software-engineering-701/07/index.md) — The simulator reports a possible fall. A room speaker asks whether help is needed. Nobody answers. What happens if speech recognition has failed?
+- [08 · Choose when and where to speak](https://clarkhuang.github.io/software-engineering-701/08/index.md) — A guest is in the kitchen when the morning briefing begins. The assistant knows about a delivery, a private appointment and a low freezer temperature. What should it say aloud?
+- [09 · Coordinate devices without conflicting commands](https://clarkhuang.github.io/software-engineering-701/09/index.md) — Apple Home requests a light change. A Google Home routine changes the same light. Someone then uses the wall switch. Which instruction should survive?
+- [10 · Make privacy a working control](https://clarkhuang.github.io/software-engineering-701/10/index.md) — A guest asks for microphones to be turned off. The dashboard changes to “private.” How would the guest know whether collection actually stopped?
+- [11 · Take the system offline in stages](https://clarkhuang.github.io/software-engineering-701/11/index.md) — A storm interrupts the internet. Then the Studio stops, a sensor loses power and the home controller reboots. Which services can you still demonstrate?
+- [12 · Capstone · Operate the home for one simulated day](https://clarkhuang.github.io/software-engineering-701/12/index.md) — Can a local software factory build an assistant that knows when to act, when to ask and when it has too little evidence?

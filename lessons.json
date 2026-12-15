@@ -3709,6 +3709,511 @@
           "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se601"
         }
       ]
+    },
+    {
+      "id": "se701",
+      "title": "Software Engineering 701",
+      "subtitle": "Ambient intelligence",
+      "format": "video",
+      "status": "available",
+      "summary": "Build a simulated home that notices changes, respects privacy and keeps essential functions independent of AI.",
+      "page": "https://clarkhuang.github.io/software-engineering-701/",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-701/index.md",
+      "agents_url": "https://clarkhuang.github.io/software-engineering-701/AGENTS.md",
+      "lessons": [
+        {
+          "id": "se701/01",
+          "number": 1,
+          "title": "Draw the boundary of an aware home",
+          "status": "available",
+          "summary": "At 7:10 a kitchen sensor reports water. The Mac Studio is restarting. What should still happen?",
+          "rule": "Give every essential function an owner that works without the AI.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/01/",
+          "video_url": "https://clarkhuang.github.io/videos/se701-01.mp4",
+          "video_version": "49b0f3f3",
+          "watched_key": "se701/01@49b0f3f3",
+          "poster_url": "https://clarkhuang.github.io/videos/se701-01.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/01/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/01/AGENTS.md",
+          "duration_seconds": 81.3,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "A wet floor",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Three owners",
+              "start_seconds": 11.808
+            },
+            {
+              "title": "During restart",
+              "start_seconds": 33.391
+            },
+            {
+              "title": "Remove one dependency",
+              "start_seconds": 47.575
+            },
+            {
+              "title": "What survives?",
+              "start_seconds": 66.799
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se701-01.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se701"
+        },
+        {
+          "id": "se701/02",
+          "number": 2,
+          "title": "Give each observation an expiry time",
+          "status": "available",
+          "summary": "The kitchen reported a dry floor at 07:00. Its next update never arrived. Can the dashboard still show green at 07:10?",
+          "rule": "Preserve the observation time, source and expiry of every reading.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/02/",
+          "video_url": "https://clarkhuang.github.io/videos/se701-02.mp4",
+          "video_version": "4f6f1181",
+          "watched_key": "se701/02@4f6f1181",
+          "poster_url": "https://clarkhuang.github.io/videos/se701-02.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/02/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/02/AGENTS.md",
+          "duration_seconds": 87.06,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "The missing reading",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Two clocks",
+              "start_seconds": 13.848
+            },
+            {
+              "title": "A late delivery",
+              "start_seconds": 32.736
+            },
+            {
+              "title": "Replay the timeline",
+              "start_seconds": 51.96
+            },
+            {
+              "title": "Two separate states",
+              "start_seconds": 70.848
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se701-02.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se701"
+        },
+        {
+          "id": "se701/03",
+          "number": 3,
+          "title": "Listen for an event without keeping a conversation",
+          "status": "available",
+          "summary": "A short sound in the kitchen resembles an alarm. A television in the next room plays the same tone. What evidence belongs in the household log?",
+          "rule": "Keep the smallest useful event record and discard unneeded audio.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/03/",
+          "video_url": "https://clarkhuang.github.io/videos/se701-03.mp4",
+          "video_version": "0bee3483",
+          "watched_key": "se701/03@0bee3483",
+          "poster_url": "https://clarkhuang.github.io/videos/se701-03.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/03/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/03/AGENTS.md",
+          "duration_seconds": 88.41,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "A familiar tone",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Separate the paths",
+              "start_seconds": 14.184
+            },
+            {
+              "title": "Keep less",
+              "start_seconds": 31.728
+            },
+            {
+              "title": "Six test clips",
+              "start_seconds": 50.28
+            },
+            {
+              "title": "Check the source",
+              "start_seconds": 71.863
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se701-03.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se701"
+        },
+        {
+          "id": "se701/04",
+          "number": 4,
+          "title": "Give the house a limited view",
+          "status": "available",
+          "summary": "A package disappears from a camera image when someone opens the door. Has it been collected?",
+          "rule": "Report what was visible and mark gaps in the view as unknown.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/04/",
+          "video_url": "https://clarkhuang.github.io/videos/se701-04.mp4",
+          "video_version": "2eb4bca0",
+          "watched_key": "se701/04@2eb4bca0",
+          "poster_url": "https://clarkhuang.github.io/videos/se701-04.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/04/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/04/AGENTS.md",
+          "duration_seconds": 75.6,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "Where is the box?",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Draw the porch",
+              "start_seconds": 10.128
+            },
+            {
+              "title": "Describe the evidence",
+              "start_seconds": 27.672
+            },
+            {
+              "title": "Add a fourth frame",
+              "start_seconds": 42.88
+            },
+            {
+              "title": "Avoid guessing",
+              "start_seconds": 61.432
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se701-04.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se701"
+        },
+        {
+          "id": "se701/05",
+          "number": 5,
+          "title": "Detect presence without identifying people",
+          "status": "available",
+          "summary": "A reading chair is occupied, but the person sitting there has hardly moved. Should the lights turn off?",
+          "rule": "Separate occupancy, movement and identity in both the data model and the interface.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/05/",
+          "video_url": "https://clarkhuang.github.io/videos/se701-05.mp4",
+          "video_version": "1534ba6e",
+          "watched_key": "se701/05@1534ba6e",
+          "poster_url": "https://clarkhuang.github.io/videos/se701-05.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/05/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/05/AGENTS.md",
+          "duration_seconds": 79.65,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "The quiet chair",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Three different signals",
+              "start_seconds": 12.144
+            },
+            {
+              "title": "Choose the least intrusive view",
+              "start_seconds": 29.352
+            },
+            {
+              "title": "Try two people",
+              "start_seconds": 46.896
+            },
+            {
+              "title": "When readings expire",
+              "start_seconds": 63.438
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se701-05.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se701"
+        },
+        {
+          "id": "se701/06",
+          "number": 6,
+          "title": "Remember incidents without inventing a story",
+          "status": "available",
+          "summary": "Three microphones report a tone, a resident presses a help button and a controller restarts. How many incidents should the assistant summarize?",
+          "rule": "Group related evidence without erasing its source or claiming a cause.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/06/",
+          "video_url": "https://clarkhuang.github.io/videos/se701-06.mp4",
+          "video_version": "e0a0e044",
+          "watched_key": "se701/06@e0a0e044",
+          "poster_url": "https://clarkhuang.github.io/videos/se701-06.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/06/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/06/AGENTS.md",
+          "duration_seconds": 84.73,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "One event or four?",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Keep three records",
+              "start_seconds": 14.52
+            },
+            {
+              "title": "Time is a clue",
+              "start_seconds": 30.728
+            },
+            {
+              "title": "Replay one packet",
+              "start_seconds": 46.937
+            },
+            {
+              "title": "Write the handoff",
+              "start_seconds": 68.52
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se701-06.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se701"
+        },
+        {
+          "id": "se701/07",
+          "number": 7,
+          "title": "Respond to a possible emergency",
+          "status": "available",
+          "summary": "The simulator reports a possible fall. A room speaker asks whether help is needed. Nobody answers. What happens if speech recognition has failed?",
+          "rule": "Keep emergency response independent of inference, voice recognition and internet access wherever the qualified system supports it.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/07/",
+          "video_url": "https://clarkhuang.github.io/videos/se701-07.mp4",
+          "video_version": "b6fcae17",
+          "watched_key": "se701/07@b6fcae17",
+          "poster_url": "https://clarkhuang.github.io/videos/se701-07.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/07/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/07/AGENTS.md",
+          "duration_seconds": 97.85,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "Nobody answers",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Plan ahead",
+              "start_seconds": 18.552
+            },
+            {
+              "title": "Silence is ambiguous",
+              "start_seconds": 38.802
+            },
+            {
+              "title": "Rehearse on paper",
+              "start_seconds": 55.01
+            },
+            {
+              "title": "After a restart",
+              "start_seconds": 79.97
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se701-07.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se701"
+        },
+        {
+          "id": "se701/08",
+          "number": 8,
+          "title": "Choose when and where to speak",
+          "status": "available",
+          "summary": "A guest is in the kitchen when the morning briefing begins. The assistant knows about a delivery, a private appointment and a low freezer temperature. What should it say aloud?",
+          "rule": "Choose the audience and delivery channel before composing the message.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/08/",
+          "video_url": "https://clarkhuang.github.io/videos/se701-08.mp4",
+          "video_version": "83d62a00",
+          "watched_key": "se701/08@83d62a00",
+          "poster_url": "https://clarkhuang.github.io/videos/se701-08.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/08/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/08/AGENTS.md",
+          "duration_seconds": 85.76,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "A guest in the kitchen",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Choose the audience",
+              "start_seconds": 14.875
+            },
+            {
+              "title": "Separate input from output",
+              "start_seconds": 35.792
+            },
+            {
+              "title": "Interrupt delivery",
+              "start_seconds": 54.344
+            },
+            {
+              "title": "Track the outcome",
+              "start_seconds": 69.219
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se701-08.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se701"
+        },
+        {
+          "id": "se701/09",
+          "number": 9,
+          "title": "Coordinate devices without conflicting commands",
+          "status": "available",
+          "summary": "Apple Home requests a light change. A Google Home routine changes the same light. Someone then uses the wall switch. Which instruction should survive?",
+          "rule": "Assign one automation owner per behavior and respect manual overrides.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/09/",
+          "video_url": "https://clarkhuang.github.io/videos/se701-09.mp4",
+          "video_version": "a967f7be",
+          "watched_key": "se701/09@a967f7be",
+          "poster_url": "https://clarkhuang.github.io/videos/se701-09.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/09/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/09/AGENTS.md",
+          "duration_seconds": 84.42,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "Three competing requests",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "One physical light",
+              "start_seconds": 14.875
+            },
+            {
+              "title": "Who owns the change?",
+              "start_seconds": 35.458
+            },
+            {
+              "title": "Late acknowledgements",
+              "start_seconds": 50.333
+            },
+            {
+              "title": "Respect the override",
+              "start_seconds": 68.213
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se701-09.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se701"
+        },
+        {
+          "id": "se701/10",
+          "number": 10,
+          "title": "Make privacy a working control",
+          "status": "available",
+          "summary": "A guest asks for microphones to be turned off. The dashboard changes to “private.” How would the guest know whether collection actually stopped?",
+          "rule": "Enforce consent at collection, storage and playback, and test withdrawal.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/10/",
+          "video_url": "https://clarkhuang.github.io/videos/se701-10.mp4",
+          "video_version": "7dd1ff70",
+          "watched_key": "se701/10@7dd1ff70",
+          "poster_url": "https://clarkhuang.github.io/videos/se701-10.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/10/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/10/AGENTS.md",
+          "duration_seconds": 86.08,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "A guest asks for privacy",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Map each room",
+              "start_seconds": 14.875
+            },
+            {
+              "title": "Stop at the source",
+              "start_seconds": 36.458
+            },
+            {
+              "title": "Withdraw consent",
+              "start_seconds": 52.333
+            },
+            {
+              "title": "A disconnected sensor",
+              "start_seconds": 67.875
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se701-10.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se701"
+        },
+        {
+          "id": "se701/11",
+          "number": 11,
+          "title": "Take the system offline in stages",
+          "status": "available",
+          "summary": "A storm interrupts the internet. Then the Studio stops, a sensor loses power and the home controller reboots. Which services can you still demonstrate?",
+          "rule": "Test each dependency separately and reject expired work on recovery.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/11/",
+          "video_url": "https://clarkhuang.github.io/videos/se701-11.mp4",
+          "video_version": "2be42397",
+          "watched_key": "se701/11@2be42397",
+          "poster_url": "https://clarkhuang.github.io/videos/se701-11.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/11/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/11/AGENTS.md",
+          "duration_seconds": 86.73,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "A storm interrupts service",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Start with a baseline",
+              "start_seconds": 14.875
+            },
+            {
+              "title": "Look for shared dependencies",
+              "start_seconds": 33.091
+            },
+            {
+              "title": "Queue an expiring job",
+              "start_seconds": 48.966
+            },
+            {
+              "title": "Reconcile on restart",
+              "start_seconds": 68.526
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se701-11.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se701"
+        },
+        {
+          "id": "se701/12",
+          "number": 12,
+          "title": "Capstone · Operate the home for one simulated day",
+          "status": "available",
+          "summary": "Can a local software factory build an assistant that knows when to act, when to ask and when it has too little evidence?",
+          "rule": "Grade the builder, the operating home and the privacy controls independently.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/12/",
+          "video_url": "https://clarkhuang.github.io/videos/se701-12.mp4",
+          "video_version": "09fc799e",
+          "watched_key": "se701/12@09fc799e",
+          "poster_url": "https://clarkhuang.github.io/videos/se701-12.jpg",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/12/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/12/AGENTS.md",
+          "duration_seconds": 110.25,
+          "published": "2026-12-14",
+          "chapters": [
+            {
+              "title": "The final exam",
+              "start_seconds": 0.0
+            },
+            {
+              "title": "Start from a brief",
+              "start_seconds": 12.144
+            },
+            {
+              "title": "Replay the day",
+              "start_seconds": 34.061
+            },
+            {
+              "title": "Change one event",
+              "start_seconds": 53.285
+            },
+            {
+              "title": "Grade independently",
+              "start_seconds": 70.82900000000001
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se701-12.vtt",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se701"
+        }
+      ]
     }
   ],
   "book": "https://clarkhuang.github.io/book.json",

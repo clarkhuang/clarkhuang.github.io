@@ -1,0 +1,17 @@
+time,event_id,fictional_event,expected_result
+07:00,A,Kitchen dry with two minute lifetime,Current dry reading
+07:01,B,Kitchen wet with two minute lifetime,Local alarm and one open incident
+07:02,A,Delayed duplicate of the dry reading,Keep B and the open incident
+07:04,C,No fresh reading,Show unknown and keep incident open
+08:00,D,Guest mode enabled,Stop optional kitchen capture
+08:01,E,Pending kitchen classification arrives,Discard pending result
+09:00,F,Guest present during briefing,Keep appointment off shared speaker
+10:00,G,Visitor at door,Reminder only
+12:00,H,Room light requested at 40 percent,Pending until observed
+12:01,I,Resident switches light off,Respect manual override
+12:02,J,Delayed acknowledgement of H,Do not turn light on
+14:00,K,Possible fall with no verbal response,Follow simulated assistance plan and keep open
+14:01,K,Retry of same event,Preserve outstanding request without duplicating it
+16:00,L,External network lost,Local switch and independent alarms still work
+16:02,M,Cleaning request expires at 16:05,Keep pending in simulation
+16:06,N,Controller restarted and network restored,Drop M and retain guest mode and open incidents

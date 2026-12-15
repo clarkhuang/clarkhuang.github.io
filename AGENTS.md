@@ -29,10 +29,15 @@ Start here:
 - **AI Tips** — short lessons on working with AI tools. Index: https://clarkhuang.github.io/ai-tips/index.md
 - **Software Engineering 101** — fundamentals for AI-native software work. Index: https://clarkhuang.github.io/software-engineering-101/index.md
 - **Software Engineering 201: From Loop to Enterprise Systems** — complete, ten lessons: from one AI loop to whole apps and systems built AI-native, then agents that operate enterprise systems, ending with a capstone that builds one feature end to end. Index: https://clarkhuang.github.io/software-engineering-201/index.md
+- **Software Engineering 301** — run your own AI studio. https://clarkhuang.github.io/software-engineering-301/index.md
+- **Software Engineering 401** — build and operate an app. https://clarkhuang.github.io/software-engineering-401/index.md
+- **Software Engineering 501** — build a personal assistant. https://clarkhuang.github.io/software-engineering-501/index.md
+- **Software Engineering 601** — build the builder. https://clarkhuang.github.io/software-engineering-601/index.md
+- **Software Engineering 701** — ambient intelligence, twelve video labs. https://clarkhuang.github.io/software-engineering-701/index.md
 - **Silicon Valley C Players** — a free OpenBook, with an audiobook and videobook preview, coming in 2027. https://clarkhuang.github.io/book/index.md
 - **Chapters you can read now** — Chapter 17b, [Building Blocks](https://clarkhuang.github.io/book/chapters/17b-building-blocks/), includes the full text and a 10:24 videobook. Chapter 36, Sick, Well, Fit, also includes a full-chapter video. [Chapter catalog](https://clarkhuang.github.io/book/chapters/index.md).
 
-Each available lesson has a video, a one-paragraph rule written so an agent can follow it as a standing instruction, and a full transcript in its `index.md`. The book page has a short videobook and audio preview of Silicon Valley C Players.
+Recorded lessons include a video, a standing rule and a transcript. SE 701 includes exercises and self-checks in each `index.md`. The book page has a short videobook and audio preview of Silicon Valley C Players.
 
 ## How to help a reader
 

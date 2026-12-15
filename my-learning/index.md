@@ -186,13 +186,39 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [12. Stop the builder and test the home](https://clarkhuang.github.io/software-engineering-601/12/index.md) (1:16)
 
+### Software Engineering 701
+
+- [1. Draw the boundary of an aware home](https://clarkhuang.github.io/software-engineering-701/01/index.md) (1:21)
+
+- [2. Give each observation an expiry time](https://clarkhuang.github.io/software-engineering-701/02/index.md) (1:27)
+
+- [3. Listen for an event without keeping a conversation](https://clarkhuang.github.io/software-engineering-701/03/index.md) (1:28)
+
+- [4. Give the house a limited view](https://clarkhuang.github.io/software-engineering-701/04/index.md) (1:15)
+
+- [5. Detect presence without identifying people](https://clarkhuang.github.io/software-engineering-701/05/index.md) (1:19)
+
+- [6. Remember incidents without inventing a story](https://clarkhuang.github.io/software-engineering-701/06/index.md) (1:24)
+
+- [7. Respond to a possible emergency](https://clarkhuang.github.io/software-engineering-701/07/index.md) (1:37)
+
+- [8. Choose when and where to speak](https://clarkhuang.github.io/software-engineering-701/08/index.md) (1:25)
+
+- [9. Coordinate devices without conflicting commands](https://clarkhuang.github.io/software-engineering-701/09/index.md) (1:24)
+
+- [10. Make privacy a working control](https://clarkhuang.github.io/software-engineering-701/10/index.md) (1:26)
+
+- [11. Take the system offline in stages](https://clarkhuang.github.io/software-engineering-701/11/index.md) (1:26)
+
+- [12. Capstone · Operate the home for one simulated day](https://clarkhuang.github.io/software-engineering-701/12/index.md) (1:50)
+
 ### Silicon Valley C Players
 
 - [Building Blocks](https://clarkhuang.github.io/book/chapters/17b-building-blocks/index.md)
 
 - [Sick, Well, Fit](https://clarkhuang.github.io/book/chapters/36-sick-well-fit/index.md)
 
-[Book preview and audiobook](/book/) · [SE 301 playbook](/software-engineering-301/) · [SE 401 lessons](/software-engineering-401/) · [SE 501 lessons](/software-engineering-501/) · [SE 601 lessons](/software-engineering-601/)
+[Book preview and audiobook](/book/) · [SE 301 playbook](/software-engineering-301/) · [SE 401 lessons](/software-engineering-401/) · [SE 501 lessons](/software-engineering-501/) · [SE 601 lessons](/software-engineering-601/) · [SE 701 labs](/software-engineering-701/)
 
 ## For agents
 

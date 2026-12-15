@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.063
+A package disappears from a camera image when someone
+
+00:00:03.063 --> 00:00:05.445
+opens the door. Has it been collected?
+
+00:00:05.445 --> 00:00:07.486
+Report what was visible and mark
+
+00:00:07.486 --> 00:00:09.528
+gaps in the view as unknown.
+
+00:00:10.128 --> 00:00:14.011
+Use a drawing of a porch with a marked delivery area.
+
+00:00:14.011 --> 00:00:17.541
+Generate three frames. In the first the area is empty.
+
+00:00:17.541 --> 00:00:20.012
+In the second a box is visible.
+
+00:00:20.012 --> 00:00:23.895
+In the third an open door hides most of the area.
+
+00:00:23.895 --> 00:00:27.072
+Mask neighboring spaces before analysis and keep audio disabled.
+
+00:00:27.672 --> 00:00:31.221
+A useful detector records the region, visibility, time and
+
+00:00:31.221 --> 00:00:34.771
+a proposed object label. It should distinguish a clear
+
+00:00:34.771 --> 00:00:37.531
+empty region from one it cannot inspect.
+
+00:00:37.531 --> 00:00:39.898
+A more capable model cannot recover
+
+00:00:39.898 --> 00:00:42.264
+evidence that the camera never captured.
+
+00:00:42.880 --> 00:00:46.471
+Add a fourth frame with the door closed and
+
+00:00:46.471 --> 00:00:50.061
+the region empty. Write a notification for each frame.
+
+00:00:50.061 --> 00:00:54.050
+Repeat with glare across the area and a moved camera.
+
+00:00:54.050 --> 00:00:57.242
+Decide when the previous region boundaries need recalibration.
+
+00:00:57.242 --> 00:01:00.832
+Compare your decisions with the SE 601 cleaning exercise.
+
+00:01:01.432 --> 00:01:04.369
+The third frame gives no evidence of collection.
+
+00:01:04.369 --> 00:01:07.674
+The fourth supports “the box is no longer visible.”
+
+00:01:07.674 --> 00:01:10.244
+It does not establish who moved it.
+
+00:01:10.244 --> 00:01:12.446
+Keep a short event history and
+
+00:01:12.446 --> 00:01:15.016
+remove the frames after the simulated review.

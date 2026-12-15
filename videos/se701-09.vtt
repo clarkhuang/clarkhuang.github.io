@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.516
+Apple Home requests a light change.
+
+00:00:02.516 --> 00:00:05.870
+A Google Home routine changes the same light.
+
+00:00:05.870 --> 00:00:10.063
+Someone then uses the wall switch. Which instruction should survive?
+
+00:00:10.063 --> 00:00:14.256
+Assign one automation owner per behavior and respect manual overrides.
+
+00:00:14.875 --> 00:00:17.661
+Give the light one stable identity.
+
+00:00:17.661 --> 00:00:21.841
+Map any authorized Matter, Home Assistant, Apple Home or
+
+00:00:21.841 --> 00:00:24.627
+Google Home endpoints to that identity.
+
+00:00:24.627 --> 00:00:27.413
+Different interfaces may expose different capabilities.
+
+00:00:27.413 --> 00:00:30.664
+Keep a capability register for each one.
+
+00:00:30.664 --> 00:00:34.843
+Sharing a device does not automatically synchronize independent routines.
+
+00:00:35.458 --> 00:00:39.022
+Record a desired state, the most recent observed state
+
+00:00:39.022 --> 00:00:41.794
+and the owner of any temporary override.
+
+00:00:41.794 --> 00:00:46.150
+When a request times out, read the current state before retrying.
+
+00:00:46.150 --> 00:00:49.714
+A permission denial ends the request across every interface.
+
+00:00:50.333 --> 00:00:55.085
+Request 40 percent brightness. Let a second routine request 80 percent.
+
+00:00:55.085 --> 00:00:58.973
+Apply a manual off command before either acknowledgement arrives.
+
+00:00:58.973 --> 00:01:01.997
+Deliver both old acknowledgements out of order.
+
+00:01:01.997 --> 00:01:04.589
+Then present a vacuum request for
+
+00:01:04.589 --> 00:01:07.613
+a zone whose occupancy reading has expired.
+
+00:01:08.213 --> 00:01:10.813
+The manual override remains in force.
+
+00:01:10.813 --> 00:01:13.847
+An old acknowledgement cannot restart a light.
+
+00:01:13.847 --> 00:01:16.880
+Cleaning waits for a fresh, permitted zone.
+
+00:01:16.880 --> 00:01:20.347
+Compare with the SE 501 controller lab and
+
+00:01:20.347 --> 00:01:23.813
+identify which rules must survive a Studio restart.

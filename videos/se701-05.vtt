@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.979
+A reading chair is occupied, but the person
+
+00:00:02.979 --> 00:00:06.703
+sitting there has hardly moved. Should the lights turn off?
+
+00:00:06.703 --> 00:00:08.937
+Separate occupancy, movement and identity in
+
+00:00:08.937 --> 00:00:11.544
+both the data model and the interface.
+
+00:00:12.144 --> 00:00:15.620
+A motion event records movement at a particular instant.
+
+00:00:15.620 --> 00:00:19.096
+A presence sensor may also report a stationary occupant.
+
+00:00:19.096 --> 00:00:21.414
+A door contact reports a transition.
+
+00:00:21.414 --> 00:00:24.503
+None of these records alone identifies a resident.
+
+00:00:24.503 --> 00:00:28.752
+A room can also be occupied by more than one person.
+
+00:00:29.352 --> 00:00:33.898
+Use simulated radar observations for spaces where cameras would be intrusive.
+
+00:00:33.898 --> 00:00:36.791
+Start with a camera-free bedroom and bathroom.
+
+00:00:36.791 --> 00:00:40.924
+For a possible fall, keep a dedicated assistance path available.
+
+00:00:40.924 --> 00:00:43.403
+An absence of movement alone cannot
+
+00:00:43.403 --> 00:00:46.296
+establish that someone fell or is well.
+
+00:00:46.896 --> 00:00:50.880
+Replay an entry, a positive presence reading, ten quiet
+
+00:00:50.880 --> 00:00:55.750
+minutes and a missing heartbeat. Then press the simulated wall switch.
+
+00:00:55.750 --> 00:00:58.848
+Record occupancy, light state and confidence independently.
+
+00:00:58.848 --> 00:01:02.832
+Repeat with two people entering and only one leaving.
+
+00:01:03.438 --> 00:01:06.038
+Quiet time does not prove vacancy.
+
+00:01:06.038 --> 00:01:10.371
+A stale presence feed becomes unknown. The switch still works.
+
+00:01:10.371 --> 00:01:14.705
+One exit cannot establish an empty room when another person
+
+00:01:14.705 --> 00:01:19.038
+might remain. Use a fresh observation before resuming automatic changes.

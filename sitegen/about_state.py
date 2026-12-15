@@ -32,9 +32,10 @@ def current_state():
     catalog = read("lessons.json")
     courses = []
     for series in catalog["series"]:
-        count = sum(lesson.get("status") == "available" and bool(lesson.get("video_url"))
+        count = sum(lesson.get("status") == "available" and bool(lesson.get("page_url"))
                     for lesson in series["lessons"])
-        courses.append(f'[{series["title"]}]({public_path(series["page"])}) ({count} available)')
+        unit = "written labs" if series.get("format") == "written" else "available"
+        courses.append(f'[{series["title"]}]({public_path(series["page"])}) ({count} {unit})')
     book = read("book.json")
     chapters = ", ".join(f'[{chapter["title"]}]({public_path(chapter["page_url"])})'
                          for chapter in book["chapters"])

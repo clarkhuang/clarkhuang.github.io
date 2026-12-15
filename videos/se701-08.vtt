@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.920
+A guest is in the kitchen when the morning briefing begins.
+
+00:00:03.920 --> 00:00:07.484
+The assistant knows about a delivery, a private appointment and
+
+00:00:07.484 --> 00:00:10.692
+a low freezer temperature. What should it say aloud?
+
+00:00:10.692 --> 00:00:14.256
+Choose the audience and delivery channel before composing the message.
+
+00:00:14.875 --> 00:00:19.433
+Give each event an urgency, allowed audience, expiry and acknowledgement requirement.
+
+00:00:19.433 --> 00:00:23.577
+A routine delivery can wait for quiet hours to end.
+
+00:00:23.577 --> 00:00:26.892
+A personal appointment belongs on a paired device.
+
+00:00:26.892 --> 00:00:31.035
+An equipment warning goes to the responsible person and stays
+
+00:00:31.035 --> 00:00:35.179
+open until handled. Independent alarms always follow their own rules.
+
+00:00:35.792 --> 00:00:39.382
+Use a microphone satellite for intentional local requests.
+
+00:00:39.382 --> 00:00:42.972
+Treat a Sonos speaker or HomePod as a
+
+00:00:42.972 --> 00:00:46.563
+possible output endpoint. Verify actual support for volume,
+
+00:00:46.563 --> 00:00:49.256
+interruptions and resume on each device.
+
+00:00:49.256 --> 00:00:53.744
+Speaker playback support does not imply access to its microphone.
+
+00:00:54.344 --> 00:00:57.800
+Write one shared announcement and one private message.
+
+00:00:57.800 --> 00:01:00.392
+Send both to a paper queue.
+
+00:01:00.392 --> 00:01:05.144
+Introduce an unavailable speaker, a disconnected phone and a duplicate event.
+
+00:01:05.144 --> 00:01:08.600
+Restore the phone after the appointment reminder expires.
+
+00:01:09.219 --> 00:01:14.227
+A private message stays private even if its preferred device fails.
+
+00:01:14.227 --> 00:01:16.504
+The expired reminder is discarded.
+
+00:01:16.504 --> 00:01:19.236
+The outstanding equipment warning remains visible.
+
+00:01:19.236 --> 00:01:21.512
+Log the difference between queued,
+
+00:01:21.512 --> 00:01:25.155
+delivered and acknowledged without storing the spoken content.
