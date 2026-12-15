@@ -1,5 +1,6 @@
 """Check public lesson and reference discovery without a browser or network."""
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -13,7 +14,10 @@ for series in catalog["series"]:
             continue
         assert lesson["id"] not in identifiers, lesson["id"]
         identifiers.add(lesson["id"])
-        for key in ("page_url", "markdown_url", "agents_url", "video_url"):
+        keys = ["page_url", "markdown_url", "agents_url"]
+        if lesson.get("format") != "written":
+            keys.append("video_url")
+        for key in keys:
             url = urlsplit(lesson[key])
             assert url.netloc == urlsplit(catalog["site"]).netloc, url
             path = root / url.path.lstrip("/")
@@ -39,4 +43,24 @@ for course in ("software-engineering-501", "software-engineering-601"):
             continue
         assert f"{catalog['site']}/{course}/{guide.name}" in index, guide
         assert guide.with_suffix(".html").is_file(), guide
-print(f"Validated {len(identifiers)} lesson records, About and SE 501/601 guides.")
+
+
+# Check every public page with the shared navigation, including independently built pages.
+checked = 0
+courses = [urlsplit(s["page"]).path for s in catalog["series"]]
+for page in root.rglob("*.html"):
+    if page.relative_to(root).parts[0] in {"admin", "integrations", "lesson-sources", ".git", "node_modules"}:
+        continue
+    text = page.read_text()
+    if 'aria-label="Primary"' not in text:
+        continue
+    checked += 1
+    for label in ("Primary","Learn"):
+        nav = re.search(r'<nav [^>]*aria-label="' + label + r'"[^>]*>(.*?)</nav>', text, re.S)
+        assert nav, (page,label)
+        for course in courses:
+            assert nav[1].count(f'href="{course}"') == 1, (page,label,course)
+home = (root / "index.html").read_text().split('aria-labelledby="series-heading"',1)[1].split('</section>',1)[0]
+for course in courses:
+    assert f'href="{course}"' in home, course
+print(f"Validated {len(identifiers)} lessons and {len(courses)} courses across {checked} public headers and footers.")

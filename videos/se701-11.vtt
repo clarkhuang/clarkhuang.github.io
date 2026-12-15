@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.774
+A storm interrupts the internet. Then the Studio stops,
+
+00:00:03.774 --> 00:00:07.547
+a sensor loses power and the home controller reboots.
+
+00:00:07.547 --> 00:00:10.063
+Which services can you still demonstrate?
+
+00:00:10.063 --> 00:00:14.256
+Test each dependency separately and reject expired work on recovery.
+
+00:00:14.875 --> 00:00:17.615
+Return to the grid from lesson 1.
+
+00:00:17.615 --> 00:00:20.747
+Keep a simulated local switch, an independent alarm,
+
+00:00:20.747 --> 00:00:24.662
+a room speaker and a remote notification in the test.
+
+00:00:24.662 --> 00:00:28.576
+Record observations before each failure. Start with a working baseline
+
+00:00:28.576 --> 00:00:32.491
+so an earlier fault cannot masquerade as a new outage.
+
+00:00:33.091 --> 00:00:37.254
+Compare two designs. One runs everything on the Studio.
+
+00:00:37.254 --> 00:00:41.417
+The other places local rules on an independent controller.
+
+00:00:41.417 --> 00:00:44.655
+Separate services still share dependencies such as
+
+00:00:44.655 --> 00:00:48.355
+network equipment and power. Mark those dependencies explicitly.
+
+00:00:48.966 --> 00:00:53.128
+Remove external connectivity, restore it, stop inference, restore it,
+
+00:00:53.128 --> 00:00:56.827
+then restart the controller. Finally combine the faults.
+
+00:00:56.827 --> 00:01:00.527
+Queue a short-lived cleaning request before the outage
+
+00:01:00.527 --> 00:01:04.226
+and advance the simulated clock past its deadline.
+
+00:01:04.226 --> 00:01:07.926
+Restore a backup into an empty test directory.
+
+00:01:08.526 --> 00:01:12.213
+The stale job never runs. The controller reconciles current
+
+00:01:12.213 --> 00:01:15.490
+readings before resuming routines. Outstanding incidents remain open.
+
+00:01:15.490 --> 00:01:19.178
+Report which functions failed and how long recovery took.
+
+00:01:19.178 --> 00:01:22.455
+If you only drew the sequence, mark it
+
+00:01:22.455 --> 00:01:26.142
+as a design exercise and leave measured times blank.

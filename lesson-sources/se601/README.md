@@ -21,7 +21,7 @@ A standalone production package. Start with a local computer-use agent, use it t
 
 ## Production
 
-Use Python 3.12, Pillow, FFmpeg with libx264, ffprobe and the [Inter variable font](https://github.com/google/fonts/tree/main/ofl/inter). From this directory run `python render.py OUTPUT --font PATH_TO_INTER_TTF` for review boards. Add `--record` with XAI_API_KEY in the environment for Clark narration. Only public scripts go to xAI. Use a private output directory outside the checkout. Keep the audio cache to resume interrupted recordings. Captions divide each clip by word count and need a listening pass before publication. Do not publish this working directory. For site integration follow the repository media stamping and validation steps.
+Use Python 3.12, Pillow, FFmpeg with libx264, ffprobe and the [Inter variable font](https://github.com/google/fonts/tree/main/ofl/inter). From this directory run `python render.py OUTPUT --font PATH_TO_INTER_TTF` for review boards. Add `--record` with XAI_API_KEY in the environment or the project narration key in macOS Keychain for Clark narration. Only public scripts go to xAI. Use a private output directory outside the checkout. Keep the audio cache to resume interrupted recordings. Captions divide each clip by word count and need a listening pass before publication. Do not publish this working directory. For site integration follow the repository media stamping and validation steps.
 
 ## Model trials
 

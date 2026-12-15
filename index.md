@@ -6,7 +6,7 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 > Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/index.md (plus https://clarkhuang.github.io/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
 
-Learn how to work with AI from the first question to a running app. Six free courses and hands-on labs show you how to check the result at every step. In Silicon Valley C Players, fictional career stories lead into the engineering behind this site. Explore the OpenBook preview, then see how to adapt the site for your own project.
+Learn how to work with AI from the first question to a running app. Eight free courses and hands-on labs show you how to check the result at every step. In Silicon Valley C Players, fictional career stories lead into the engineering behind this site. Explore the OpenBook preview, then see how to adapt the site for your own project.
 
 Clark Huang is a software engineer and technology executive with more than 30 years in the field. He studied computer science, with a minor in music, at the University of California, Berkeley from 1993 to 1997. He is Chief Technology Officer at Truly Free and Truly Free Home, a role he has held since 2025, and Co-Founder and CTO of eCIO, a nonprofit investment advisor, and its sister company eVestech, where he oversees technology strategy and operational efficiency. A seasoned technologist and serial founder, he champions AI-native engineering, building teams and workflows where people and AI agents plan, build, and verify software together. He is also an active investor in private equity and special purpose vehicles focused on AI and technology.
 
@@ -47,6 +47,10 @@ Ten animated simulations with transcripts, lab exercises and equipment compariso
 ### [Software Engineering 601: Build the builder](https://clarkhuang.github.io/software-engineering-601/index.md)
 
 Twelve simulations cover local computer use, a software factory and the SE 501 home.
+
+### [Software Engineering 701: Build an aware home](https://clarkhuang.github.io/software-engineering-701/index.md)
+
+Twelve video labs on ambient intelligence, consent and operating through outages.
 
 ### [Silicon Valley C Players](https://clarkhuang.github.io/book/index.md)
 

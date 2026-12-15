@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.419
+The kitchen reported a dry floor at 07:00.
+
+00:00:03.419 --> 00:00:05.556
+Its next update never arrived.
+
+00:00:05.556 --> 00:00:08.974
+Can the dashboard still show green at 07:10?
+
+00:00:08.974 --> 00:00:13.248
+Preserve the observation time, source and expiry of every reading.
+
+00:00:13.848 --> 00:00:18.179
+Use one fictional record per observation. Include a site,
+
+00:00:18.179 --> 00:00:22.992
+device, event ID, quantity, units where relevant, observation time and
+
+00:00:22.992 --> 00:00:26.361
+arrival time. Include the expected maximum age.
+
+00:00:26.361 --> 00:00:28.767
+Keep an explicit unknown state.
+
+00:00:28.767 --> 00:00:32.136
+Different devices can have different reporting intervals.
+
+00:00:32.736 --> 00:00:36.023
+A sensor can reconnect and deliver an old observation.
+
+00:00:36.023 --> 00:00:38.579
+If you sort by arrival time alone,
+
+00:00:38.579 --> 00:00:42.231
+a delayed dry reading can replace a newer wet one.
+
+00:00:42.231 --> 00:00:44.056
+Store both in the history.
+
+00:00:44.056 --> 00:00:47.708
+Only the newest valid observation should update the current view.
+
+00:00:47.708 --> 00:00:51.360
+Handle a device clock that jumps ahead as a fault.
+
+00:00:51.960 --> 00:00:55.008
+Use a two-minute lifetime for this exercise.
+
+00:00:55.008 --> 00:00:57.621
+Event A says dry at 07:00.
+
+00:00:57.621 --> 00:01:02.410
+Event B says wet at 07:01. A arrives again at 07:02.
+
+00:01:02.410 --> 00:01:05.458
+At 07:04 no further readings have arrived.
+
+00:01:05.458 --> 00:01:10.248
+Draw the current reading and the incident record after each step.
+
+00:01:10.848 --> 00:01:14.748
+The display goes from dry to wet, stays wet
+
+00:01:14.748 --> 00:01:18.648
+through the duplicate and becomes unknown when B expires.
+
+00:01:18.648 --> 00:01:22.548
+The incident stays open. Deduplicating a packet, expiring a
+
+00:01:22.548 --> 00:01:26.448
+measurement and resolving an incident are three separate operations.

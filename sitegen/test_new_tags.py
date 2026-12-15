@@ -136,7 +136,8 @@ def main():
                   any(t.strip() in ("New", "NEW") or "new" in t.strip().lower() for t in tags), f"visible={tags}")
             # home: book card New, AI Tips (lesson 17, Nov 25) New, SE201 (lesson 9, Nov 24 evening) New
             pg.goto(base + HOME, wait_until="domcontentloaded")
-            book_card = pg.locator(".card", has=pg.locator("h3", has_text="Silicon Valley C Players"))
+            book_card = pg.locator('section[aria-labelledby="book-heading"]')
+            pg.locator('section[aria-labelledby="series-heading"] details > summary').click()
             tips_card = pg.locator(".card", has=pg.locator("h3", has_text="AI Tips"))
             se201_card = pg.locator(".card", has=pg.locator("h3", has_text="Software Engineering 201"))
             check("home book card shows New", book_card.locator("[data-new]:visible").count() == 1)
