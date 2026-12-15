@@ -23,6 +23,8 @@
   border-radius:10px;
   padding:10px 12px;
 }
+.ask-book-form input[type="search"]::placeholder,
+.ask-book-form textarea::placeholder{color:var(--dim);opacity:1}
 .ask-book-form input[type="search"]:focus,
 .ask-book-form textarea:focus{
   outline:2px solid var(--accent);
