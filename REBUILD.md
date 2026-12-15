@@ -27,7 +27,7 @@ python3 scripts/check_hybrid.py
 git diff --stat
 ```
 
-The general generator owns AI Tips and SE 101–201. SE 301–601 have independent publishers. For SE 601 follow [the course build instructions](lesson-sources/se601/README.md#site-build). Keep their checked-in catalog records, Markdown, discovery sections and sitemap in the checkout. For older recordings without a local render script, the published transcript and chapters supply the fallback. Review the diff before copying back intended outputs. Pages composes the checked-in files directly.
+The general generator owns AI Tips and SE 101–201. SE 301–701 have independent publishers. For the written labs follow the [SE 701 build instructions](lesson-sources/se701/README.md). For SE 601 follow [the course build instructions](lesson-sources/se601/README.md#site-build). Keep their checked-in catalog records, Markdown, discovery sections and sitemap in the checkout. For older recordings without a local render script, the published transcript and chapters supply the fallback. Review the diff before copying back intended outputs. Pages composes the checked-in files directly.
 
 The archive index command adds navigation alongside the frozen preview sources. It leaves recordings and historical documents intact. Use the numbered scene files as inputs, excluding the index and agent instructions.
 

@@ -27,7 +27,7 @@ def path(url):
 def render():
     desc = "Read and watch on the learning site, resume on this device, or open your private reader account."
     html = ['<h1>My learning</h1>',
-            '<p class="lede">Choose a lesson or chapter. Each opens here with its transcript and media.</p>',
+            '<p class="lede">Choose a lesson or chapter. Open a written lab or play a recording with its transcript.</p>',
             '<section data-learning-local hidden><h2>Continue on this device</h2><ul></ul></section>',
             '<section><h2>Your reader account</h2>',
             '<p data-learning-identity>Use GitHub sign-in to access your private profile and account bookmarks.</p>',
@@ -68,9 +68,9 @@ def render():
                         f' data-local-label="{escape(title, quote=True)}"></span>')
     html.append('<p><a href="/book/">Book preview and audiobook</a> · '
                 '<a href="/software-engineering-301/">SE 301 local-compute playbook</a> · '
-                '<a href="/software-engineering-401/">SE 401 lessons</a> · <a href="/software-engineering-501/">SE 501 lessons</a> · <a href="/software-engineering-601/">SE 601 lessons</a></p>')
+                '<a href="/software-engineering-401/">SE 401 lessons</a> · <a href="/software-engineering-501/">SE 501 lessons</a> · <a href="/software-engineering-601/">SE 601 lessons</a> · <a href="/software-engineering-701/">SE 701 labs</a></p>')
     md.append('[Book preview and audiobook](/book/) · [SE 301 playbook](/software-engineering-301/) · '
-              '[SE 401 lessons](/software-engineering-401/) · [SE 501 lessons](/software-engineering-501/) · [SE 601 lessons](/software-engineering-601/)')
+              '[SE 401 lessons](/software-engineering-401/) · [SE 501 lessons](/software-engineering-501/) · [SE 601 lessons](/software-engineering-601/) · [SE 701 labs](/software-engineering-701/)')
     gen.page("my-learning/index.html", "My learning — Clark Huang", desc, "\n".join(html), current="my-learning")
     ai_friendly.write_prose_twins(str(ROOT), "my-learning/index.html", "My learning", "\n\n".join(md), desc)
 

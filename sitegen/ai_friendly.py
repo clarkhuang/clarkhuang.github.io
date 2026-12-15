@@ -409,7 +409,7 @@ def write_home_twin(site, series, bio_html, extra_md=""):
         f"HTML page: {u['page']}",
         "",
         md_prompt_blurb(path),
-        "Learn how to work with AI from the first question to a running app. Six free courses and hands-on labs show you how to check the result at every step. In Silicon Valley C Players, fictional career stories lead into the engineering behind this site. Explore the OpenBook preview, then see how to adapt the site for your own project.",
+        "Learn how to work with AI from the first question to a running app. Eight free courses and hands-on labs show you how to check the result at every step. In Silicon Valley C Players, fictional career stories lead into the engineering behind this site. Explore the OpenBook preview, then see how to adapt the site for your own project.",
         "",
         bio,
         "",
@@ -430,7 +430,7 @@ def write_home_twin(site, series, bio_html, extra_md=""):
             "",
         ]
     bits += [
-        '### [Software Engineering 301: Run Your Own AI Studio](https://clarkhuang.github.io/software-engineering-301/index.md)\n\nThree videos cover local inference, Goose and supervised agent routing.\n\n### [Software Engineering 401: Build it, run it, hand it off](https://clarkhuang.github.io/software-engineering-401/index.md)\n\nTen lessons on building and operating an employee application.\n\n### [Software Engineering 501: Personal assistants and home automation](https://clarkhuang.github.io/software-engineering-501/index.md)\n\nTen animated simulations with transcripts, lab exercises and equipment comparisons.\n\n### [Software Engineering 601: Build the builder](https://clarkhuang.github.io/software-engineering-601/index.md)\n\nTwelve simulations cover local computer use, a software factory and the SE 501 home.', "",
+        '### [Software Engineering 301: Run Your Own AI Studio](https://clarkhuang.github.io/software-engineering-301/index.md)\n\nThree videos cover local inference, Goose and supervised agent routing.\n\n### [Software Engineering 401: Build it, run it, hand it off](https://clarkhuang.github.io/software-engineering-401/index.md)\n\nTen lessons on building and operating an employee application.\n\n### [Software Engineering 501: Personal assistants and home automation](https://clarkhuang.github.io/software-engineering-501/index.md)\n\nTen animated simulations with transcripts, lab exercises and equipment comparisons.\n\n### [Software Engineering 601: Build the builder](https://clarkhuang.github.io/software-engineering-601/index.md)\n\nTwelve simulations cover local computer use, a software factory and the SE 501 home.\n\n### [Software Engineering 701: Build an aware home](https://clarkhuang.github.io/software-engineering-701/index.md)\n\nTwelve written labs on ambient intelligence, consent and operating through outages.', "",
         f"### [Silicon Valley C Players]({BASE}/book/index.md)",
         "",
         "A free OpenBook that begins by dreaming in green and ends by dreaming about AI. Self-published, written and interviewed by AI. Preview; coming in 2027.",
@@ -637,10 +637,15 @@ Start here:
 - **AI Tips** — short lessons on working with AI tools. Index: https://clarkhuang.github.io/ai-tips/index.md
 - **Software Engineering 101** — fundamentals for AI-native software work. Index: https://clarkhuang.github.io/software-engineering-101/index.md
 - **Software Engineering 201: From Loop to Enterprise Systems** — complete, ten lessons: from one AI loop to whole apps and systems built AI-native, then agents that operate enterprise systems, ending with a capstone that builds one feature end to end. Index: https://clarkhuang.github.io/software-engineering-201/index.md
+- **Software Engineering 301** — run your own AI studio. https://clarkhuang.github.io/software-engineering-301/index.md
+- **Software Engineering 401** — build and operate an app. https://clarkhuang.github.io/software-engineering-401/index.md
+- **Software Engineering 501** — build a personal assistant. https://clarkhuang.github.io/software-engineering-501/index.md
+- **Software Engineering 601** — build the builder. https://clarkhuang.github.io/software-engineering-601/index.md
+- **Software Engineering 701** — ambient intelligence, twelve written labs. https://clarkhuang.github.io/software-engineering-701/index.md
 - **Silicon Valley C Players** — a free OpenBook, with an audiobook and videobook preview, coming in 2027. https://clarkhuang.github.io/book/index.md
 - **Chapters you can read now** — Chapter 17b, [Building Blocks](https://clarkhuang.github.io/book/chapters/17b-building-blocks/), includes the full text and a 10:24 videobook. Chapter 36, Sick, Well, Fit, also includes a full-chapter video. [Chapter catalog](https://clarkhuang.github.io/book/chapters/index.md).
 
-Each available lesson has a video, a one-paragraph rule written so an agent can follow it as a standing instruction, and a full transcript in its `index.md`. The book page has a short videobook and audio preview of Silicon Valley C Players.
+Recorded lessons include a video, a standing rule and a transcript. SE 701 has written labs with exercises and self-checks in each `index.md`. The book page has a short videobook and audio preview of Silicon Valley C Players.
 
 ## How to help a reader
 
@@ -749,9 +754,9 @@ def write_llms_txt(site, series, extras=None, book_extra_lines=None):
     lines = [
         "# Clark Huang",
         "",
-        "> Public learning pages on AI-native software workflows: short video lessons (AI Tips and Software Engineering 101 through 601) and a preview of Silicon Valley C Players, a free OpenBook.",
+        "> Public learning pages on AI-native software workflows: video lessons and written labs (AI Tips and Software Engineering 101 through 701) and a preview of Silicon Valley C Players, a free OpenBook.",
         "",
-        "The HTML pages are for people. For a lesson, fetch `markdown_url` from [the catalog](https://clarkhuang.github.io/lessons.json), read `agents_url` and cite `page_url`. For reference guides, follow the HTML Markdown alternate. Use the transcript to verify quotes. SE 501 demonstrations use simulations.",
+        "The HTML pages are for people. For a lesson, fetch `markdown_url` from [the catalog](https://clarkhuang.github.io/lessons.json), read `agents_url` and cite `page_url`. For reference guides, follow the HTML Markdown alternate. Use the transcript to verify quotes. SE 501, SE 601 and SE 701 use simulations.",
         "",
         f"Optional: start with [{BASE}/AGENTS.md]({BASE}/AGENTS.md) for how to help a reader, then come back here for the catalog.",
         "",
@@ -819,7 +824,7 @@ def write_llms_txt(site, series, extras=None, book_extra_lines=None):
         for rel, title, blurb in extras:
             lines.append(f"- [{title}]({BASE}/{rel}): {blurb}")
         lines.append("")
-    for line in course_lines(501, 601):
+    for line in course_lines(501, 601, 701):
         if not line.startswith("- "):
             lines.append("")
         lines.append(line)
@@ -912,7 +917,7 @@ def write_llms_full(site, series, intro, back):
             if l.get("rule"):
                 lines.append(f"  - Rule: {l['rule']}")
         lines.append("")
-    for section in ("software-engineering-301", "software-engineering-401", "software-engineering-501", "software-engineering-601", "about"):
+    for section in ("software-engineering-301", "software-engineering-401", "software-engineering-501", "software-engineering-601", "software-engineering-701", "about"):
         with open(os.path.join(site, section, "index.md"), encoding="utf-8") as page:
             lines += [f"Source: {BASE}/{section}/index.md", "", excerpt_links(page.read().strip(), f"{section}/index.md"), ""]
     spec_rel = "software-engineering-301/orchestrate-assistant-bots/render-job-spec.md"

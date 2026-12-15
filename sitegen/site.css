@@ -582,6 +582,7 @@ main > article.container > :is(p,ul,ol),
 .site-header .nav-scroll{display:flex;align-items:center;flex-wrap:wrap;gap:2px}
 .site-header nav{align-items:center}
 .course-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin:0 0 26px}
+.course-path.advanced-courses{grid-template-columns:repeat(2,minmax(0,1fr))}
 .course-path a{display:grid;gap:6px;align-content:start;padding:22px 18px;color:var(--text);text-decoration:none}
 .course-path a+a{border-left:1px solid var(--line)}
 .course-path b,.film-index a span{font:600 .88rem var(--mono);color:var(--accent)}
@@ -604,11 +605,11 @@ main > article.container > :is(p,ul,ol),
 .site-header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
 .site-header .wrap nav,.site-header .wrap .nav-scroll{display:contents}
 .site-header nav a.reader-sign-in{grid-area:1/2;max-width:155px;font-size:13px}
-.site-header .wrap{grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
-.site-header .brand{grid-column:1/4}
-.site-header nav a.reader-sign-in{grid-column:4/6;justify-self:end}
+.site-header .wrap{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.site-header .brand{grid-column:1/3}
+.site-header nav a.reader-sign-in{grid-column:3/5;justify-self:end}
 .site-header nav a{min-height:44px;display:flex;justify-content:center;align-items:center;padding:4px 0;font-size:clamp(12px,3.35vw,14px)}
-.course-path,.film-index{grid-template-columns:1fr}
+.course-path,.course-path.advanced-courses,.film-index{grid-template-columns:1fr}
 .course-path a{padding:15px 4px}
 .course-path a+a{border-left:0;border-top:1px solid var(--line)}
 .scene-list{columns:1}
@@ -686,6 +687,13 @@ main :where(p,li){text-wrap:pretty}
 }
 @media(max-width:470px){
  .search-line svg{display:none}
+}
+
+@media(min-width:761px) and (max-width:1110px){
+ .site-header .wrap>nav{flex-wrap:nowrap;gap:12px}
+ .site-header .wrap .nav-scroll{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+ .site-header .nav-scroll a{display:flex;align-items:center;justify-content:center;padding:4px;min-height:44px}
+ .site-header nav a.reader-sign-in{flex:0 0 auto;max-width:155px}
 }
 
 /* SE 501 course directory */

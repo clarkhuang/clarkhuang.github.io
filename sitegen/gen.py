@@ -119,7 +119,7 @@ FOOT_LINKS = [("GitHub","https://github.com/clarkhuang"),("LinkedIn","https://ww
 
 # Public nav only. Behind-the-scenes pages (compare, playbook, research, interview plan) are not published.
 NAV = [("Home","/",""),("AI Tips","/ai-tips/","ai-tips"),("SE 101","/software-engineering-101/","software-engineering-101"),
-       ("SE 201","/software-engineering-201/","software-engineering-201"),("SE 301","/software-engineering-301/","software-engineering-301"),("SE 401","/software-engineering-401/","software-engineering-401"),("SE 501","/software-engineering-501/","software-engineering-501"),("Book","/book/","book"),("Search","/ask/","ask"),("About","/about/","about")]
+       ("SE 201","/software-engineering-201/","software-engineering-201"),("SE 301","/software-engineering-301/","software-engineering-301"),("SE 401","/software-engineering-401/","software-engineering-401"),("SE 501","/software-engineering-501/","software-engineering-501"),("SE 601","/software-engineering-601/","software-engineering-601"),("SE 701","/software-engineering-701/","software-engineering-701"),("Book","/book/","book"),("Search","/ask/","ask"),("About","/about/","about")]
 NAV_EXTRA = []
 
 def nav_items():
@@ -239,7 +239,7 @@ def write_robots_and_sitemap(series):
     # Independent course publishers maintain their own pages and guides.
     with open(os.path.join(SITE, "sitemap.xml"), encoding="utf-8") as previous:
         for url in re.findall(r"<loc>([^<]+)</loc>", previous.read()):
-            if url.startswith(tuple(BASE + f"/software-engineering-{n}/" for n in (301, 401, 501, 601))):
+            if url.startswith(tuple(BASE + f"/software-engineering-{n}/" for n in (301, 401, 501, 601, 701))):
                 if url not in urls and os.path.exists(SITE + url[len(BASE):]):
                     urls.append(url)
     spec = "/software-engineering-301/orchestrate-assistant-bots/render-job-spec.md"
@@ -412,7 +412,7 @@ def page(path, title, desc, body, current="", main_class="", video=None, noindex
         </div>
       </form>
       <div class="footer-cols">
-        <nav class="footer-col course-links" aria-label="Learn"><p class="footer-h">Learn</p><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/my-learning/">My learning</a></nav>
+        <nav class="footer-col course-links" aria-label="Learn"><p class="footer-h">Learn</p><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/software-engineering-601/">SE 601</a><a href="/software-engineering-701/">SE 701</a><a href="/my-learning/">My learning</a></nav>
         <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/about/">About</a><a href="/book/">Book preview</a><a href="/ask/">Site search</a><a href="/contribute/">Contribute</a><a href="/contributors/">Contributors</a><a href="/credits/">Credits</a><a href="/copy-this/">Copy this project</a><a href="/mcp/">MCP server</a><a href="/change-log/">Change Log</a></nav>
 {AF.footer_twins()}        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p>{links}</nav>
       </div>
@@ -670,7 +670,7 @@ def build():
         <div class="hero-copy">
           <p class="edition">Free video courses by Clark Huang</p>
           <h1 id="about-heading">Build software with AI.</h1>
-          <p class="deck">Learn how to work with AI from the first question to a running app. Six free courses and hands-on labs show you how to check the result at every step.</p>
+          <p class="deck">Learn how to work with AI from the first question to a running app. Eight free courses and hands-on labs show you how to check the result at every step.</p>
           <p class="hero-cta"><a class="btn" href="/ai-tips/">Start with AI Tips</a><a href="#series-heading">Browse courses</a></p>
           <details class="author-note"><summary>About Clark Huang</summary>{BIO}</details>
         </div>
@@ -693,8 +693,9 @@ def build():
           <a href="/software-engineering-401/"><b>SE 401</b><strong>Build and operate an app</strong><span>10 videos · From prototype to handoff</span></a>
           <a href="/software-engineering-501/"><b>SE 501</b><strong>Build a personal assistant</strong><span>10 videos · Voice, devices and home automation</span></a>
         </div>
-        <div class="course-path" style="grid-template-columns:1fr">
+        <div class="course-path advanced-courses">
           <a href="/software-engineering-601/"><b>SE 601</b><strong>Build the builder</strong><span>12 videos · Local computer use and a software factory</span></a>
+          <a href="/software-engineering-701/"><b>SE 701</b><strong>Build an aware home</strong><span>12 written labs · Sensors, privacy and independent controls</span></a>
         </div>
         <details class="author-note">
           <summary>Progress and next lessons for AI Tips, SE 101 and SE 201</summary>
@@ -724,7 +725,7 @@ def build():
         </div>
       </section>"""
     page("index.html", "Clark Huang — AI-native software learning",
-         "Public learning pages by Clark Huang on AI-native software workflows: AI Tips, Software Engineering 101 through 601, and Silicon Valley C Players, a free OpenBook (an embellished fictional dramatization).", body, "")
+         "Public learning pages by Clark Huang on AI-native software workflows: AI Tips, Software Engineering 101 through 701, and Silicon Valley C Players, a free OpenBook (an embellished fictional dramatization).", body, "")
     AF.write_home_twin(SITE, SERIES, BIO)
     AF.write_root_agents(SITE)
     AF.write_llms_txt(SITE, SERIES, extras=[
@@ -1246,7 +1247,7 @@ def build_involve_pages():
 MCP_SERVER_URL = BASE + "/mcp/clarkhuang_site_mcp.py"
 MCP_TOOLS = [
     ("site_info", "What the site is, lesson counts, discovery files, how watched progress is keyed, staging vs production. Call it first."),
-    ("list_lessons", "Every lesson in AI Tips, Software Engineering 101 through 601: id, status, duration, page and Markdown URLs."),
+    ("list_lessons", "Every lesson in AI Tips, Software Engineering 101 through 701: id, status, duration, page and Markdown URLs."),
     ("get_lesson", "One lesson: summary, rule, video, captions and poster URLs, chapters, video version and watched key, and the Markdown twin with the full transcript (captions and AGENTS.md on request)."),
     ("check_lesson_media", "HTTP status of a lesson's page, twin, AGENTS.md, video, captions and poster; with no id, every lesson's problems."),
     ("get_page", "Any page as Markdown, for example /, /book/ or /contribute/."),

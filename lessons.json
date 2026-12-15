@@ -3709,6 +3709,163 @@
           "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se601"
         }
       ]
+    },
+    {
+      "id": "se701",
+      "title": "Software Engineering 701",
+      "subtitle": "Ambient intelligence",
+      "format": "written",
+      "status": "available",
+      "summary": "Build a simulated home that notices changes, respects privacy and keeps essential functions independent of AI.",
+      "page": "https://clarkhuang.github.io/software-engineering-701/",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-701/index.md",
+      "agents_url": "https://clarkhuang.github.io/software-engineering-701/AGENTS.md",
+      "lessons": [
+        {
+          "id": "se701/01",
+          "number": 1,
+          "title": "Draw the boundary of an aware home",
+          "summary": "At 7:10 a kitchen sensor reports water. The Mac Studio is restarting. What should still happen?",
+          "rule": "Give every essential function an owner that works without the AI.",
+          "format": "written",
+          "status": "available",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/01/",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/01/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/01/AGENTS.md"
+        },
+        {
+          "id": "se701/02",
+          "number": 2,
+          "title": "Give each observation an expiry time",
+          "summary": "The kitchen reported a dry floor at 07:00. Its next update never arrived. Can the dashboard still show green at 07:10?",
+          "rule": "Preserve the observation time, source and expiry of every reading.",
+          "format": "written",
+          "status": "available",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/02/",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/02/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/02/AGENTS.md"
+        },
+        {
+          "id": "se701/03",
+          "number": 3,
+          "title": "Listen for an event without keeping a conversation",
+          "summary": "A short sound in the kitchen resembles an alarm. A television in the next room plays the same tone. What evidence belongs in the household log?",
+          "rule": "Keep the smallest useful event record and discard unneeded audio.",
+          "format": "written",
+          "status": "available",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/03/",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/03/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/03/AGENTS.md"
+        },
+        {
+          "id": "se701/04",
+          "number": 4,
+          "title": "Give the house a limited view",
+          "summary": "A package disappears from a camera image when someone opens the door. Has it been collected?",
+          "rule": "Report what was visible and mark gaps in the view as unknown.",
+          "format": "written",
+          "status": "available",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/04/",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/04/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/04/AGENTS.md"
+        },
+        {
+          "id": "se701/05",
+          "number": 5,
+          "title": "Detect presence without identifying people",
+          "summary": "A reading chair is occupied, but the person sitting there has hardly moved. Should the lights turn off?",
+          "rule": "Separate occupancy, movement and identity in both the data model and the interface.",
+          "format": "written",
+          "status": "available",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/05/",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/05/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/05/AGENTS.md"
+        },
+        {
+          "id": "se701/06",
+          "number": 6,
+          "title": "Remember incidents without inventing a story",
+          "summary": "Three microphones report a tone, a resident presses a help button and a controller restarts. How many incidents should the assistant summarize?",
+          "rule": "Group related evidence without erasing its source or claiming a cause.",
+          "format": "written",
+          "status": "available",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/06/",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/06/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/06/AGENTS.md"
+        },
+        {
+          "id": "se701/07",
+          "number": 7,
+          "title": "Respond to a possible emergency",
+          "summary": "The simulator reports a possible fall. A room speaker asks whether help is needed. Nobody answers. What happens if speech recognition has failed?",
+          "rule": "Keep emergency response independent of inference, voice recognition and internet access wherever the qualified system supports it.",
+          "format": "written",
+          "status": "available",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/07/",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/07/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/07/AGENTS.md"
+        },
+        {
+          "id": "se701/08",
+          "number": 8,
+          "title": "Choose when and where to speak",
+          "summary": "A guest is in the kitchen when the morning briefing begins. The assistant knows about a delivery, a private appointment and a low freezer temperature. What should it say aloud?",
+          "rule": "Choose the audience and delivery channel before composing the message.",
+          "format": "written",
+          "status": "available",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/08/",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/08/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/08/AGENTS.md"
+        },
+        {
+          "id": "se701/09",
+          "number": 9,
+          "title": "Coordinate devices without conflicting commands",
+          "summary": "Apple Home requests a light change. A Google Home routine changes the same light. Someone then uses the wall switch. Which instruction should survive?",
+          "rule": "Assign one automation owner per behavior and respect manual overrides.",
+          "format": "written",
+          "status": "available",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/09/",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/09/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/09/AGENTS.md"
+        },
+        {
+          "id": "se701/10",
+          "number": 10,
+          "title": "Make privacy a working control",
+          "summary": "A guest asks for microphones to be turned off. The dashboard changes to “private.” How would the guest know whether collection actually stopped?",
+          "rule": "Enforce consent at collection, storage and playback, and test withdrawal.",
+          "format": "written",
+          "status": "available",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/10/",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/10/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/10/AGENTS.md"
+        },
+        {
+          "id": "se701/11",
+          "number": 11,
+          "title": "Take the system offline in stages",
+          "summary": "A storm interrupts the internet. Then the Studio stops, a sensor loses power and the home controller reboots. Which services can you still demonstrate?",
+          "rule": "Test each dependency separately and reject expired work on recovery.",
+          "format": "written",
+          "status": "available",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/11/",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/11/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/11/AGENTS.md"
+        },
+        {
+          "id": "se701/12",
+          "number": 12,
+          "title": "Capstone · Operate the home for one simulated day",
+          "summary": "Can a local software factory build an assistant that knows when to act, when to ask and when it has too little evidence?",
+          "rule": "Grade the builder, the operating home and the privacy controls independently.",
+          "format": "written",
+          "status": "available",
+          "page_url": "https://clarkhuang.github.io/software-engineering-701/12/",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-701/12/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-701/12/AGENTS.md"
+        }
+      ]
     }
   ],
   "book": "https://clarkhuang.github.io/book.json",

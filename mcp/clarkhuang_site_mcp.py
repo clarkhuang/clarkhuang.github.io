@@ -136,7 +136,7 @@ def t_site_info(_):
     c = catalog()
     lines = ["# clarkhuang.github.io (read through the clarkhuang-site MCP server %s)" % VERSION,
              "Reading from: %s" % BASE, "",
-             "Clark Huang's public learning site: short narrated lessons (AI Tips and Software Engineering 101 through 601) and a preview of the free OpenBook *Silicon Valley C Players*. Everything is AI-native: every page has a Markdown twin (index.md) and an AGENTS.md.", ""]
+             "Clark Huang's public learning site: video lessons and written labs (AI Tips and Software Engineering 101 through 701) and a preview of the free OpenBook *Silicon Valley C Players*. Everything is AI-native: every page has a Markdown twin (index.md) and an AGENTS.md.", ""]
     for s in c["series"]:
         avail = sum(1 for l in s["lessons"] if l.get("status") == "available")
         lines.append("- %s (%s): %d of %d lessons available. %s" % (s["title"], s["id"], avail, len(s["lessons"]), s["page"]))
@@ -187,7 +187,8 @@ def t_get_lesson(a):
     parts = ["```json\n" + json.dumps(info, indent=1, ensure_ascii=False) + "\n```"]
     if "transcript" in include:
         try:
-            parts.append("## Markdown twin (includes the full transcript)\n\n" + fetch(l["markdown_url"]))
+            heading = "Written lab" if l.get("format") == "written" else "Markdown twin (includes the full transcript)"
+            parts.append("## " + heading + "\n\n" + fetch(l["markdown_url"]))
         except Exception as e:
             parts.append("Markdown twin unavailable: %s" % e)
     if "captions" in include and l.get("captions_url"):
