@@ -28,7 +28,7 @@
   <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
   <link rel="collection" type="application/json" href="/lessons.json" title="All lessons">
   <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Give each observation an expiry time — SE 701 — Clark Huang", "description": "The kitchen reported a dry floor at 07:00. Its next update never arrived. Can the dashboard still show green at 07:10?", "url": "https://clarkhuang.github.io/software-engineering-701/02/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-701/02/index.md"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Give each observation an expiry time — SE 701 — Clark Huang", "description": "The kitchen reported a dry floor at 07:00. Its next update never arrived. Can the dashboard still show green at 07:10?", "url": "https://clarkhuang.github.io/software-engineering-701/02/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-701/02/index.md"}}, {"@type": "VideoObject", "name": "Give each observation an expiry time", "description": "The kitchen reported a dry floor at 07:00. Its next update never arrived. Can the dashboard still show green at 07:10?", "url": "https://clarkhuang.github.io/software-engineering-701/02/", "inLanguage": "en", "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "contentUrl": "https://clarkhuang.github.io/videos/se701-02.mp4", "thumbnailUrl": "https://clarkhuang.github.io/videos/se701-02.jpg", "duration": "PT1M27S", "uploadDate": "2026-12-14T21:00:00-05:00", "caption": "https://clarkhuang.github.io/videos/se701-02.vtt"}]}</script>
   <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -85,16 +85,31 @@
           <p class="ai-use-links">Machine-readable: <a href="index.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
         </div>
       </details>
-<p class="label"><a href="../">SE 701</a> · Written lab 02 of 12 · Simulation</p><h1>Give each observation an expiry time</h1>
-<p>The kitchen reported a dry floor at 07:00. Its next update never arrived. Can the dashboard still show green at 07:10?</p>
-<p><strong>Rule.</strong> Preserve the observation time, source and expiry of every reading.</p>
+<p class="label"><a href="../">SE 701</a> · Lab 02 of 12 · Simulation</p>
+<h1>Give each observation an expiry time</h1><p>The kitchen reported a dry floor at 07:00. Its next update never arrived. Can the dashboard still show green at 07:10?</p>
+<div class="player"><video id="lesson-video" controls playsinline preload="metadata" width="1280" height="720" poster="/videos/se701-02.jpg" data-lesson-id="se701/02" data-video-version="4f6f1181" aria-label="Give each observation an expiry time"><source src="/videos/se701-02.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/videos/se701-02.vtt" default></video></div>
+<div class="lesson-meta" data-status-scope data-watch-id="se701/02" data-video-version="4f6f1181"><span>1:27</span><span data-published="2026-12-14" data-new-at="2026-12-14T21:00:00-05:00">Recorded Dec 14, 2026 <span class="badge" data-new hidden>New</span></span><a href="/videos/se701-02.vtt">English captions</a><a href="/videos/se701-02.mp4" download>Download video</a></div>
+<p class="resume" data-resume="lesson-video" hidden><button type="button" class="btn" data-go>Resume</button><button type="button" class="linkish" data-dismiss>Start from the beginning</button></p>
+<h2>Jump to a scene</h2><ol class="scene-list"><li><a data-seek="0.0" data-target="lesson-video" href="/videos/se701-02.mp4#t=0.0">0:00 · The missing reading</a></li><li><a data-seek="13.848" data-target="lesson-video" href="/videos/se701-02.mp4#t=13.848">0:14 · Two clocks</a></li><li><a data-seek="32.736" data-target="lesson-video" href="/videos/se701-02.mp4#t=32.736">0:33 · A late delivery</a></li><li><a data-seek="51.96" data-target="lesson-video" href="/videos/se701-02.mp4#t=51.96">0:52 · Replay the timeline</a></li><li><a data-seek="70.848" data-target="lesson-video" href="/videos/se701-02.mp4#t=70.848">1:11 · Two separate states</a></li></ol>
+<details><summary>Read the full transcript</summary><h3>The missing reading</h3>
+<p>The kitchen reported a dry floor at 07:00. Its next update never arrived. Can the dashboard still show green at 07:10? Preserve the observation time, source and expiry of every reading.</p>
+<h3>Two clocks</h3>
+<p>Use one fictional record per observation. Include a site, device, event ID, quantity, units where relevant, observation time and arrival time. Include the expected maximum age. Keep an explicit unknown state. Different devices can have different reporting intervals.</p>
+<h3>A late delivery</h3>
+<p>A sensor can reconnect and deliver an old observation. If you sort by arrival time alone, a delayed dry reading can replace a newer wet one. Store both in the history. Only the newest valid observation should update the current view. Handle a device clock that jumps ahead as a fault.</p>
+<h3>Replay the timeline</h3>
+<p>Use a two-minute lifetime for this exercise. Event A says dry at 07:00. Event B says wet at 07:01. A arrives again at 07:02. At 07:04 no further readings have arrived. Draw the current reading and the incident record after each step.</p>
+<h3>Two separate states</h3>
+<p>The display goes from dry to wet, stays wet through the duplicate and becomes unknown when B expires. The incident stays open. Deduplicating a packet, expiring a measurement and resolving an incident are three separate operations.</p></details>
+<h2>Practice</h2><p><strong>Rule.</strong> Preserve the observation time, source and expiry of every reading.</p>
 <h2>Build an event contract</h2>
 <p>Use one fictional record per observation. Include a site, device, event ID, quantity, units where relevant, observation time and arrival time. Include the expected maximum age. Keep an explicit unknown state. Different devices can have different reporting intervals.</p>
 <p>A sensor can reconnect and deliver an old observation. If you sort by arrival time alone, a delayed dry reading can replace a newer wet one. Store both in the history. Only the newest valid observation should update the current view. Handle a device clock that jumps ahead as a fault.</p>
 <h2>Try it</h2>
 <p>Use a two-minute lifetime for this exercise. Event A says dry at 07:00. Event B says wet at 07:01. A arrives again at 07:02. At 07:04 no further readings have arrived. Draw the current reading and the incident record after each step.</p>
 <h2>Check your reasoning</h2>
-<p>The display goes from dry to wet, stays wet through the duplicate and becomes unknown when B expires. The incident stays open. Deduplicating a packet, expiring a measurement and resolving an incident are three separate operations.</p><nav class="film-links" aria-label="Continue"><p><a href="../01/">Previous lab</a> · <a href="../">All labs</a> · <a href="../03/">Next lab</a></p></nav>
+<p>The display goes from dry to wet, stays wet through the duplicate and becomes unknown when B expires. The incident stays open. Deduplicating a packet, expiring a measurement and resolving an incident are three separate operations.</p>
+<nav class="film-links" aria-label="Continue"><p><a href="../01/">Previous lab</a> · <a href="../">All labs</a> · <a href="../03/">Next lab</a></p></nav>
     </div>
   </main>
   <footer class="site-footer">

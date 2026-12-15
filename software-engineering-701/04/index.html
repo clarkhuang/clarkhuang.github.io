@@ -28,7 +28,7 @@
   <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
   <link rel="collection" type="application/json" href="/lessons.json" title="All lessons">
   <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Give the house a limited view — SE 701 — Clark Huang", "description": "A package disappears from a camera image when someone opens the door. Has it been collected?", "url": "https://clarkhuang.github.io/software-engineering-701/04/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-701/04/index.md"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Give the house a limited view — SE 701 — Clark Huang", "description": "A package disappears from a camera image when someone opens the door. Has it been collected?", "url": "https://clarkhuang.github.io/software-engineering-701/04/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-701/04/index.md"}}, {"@type": "VideoObject", "name": "Give the house a limited view", "description": "A package disappears from a camera image when someone opens the door. Has it been collected?", "url": "https://clarkhuang.github.io/software-engineering-701/04/", "inLanguage": "en", "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "contentUrl": "https://clarkhuang.github.io/videos/se701-04.mp4", "thumbnailUrl": "https://clarkhuang.github.io/videos/se701-04.jpg", "duration": "PT1M16S", "uploadDate": "2026-12-14T21:00:00-05:00", "caption": "https://clarkhuang.github.io/videos/se701-04.vtt"}]}</script>
   <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -85,16 +85,31 @@
           <p class="ai-use-links">Machine-readable: <a href="index.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
         </div>
       </details>
-<p class="label"><a href="../">SE 701</a> · Written lab 04 of 12 · Simulation</p><h1>Give the house a limited view</h1>
-<p>A package disappears from a camera image when someone opens the door. Has it been collected?</p>
-<p><strong>Rule.</strong> Report what was visible and mark gaps in the view as unknown.</p>
+<p class="label"><a href="../">SE 701</a> · Lab 04 of 12 · Simulation</p>
+<h1>Give the house a limited view</h1><p>A package disappears from a camera image when someone opens the door. Has it been collected?</p>
+<div class="player"><video id="lesson-video" controls playsinline preload="metadata" width="1280" height="720" poster="/videos/se701-04.jpg" data-lesson-id="se701/04" data-video-version="2eb4bca0" aria-label="Give the house a limited view"><source src="/videos/se701-04.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/videos/se701-04.vtt" default></video></div>
+<div class="lesson-meta" data-status-scope data-watch-id="se701/04" data-video-version="2eb4bca0"><span>1:16</span><span data-published="2026-12-14" data-new-at="2026-12-14T21:00:00-05:00">Recorded Dec 14, 2026 <span class="badge" data-new hidden>New</span></span><a href="/videos/se701-04.vtt">English captions</a><a href="/videos/se701-04.mp4" download>Download video</a></div>
+<p class="resume" data-resume="lesson-video" hidden><button type="button" class="btn" data-go>Resume</button><button type="button" class="linkish" data-dismiss>Start from the beginning</button></p>
+<h2>Jump to a scene</h2><ol class="scene-list"><li><a data-seek="0.0" data-target="lesson-video" href="/videos/se701-04.mp4#t=0.0">0:00 · Where is the box?</a></li><li><a data-seek="10.128" data-target="lesson-video" href="/videos/se701-04.mp4#t=10.128">0:10 · Draw the porch</a></li><li><a data-seek="27.672" data-target="lesson-video" href="/videos/se701-04.mp4#t=27.672">0:28 · Describe the evidence</a></li><li><a data-seek="42.88" data-target="lesson-video" href="/videos/se701-04.mp4#t=42.88">0:43 · Add a fourth frame</a></li><li><a data-seek="61.432" data-target="lesson-video" href="/videos/se701-04.mp4#t=61.432">1:01 · Avoid guessing</a></li></ol>
+<details><summary>Read the full transcript</summary><h3>Where is the box?</h3>
+<p>A package disappears from a camera image when someone opens the door. Has it been collected? Report what was visible and mark gaps in the view as unknown.</p>
+<h3>Draw the porch</h3>
+<p>Use a drawing of a porch with a marked delivery area. Generate three frames. In the first the area is empty. In the second a box is visible. In the third an open door hides most of the area. Mask neighboring spaces before analysis and keep audio disabled.</p>
+<h3>Describe the evidence</h3>
+<p>A useful detector records the region, visibility, time and a proposed object label. It should distinguish a clear empty region from one it cannot inspect. A more capable model cannot recover evidence that the camera never captured.</p>
+<h3>Add a fourth frame</h3>
+<p>Add a fourth frame with the door closed and the region empty. Write a notification for each frame. Repeat with glare across the area and a moved camera. Decide when the previous region boundaries need recalibration. Compare your decisions with the SE 601 cleaning exercise.</p>
+<h3>Avoid guessing</h3>
+<p>The third frame gives no evidence of collection. The fourth supports “the box is no longer visible.” It does not establish who moved it. Keep a short event history and remove the frames after the simulated review.</p></details>
+<h2>Practice</h2><p><strong>Rule.</strong> Report what was visible and mark gaps in the view as unknown.</p>
 <h2>Compare before and after</h2>
 <p>Use a drawing of a porch with a marked delivery area. Generate three frames. In the first the area is empty. In the second a box is visible. In the third an open door hides most of the area. Mask neighboring spaces before analysis and keep audio disabled.</p>
 <p>A useful detector records the region, visibility, time and a proposed object label. It should distinguish a clear empty region from one it cannot inspect. A more capable model cannot recover evidence that the camera never captured.</p>
 <h2>Try it</h2>
 <p>Add a fourth frame with the door closed and the region empty. Write a notification for each frame. Repeat with glare across the area and a moved camera. Decide when the previous region boundaries need recalibration. Compare your decisions with the <a href="/software-engineering-601/cleaning.html">SE 601 cleaning exercise</a>.</p>
 <h2>Check your reasoning</h2>
-<p>The third frame gives no evidence of collection. The fourth supports “the box is no longer visible.” It does not establish who moved it. Keep a short event history and remove the frames after the simulated review.</p><nav class="film-links" aria-label="Continue"><p><a href="../03/">Previous lab</a> · <a href="../">All labs</a> · <a href="../05/">Next lab</a></p></nav>
+<p>The third frame gives no evidence of collection. The fourth supports “the box is no longer visible.” It does not establish who moved it. Keep a short event history and remove the frames after the simulated review.</p>
+<nav class="film-links" aria-label="Continue"><p><a href="../03/">Previous lab</a> · <a href="../">All labs</a> · <a href="../05/">Next lab</a></p></nav>
     </div>
   </main>
   <footer class="site-footer">

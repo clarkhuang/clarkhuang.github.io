@@ -27,7 +27,7 @@ def path(url):
 def render():
     desc = "Read and watch on the learning site, resume on this device, or open your private reader account."
     html = ['<h1>My learning</h1>',
-            '<p class="lede">Choose a lesson or chapter. Open a written lab or play a recording with its transcript.</p>',
+            '<p class="lede">Choose a lesson or chapter. Open a lab or play a recording with its transcript.</p>',
             '<section data-learning-local hidden><h2>Continue on this device</h2><ul></ul></section>',
             '<section><h2>Your reader account</h2>',
             '<p data-learning-identity>Use GitHub sign-in to access your private profile and account bookmarks.</p>',

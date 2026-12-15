@@ -50,7 +50,7 @@ Twelve simulations cover local computer use, a software factory and the SE 501 h
 
 ### [Software Engineering 701: Build an aware home](https://clarkhuang.github.io/software-engineering-701/index.md)
 
-Twelve written labs on ambient intelligence, consent and operating through outages.
+Twelve video labs on ambient intelligence, consent and operating through outages.
 
 ### [Silicon Valley C Players](https://clarkhuang.github.io/book/index.md)
 

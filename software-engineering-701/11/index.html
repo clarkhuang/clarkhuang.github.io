@@ -28,7 +28,7 @@
   <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
   <link rel="collection" type="application/json" href="/lessons.json" title="All lessons">
   <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Take the system offline in stages — SE 701 — Clark Huang", "description": "A storm interrupts the internet. Then the Studio stops, a sensor loses power and the home controller reboots. Which services can you still demonstrate?", "url": "https://clarkhuang.github.io/software-engineering-701/11/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-701/11/index.md"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Take the system offline in stages — SE 701 — Clark Huang", "description": "A storm interrupts the internet. Then the Studio stops, a sensor loses power and the home controller reboots. Which services can you still demonstrate?", "url": "https://clarkhuang.github.io/software-engineering-701/11/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-701/11/index.md"}}, {"@type": "VideoObject", "name": "Take the system offline in stages", "description": "A storm interrupts the internet. Then the Studio stops, a sensor loses power and the home controller reboots. Which services can you still demonstrate?", "url": "https://clarkhuang.github.io/software-engineering-701/11/", "inLanguage": "en", "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "contentUrl": "https://clarkhuang.github.io/videos/se701-11.mp4", "thumbnailUrl": "https://clarkhuang.github.io/videos/se701-11.jpg", "duration": "PT1M27S", "uploadDate": "2026-12-14T21:00:00-05:00", "caption": "https://clarkhuang.github.io/videos/se701-11.vtt"}]}</script>
   <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -85,16 +85,31 @@
           <p class="ai-use-links">Machine-readable: <a href="index.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
         </div>
       </details>
-<p class="label"><a href="../">SE 701</a> · Written lab 11 of 12 · Simulation</p><h1>Take the system offline in stages</h1>
-<p>A storm interrupts the internet. Then the Studio stops, a sensor loses power and the home controller reboots. Which services can you still demonstrate?</p>
-<p><strong>Rule.</strong> Test each dependency separately and reject expired work on recovery.</p>
+<p class="label"><a href="../">SE 701</a> · Lab 11 of 12 · Simulation</p>
+<h1>Take the system offline in stages</h1><p>A storm interrupts the internet. Then the Studio stops, a sensor loses power and the home controller reboots. Which services can you still demonstrate?</p>
+<div class="player"><video id="lesson-video" controls playsinline preload="metadata" width="1280" height="720" poster="/videos/se701-11.jpg" data-lesson-id="se701/11" data-video-version="2be42397" aria-label="Take the system offline in stages"><source src="/videos/se701-11.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/videos/se701-11.vtt" default></video></div>
+<div class="lesson-meta" data-status-scope data-watch-id="se701/11" data-video-version="2be42397"><span>1:27</span><span data-published="2026-12-14" data-new-at="2026-12-14T21:00:00-05:00">Recorded Dec 14, 2026 <span class="badge" data-new hidden>New</span></span><a href="/videos/se701-11.vtt">English captions</a><a href="/videos/se701-11.mp4" download>Download video</a></div>
+<p class="resume" data-resume="lesson-video" hidden><button type="button" class="btn" data-go>Resume</button><button type="button" class="linkish" data-dismiss>Start from the beginning</button></p>
+<h2>Jump to a scene</h2><ol class="scene-list"><li><a data-seek="0.0" data-target="lesson-video" href="/videos/se701-11.mp4#t=0.0">0:00 · A storm interrupts service</a></li><li><a data-seek="14.875" data-target="lesson-video" href="/videos/se701-11.mp4#t=14.875">0:15 · Start with a baseline</a></li><li><a data-seek="33.091" data-target="lesson-video" href="/videos/se701-11.mp4#t=33.091">0:33 · Look for shared dependencies</a></li><li><a data-seek="48.966" data-target="lesson-video" href="/videos/se701-11.mp4#t=48.966">0:49 · Queue an expiring job</a></li><li><a data-seek="68.526" data-target="lesson-video" href="/videos/se701-11.mp4#t=68.526">1:09 · Reconcile on restart</a></li></ol>
+<details><summary>Read the full transcript</summary><h3>A storm interrupts service</h3>
+<p>A storm interrupts the internet. Then the Studio stops, a sensor loses power and the home controller reboots. Which services can you still demonstrate? Test each dependency separately and reject expired work on recovery.</p>
+<h3>Start with a baseline</h3>
+<p>Return to the grid from lesson 1. Keep a simulated local switch, an independent alarm, a room speaker and a remote notification in the test. Record observations before each failure. Start with a working baseline so an earlier fault cannot masquerade as a new outage.</p>
+<h3>Look for shared dependencies</h3>
+<p>Compare two designs. One runs everything on the Studio. The other places local rules on an independent controller. Separate services still share dependencies such as network equipment and power. Mark those dependencies explicitly.</p>
+<h3>Queue an expiring job</h3>
+<p>Remove external connectivity, restore it, stop inference, restore it, then restart the controller. Finally combine the faults. Queue a short-lived cleaning request before the outage and advance the simulated clock past its deadline. Restore a backup into an empty test directory.</p>
+<h3>Reconcile on restart</h3>
+<p>The stale job never runs. The controller reconciles current readings before resuming routines. Outstanding incidents remain open. Report which functions failed and how long recovery took. If you only drew the sequence, mark it as a design exercise and leave measured times blank.</p></details>
+<h2>Practice</h2><p><strong>Rule.</strong> Test each dependency separately and reject expired work on recovery.</p>
 <h2>Break one link at a time</h2>
 <p>Return to the grid from lesson 1. Keep a simulated local switch, an independent alarm, a room speaker and a remote notification in the test. Record observations before each failure. Start with a working baseline so an earlier fault cannot masquerade as a new outage.</p>
 <p>Compare two designs. One runs everything on the Studio. The other places local rules on an independent controller. Separate services still share dependencies such as network equipment and power. Mark those dependencies explicitly.</p>
 <h2>Try it</h2>
 <p>Remove external connectivity, restore it, stop inference, restore it, then restart the controller. Finally combine the faults. Queue a short-lived cleaning request before the outage and advance the simulated clock past its deadline. Restore a backup into an empty test directory.</p>
 <h2>Check your reasoning</h2>
-<p>The stale job never runs. The controller reconciles current readings before resuming routines. Outstanding incidents remain open. Report which functions failed and how long recovery took. If you only drew the sequence, mark it as a design exercise and leave measured times blank.</p><nav class="film-links" aria-label="Continue"><p><a href="../10/">Previous lab</a> · <a href="../">All labs</a> · <a href="../12/">Next lab</a></p></nav>
+<p>The stale job never runs. The controller reconciles current readings before resuming routines. Outstanding incidents remain open. Report which functions failed and how long recovery took. If you only drew the sequence, mark it as a design exercise and leave measured times blank.</p>
+<nav class="film-links" aria-label="Continue"><p><a href="../10/">Previous lab</a> · <a href="../">All labs</a> · <a href="../12/">Next lab</a></p></nav>
     </div>
   </main>
   <footer class="site-footer">

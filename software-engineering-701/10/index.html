@@ -28,7 +28,7 @@
   <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
   <link rel="collection" type="application/json" href="/lessons.json" title="All lessons">
   <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Make privacy a working control — SE 701 — Clark Huang", "description": "A guest asks for microphones to be turned off. The dashboard changes to “private.” How would the guest know whether collection actually stopped?", "url": "https://clarkhuang.github.io/software-engineering-701/10/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-701/10/index.md"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Make privacy a working control — SE 701 — Clark Huang", "description": "A guest asks for microphones to be turned off. The dashboard changes to “private.” How would the guest know whether collection actually stopped?", "url": "https://clarkhuang.github.io/software-engineering-701/10/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-701/10/index.md"}}, {"@type": "VideoObject", "name": "Make privacy a working control", "description": "A guest asks for microphones to be turned off. The dashboard changes to “private.” How would the guest know whether collection actually stopped?", "url": "https://clarkhuang.github.io/software-engineering-701/10/", "inLanguage": "en", "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "contentUrl": "https://clarkhuang.github.io/videos/se701-10.mp4", "thumbnailUrl": "https://clarkhuang.github.io/videos/se701-10.jpg", "duration": "PT1M26S", "uploadDate": "2026-12-14T21:00:00-05:00", "caption": "https://clarkhuang.github.io/videos/se701-10.vtt"}]}</script>
   <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -85,16 +85,31 @@
           <p class="ai-use-links">Machine-readable: <a href="index.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
         </div>
       </details>
-<p class="label"><a href="../">SE 701</a> · Written lab 10 of 12 · Simulation</p><h1>Make privacy a working control</h1>
-<p>A guest asks for microphones to be turned off. The dashboard changes to “private.” How would the guest know whether collection actually stopped?</p>
-<p><strong>Rule.</strong> Enforce consent at collection, storage and playback, and test withdrawal.</p>
+<p class="label"><a href="../">SE 701</a> · Lab 10 of 12 · Simulation</p>
+<h1>Make privacy a working control</h1><p>A guest asks for microphones to be turned off. The dashboard changes to “private.” How would the guest know whether collection actually stopped?</p>
+<div class="player"><video id="lesson-video" controls playsinline preload="metadata" width="1280" height="720" poster="/videos/se701-10.jpg" data-lesson-id="se701/10" data-video-version="7dd1ff70" aria-label="Make privacy a working control"><source src="/videos/se701-10.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/videos/se701-10.vtt" default></video></div>
+<div class="lesson-meta" data-status-scope data-watch-id="se701/10" data-video-version="7dd1ff70"><span>1:26</span><span data-published="2026-12-14" data-new-at="2026-12-14T21:00:00-05:00">Recorded Dec 14, 2026 <span class="badge" data-new hidden>New</span></span><a href="/videos/se701-10.vtt">English captions</a><a href="/videos/se701-10.mp4" download>Download video</a></div>
+<p class="resume" data-resume="lesson-video" hidden><button type="button" class="btn" data-go>Resume</button><button type="button" class="linkish" data-dismiss>Start from the beginning</button></p>
+<h2>Jump to a scene</h2><ol class="scene-list"><li><a data-seek="0.0" data-target="lesson-video" href="/videos/se701-10.mp4#t=0.0">0:00 · A guest asks for privacy</a></li><li><a data-seek="14.875" data-target="lesson-video" href="/videos/se701-10.mp4#t=14.875">0:15 · Map each room</a></li><li><a data-seek="36.458" data-target="lesson-video" href="/videos/se701-10.mp4#t=36.458">0:36 · Stop at the source</a></li><li><a data-seek="52.333" data-target="lesson-video" href="/videos/se701-10.mp4#t=52.333">0:52 · Withdraw consent</a></li><li><a data-seek="67.875" data-target="lesson-video" href="/videos/se701-10.mp4#t=67.875">1:08 · A disconnected sensor</a></li></ol>
+<details><summary>Read the full transcript</summary><h3>A guest asks for privacy</h3>
+<p>A guest asks for microphones to be turned off. The dashboard changes to “private.” How would the guest know whether collection actually stopped? Enforce consent at collection, storage and playback, and test withdrawal.</p>
+<h3>Map each room</h3>
+<p>Build a permission sheet with one row per room and sensor. Record the purpose, people affected, collection period, retention, allowed readers and physical control. Default optional collection to off until everyone affected has agreed. Give guests an obvious way to request privacy. Leave cameras out of private rooms.</p>
+<h3>Stop at the source</h3>
+<p>A private mode should stop optional capture at the source, discard pending buffers and prevent background jobs from reusing them. Preserve independent alarms. Make the difference between a requested stop and a confirmed stop visible.</p>
+<h3>Withdraw consent</h3>
+<p>Use three fictional events. Start a kitchen sound classification, withdraw permission before it finishes and then disconnect the sensor. Try to read its temporary data from a different household role. Restart the controller while guest mode is active.</p>
+<h3>A disconnected sensor</h3>
+<p>The pending result is discarded. The unauthorized read fails. A disconnected sensor cannot confirm its mute state. Show “unverified” and use the physical control. The restart must not silently restore collection. Keep only the minimum evidence needed to audit consent.</p></details>
+<h2>Practice</h2><p><strong>Rule.</strong> Enforce consent at collection, storage and playback, and test withdrawal.</p>
 <h2>Specify each room</h2>
 <p>Build a permission sheet with one row per room and sensor. Record the purpose, people affected, collection period, retention, allowed readers and physical control. Default optional collection to off until everyone affected has agreed. Give guests an obvious way to request privacy. Leave cameras out of private rooms.</p>
 <p>A private mode should stop optional capture at the source, discard pending buffers and prevent background jobs from reusing them. Preserve independent alarms. Make the difference between a requested stop and a confirmed stop visible.</p>
 <h2>Try it</h2>
 <p>Use three fictional events. Start a kitchen sound classification, withdraw permission before it finishes and then disconnect the sensor. Try to read its temporary data from a different household role. Restart the controller while guest mode is active.</p>
 <h2>Check your reasoning</h2>
-<p>The pending result is discarded. The unauthorized read fails. A disconnected sensor cannot confirm its mute state. Show “unverified” and use the physical control. The restart must not silently restore collection. Keep only the minimum evidence needed to audit consent.</p><nav class="film-links" aria-label="Continue"><p><a href="../09/">Previous lab</a> · <a href="../">All labs</a> · <a href="../11/">Next lab</a></p></nav>
+<p>The pending result is discarded. The unauthorized read fails. A disconnected sensor cannot confirm its mute state. Show “unverified” and use the physical control. The restart must not silently restore collection. Keep only the minimum evidence needed to audit consent.</p>
+<nav class="film-links" aria-label="Continue"><p><a href="../09/">Previous lab</a> · <a href="../">All labs</a> · <a href="../11/">Next lab</a></p></nav>
     </div>
   </main>
   <footer class="site-footer">

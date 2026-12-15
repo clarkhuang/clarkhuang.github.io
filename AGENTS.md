@@ -33,11 +33,11 @@ Start here:
 - **Software Engineering 401** — build and operate an app. https://clarkhuang.github.io/software-engineering-401/index.md
 - **Software Engineering 501** — build a personal assistant. https://clarkhuang.github.io/software-engineering-501/index.md
 - **Software Engineering 601** — build the builder. https://clarkhuang.github.io/software-engineering-601/index.md
-- **Software Engineering 701** — ambient intelligence, twelve written labs. https://clarkhuang.github.io/software-engineering-701/index.md
+- **Software Engineering 701** — ambient intelligence, twelve video labs. https://clarkhuang.github.io/software-engineering-701/index.md
 - **Silicon Valley C Players** — a free OpenBook, with an audiobook and videobook preview, coming in 2027. https://clarkhuang.github.io/book/index.md
 - **Chapters you can read now** — Chapter 17b, [Building Blocks](https://clarkhuang.github.io/book/chapters/17b-building-blocks/), includes the full text and a 10:24 videobook. Chapter 36, Sick, Well, Fit, also includes a full-chapter video. [Chapter catalog](https://clarkhuang.github.io/book/chapters/index.md).
 
-Recorded lessons include a video, a standing rule and a transcript. SE 701 has written labs with exercises and self-checks in each `index.md`. The book page has a short videobook and audio preview of Silicon Valley C Players.
+Recorded lessons include a video, a standing rule and a transcript. SE 701 includes exercises and self-checks in each `index.md`. The book page has a short videobook and audio preview of Silicon Valley C Players.
 
 ## How to help a reader
 

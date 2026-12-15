@@ -695,7 +695,7 @@ def build():
         </div>
         <div class="course-path advanced-courses">
           <a href="/software-engineering-601/"><b>SE 601</b><strong>Build the builder</strong><span>12 videos · Local computer use and a software factory</span></a>
-          <a href="/software-engineering-701/"><b>SE 701</b><strong>Build an aware home</strong><span>12 written labs · Sensors, privacy and independent controls</span></a>
+          <a href="/software-engineering-701/"><b>SE 701</b><strong>Build an aware home</strong><span>12 videos · Sensors, privacy and independent controls</span></a>
         </div>
         <details class="author-note">
           <summary>Progress and next lessons for AI Tips, SE 101 and SE 201</summary>

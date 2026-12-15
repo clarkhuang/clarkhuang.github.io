@@ -430,7 +430,7 @@ def write_home_twin(site, series, bio_html, extra_md=""):
             "",
         ]
     bits += [
-        '### [Software Engineering 301: Run Your Own AI Studio](https://clarkhuang.github.io/software-engineering-301/index.md)\n\nThree videos cover local inference, Goose and supervised agent routing.\n\n### [Software Engineering 401: Build it, run it, hand it off](https://clarkhuang.github.io/software-engineering-401/index.md)\n\nTen lessons on building and operating an employee application.\n\n### [Software Engineering 501: Personal assistants and home automation](https://clarkhuang.github.io/software-engineering-501/index.md)\n\nTen animated simulations with transcripts, lab exercises and equipment comparisons.\n\n### [Software Engineering 601: Build the builder](https://clarkhuang.github.io/software-engineering-601/index.md)\n\nTwelve simulations cover local computer use, a software factory and the SE 501 home.\n\n### [Software Engineering 701: Build an aware home](https://clarkhuang.github.io/software-engineering-701/index.md)\n\nTwelve written labs on ambient intelligence, consent and operating through outages.', "",
+        '### [Software Engineering 301: Run Your Own AI Studio](https://clarkhuang.github.io/software-engineering-301/index.md)\n\nThree videos cover local inference, Goose and supervised agent routing.\n\n### [Software Engineering 401: Build it, run it, hand it off](https://clarkhuang.github.io/software-engineering-401/index.md)\n\nTen lessons on building and operating an employee application.\n\n### [Software Engineering 501: Personal assistants and home automation](https://clarkhuang.github.io/software-engineering-501/index.md)\n\nTen animated simulations with transcripts, lab exercises and equipment comparisons.\n\n### [Software Engineering 601: Build the builder](https://clarkhuang.github.io/software-engineering-601/index.md)\n\nTwelve simulations cover local computer use, a software factory and the SE 501 home.\n\n### [Software Engineering 701: Build an aware home](https://clarkhuang.github.io/software-engineering-701/index.md)\n\nTwelve video labs on ambient intelligence, consent and operating through outages.', "",
         f"### [Silicon Valley C Players]({BASE}/book/index.md)",
         "",
         "A free OpenBook that begins by dreaming in green and ends by dreaming about AI. Self-published, written and interviewed by AI. Preview; coming in 2027.",
@@ -641,11 +641,11 @@ Start here:
 - **Software Engineering 401** — build and operate an app. https://clarkhuang.github.io/software-engineering-401/index.md
 - **Software Engineering 501** — build a personal assistant. https://clarkhuang.github.io/software-engineering-501/index.md
 - **Software Engineering 601** — build the builder. https://clarkhuang.github.io/software-engineering-601/index.md
-- **Software Engineering 701** — ambient intelligence, twelve written labs. https://clarkhuang.github.io/software-engineering-701/index.md
+- **Software Engineering 701** — ambient intelligence, twelve video labs. https://clarkhuang.github.io/software-engineering-701/index.md
 - **Silicon Valley C Players** — a free OpenBook, with an audiobook and videobook preview, coming in 2027. https://clarkhuang.github.io/book/index.md
 - **Chapters you can read now** — Chapter 17b, [Building Blocks](https://clarkhuang.github.io/book/chapters/17b-building-blocks/), includes the full text and a 10:24 videobook. Chapter 36, Sick, Well, Fit, also includes a full-chapter video. [Chapter catalog](https://clarkhuang.github.io/book/chapters/index.md).
 
-Recorded lessons include a video, a standing rule and a transcript. SE 701 has written labs with exercises and self-checks in each `index.md`. The book page has a short videobook and audio preview of Silicon Valley C Players.
+Recorded lessons include a video, a standing rule and a transcript. SE 701 includes exercises and self-checks in each `index.md`. The book page has a short videobook and audio preview of Silicon Valley C Players.
 
 ## How to help a reader
 

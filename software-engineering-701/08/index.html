@@ -28,7 +28,7 @@
   <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
   <link rel="collection" type="application/json" href="/lessons.json" title="All lessons">
   <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Choose when and where to speak — SE 701 — Clark Huang", "description": "A guest is in the kitchen when the morning briefing begins. The assistant knows about a delivery, a private appointment and a low freezer temperature. What should it say aloud?", "url": "https://clarkhuang.github.io/software-engineering-701/08/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-701/08/index.md"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Choose when and where to speak — SE 701 — Clark Huang", "description": "A guest is in the kitchen when the morning briefing begins. The assistant knows about a delivery, a private appointment and a low freezer temperature. What should it say aloud?", "url": "https://clarkhuang.github.io/software-engineering-701/08/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-701/08/index.md"}}, {"@type": "VideoObject", "name": "Choose when and where to speak", "description": "A guest is in the kitchen when the morning briefing begins. The assistant knows about a delivery, a private appointment and a low freezer temperature. What should it say aloud?", "url": "https://clarkhuang.github.io/software-engineering-701/08/", "inLanguage": "en", "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "contentUrl": "https://clarkhuang.github.io/videos/se701-08.mp4", "thumbnailUrl": "https://clarkhuang.github.io/videos/se701-08.jpg", "duration": "PT1M26S", "uploadDate": "2026-12-14T21:00:00-05:00", "caption": "https://clarkhuang.github.io/videos/se701-08.vtt"}]}</script>
   <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -85,16 +85,31 @@
           <p class="ai-use-links">Machine-readable: <a href="index.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
         </div>
       </details>
-<p class="label"><a href="../">SE 701</a> · Written lab 08 of 12 · Simulation</p><h1>Choose when and where to speak</h1>
-<p>A guest is in the kitchen when the morning briefing begins. The assistant knows about a delivery, a private appointment and a low freezer temperature. What should it say aloud?</p>
-<p><strong>Rule.</strong> Choose the audience and delivery channel before composing the message.</p>
+<p class="label"><a href="../">SE 701</a> · Lab 08 of 12 · Simulation</p>
+<h1>Choose when and where to speak</h1><p>A guest is in the kitchen when the morning briefing begins. The assistant knows about a delivery, a private appointment and a low freezer temperature. What should it say aloud?</p>
+<div class="player"><video id="lesson-video" controls playsinline preload="metadata" width="1280" height="720" poster="/videos/se701-08.jpg" data-lesson-id="se701/08" data-video-version="83d62a00" aria-label="Choose when and where to speak"><source src="/videos/se701-08.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/videos/se701-08.vtt" default></video></div>
+<div class="lesson-meta" data-status-scope data-watch-id="se701/08" data-video-version="83d62a00"><span>1:26</span><span data-published="2026-12-14" data-new-at="2026-12-14T21:00:00-05:00">Recorded Dec 14, 2026 <span class="badge" data-new hidden>New</span></span><a href="/videos/se701-08.vtt">English captions</a><a href="/videos/se701-08.mp4" download>Download video</a></div>
+<p class="resume" data-resume="lesson-video" hidden><button type="button" class="btn" data-go>Resume</button><button type="button" class="linkish" data-dismiss>Start from the beginning</button></p>
+<h2>Jump to a scene</h2><ol class="scene-list"><li><a data-seek="0.0" data-target="lesson-video" href="/videos/se701-08.mp4#t=0.0">0:00 · A guest in the kitchen</a></li><li><a data-seek="14.875" data-target="lesson-video" href="/videos/se701-08.mp4#t=14.875">0:15 · Choose the audience</a></li><li><a data-seek="35.792" data-target="lesson-video" href="/videos/se701-08.mp4#t=35.792">0:36 · Separate input from output</a></li><li><a data-seek="54.344" data-target="lesson-video" href="/videos/se701-08.mp4#t=54.344">0:54 · Interrupt delivery</a></li><li><a data-seek="69.219" data-target="lesson-video" href="/videos/se701-08.mp4#t=69.219">1:09 · Track the outcome</a></li></ol>
+<details><summary>Read the full transcript</summary><h3>A guest in the kitchen</h3>
+<p>A guest is in the kitchen when the morning briefing begins. The assistant knows about a delivery, a private appointment and a low freezer temperature. What should it say aloud? Choose the audience and delivery channel before composing the message.</p>
+<h3>Choose the audience</h3>
+<p>Give each event an urgency, allowed audience, expiry and acknowledgement requirement. A routine delivery can wait for quiet hours to end. A personal appointment belongs on a paired device. An equipment warning goes to the responsible person and stays open until handled. Independent alarms always follow their own rules.</p>
+<h3>Separate input from output</h3>
+<p>Use a microphone satellite for intentional local requests. Treat a Sonos speaker or HomePod as a possible output endpoint. Verify actual support for volume, interruptions and resume on each device. Speaker playback support does not imply access to its microphone.</p>
+<h3>Interrupt delivery</h3>
+<p>Write one shared announcement and one private message. Send both to a paper queue. Introduce an unavailable speaker, a disconnected phone and a duplicate event. Restore the phone after the appointment reminder expires.</p>
+<h3>Track the outcome</h3>
+<p>A private message stays private even if its preferred device fails. The expired reminder is discarded. The outstanding equipment warning remains visible. Log the difference between queued, delivered and acknowledged without storing the spoken content.</p></details>
+<h2>Practice</h2><p><strong>Rule.</strong> Choose the audience and delivery channel before composing the message.</p>
 <h2>Create a delivery policy</h2>
 <p>Give each event an urgency, allowed audience, expiry and acknowledgement requirement. A routine delivery can wait for quiet hours to end. A personal appointment belongs on a paired device. An equipment warning goes to the responsible person and stays open until handled. Independent alarms always follow their own rules.</p>
 <p>Use a microphone satellite for intentional local requests. Treat a Sonos speaker or HomePod as a possible output endpoint. Verify actual support for volume, interruptions and resume on each device. Speaker playback support does not imply access to its microphone.</p>
 <h2>Try it</h2>
 <p>Write one shared announcement and one private message. Send both to a paper queue. Introduce an unavailable speaker, a disconnected phone and a duplicate event. Restore the phone after the appointment reminder expires.</p>
 <h2>Check your reasoning</h2>
-<p>A private message stays private even if its preferred device fails. The expired reminder is discarded. The outstanding equipment warning remains visible. Log the difference between queued, delivered and acknowledged without storing the spoken content.</p><nav class="film-links" aria-label="Continue"><p><a href="../07/">Previous lab</a> · <a href="../">All labs</a> · <a href="../09/">Next lab</a></p></nav>
+<p>A private message stays private even if its preferred device fails. The expired reminder is discarded. The outstanding equipment warning remains visible. Log the difference between queued, delivered and acknowledged without storing the spoken content.</p>
+<nav class="film-links" aria-label="Continue"><p><a href="../07/">Previous lab</a> · <a href="../">All labs</a> · <a href="../09/">Next lab</a></p></nav>
     </div>
   </main>
   <footer class="site-footer">

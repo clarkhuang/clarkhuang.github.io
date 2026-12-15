@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.375
+Three microphones report a tone, a resident presses
+
+00:00:03.375 --> 00:00:06.327
+a help button and a controller restarts.
+
+00:00:06.327 --> 00:00:09.280
+How many incidents should the assistant summarize?
+
+00:00:09.280 --> 00:00:13.920
+Group related evidence without erasing its source or claiming a cause.
+
+00:00:14.520 --> 00:00:18.520
+Keep an append-only event history, a current view and an
+
+00:00:18.520 --> 00:00:22.120
+incident record. Each serves a different question. What arrived?
+
+00:00:22.120 --> 00:00:24.920
+What is current? What still needs attention?
+
+00:00:24.920 --> 00:00:27.320
+The incident record can point to
+
+00:00:27.320 --> 00:00:30.120
+several observations without copying their raw media.
+
+00:00:30.728 --> 00:00:33.011
+Use stable source IDs for retries.
+
+00:00:33.011 --> 00:00:36.436
+For records from different sources, compare the site, room,
+
+00:00:36.436 --> 00:00:40.621
+time and event class. A time window can propose a relationship.
+
+00:00:40.621 --> 00:00:43.284
+It cannot prove that a help request
+
+00:00:43.284 --> 00:00:46.328
+and a nearby sound have the same cause.
+
+00:00:46.937 --> 00:00:51.227
+Give the tone events IDs T1, T2 and T3.
+
+00:00:51.227 --> 00:00:55.994
+Give the request ID H1. Replay T2 after the restart.
+
+00:00:55.994 --> 00:01:01.238
+Group the tone observations for presentation while preserving all three IDs.
+
+00:01:01.238 --> 00:01:04.099
+Keep the help request independently actionable.
+
+00:01:04.099 --> 00:01:07.913
+Write a two-sentence handoff for the next operator.
+
+00:01:08.520 --> 00:01:10.814
+There are four distinct observations.
+
+00:01:10.814 --> 00:01:15.402
+A defensible handoff says “Three sensors reported a similar tone.
+
+00:01:15.402 --> 00:01:20.449
+A separate help request remains open.” The retry adds no incident.
+
+00:01:20.449 --> 00:01:24.120
+Changing the summary must never acknowledge the request.

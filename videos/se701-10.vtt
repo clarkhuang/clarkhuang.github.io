@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.888
+A guest asks for microphones to be turned off.
+
+00:00:03.888 --> 00:00:06.048
+The dashboard changes to “private.”
+
+00:00:06.048 --> 00:00:09.936
+How would the guest know whether collection actually stopped?
+
+00:00:09.936 --> 00:00:14.256
+Enforce consent at collection, storage and playback, and test withdrawal.
+
+00:00:14.875 --> 00:00:19.682
+Build a permission sheet with one row per room and sensor.
+
+00:00:19.682 --> 00:00:23.178
+Record the purpose, people affected, collection period, retention,
+
+00:00:23.178 --> 00:00:27.548
+allowed readers and physical control. Default optional collection to off
+
+00:00:27.548 --> 00:00:31.481
+until everyone affected has agreed. Give guests an obvious
+
+00:00:31.481 --> 00:00:35.851
+way to request privacy. Leave cameras out of private rooms.
+
+00:00:36.458 --> 00:00:40.383
+A private mode should stop optional capture at the
+
+00:00:40.383 --> 00:00:45.181
+source, discard pending buffers and prevent background jobs from reusing them.
+
+00:00:45.181 --> 00:00:48.233
+Preserve independent alarms. Make the difference between
+
+00:00:48.233 --> 00:00:51.722
+a requested stop and a confirmed stop visible.
+
+00:00:52.333 --> 00:00:55.869
+Use three fictional events. Start a kitchen sound classification,
+
+00:00:55.869 --> 00:00:59.797
+withdraw permission before it finishes and then disconnect the sensor.
+
+00:00:59.797 --> 00:01:04.119
+Try to read its temporary data from a different household role.
+
+00:01:04.119 --> 00:01:07.261
+Restart the controller while guest mode is active.
+
+00:01:07.875 --> 00:01:11.839
+The pending result is discarded. The unauthorized read fails.
+
+00:01:11.839 --> 00:01:15.362
+A disconnected sensor cannot confirm its mute state.
+
+00:01:15.362 --> 00:01:18.445
+Show “unverified” and use the physical control.
+
+00:01:18.445 --> 00:01:21.527
+The restart must not silently restore collection.
+
+00:01:21.527 --> 00:01:25.491
+Keep only the minimum evidence needed to audit consent.

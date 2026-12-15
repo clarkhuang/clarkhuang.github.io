@@ -28,7 +28,7 @@
   <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
   <link rel="collection" type="application/json" href="/lessons.json" title="All lessons">
   <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Remember incidents without inventing a story — SE 701 — Clark Huang", "description": "Three microphones report a tone, a resident presses a help button and a controller restarts. How many incidents should the assistant summarize?", "url": "https://clarkhuang.github.io/software-engineering-701/06/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-701/06/index.md"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Remember incidents without inventing a story — SE 701 — Clark Huang", "description": "Three microphones report a tone, a resident presses a help button and a controller restarts. How many incidents should the assistant summarize?", "url": "https://clarkhuang.github.io/software-engineering-701/06/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-701/06/index.md"}}, {"@type": "VideoObject", "name": "Remember incidents without inventing a story", "description": "Three microphones report a tone, a resident presses a help button and a controller restarts. How many incidents should the assistant summarize?", "url": "https://clarkhuang.github.io/software-engineering-701/06/", "inLanguage": "en", "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "contentUrl": "https://clarkhuang.github.io/videos/se701-06.mp4", "thumbnailUrl": "https://clarkhuang.github.io/videos/se701-06.jpg", "duration": "PT1M25S", "uploadDate": "2026-12-14T21:00:00-05:00", "caption": "https://clarkhuang.github.io/videos/se701-06.vtt"}]}</script>
   <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -85,16 +85,31 @@
           <p class="ai-use-links">Machine-readable: <a href="index.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
         </div>
       </details>
-<p class="label"><a href="../">SE 701</a> · Written lab 06 of 12 · Simulation</p><h1>Remember incidents without inventing a story</h1>
-<p>Three microphones report a tone, a resident presses a help button and a controller restarts. How many incidents should the assistant summarize?</p>
-<p><strong>Rule.</strong> Group related evidence without erasing its source or claiming a cause.</p>
+<p class="label"><a href="../">SE 701</a> · Lab 06 of 12 · Simulation</p>
+<h1>Remember incidents without inventing a story</h1><p>Three microphones report a tone, a resident presses a help button and a controller restarts. How many incidents should the assistant summarize?</p>
+<div class="player"><video id="lesson-video" controls playsinline preload="metadata" width="1280" height="720" poster="/videos/se701-06.jpg" data-lesson-id="se701/06" data-video-version="e0a0e044" aria-label="Remember incidents without inventing a story"><source src="/videos/se701-06.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/videos/se701-06.vtt" default></video></div>
+<div class="lesson-meta" data-status-scope data-watch-id="se701/06" data-video-version="e0a0e044"><span>1:25</span><span data-published="2026-12-14" data-new-at="2026-12-14T21:00:00-05:00">Recorded Dec 14, 2026 <span class="badge" data-new hidden>New</span></span><a href="/videos/se701-06.vtt">English captions</a><a href="/videos/se701-06.mp4" download>Download video</a></div>
+<p class="resume" data-resume="lesson-video" hidden><button type="button" class="btn" data-go>Resume</button><button type="button" class="linkish" data-dismiss>Start from the beginning</button></p>
+<h2>Jump to a scene</h2><ol class="scene-list"><li><a data-seek="0.0" data-target="lesson-video" href="/videos/se701-06.mp4#t=0.0">0:00 · One event or four?</a></li><li><a data-seek="14.52" data-target="lesson-video" href="/videos/se701-06.mp4#t=14.52">0:15 · Keep three records</a></li><li><a data-seek="30.728" data-target="lesson-video" href="/videos/se701-06.mp4#t=30.728">0:31 · Time is a clue</a></li><li><a data-seek="46.937" data-target="lesson-video" href="/videos/se701-06.mp4#t=46.937">0:47 · Replay one packet</a></li><li><a data-seek="68.52" data-target="lesson-video" href="/videos/se701-06.mp4#t=68.52">1:09 · Write the handoff</a></li></ol>
+<details><summary>Read the full transcript</summary><h3>One event or four?</h3>
+<p>Three microphones report a tone, a resident presses a help button and a controller restarts. How many incidents should the assistant summarize? Group related evidence without erasing its source or claiming a cause.</p>
+<h3>Keep three records</h3>
+<p>Keep an append-only event history, a current view and an incident record. Each serves a different question. What arrived? What is current? What still needs attention? The incident record can point to several observations without copying their raw media.</p>
+<h3>Time is a clue</h3>
+<p>Use stable source IDs for retries. For records from different sources, compare the site, room, time and event class. A time window can propose a relationship. It cannot prove that a help request and a nearby sound have the same cause.</p>
+<h3>Replay one packet</h3>
+<p>Give the tone events IDs T1, T2 and T3. Give the request ID H1. Replay T2 after the restart. Group the tone observations for presentation while preserving all three IDs. Keep the help request independently actionable. Write a two-sentence handoff for the next operator.</p>
+<h3>Write the handoff</h3>
+<p>There are four distinct observations. A defensible handoff says “Three sensors reported a similar tone. A separate help request remains open.” The retry adds no incident. Changing the summary must never acknowledge the request.</p></details>
+<h2>Practice</h2><p><strong>Rule.</strong> Group related evidence without erasing its source or claiming a cause.</p>
 <h2>Separate observations from conclusions</h2>
 <p>Keep an append-only event history, a current view and an incident record. Each serves a different question. What arrived? What is current? What still needs attention? The incident record can point to several observations without copying their raw media.</p>
 <p>Use stable source IDs for retries. For records from different sources, compare the site, room, time and event class. A time window can propose a relationship. It cannot prove that a help request and a nearby sound have the same cause.</p>
 <h2>Try it</h2>
 <p>Give the tone events IDs T1, T2 and T3. Give the request ID H1. Replay T2 after the restart. Group the tone observations for presentation while preserving all three IDs. Keep the help request independently actionable. Write a two-sentence handoff for the next operator.</p>
 <h2>Check your reasoning</h2>
-<p>There are four distinct observations. A defensible handoff says “Three sensors reported a similar tone. A separate help request remains open.” The retry adds no incident. Changing the summary must never acknowledge the request.</p><nav class="film-links" aria-label="Continue"><p><a href="../05/">Previous lab</a> · <a href="../">All labs</a> · <a href="../07/">Next lab</a></p></nav>
+<p>There are four distinct observations. A defensible handoff says “Three sensors reported a similar tone. A separate help request remains open.” The retry adds no incident. Changing the summary must never acknowledge the request.</p>
+<nav class="film-links" aria-label="Continue"><p><a href="../05/">Previous lab</a> · <a href="../">All labs</a> · <a href="../07/">Next lab</a></p></nav>
     </div>
   </main>
   <footer class="site-footer">

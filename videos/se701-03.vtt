@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.396
+A short sound in the kitchen resembles an alarm.
+
+00:00:03.396 --> 00:00:07.169
+A television in the next room plays the same tone.
+
+00:00:07.169 --> 00:00:09.811
+What evidence belongs in the household log?
+
+00:00:09.811 --> 00:00:13.584
+Keep the smallest useful event record and discard unneeded audio.
+
+00:00:14.184 --> 00:00:18.306
+Use generated test clips. A sound classifier proposes labels
+
+00:00:18.306 --> 00:00:21.969
+such as alarm-like tone, glass-like sound or unknown.
+
+00:00:21.969 --> 00:00:26.549
+A separate speech path handles deliberate requests after push-to-talk or
+
+00:00:26.549 --> 00:00:31.128
+an enabled wake word. One path cannot authorize the other.
+
+00:00:31.728 --> 00:00:36.665
+Run classification locally. Keep a short working buffer only while needed.
+
+00:00:36.665 --> 00:00:40.704
+A useful record contains the room, label, model version,
+
+00:00:40.704 --> 00:00:45.192
+timestamp and uncertainty. It rarely needs the words spoken around
+
+00:00:45.192 --> 00:00:49.680
+the event. Route private answers to an authenticated personal device.
+
+00:00:50.280 --> 00:00:53.472
+Prepare six labeled examples using synthetic audio.
+
+00:00:53.472 --> 00:00:58.032
+Include a tone, a replay of that tone, a dropped
+
+00:00:58.032 --> 00:01:01.224
+utensil, a glass-like sound, speech and silence.
+
+00:01:01.224 --> 00:01:05.328
+Write down the expected response before running a classifier.
+
+00:01:05.328 --> 00:01:08.520
+Count missed events and false alerts separately.
+
+00:01:08.520 --> 00:01:11.256
+Repeat with the optional microphone muted.
+
+00:01:11.863 --> 00:01:15.847
+A classifier can recognize a pattern without knowing its source.
+
+00:01:15.847 --> 00:01:18.636
+A replay may deserve a review flag.
+
+00:01:18.636 --> 00:01:22.620
+It cannot prove a real incident or authorize an action.
+
+00:01:22.620 --> 00:01:25.011
+Verify that mute prevents new audio
+
+00:01:25.011 --> 00:01:27.799
+events and that independent alarms still work.

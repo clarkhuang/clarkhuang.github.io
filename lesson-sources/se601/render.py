@@ -3,8 +3,10 @@ import argparse
 import hashlib
 import html
 import json
-import os
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from xai_narration import narration_key
 import subprocess
 import urllib.request
 
@@ -72,7 +74,7 @@ def record(stem, text):
     if not clip.exists():
         request = urllib.request.Request('https://api.x.ai/v1/tts', data=payload,
             headers={'Content-Type':'application/json',
-                     'Authorization':'Bearer '+os.environ['XAI_API_KEY']})
+                     'Authorization':'Bearer '+narration_key()})
         tmp = clip.with_suffix('.partial.mp3')
         with urllib.request.urlopen(request, timeout=120) as response:
             tmp.write_bytes(response.read())

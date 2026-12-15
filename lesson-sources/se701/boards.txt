@@ -1,0 +1,60 @@
+A wet floor|07:10 → Studio restarting
+Three owners|Alarm → Controller → Assistant
+During restart|Sound now → Explain later
+Remove one dependency|Internet  /  Studio  /  Controller
+What survives?|Test the alarm independently
+The missing reading|07:00 dry → 07:10 unknown
+Two clocks|Observed at  /  Received at
+A late delivery|Old dry reading → Keep newer wet
+Replay the timeline|07:00 dry → 07:01 wet → 07:04 stale
+Two separate states|Reading unknown  /  Incident open
+A familiar tone|Kitchen  /  Television
+Separate the paths|Sound label  /  Intentional speech
+Keep less|Short buffer → Event record
+Six test clips|Missed events  /  False alerts
+Check the source|Sound alone ≠ permission
+Where is the box?|Visible → Hidden
+Draw the porch|Empty → Box → Door blocks view
+Describe the evidence|Clear view  /  Obstructed view
+Add a fourth frame|Glare  /  Moved camera
+Avoid guessing|Box absent → Cause unknown
+The quiet chair|No motion  /  Still occupied
+Three different signals|Movement  /  Presence  /  Identity
+Choose the least intrusive view|Private room → No camera
+Try two people|Two enter → One leaves
+When readings expire|Unknown → Keep manual control
+One event or four?|Three tones  /  One help request
+Keep three records|History  /  Current view  /  Incident
+Time is a clue|Similar timing ≠ shared cause
+Replay one packet|T1 + T2 + T3  /  H1
+Write the handoff|Four observations → Help still open
+Nobody answers|Possible fall → Silence
+Plan ahead|Contact  /  Assistance  /  Follow-up
+Silence is ambiguous|No reply ≠ all clear
+Rehearse on paper|Message → Receipt → Acknowledgement
+After a restart|Unresolved requests stay visible
+A guest in the kitchen|Delivery  /  Appointment  /  Freezer
+Choose the audience|Routine  /  Private  /  Urgent
+Separate input from output|Microphone  /  Room speaker
+Interrupt delivery|Offline phone → Expired reminder
+Track the outcome|Queued → Delivered → Acknowledged
+Three competing requests|Apple Home  /  Google Home  /  Switch
+One physical light|Many interfaces → One device ID
+Who owns the change?|Desired state  /  Observed state
+Late acknowledgements|40% → 80% → Manual off
+Respect the override|Leave the light off
+A guest asks for privacy|Stop requested → Stop confirmed?
+Map each room|Purpose  /  Retention  /  Access
+Stop at the source|Stop capture → Discard buffer
+Withdraw consent|Pending result → Permission withdrawn
+A disconnected sensor|Mute unverified → Physical control
+A storm interrupts service|Network → Studio → Controller
+Start with a baseline|Switch  /  Alarm  /  Notification
+Look for shared dependencies|Network  /  Power
+Queue an expiring job|16:05 expires → 16:06 restored
+Reconcile on restart|Discard stale jobs  /  Keep incidents
+The final exam|One day → Three verdicts
+Start from a brief|Plan → Implement → Challenge
+Replay the day|Factory off → Inference off
+Change one event|Retry  /  New request  /  Old permission
+Grade independently|Build  /  Operation  /  Consent
