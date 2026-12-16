@@ -122,3 +122,7 @@ or expired receipt gets 401. The response omits profile text, tokens and connect
 strings, and includes each reader's `ga_user_id` so a GA4 user maps back to a handle.
 The owner reads it at `/admin/` on Pages (noindex, outside the sitemap and the llms
 catalogs). Deploy the service before the Pages release that uses `id`.
+
+## Hosting plan (December 16, 2026)
+
+Planned, not live. Clark plans to run his Mac Studio as a 24/7 server behind clarkbot.ai, hosting the site content, Docker databases (MongoDB and PostgreSQL) and app infrastructure such as Twilio voice and SMS webhooks. clarkbot.ai will reach the Studio through Cloudflare Tunnel. This reader-sync backend could move from Render into a Docker container on the Studio, reached through the tunnel. Both Render services are on the free plan; delete them only after the cutover is verified. Keep GitHub Pages as a fallback for a few weeks. Serving the site and the reader API under one domain you control would also address the third-party cookie problem on iPhone Safari noted above. Plan for a UPS, automatic restart after reboot, database backups kept off the machine, and outages from sleep, updates, power or internet. Keep connection strings and secrets in the runtime secret store, never in the repository. See [SE 301 Lesson 4](https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md).

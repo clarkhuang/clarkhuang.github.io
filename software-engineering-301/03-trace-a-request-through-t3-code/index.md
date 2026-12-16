@@ -29,6 +29,8 @@ Before sharing project files, identify the host, provider, model and permissions
 
 [Lesson 3 lab · Test T3 preview, native Chrome and session approvals](https://clarkhuang.github.io/software-engineering-301/computer-use/)
 
+To connect T3 Code and other coding harnesses to a planned clarkbot.ai model API, see [Lesson 4 · Connect coding harnesses to clarkbot.ai](https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md#connect-a-coding-harness-to-clarkbotai). Planned, not live.
+
 ## Choose a coding agent
 
 
