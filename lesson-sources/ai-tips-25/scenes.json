@@ -1,0 +1,50 @@
+[
+  [
+    "It says it searched",
+    "WHAT YOU SEE",
+    "\"I searched the web.\"",
+    "A \"searching the web\" notice, then a confident answer.",
+    "A search is not a source.",
+    "Your AI says it searched the web. Or you see a searching the web notice, and then a confident answer. It's easy to relax, because it sounds like someone looked it up. But a search is not a source."
+  ],
+  [
+    "The warranty question",
+    "YOU ASK",
+    "Which of these two fridges has a",
+    "10-year compressor warranty?",
+    "You want the fact before you buy.",
+    "Say you're comparing two fridges before you buy one. You ask your AI: which of these two has a 10-year compressor warranty? A simple question, and the answer matters, because the warranty is part of what you're paying for."
+  ],
+  [
+    "The tidy table",
+    "IT ANSWERS",
+    "\"I searched. Both have a 10-year",
+    "compressor warranty.\"",
+    "A neat table, a link under each. It sounds checked.",
+    "It replies: I searched, and both of them do. It even lays it out in a neat comparison table, with a link under each fridge. It looks tidy. It sounds checked."
+  ],
+  [
+    "Open the pages",
+    "WHAT THE PAGES SAY",
+    "One page: 10-year compressor warranty.",
+    "The other: 5 years, plan sold separately.",
+    "The search happened. The answer was still wrong.",
+    "Now open the two pages it linked, and look for the warranty yourself. The links are real, and the pages exist. But one page says 10 years, and the other says 5 years, with an extended plan sold separately. The search happened. The answer was still wrong."
+  ],
+  [
+    "Treat it as a claim",
+    "WHEN IT SAYS IT SEARCHED",
+    "Open the link. Find the sentence yourself.",
+    "No link? Ask for one.",
+    "Page doesn't say it? Still unverified.",
+    "So when it says it searched, treat that as a claim. Open the link and find the sentence yourself. If there's no link, ask for one. If the page doesn't say what it claimed, the answer is still unverified, even if it searched."
+  ],
+  [
+    "A search is not a source",
+    "THE HABIT",
+    "\"I searched\" is a claim.",
+    "The page is the source.",
+    "Open the link before you rely on the answer.",
+    "A search is not a source. \"I searched\" is a claim, and the page is the source. Before you rely on an answer, open the link and read it yourself. See you in the next tip."
+  ]
+]
