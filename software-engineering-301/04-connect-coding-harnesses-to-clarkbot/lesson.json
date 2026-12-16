@@ -1,0 +1,17 @@
+{
+  "id": "se301/04",
+  "series": "Software Engineering 301",
+  "number": 4,
+  "title": "Connect coding harnesses to clarkbot.ai: hosting, keys, metering and pricing",
+  "format": "written lesson, no video",
+  "status": "planned system, lesson available",
+  "page_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/",
+  "markdown_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md",
+  "agents_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/AGENTS.md",
+  "harness_section_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/#connect-a-coding-harness-to-clarkbotai",
+  "pricing_section_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/#pricing-a-software-factory-pipeline",
+  "planned_api_base_url": "https://api.clarkbot.ai/v1 (planned, not live)",
+  "published": "2026-12-16",
+  "facts_checked": "2026-12-16",
+  "rule": "Give each person, company or pipeline its own revocable key with a budget, a rate limit and an allowed model list. Keep inference on loopback behind the gateway, and let Cloudflare be the only public door. Keep keys in a password manager or secret store, never in a repository, chat or log. Label planned endpoints as planned until a request has actually gone through them."
+}

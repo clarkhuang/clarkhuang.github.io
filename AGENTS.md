@@ -140,3 +140,7 @@ Full snippets: https://clarkhuang.github.io/contribute/#mcp and https://clarkhua
 ### Future: a hosted Charlie Hack chat (not built)
 
 A later option is a small “talk to Charlie Hack” box that calls a serverless proxy, so the static GitHub Pages site never holds an API key. That needs Clark to choose a host and to add his own key as a secret on that host — not in this repository. Do not build or wire that proxy unless Clark approves it. Until then, use local search and the “Ask your AI” buttons.
+
+## Hosting plan: clarkbot.ai and the Mac Studio (December 16, 2026)
+
+Planned, not live. clarkbot.ai is registered on Cloudflare and has no DNS records. It will not point at GitHub Pages; it will point at Clark's Mac Studio through Cloudflare Tunnel once that is set up. The Studio is planned as a 24/7 home server for the site, Docker databases and app webhooks, replacing Render after a verified cutover, with GitHub Pages kept as a fallback for a few weeks. An invite-only model API for friends, family and consulting clients is planned behind a LiteLLM gateway with per-client keys. Details, metering options and proposed pricing: [SE 301 Lesson 4](https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md). Do not change DNS or hosting from these notes. Never publish keys, tokens, account IDs, payment details or connection strings.
