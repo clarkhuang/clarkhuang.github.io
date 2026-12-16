@@ -4,7 +4,7 @@
   "generated": "2026-12-14 8:53 PM ET (America/Detroit)",
   "generated_by": "scripts/build_ai_index.py",
   "note": "Client-side search index for /ask/ and the Ask the Book widget. Each hit should be cited by its url or markdown_url. Story chapters of Silicon Valley C Players are an embellished fictional dramatization narrated by Charlie Hack; do not treat them as facts about real people.",
-  "count": 849,
+  "count": 857,
   "entries": [
     {
       "id": "ai-tips/01",
@@ -1868,6 +1868,96 @@
       "summary": "Don't obey the paste",
       "text": "Don't obey the paste",
       "embedding": "gfsOMDTrtCpUx+W+81xQ4NXzEjcvn8vpAPE/u1gi0e3/ETEUC+QCDBbDRRf88VYYCSX5BPPuMdTN/RYCGAX6IRAVK8rvU90bAOkDCCkbE/rfAyXgO/wK8f3eBQQQ6SMMCSD48f7WChEE9OjWHdjiEvRD6/L839D/1OHdNvrc/t4="
+    },
+    {
+      "id": "ai-tips/25",
+      "type": "lesson",
+      "title": "A Search Is Not a Source",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/index.md",
+      "summary": "You ask which of two fridges has a 10-year compressor warranty. The AI says it searched and answers that both do, in a neat comparison table with a link under each. You open the two pages: one warranty is 10 years, the other is 5, with an extended plan sold separately. When an AI says it searched, treat that as a claim: open the link and find the sentence yourself.",
+      "rule": "A search is not a source. When an AI says it searched, treat that as a claim. Open the link and find the sentence yourself. If there's no link, ask for one. If the page doesn't say what it claimed, the answer is still unverified, even if it searched.",
+      "status": "available",
+      "text": "A Search Is Not a Source You ask which of two fridges has a 10-year compressor warranty. The AI says it searched and answers that both do, in a neat comparison table with a link under each. You open the two pages: one warranty is 10 years, the other is 5, with an extended plan sold separately. When an AI says it searched, treat that as a claim: open the link and find the sentence yourself. A search is not a source. When an AI says it searched, treat that as a claim. Open the link and find the sentence yourself. If there's no link, ask for one. If the page doesn't say what it claimed, the answer is still unverified, even if it searched. Your AI says it searched the web. Or you see a searching the web notice, and then a confident answer. It's easy to relax, because it sounds like someone looked it up. But a search is not a source. Say you're comparing two fridges before you buy one. You ask your AI: which of these two has a 10-year compressor warranty? A simple question, and the answer matters, because the warranty is part of what you're paying for. It replies: I searched, and both of them do. It even lays it out in a neat comparison table, with a link under each fridge. It looks tidy. It sounds checked. Now open the two pages it linked, and look for the warranty yourself. The links are real, and the pages exist. But one page says 10 years, and the other says 5 years, with an extended plan sold separately. The search happened. The answer was still wrong. So when it says it searched, treat that as a claim. Open the link and find the sentence yourself. If there's no link, ask for one. If the page doesn't say what it claimed, the answer is still unverified, even if it searched. A search is not a source. \"I searched\" is a claim, and the page is the source. Before you rely on an answer, open the link and read it yourself. See you in the next tip.",
+      "embedding": "k2u+Jj1M2bs7HqYDs9Im8g/7zsISfzW++RQk/r4wrEX5rzQubQ/+/vXVPwJ7/D7xKBoO+VMJ5OPVLjDrI/YHNxMM3QAh7/PwKOBV7tHl1UquBAAX4VH3uw/BEwESCADaFQRZ0xmmHR4JubPC58opxrTyMRoZ4A6pufQUE9fzFqE="
+    },
+    {
+      "id": "ai-tips/25/transcript",
+      "type": "transcript",
+      "title": "A Search Is Not a Source (transcript)",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/index.md",
+      "summary": "Full lesson transcript.",
+      "text": "Your AI says it searched the web. Or you see a searching the web notice, and then a confident answer. It's easy to relax, because it sounds like someone looked it up. But a search is not a source. Say you're comparing two fridges before you buy one. You ask your AI: which of these two has a 10-year compressor warranty? A simple question, and the answer matters, because the warranty is part of what you're paying for. It replies: I searched, and both of them do. It even lays it out in a neat comparison table, with a link under each fridge. It looks tidy. It sounds checked. Now open the two pages it linked, and look for the warranty yourself. The links are real, and the pages exist. But one page says 10 years, and the other says 5 years, with an extended plan sold separately. The search happened. The answer was still wrong. So when it says it searched, treat that as a claim. Open the link and find the sentence yourself. If there's no link, ask for one. If the page doesn't say what it claimed, the answer is still unverified, even if it searched. A search is not a source. \"I searched\" is a claim, and the page is the source. Before you rely on an answer, open the link and read it yourself. See you in the next tip.",
+      "embedding": "gXrJKTgq4dcSAtMEqjUC4uio1fwdRCrnzxgoI7ZI5DpFpylOWisEBdC6FfBF+jv/NhMo0iLg7R3tBjvzLQ4aKwn/6gE06BH4aexjv6Dgw1LHCA8i4DHjxCHADwgjNvjW5i9Y4Su2CBEIprnkA+IX1MQNKfX87xfFpd7+/ugAEqs="
+    },
+    {
+      "id": "ai-tips/25/scene-1",
+      "type": "scene",
+      "title": "A Search Is Not a Source: It says it searched",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/#t=0",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/index.md",
+      "summary": "It says it searched",
+      "text": "It says it searched",
+      "embedding": "kW5VLVoXB+My+AgJ0swbCNjm1PEScfPM8BQC8+gb2FcClzfldR7T7MLTPwJRGj8FAQoB6Ebu5OwJL0jELR4qLwrukOpQyPUV9P834wPe4SHQEPY88ubrsA/axews7y7i5/dJ2BiB+TD94/z9GesT1Iv1JRAv9CzB5PM02coZ4KM="
+    },
+    {
+      "id": "ai-tips/25/scene-2",
+      "type": "scene",
+      "title": "A Search Is Not a Source: The warranty question",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/#t=13",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/index.md",
+      "summary": "The warranty question",
+      "text": "The warranty question",
+      "embedding": "3FylM33dIMME3uIh0hMJKs3eyNI9dgnY9TRK7cEDCUPlrhQLfyzzMNLK/eU4ExHLEAcN0xb53xoyHmAAARpIHy0F4cgM9RvqIfE57tLv5SvbEe0iCgD0tBvV/vpD3dAMLhpKpRroNxUHsuO18BAZwZsCLz/+CB/GstEfLtL3Eas="
+    },
+    {
+      "id": "ai-tips/25/scene-3",
+      "type": "scene",
+      "title": "A Search Is Not a Source: The tidy table",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/#t=27",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/index.md",
+      "summary": "The tidy table",
+      "text": "The tidy table",
+      "embedding": "7TUV/e4I5dcE6RMYEq4TgR0OCvQi4iDg8DlM6vzJ4C/8CwntHgj6L/jBACUl4CHk+hgoFRQKCQz32RDbIAcPD+4XChUHLvnuVdQm+5Tz8DEhCdv5+BLy7uX3LO8Fx/bvwvcq7t60LiEozez82vf2FfILDhfzK9T2qyca/9wH87s="
+    },
+    {
+      "id": "ai-tips/25/scene-4",
+      "type": "scene",
+      "title": "A Search Is Not a Source: Open the pages",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/#t=38",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/index.md",
+      "summary": "Open the pages",
+      "text": "Open the pages",
+      "embedding": "PmHjHNs2Gq4eSK8Br/QnJx/q3OAmMhLE8Ov8/vBJzkIH6yRTJRY54BLd/el/4ChH8hkZHiAC4wjIBh8mWpw6NSwK0xBC7gDTMClVC4z1rkDu9wf1r1bdw/v7D8z6FkvW9w9A7+qmIOH52+sCD9z4Ea0SMSSw0yaZmgQA3umYCbg="
+    },
+    {
+      "id": "ai-tips/25/scene-5",
+      "type": "scene",
+      "title": "A Search Is Not a Source: Treat it as a claim",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/#t=55",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/index.md",
+      "summary": "Treat it as a claim",
+      "text": "Treat it as a claim",
+      "embedding": "0kYU9+bE7SPyBhYt8OIUgTkpzcMFODz8Fdny+TI/0hUH6iQRXRP+JvLlRxgUEOPvExAcGBPzAuwkNAUBGQnbGf0T5eQw2fL+/f0B+Aju5Cvf9/j+1Tvp8yTV7vYBDOgBAiIo9zTs9fvqJvjt5gI0/u/tF/gJEyEK5w4e9uriFMo="
+    },
+    {
+      "id": "ai-tips/25/scene-6",
+      "type": "scene",
+      "title": "A Search Is Not a Source: A search is not a source",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/#t=70",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/index.md",
+      "summary": "A search is not a source",
+      "text": "A search is not a source",
+      "embedding": "5h4YEUDXA/cw/+cNyfsE0ubBrNosRCLj3g5I49D+6EEbyE4FdjD4FsjPM/x/60jpFhAC7kXZ6f0IFSnaTuITSEUw0dkq3O/uQfUv67/Yx0768wQk1RfamycD9gYqDBvj2iJt0hedxR4x3tzqy984GNHrOUD39CCmowY4AcYN/KE="
     },
     {
       "id": "se101/01",
