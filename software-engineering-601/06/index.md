@@ -10,7 +10,7 @@ Illustrated simulation. No live household actions.
 
 **Rule.** Compare identical tasks and include failures and waiting time.
 
-Run the [hardware trials](../architecture.md) on the laptop. Keep the inputs and scoring fixed for the Studio. Introduce a render while a voice request is pending. Queue desktop access so two workers cannot type at once.
+Run the [hardware trials](../../software-engineering-601/architecture.md) on the laptop. Keep the inputs and scoring fixed for the Studio. Introduce a render while a voice request is pending. Queue desktop access so two workers cannot type at once.
 
 **Pass condition.** A comparison records both error counts and latency, with unrun trials marked pending.
 
