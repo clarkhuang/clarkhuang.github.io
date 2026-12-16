@@ -84,6 +84,7 @@
     var list = $("[data-ask-results]", box);
     var status = $("[data-ask-status]", box);
     if (!list) return;
+    var focused = list.contains(document.activeElement) ? document.activeElement.href : null;
     list.innerHTML = "";
     var q = (query || "").trim();
     if (!q) {
@@ -102,12 +103,15 @@
     var mode = chooser ? chooser.value : "hybrid";
     if (mode !== "keyword") startVectors();
     var active = state === "ready" ? mode : "keyword";
-    var hits = index.search(q,active,chooser ? "software-engineering-201/hybrid-search/index.md" : null).slice(0,box.hasAttribute("data-ask-book-page") ? 12 : 5);
+    var hits = index.search(q,active,chooser ? "software-engineering-201/hybrid-search/index.md" : null);
+    var total = hits.length;
+    if (chooser) hits = hits.slice(0,12);
+    else if (!box.hasAttribute("data-ask-book-page")) hits = hits.slice(0,5);
     var label = mode === "keyword" ? "Keyword" : state === "loading" ? "Keyword · loading vectors" :
       state === "offline" ? "Keyword · vectors unavailable" : mode === "vector" ? "Vector" : "Hybrid";
     if (status) {
       status.textContent = label + " · " + (hits.length
-        ? hits.length + (hits.length === 1 ? " result" : " results") + " on this site."
+        ? (hits.length < total ? hits.length + " of " : "") + total + (total === 1 ? " result" : " results") + " on this site."
         : "No matches. Try a product name or a shorter phrase.");
     }
     var terms = api.terms(q);
@@ -134,6 +138,11 @@
       li.appendChild(a);
       list.appendChild(li);
     });
+    // The deferred model can reorder or replace keyboard-focused matches.
+    if (focused) {
+      var match = $$("a", list).find(function (a) { return a.href === focused; });
+      (match || $("[data-ask-q]", box)).focus();
+    }
   }
 
   function currentQuestion(box) {

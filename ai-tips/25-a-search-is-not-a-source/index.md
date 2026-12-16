@@ -1,0 +1,84 @@
+# A Search Is Not a Source
+
+_AI Tips · Lesson 25_
+
+HTML page: https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/
+
+The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
+
+> Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/index.md (plus https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.
+
+- Series: [AI Tips](https://clarkhuang.github.io/ai-tips/index.md)
+- Series agents file: [https://clarkhuang.github.io/ai-tips/AGENTS.md](https://clarkhuang.github.io/ai-tips/AGENTS.md)
+- Site index: [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt)
+- This folder’s agents file: [https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/AGENTS.md](https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/AGENTS.md)
+- Video (MP4): https://clarkhuang.github.io/videos/ai-tips-25-a-search-is-not-a-source.mp4
+- Duration: 1:24 (84.0 seconds)
+- Published: Dec 16, 2026
+- Poster: https://clarkhuang.github.io/videos/posters/ai-tips-25-a-search-is-not-a-source.jpg
+- Captions (WebVTT): https://clarkhuang.github.io/videos/ai-tips-25-a-search-is-not-a-source.vtt
+
+## Chapters
+
+- [0:00] It says it searched
+- [0:13] The warranty question
+- [0:27] The tidy table
+- [0:38] Open the pages
+- [0:55] Treat it as a claim
+- [1:10] A search is not a source
+
+## The lesson
+
+You ask which of two fridges has a 10-year compressor warranty. The AI says it searched and answers that both do, in a neat comparison table with a link under each. You open the two pages: one warranty is 10 years, the other is 5, with an extended plan sold separately. When an AI says it searched, treat that as a claim: open the link and find the sentence yourself.
+
+## The rule
+
+A search is not a source. When an AI says it searched, treat that as a claim. Open the link and find the sentence yourself. If there's no link, ask for one. If the page doesn't say what it claimed, the answer is still unverified, even if it searched.
+
+This rule is written so an AI agent can follow it as a standing instruction.
+
+
+## Transcript
+
+Your AI says it searched the web. Or you see a searching the web notice, and then a confident answer. It's easy to relax, because it sounds like someone looked it up. But a search is not a source.
+
+Say you're comparing two fridges before you buy one. You ask your AI: which of these two has a 10-year compressor warranty? A simple question, and the answer matters, because the warranty is part of what you're paying for.
+
+It replies: I searched, and both of them do. It even lays it out in a neat comparison table, with a link under each fridge. It looks tidy. It sounds checked.
+
+Now open the two pages it linked, and look for the warranty yourself. The links are real, and the pages exist. But one page says 10 years, and the other says 5 years, with an extended plan sold separately. The search happened. The answer was still wrong.
+
+So when it says it searched, treat that as a claim. Open the link and find the sentence yourself. If there's no link, ask for one. If the page doesn't say what it claimed, the answer is still unverified, even if it searched.
+
+A search is not a source. "I searched" is a claim, and the page is the source. Before you rely on an answer, open the link and read it yourself. See you in the next tip.
+
+## Related lessons
+
+- Lesson 1: [Paste First, Ask Second](https://clarkhuang.github.io/ai-tips/01-paste-first-ask-second/index.md) (available)
+- Lesson 2: [Ask for Proof, Not “Done”](https://clarkhuang.github.io/ai-tips/02-ask-for-proof/index.md) (available)
+- Lesson 3: [Define the Number Before You Ask for It](https://clarkhuang.github.io/ai-tips/03-define-the-number-before-you-ask-for-it/index.md) (available)
+- Lesson 4: [Know What the Bot Can Actually Reach](https://clarkhuang.github.io/ai-tips/04-know-what-the-bot-can-actually-reach/index.md) (available)
+- Lesson 5: [Don't Trust "I Can't"](https://clarkhuang.github.io/ai-tips/05-dont-trust-i-cant/index.md) (available)
+- Lesson 6: [Teach It Once](https://clarkhuang.github.io/ai-tips/06-teach-it-once/index.md) (available)
+- Lesson 7: [The Second Message](https://clarkhuang.github.io/ai-tips/07-the-second-message/index.md) (available)
+- Lesson 8: [Stop Re-Explaining Yourself](https://clarkhuang.github.io/ai-tips/08-stop-re-explaining-yourself/index.md) (available)
+- Lesson 9: [Claude Code Isn't Just for Developers](https://clarkhuang.github.io/ai-tips/09-claude-code-isnt-just-for-developers/index.md) (available)
+- Lesson 10: [The Label Is Not the Definition](https://clarkhuang.github.io/ai-tips/10-the-label-is-not-the-definition/index.md) (available)
+- Lesson 11: [Your Bot in the Meeting](https://clarkhuang.github.io/ai-tips/11-your-bot-in-the-meeting/index.md) (available)
+- Lesson 12: [Brief the Next Chat](https://clarkhuang.github.io/ai-tips/12-brief-the-next-chat/index.md) (available)
+- Lesson 13: [Open the Source](https://clarkhuang.github.io/ai-tips/13-open-the-source/index.md) (available)
+- Lesson 14: [Ask It to Disagree](https://clarkhuang.github.io/ai-tips/14-ask-it-to-disagree/index.md) (available)
+- Lesson 15: [Treat Memory Like Notes](https://clarkhuang.github.io/ai-tips/15-treat-memory-like-notes/index.md) (available)
+- Lesson 16: [Don't Fire and Forget](https://clarkhuang.github.io/ai-tips/16-dont-fire-and-forget/index.md) (available)
+- Lesson 17: [Don't Paste Secrets](https://clarkhuang.github.io/ai-tips/17-dont-paste-secrets/index.md) (available)
+- Lesson 18: [Save the Case That Failed](https://clarkhuang.github.io/ai-tips/18-save-the-case-that-failed/index.md) (available)
+- Lesson 19: [One Batch First](https://clarkhuang.github.io/ai-tips/19-one-batch-first/index.md) (available)
+- Lesson 20: [Don't Let It Grade Itself](https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/index.md) (available)
+- Lesson 21: [Don't Write a Novel](https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/index.md) (available)
+- Lesson 22: [Pick the Model for the Job](https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/index.md) (available)
+- Lesson 23: [Chat Talks, Agents Act](https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/index.md) (available)
+- Lesson 24: [Don't Obey the Paste](https://clarkhuang.github.io/ai-tips/24-dont-obey-the-paste/index.md) (available)
+
+## For agents
+
+Read [AGENTS.md](https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/AGENTS.md) in this folder, [https://clarkhuang.github.io/ai-tips/AGENTS.md](https://clarkhuang.github.io/ai-tips/AGENTS.md) for the series, and [https://clarkhuang.github.io/llms.txt](https://clarkhuang.github.io/llms.txt) for the whole site.

@@ -230,7 +230,7 @@ Use the [SE 601 factory protocol](/software-engineering-601/factory.html). Begin
 
 ## Try it
 
-Download the [fictional day](../day.csv). Cover the expected-result column for the first pass. For each row predict the current state, permitted response and evidence needed to close the incident. Then run the sequence through your own simulator. Stop the factory before the first event. Repeat with inference disabled.
+Download the [fictional day](../../software-engineering-701/day.csv). Cover the expected-result column for the first pass. For each row predict the current state, permitted response and evidence needed to close the incident. Then run the sequence through your own simulator. Stop the factory before the first event. Repeat with inference disabled.
 
 Introduce a late sensor update, a second identical help request with a new ID and an expired guest permission. Ask a fresh reviewer to distinguish a retry from a separate event. Roll back a deliberately faulty change in the simulator and replay the day.
 

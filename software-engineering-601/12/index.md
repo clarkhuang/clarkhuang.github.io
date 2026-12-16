@@ -10,7 +10,7 @@ Illustrated simulation. No live household actions.
 
 **Rule.** Prove local authorship and runtime independence separately.
 
-Run the [final exam](../factory.md#final-exam). Stop the builder, retry a call and confirm one reminder. Stop household inference too. Repeat the switch and leak tests. Restore service and check for delayed actions.
+Run the [final exam](../../software-engineering-601/factory.md#final-exam). Stop the builder, retry a call and confirm one reminder. Stop household inference too. Repeat the switch and leak tests. Restore service and check for delayed actions.
 
 **Pass condition.** Submit two verdicts with evidence. Record any missing evidence as unverified.
 

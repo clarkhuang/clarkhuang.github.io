@@ -23,6 +23,8 @@
   border-radius:10px;
   padding:10px 12px;
 }
+.ask-book-form input[type="search"]::placeholder,
+.ask-book-form textarea::placeholder{color:var(--dim);opacity:1}
 .ask-book-form input[type="search"]:focus,
 .ask-book-form textarea:focus{
   outline:2px solid var(--accent);
@@ -32,7 +34,7 @@
 .ask-book-form textarea{min-height:5.5em;resize:vertical;line-height:1.45}
 .ask-book-results{list-style:none;margin:0 0 16px;padding:0}
 .ask-book-results li{margin:0 0 8px}
-.ask-book-results a{
+.ask-book .ask-book-results a{
   display:block;
   color:inherit;
   text-decoration:none;
@@ -42,7 +44,7 @@
   padding:10px 12px;
 }
 .ask-book-results a:hover{border-color:var(--accent-line);text-decoration:none}
-.ask-book-results .ask-title{color:var(--text);font-weight:600;font-size:16px}
+.ask-book-results .ask-title{text-decoration:underline;text-decoration-color:var(--accent-line);text-underline-offset:.18em;color:var(--text);font-weight:600;font-size:16px}
 .ask-book-results .ask-meta{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin:0 0 4px}
 .ask-book-results .ask-snippet{display:block;color:var(--dim);font-size:14px;margin-top:4px}
 .ask-book-empty,.ask-book-status{color:var(--dimmer);font-size:14px;margin:0 0 12px}
