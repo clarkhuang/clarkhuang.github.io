@@ -28,6 +28,10 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 [Lesson 3 lab · Test T3 preview, native Chrome and session approvals](https://clarkhuang.github.io/software-engineering-301/computer-use/)
 
+## Lesson 4 · Connect coding harnesses to clarkbot.ai
+
+[Lesson 4 · Connect coding harnesses to clarkbot.ai: hosting, keys, metering and pricing](https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md) is a written lesson, planned and not live. It records the December 16, 2026 Cloudflare and domain decisions, the plan to run the Mac Studio as a 24/7 home server behind Cloudflare Tunnel, and how outside coding harnesses such as T3 Code, Codex CLI, Claude Code, OpenCode, Cline, Continue and Aider would connect to a planned OpenAI-compatible address, ~https://api.clarkbot.ai/v1~, with one key each. It compares API key management and metering options, and proposes usage-based pricing for an automated software-factory pipeline. [Shareable harness section](https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md#connect-a-coding-harness-to-clarkbotai).
+
 Keep the endpoint from Lesson 1 as a control. Lesson 2 uses goose for a job you can repeat from a recipe. Use T3 when you want to choose an agent interactively and compare results across threads. These are parallel paths. You can try either without installing the other. If goose already has a model loaded, check memory before starting another runtime.
 
 [Read the written lesson, architecture diagram and routing tests](https://clarkhuang.github.io/software-engineering-301/#t3-code).
@@ -93,6 +97,8 @@ Connect OpenCode to LiteLLM through an OpenAI-compatible base URL. Give clients 
 The planned assistant-bot lab extends these aliases, per-app keys, PostgreSQL records, and the single background job. It is a design to evaluate. [Orchestrate assistant bots on the Studio](#planned-lab-orchestrate-assistant-bots-on-the-studio).
 
 [Serving daemon](https://lmstudio.ai/docs/developer/core/headless) · [Gateway keys](https://docs.litellm.ai/docs/proxy/virtual_keys) · [Coding client](https://opencode.ai/docs/providers/)
+
+How outside harnesses would reach this gateway through clarkbot.ai, with setup snippets for each one, is in [Lesson 4](https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md#connect-a-coding-harness-to-clarkbotai).
 
 ### Choose a coding agent in T3 Code
 
@@ -288,6 +294,8 @@ Pick one unresolved chapter question. A mobile voice client uses a short-lived G
 Give one app a revocable inference-only key with a budget, rate limit and allowed model list. Keep company data separate from interviews and public-site workers. Record request ID, model revision, input/output tokens, status, latency and price version. Reconcile streaming, cancellation, retries and missing usage before generating a monthly shadow invoice. Compare its price and quality to hosted inference. Require a commercial-use license review and independent company approval before billing.
 
 For our machine, $25,799 divided by 36 months is $716.64 per month for hardware alone. Add measured electricity, storage, support and an allowance for downtime. A reserved-capacity agreement needs a defined service window and a recovery plan. Track successful work per dollar alongside tokens.
+
+Metering options, per-key API key management, Stripe usage billing and proposed usage-based pipeline rates are in [Lesson 4](https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md#metering-options).
 
 ## Prove one improvement on the laptop
 

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect coding harnesses to clarkbot.ai — Software Engineering 301 — Clark Huang</title>
+  <meta name="description" content="Planned guide: how T3 Code, Codex CLI, Claude Code, OpenCode, Cline, Continue and Aider would connect to a clarkbot.ai model API on a home Mac Studio, with keys, metering and usage-based pricing.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Connect coding harnesses to clarkbot.ai — Software Engineering 301 — Clark Huang">
+  <meta property="og:description" content="Planned guide: how T3 Code, Codex CLI, Claude Code, OpenCode, Cline, Continue and Aider would connect to a clarkbot.ai model API on a home Mac Studio, with keys, metering and usage-based pricing.">
+  <meta property="og:url" content="https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Connect coding harnesses to clarkbot.ai — Software Engineering 301 — Clark Huang">
+  <meta name="twitter:description" content="Planned guide: how T3 Code, Codex CLI, Claude Code, OpenCode, Cline, Continue and Aider would connect to a clarkbot.ai model API on a home Mac Studio, with keys, metering and usage-based pricing.">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=c83e66cba4">
+  <link rel="stylesheet" href="/assets/ask-book.css">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="collection" type="application/json" href="/lessons.json" title="All lessons">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <link rel="alternate" type="application/json" href="lesson.json" title="Lesson metadata">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Connect coding harnesses to clarkbot.ai — Software Engineering 301 — Clark Huang", "description": "Planned guide: how T3 Code, Codex CLI, Claude Code, OpenCode, Cline, Continue and Aider would connect to a clarkbot.ai model API on a home Mac Studio, with keys, metering and usage-based pricing.", "url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "author": {"@type": "Person", "name": "Clark Huang", "url": "https://clarkhuang.github.io/"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md"}}</script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-name">Clark Huang</span><span class="brand-tag">AI-native software learning</span></a>
+      <form class="global-search" role="search" aria-label="Header site search" action="/ask/">
+        <div class="search-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="Search the entire site" aria-controls="header-hits" placeholder="Search the entire site" maxlength="300" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Search</button>
+        </div>
+        <div class="global-results" id="header-hits" hidden>
+          <p role="status"></p><ol></ol><a href="/ask/">See all results</a>
+        </div>
+      </form>
+      <nav aria-label="Primary"><a href="/">Home</a><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/" aria-current="page">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/software-engineering-601/">SE 601</a><a href="/software-engineering-701/">SE 701</a><a href="/book/">Book</a><a href="/ask/">Search</a><a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main" class="lesson">
+    <div class="wrap">
+      <details class="ai-use">
+        <summary>Use this page with your AI</summary>
+        <div class="ai-use-body">
+          <p>Copy this prompt into your assistant. If it cannot open links, paste the Markdown text below the prompt.</p>
+          <div class="ai-prompt" data-status-scope>
+            <pre id="ai-prompt-text" tabindex="0">Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md (plus https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/AGENTS.md). Summarize this page, then act as my guide to Clark Huang&#x27;s site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.</pre>
+            <p class="tools"><button type="button" class="btn ghost" data-copy="ai-prompt-text" hidden>Copy prompt</button><span class="status" role="status" data-status></span></p>
+          </div>
+          <p class="ai-use-links">Machine-readable: <a href="index.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+        </div>
+      </details>
+<h1 id="connect-coding-harnesses-to-clarkbotai-hosting-keys-metering-and-pricing">Connect coding harnesses to clarkbot.ai: hosting, keys, metering and pricing</h1>
+<p><em>Software Engineering 301 · Lesson 4 · written lesson, no video</em></p>
+<p>HTML page: https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/</p>
+<p><strong>Status: planned, not live.</strong> As of December 16, 2026, clarkbot.ai is registered but has no DNS records, and none of the services below are running. Every clarkbot.ai address on this page, including `https://api.clarkbot.ai/v1`, is a planned name. Nothing here has been measured on the Mac Studio, which is ordered for February 2027. Product facts were checked against vendor documentation on December 16, 2026.</p>
+<p>The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:</p>
+<blockquote>
+<p>Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md (plus https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask.</p>
+</blockquote>
+<ul>
+<li>Series: <a href="https://clarkhuang.github.io/software-engineering-301/index.md">Software Engineering 301</a></li>
+<li>Series agents file: <a href="https://clarkhuang.github.io/software-engineering-301/AGENTS.md">https://clarkhuang.github.io/software-engineering-301/AGENTS.md</a></li>
+<li>Site index: <a href="https://clarkhuang.github.io/llms.txt">https://clarkhuang.github.io/llms.txt</a></li>
+<li>This folder’s agents file: <a href="https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/AGENTS.md">https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/AGENTS.md</a></li>
+<li>Previous lesson: <a href="https://clarkhuang.github.io/software-engineering-301/03-trace-a-request-through-t3-code/index.md">Trace a request through T3 Code</a></li>
+<li>Related: <a href="https://clarkhuang.github.io/software-engineering-301/index.md#3-put-a-router-in-front-of-the-models">Lab 3, put a router in front of the models</a>, <a href="https://clarkhuang.github.io/software-engineering-301/index.md#8-meter-a-company-pilot">Lab 8, meter a company pilot</a>, <a href="https://clarkhuang.github.io/software-engineering-301/index.md#planned-lab-orchestrate-assistant-bots-on-the-studio">Planned lab: orchestrate assistant bots on the Studio</a>, <a href="https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/index.md">Lesson 2, goose and the always-on Mac Studio</a></li>
+<li>Facts checked: December 16, 2026</li>
+</ul>
+<h2 id="the-rule">The rule</h2>
+<p>Give each person, company or pipeline its own revocable key with a budget, a rate limit and an allowed model list. Keep inference on loopback behind the gateway, and let Cloudflare be the only public door. Keep keys in a password manager or secret store, never in a repository, chat or log. Label planned endpoints as planned until a request has actually gone through them.</p>
+<h2 id="what-this-lesson-covers">What this lesson covers</h2>
+<p>This lesson explains one planned system end to end: a Mac Studio at home that serves Clark's site and an invite-only model API at clarkbot.ai, and how outside coding tools connect to it.</p>
+<ol>
+<li><a href="#the-plan-in-one-picture">The plan in one picture</a></li>
+<li><a href="#cloudflare-account-domain-and-dns">Cloudflare: account, domain and DNS</a></li>
+<li><a href="#the-mac-studio-as-a-247-home-server">The Mac Studio as a 24/7 home server</a></li>
+<li><a href="#connect-a-coding-harness-to-clarkbotai">Connect a coding harness to clarkbot.ai</a> (the shareable section)</li>
+<li><a href="#api-key-management">API key management</a></li>
+<li><a href="#metering-options">Metering options</a></li>
+<li><a href="#invite-only-leasing-and-billing">Invite-only leasing and billing</a></li>
+<li><a href="#pricing-a-software-factory-pipeline">Pricing a software-factory pipeline</a></li>
+<li><a href="#copy-paste-ai-prompts">Copy-paste AI prompts</a></li>
+<li><a href="#what-this-lesson-does-not-claim">What this lesson does not claim</a></li>
+<li><a href="#sources">Sources</a></li>
+</ol>
+<h2 id="the-plan-in-one-picture">The plan in one picture</h2>
+<p>Clark plans to run his Mac Studio as a 24/7 server behind clarkbot.ai. It would host his site content, Docker databases (MongoDB and PostgreSQL), app infrastructure such as Twilio voice and SMS webhooks, and replace the current Render services. It would also offer an invite-only service that leases lower-cost AI compute to friends, family and companies he consults for.</p>
+<p>```text
+coding harness / browser / Twilio webhook
+        │  HTTPS
+        ▼
+Cloudflare edge  (DNS for clarkbot.ai, TLS, caching, WAF, optional Access)
+        │  outbound-only tunnel
+        ▼
+cloudflared on the Mac Studio
+        │
+        ├── clarkbot.ai        → Caddy → static site files
+        ├── reader.clarkbot.ai → reader-sync container (planned move from Render)
+        ├── api.clarkbot.ai    → LiteLLM gateway → local model servers on loopback
+        └── hooks.clarkbot.ai  → Twilio voice/SMS webhook handler
+                                   Docker (OrbStack): MongoDB, PostgreSQL (LiteLLM usage + job state)
+```</p>
+<p>The hostnames above are examples of the plan, not live addresses.</p>
+<h2 id="cloudflare-account-domain-and-dns">Cloudflare: account, domain and DNS</h2>
+<p>What happened on December 16, 2026:</p>
+<ul>
+<li><strong>Account.</strong> Clark created a Cloudflare account and connected it to his assistants, to use for site projects such as hosting a small always-on Worker.</li>
+<li><strong>Domain.</strong> He registered <strong>clarkbot.ai</strong> on Cloudflare Registrar for two years. It expires December 16, 2028, and auto-renews yearly after that. Cloudflare sells domains at cost, so the price is the registry's price for the extension.</li>
+<li><strong>DNS zone.</strong> The domain is on Cloudflare DNS on the Free plan, with <strong>no records yet</strong>.</li>
+<li><strong>Registrant verification.</strong> Cloudflare sends a verification email to the registrant. Confirm it from the link in that email so the domain is not suspended.</li>
+<li><strong>Workers.</strong> A Worker is a small program that runs on Cloudflare's network. Clark already runs one, `bland-2fa-relay`, which forwards verification-code texts to his phone within seconds.</li>
+<li><strong>Hosted MCP.</strong> The plan for a hosted, read-only site MCP server is a TypeScript Worker. The current stdio server is described on the <a href="https://clarkhuang.github.io/mcp/index.md">site MCP page</a>. A Worker can start on its free `workers.dev` address. A custom hostname such as `mcp.&lt;domain&gt;` needs an active Cloudflare zone, so a branded MCP address waits on the domain decision.</li>
+<li><strong>Deploys.</strong> Worker auto-deploy on merge would use GitHub Actions with Wrangler and a scoped Cloudflare API token that Clark creates himself and stores as a GitHub Actions secret. Until that token exists, deploys stay manual.</li>
+</ul>
+<p><strong>Decision: clarkbot.ai will not point at GitHub Pages.</strong> It will point at the Mac Studio through Cloudflare Tunnel once that is set up, so it stays with no DNS records until then. The GitHub Pages site stays at clarkhuang.github.io, and its custom-domain setting is unchanged.</p>
+<h2 id="the-mac-studio-as-a-247-home-server">The Mac Studio as a 24/7 home server</h2>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Job</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cloudflare Tunnel (`cloudflared`)</td>
+<td>Publishes local services on clarkbot.ai hostnames</td>
+<td>`cloudflared` makes outbound-only connections to Cloudflare, so no inbound ports or public IP are needed (<a href="https://developers.cloudflare.com/tunnel/">Cloudflare Tunnel</a>).</td>
+</tr>
+<tr>
+<td>Caddy</td>
+<td>Serves the static site files</td>
+<td>A small reverse proxy and file server on the Studio.</td>
+</tr>
+<tr>
+<td>Docker via OrbStack</td>
+<td>Runs MongoDB, PostgreSQL and app containers</td>
+<td>PostgreSQL holds LiteLLM keys and usage. MongoDB holds reader-sync data if it moves.</td>
+</tr>
+<tr>
+<td>Twilio webhooks</td>
+<td>Voice and SMS requests from Twilio</td>
+<td>Twilio calls a public HTTPS URL, which the tunnel forwards to the handler on the Studio. Validate Twilio's request signature in the handler.</td>
+</tr>
+<tr>
+<td>LiteLLM gateway</td>
+<td>One OpenAI-compatible API in front of local models</td>
+<td>Per-key auth, budgets, rate limits and usage logs (<a href="https://docs.litellm.ai/docs/proxy/virtual_keys">virtual keys</a>).</td>
+</tr>
+<tr>
+<td>Render</td>
+<td>Current host of the reader-sync backend</td>
+<td>Both Render services are on the free plan. Delete them only after the cutover is verified. They cost nothing, so this is less to manage, not a saving.</td>
+</tr>
+<tr>
+<td>GitHub Pages</td>
+<td>Fallback</td>
+<td>Keep Pages as a fallback for a few weeks after cutover.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Caveats for a home server.</strong> Sleep, macOS updates and restarts, power cuts and internet outages all take the service down. Plan for a UPS, automatic restart of services after a reboot, scheduled database backups kept off the machine, and Cloudflare caching for static files so cached pages can still be served during a short outage. Test recovery by rebooting the Studio on purpose before relying on it.</p>
+<h2 id="connect-a-coding-harness-to-clarkbotai">Connect a coding harness to clarkbot.ai</h2>
+<p>This section is the shareable guide for connecting an outside coding tool to the planned clarkbot.ai model API. <strong>Everything in it is planned. None of these endpoints are live yet.</strong></p>
+<h3 id="what-the-harness-talks-to">What the harness talks to</h3>
+<p>A coding harness is the program that runs the agent loop: it sends prompts, reads tool calls, edits files and runs commands. Most harnesses can send that traffic to any server that speaks the OpenAI API format.</p>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Planned value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI-compatible base URL</td>
+<td>`https://api.clarkbot.ai/v1` (planned)</td>
+<td>Chat Completions at `/v1/chat/completions`. LiteLLM also serves `/v1/responses` and bridges it to chat completions for OpenAI-compatible backends (<a href="https://docs.litellm.ai/docs/response_api">LiteLLM /responses</a>).</td>
+</tr>
+<tr>
+<td>Anthropic-format base URL</td>
+<td>`https://api.clarkbot.ai` (planned)</td>
+<td>LiteLLM serves the Anthropic `/v1/messages` format for any supported model (<a href="https://docs.litellm.ai/docs/anthropic_unified/">LiteLLM /v1/messages</a>). Claude Code uses this one.</td>
+</tr>
+<tr>
+<td>API key</td>
+<td>One LiteLLM virtual key per person, company or pipeline</td>
+<td>Sent as `Authorization: Bearer &lt;key&gt;`. The gateway's master key is never given to a client.</td>
+</tr>
+<tr>
+<td>Model names</td>
+<td>Gateway aliases such as `code-fast`, `code-big` and `small` (planned names)</td>
+<td>Lab 3 gives clients stable aliases and maps each alias to a pinned runtime and exact model. The alias list comes from `GET /v1/models` with your key once the gateway is live.</td>
+</tr>
+<tr>
+<td>Model list</td>
+<td>`GET https://api.clarkbot.ai/v1/models` (planned)</td>
+<td>Shows only the models your key is allowed to call.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-is-in-front-of-the-gateway">What is in front of the gateway</h3>
+<ul>
+<li><strong>Cloudflare Tunnel</strong> carries `api.clarkbot.ai` to the gateway on the Studio. The gateway and model servers listen on loopback only.</li>
+<li><strong>Cloudflare Access (optional)</strong> can put a second check in front of the API hostname. Automated clients such as coding harnesses would then send an Access service token, a Client ID and Client Secret pair, in the `CF-Access-Client-Id` and `CF-Access-Client-Secret` headers (<a href="https://developers.cloudflare.com/cloudflare-one/identity/service-tokens/">service tokens</a>). Not every harness lets you add custom headers, so test this per harness before requiring it. The LiteLLM key remains the main per-user credential either way.</li>
+<li><strong>Metering per key.</strong> LiteLLM records spend and tokens per virtual key, so each harness, person or pipeline shows up separately (<a href="https://docs.litellm.ai/docs/proxy/cost_tracking">spend tracking</a>).</li>
+</ul>
+<h3 id="t3-code-what-it-actually-supports">T3 Code: what it actually supports</h3>
+<p>T3 Code does not call models itself. It runs coding-agent CLIs on the host machine and shows their threads: Codex, Claude Code, OpenCode, Grok, and others (<a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/README.md">T3 providers</a>). Its FAQ says "Does T3 Code support local models? No. T3 Code focuses on frontier coding agents." It does allow extra provider instances "for separate accounts, API keys, or custom endpoints" (<a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md#providers">provider setup</a>). So to reach clarkbot.ai from T3, configure the underlying CLI:</p>
+<ul>
+<li><strong>OpenCode in T3.</strong> T3 runs OpenCode, and OpenCode's own provider config decides where inference goes. Point an OpenCode custom provider at the gateway (snippet below), then pick OpenCode and that model in T3's model picker. Lesson 3 describes the same pattern for a local endpoint.</li>
+<li><strong>Claude Code in T3.</strong> T3's Claude docs show a separate Claude instance with its own config directory and environment variables `ANTHROPIC_BASE_URL` and `ANTHROPIC_AUTH_TOKEN`, with `ANTHROPIC_API_KEY` set empty, for OpenRouter and local routers (<a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-claude.md#openrouter-and-local-routers">Claude in T3</a>). The same fields can point at the gateway's Anthropic-format address.</li>
+<li><strong>Codex in T3.</strong> T3 uses the Codex CLI's own sign-in or API key. A custom Codex provider is defined in the Codex `config.toml` (snippet below). Whether a given T3 Codex instance picks up that provider config has not been tested here.</li>
+<li><strong>Text generation.</strong> T3 can use a custom OpenAI-compatible base URL for small jobs such as thread titles (<a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/text-generation.md">text generation</a>). That is not the coding agent.</li>
+</ul>
+<h3 id="setup-snippets-for-each-harness">Setup snippets for each harness</h3>
+<p>Replace `&lt;your-key&gt;` with your own virtual key. Keep it in your shell environment or the harness's secret storage. Do not paste it into a repository or a chat.</p>
+<p><strong>OpenCode</strong> (custom OpenAI-compatible provider in `opencode.json`; <a href="https://opencode.ai/docs/providers/">OpenCode providers</a>):</p>
+<p>```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "clarkbot": {
+      "name": "clarkbot.ai (planned)",
+      "env": ["CLARKBOT_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "https://api.clarkbot.ai/v1" },
+      "models": { "code-fast": { "name": "code-fast" } }
+    }
+  }
+}
+```</p>
+<p>```bash
+export CLARKBOT_API_KEY="&lt;your-key&gt;"
+opencode
+```</p>
+<p><strong>Codex CLI</strong> (custom provider in `~/.codex/config.toml`; <a href="https://developers.openai.com/codex/config-advanced">Codex advanced config</a>):</p>
+<p>```toml
+model = "code-fast"
+model_provider = "clarkbot"</p>
+<p>[model_providers.clarkbot]
+name = "clarkbot.ai (planned)"
+base_url = "https://api.clarkbot.ai/v1"
+env_key = "CLARKBOT_API_KEY"
+wire_api = "responses"
+```</p>
+<p><strong>Claude Code</strong> (Anthropic format through the gateway; <a href="https://code.claude.com/docs/en/llm-gateway">Claude Code gateways</a>):</p>
+<p>```bash
+export ANTHROPIC_BASE_URL="https://api.clarkbot.ai"
+export ANTHROPIC_AUTH_TOKEN="&lt;your-key&gt;"
+unset ANTHROPIC_API_KEY
+claude --model code-fast
+```</p>
+<p>The gateway must map `code-fast` to a model that handles Claude Code's tool calls well. Test tool use before relying on it.</p>
+<p><strong>Cline</strong> (VS Code extension settings; <a href="https://docs.cline.bot/provider-config/openai-compatible">Cline OpenAI Compatible</a>): API Provider <strong>OpenAI Compatible</strong>, Base URL `https://api.clarkbot.ai/v1`, API Key `&lt;your-key&gt;`, Model ID `code-fast`.</p>
+<p><strong>Continue</strong> (`config.yaml`; <a href="https://docs.continue.dev/customize/model-providers/top-level/openai">Continue OpenAI provider</a>):</p>
+<p>```yaml
+name: clarkbot
+version: 0.0.1
+schema: v1
+models:
+  - name: clarkbot code-fast
+    provider: openai
+    model: code-fast
+    apiBase: https://api.clarkbot.ai/v1
+    apiKey: &lt;your-key&gt;
+```</p>
+<p><strong>Aider</strong> (<a href="https://aider.chat/docs/llms/openai-compat.html">Aider OpenAI-compatible APIs</a>):</p>
+<p>```bash
+export OPENAI_API_BASE="https://api.clarkbot.ai/v1"
+export OPENAI_API_KEY="&lt;your-key&gt;"
+aider --model openai/code-fast
+```</p>
+<h3 id="check-the-connection">Check the connection</h3>
+<ol>
+<li>`curl -s https://api.clarkbot.ai/v1/models -H "Authorization: Bearer $CLARKBOT_API_KEY"` lists the aliases your key may use. Until the service is live this fails, which is expected.</li>
+<li>Send a marker prompt with no tools, such as `Reply with only CLARKBOT-TEST-42`, and confirm the reply.</li>
+<li>Ask the gateway owner to confirm the request appears in the usage log under your key, not another key.</li>
+<li>Try one real tool call, such as reading a file, because a chat reply alone does not prove tool calls work.</li>
+</ol>
+<h2 id="api-key-management">API key management</h2>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Option</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Issuance</td>
+<td>LiteLLM `/key/generate` with the master key, or the LiteLLM admin UI</td>
+<td>Set `models` (allowed aliases), `max_budget`, `budget_duration`, `rpm_limit`, `tpm_limit` and optionally `duration` (expiry) or `allowed_ips`. Virtual keys need PostgreSQL (<a href="https://docs.litellm.ai/docs/proxy/virtual_keys">virtual keys</a>).</td>
+</tr>
+<tr>
+<td>One key per client</td>
+<td>One key per person, company, bot or pipeline</td>
+<td>Usage and spend are tracked per key. Revoking one key leaves the others working.</td>
+</tr>
+<tr>
+<td>Rotation</td>
+<td>Issue a replacement, switch the client, then revoke the old key</td>
+<td>LiteLLM's `/key/regenerate` endpoint is listed as an Enterprise feature, so the open-source path is issue, switch, revoke.</td>
+</tr>
+<tr>
+<td>Revocation</td>
+<td>Delete or block the key</td>
+<td>Takes effect for new requests from that key.</td>
+</tr>
+<tr>
+<td>Budgets</td>
+<td>USD caps per key, team or whole proxy</td>
+<td>A request over budget is refused, by default with HTTP 422. <strong>Calls to models priced at $0 skip budget checks</strong> (<a href="https://docs.litellm.ai/docs/proxy/users">budgets</a>), so give self-hosted models a price, for example your internal cost or list price, with <a href="https://docs.litellm.ai/docs/proxy/custom_pricing">custom pricing</a>. Otherwise use rate limits.</td>
+</tr>
+<tr>
+<td>Rate limits</td>
+<td>Requests or tokens per minute per key</td>
+<td>Protects the Studio from one busy client.</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Password manager, macOS Keychain, or the host's secret store</td>
+<td>Never commit keys, paste them into chat, or print them in logs. The master key stays on the Studio.</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>Hand the key to the person over a private channel, once</td>
+<td>Ask them to store it themselves.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="metering-options">Metering options</h2>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it measures</th>
+<th>Per-user keys</th>
+<th>Good for</th>
+<th>Watch out for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LiteLLM built-in spend tracking</strong></td>
+<td>Tokens and computed spend per key, user and team, stored in PostgreSQL</td>
+<td>Yes, virtual keys</td>
+<td>The main meter for this plan</td>
+<td>Spend is tokens times a price you configure. Self-hosted models need custom prices. Reconcile cancelled streams and retries.</td>
+</tr>
+<tr>
+<td><strong>Cloudflare AI Gateway</strong></td>
+<td>Requests, tokens, cost, logs, caching, rate limiting and fallback in front of providers (<a href="https://developers.cloudflare.com/ai-gateway/">AI Gateway</a>)</td>
+<td>Not per end user by itself. New gateways require a Cloudflare API token, and AI Gateway token permissions are account-scoped, not per gateway (<a href="https://developers.cloudflare.com/ai-gateway/configuration/authentication/">authenticated gateway</a>)</td>
+<td>Analytics and caching for calls to hosted providers</td>
+<td>It runs on Cloudflare, in front of providers it can reach. A home model server is not a public provider, so it fits hosted fallbacks better than the local models.</td>
+</tr>
+<tr>
+<td><strong>Stripe usage-based billing</strong></td>
+<td>Whatever usage events you send it</td>
+<td>Uses your own mapping from key to Stripe customer</td>
+<td>Turning metered usage into monthly invoices</td>
+<td>Stripe now recommends Metronome for new usage-based integrations. Billing Meters remain supported (<a href="https://docs.stripe.com/billing/subscriptions/usage-based">Stripe usage-based billing</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Per token or flat.</strong> Per-token pricing follows actual use and suits automated pipelines. A flat monthly fee is simpler to approve and suits a person using a harness. A flat fee with an included allowance and per-token overage combines both. Whatever the model, publish a throughput limit, because one Mac Studio has finite tokens per hour.</p>
+<h2 id="invite-only-leasing-and-billing">Invite-only leasing and billing</h2>
+<ul>
+<li><strong>Who.</strong> Friends, family and companies Clark consults for. Invite-only, no public sign-up.</li>
+<li><strong>Gateway.</strong> LiteLLM with OpenAI-compatible, per-person or per-company keys, spend caps and usage metering.</li>
+<li><strong>Billing.</strong> Stripe monthly invoices based on metered usage. Family members can get keys with no bill.</li>
+<li><strong>Agreement.</strong> A one-page agreement for consulting clients covering no data retention, best-effort uptime on home hardware, and the right to throttle.</li>
+<li><strong>Models.</strong> Use models whose licenses allow paid use. Checked December 16, 2026 on Hugging Face: Qwen3-Coder-Next, Qwen3-Coder-30B-A3B-Instruct and Qwen2.5-Coder-7B-Instruct list Apache-2.0; Devstral Small and Mistral Small 3.2 list Apache-2.0; DeepSeek-V4.1-Flash lists MIT. Check each model's own license card before serving it.</li>
+<li><strong>Caveats.</strong> Capacity of one machine, the home internet provider's terms of service for running a server, and sales tax on paid services. Check these before billing anyone.</li>
+</ul>
+<h2 id="pricing-a-software-factory-pipeline">Pricing a software-factory pipeline</h2>
+<p>The main case is <strong>usage-based pricing for an automated software-factory pipeline</strong>, not per seat. Prices below were checked on December 16, 2026.</p>
+<h3 id="reference-prices-per-1m-tokens">Reference prices (per 1M tokens)</h3>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Input</th>
+<th>Cached input</th>
+<th>Output</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Sonnet 5.5</td>
+<td>$2.00</td>
+<td>$0.10</td>
+<td>$10.00</td>
+<td><a href="https://docs.claude.com/en/docs/about-claude/pricing">Anthropic pricing</a></td>
+</tr>
+<tr>
+<td>GPT-6.2 Sol</td>
+<td>$2.00</td>
+<td>$0.10</td>
+<td>$10.00</td>
+<td><a href="https://developers.openai.com/codex/pricing">Codex pricing</a></td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash (`deepseek-flash`), peak</td>
+<td>$0.30</td>
+<td>$0.006</td>
+<td>$1.20</td>
+<td><a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek pricing</a></td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash, off-peak (half)</td>
+<td>$0.15</td>
+<td>$0.003</td>
+<td>$0.60</td>
+<td>same</td>
+</tr>
+<tr>
+<td><strong>Suggested clarkbot.ai pipeline rates</strong></td>
+<td><strong>$0.60</strong></td>
+<td><strong>$0.03</strong></td>
+<td><strong>$2.50</strong></td>
+<td>Proposal, not a published price</td>
+</tr>
+</tbody>
+</table></div>
+<p>DeepSeek peak hours are 01:00–04:00 and 06:00–10:00 UTC, Monday to Friday, excluding Chinese public holidays. DeepSeek V4.1 Flash weights are released under MIT.</p>
+<p>The suggested rates are about 70% under Sonnet 5.5 and GPT-6.2 Sol on input and cached input, and 75% under on output. They are about double DeepSeek's peak list price.</p>
+<h3 id="worked-example-assumption-not-measured-usage">Worked example (assumption, not measured usage)</h3>
+<p>Assume a pipeline uses <strong>1 billion input tokens a month, 90% cached, plus 25 million output tokens</strong>.</p>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Priced at</th>
+<th>Input, uncached (100M)</th>
+<th>Input, cached (900M)</th>
+<th>Output (25M)</th>
+<th>Month</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sonnet 5.5 / GPT-6.2 Sol</td>
+<td>$200</td>
+<td>$90</td>
+<td>$250</td>
+<td><strong>$540</strong></td>
+</tr>
+<tr>
+<td>Suggested rates</td>
+<td>$60</td>
+<td>$27</td>
+<td>$62.50</td>
+<td><strong>$149.50</strong></td>
+</tr>
+<tr>
+<td>DeepSeek peak, for reference</td>
+<td>$30</td>
+<td>$5.40</td>
+<td>$30</td>
+<td>$65.40</td>
+</tr>
+<tr>
+<td>DeepSeek off-peak, for reference</td>
+<td>$15</td>
+<td>$2.70</td>
+<td>$15</td>
+<td>$32.70</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="terms-to-publish-with-the-rates">Terms to publish with the rates</h3>
+<ul>
+<li><strong>Monthly minimum or prepaid credits</strong>, so an idle account still covers its share of fixed costs.</li>
+<li><strong>A published throughput limit</strong> in tokens per hour. For 24/7 pipelines, the Mac Studio's tokens per hour is the real constraint, not the price.</li>
+<li><strong>Per-key metering in LiteLLM feeding Stripe metered billing.</strong> Each pipeline gets its own key. A monthly export of tokens per key and category (input, cached input, output) becomes usage records on the Stripe invoice. Reconcile the export against LiteLLM before sending it.</li>
+<li><strong>Cost floor.</strong> Never price below hardware amortization plus power, storage, internet and support. The SE 301 playbook estimates the ordered Studio's hardware alone at $25,799 over 36 months, or $716.64 a month (<a href="https://clarkhuang.github.io/software-engineering-301/index.md#8-meter-a-company-pilot">Lab 8</a>).</li>
+</ul>
+<h3 id="alternative-per-seat">Alternative: per seat</h3>
+<p>For a person using a coding harness, a seat is simpler: about <strong>$99 per seat per month</strong> with a usage cap and per-token overage, and an optional annual discount. For comparison, checked December 16, 2026: Claude Ultra is $200/month (<a href="https://claude.com/pricing">Claude pricing</a>), Cursor Ultra is $200/month (<a href="https://cursor.com/pricing">Cursor pricing</a>), Codex Pro plans are $100, $200 or $500/month (<a href="https://developers.openai.com/codex/pricing">Codex pricing</a>), and a Claude Team premium seat is $125 per user per month billed monthly. Anthropic says that across enterprise deployments, Claude Code averages about $150–250 per developer per month (<a href="https://code.claude.com/docs/en/costs">Claude Code costs</a>).</p>
+<p>For scale, one assumed heavy coding-agent day of about 40M input tokens (90% cached) and 1M output costs about $1.30 off-peak on DeepSeek's own API and about $21 on Sonnet 5.5, or about $475 over 22 working days.</p>
+<h3 id="can-deepseek-v41-flash-run-on-a-mac-studio">Can DeepSeek V4.1 Flash run on a Mac Studio?</h3>
+<p>Only in quantized form, and it has not been tested here. The official <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">DeepSeek-V4.1-Flash-1214</a> repository holds about 763B parameters, and its weight files total about 510 GB. That leaves no room on a 512 GB Studio for macOS, context and other services. Community quantized builds are smaller: Unsloth's GGUF files range from about 233 GB (1-bit UD-IQ1_S) and 300 GB (UD-IQ2_XXS) to about 507 GB (UD-Q4_K_XL), and MLX builds range from about 313 GB (2-bit) to 432 GB (4-bit). One community MLX build says it runs on a 256 GB M5 Ultra by keeping part of the weights on disk; that is the publisher's claim. Lower-bit builds lose some quality. Smaller coding models such as Qwen3-Coder fit far more comfortably and leave room for other work. Treat DeepSeek V4.1 Flash on the Studio as an experiment to measure after the hardware arrives.</p>
+<h2 id="copy-paste-ai-prompts">Copy-paste AI prompts</h2>
+<p>Prompt for someone who received a key:</p>
+<p>```text
+Read https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md.
+Help me configure [OpenCode | Codex CLI | Claude Code | Cline | Continue | Aider | T3 Code] to use the planned clarkbot.ai gateway.
+Use the base URL and snippets from that page, and the model alias I give you.
+Tell me first whether the page says the endpoint is live. Do not ask me to paste my API key into chat; tell me which environment variable or secret field to put it in.
+Stop before installing anything or changing config files until I say yes.
+```</p>
+<p>Prompt for designing the service:</p>
+<p>```text
+Read https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md and https://clarkhuang.github.io/software-engineering-301/index.md.
+Draft a design for an invite-only model API on a home Mac Studio: Cloudflare Tunnel, LiteLLM with one virtual key per client, budgets and rate limits, per-key metering exported to Stripe metered billing, and usage-based pipeline pricing.
+Separate what is planned from what is measured. Cite the vendor docs linked on the page for product claims.
+Do not include keys, account IDs or private details. Stop before any DNS change, install or deployment.
+```</p>
+<h2 id="what-this-lesson-does-not-claim">What this lesson does not claim</h2>
+<ul>
+<li>No clarkbot.ai service is live, and no harness has been tested against it.</li>
+<li>No Mac Studio throughput, latency or capacity has been measured. Capacity limits are unknown until the February 2027 build.</li>
+<li>Suggested prices are proposals, not offers. Vendor prices change; recheck the linked pages.</li>
+<li>Nothing here is legal, tax or financial advice.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<p>Checked December 16, 2026.</p>
+<ul>
+<li>Cloudflare Tunnel: https://developers.cloudflare.com/tunnel/</li>
+<li>Cloudflare Access service tokens: https://developers.cloudflare.com/cloudflare-one/identity/service-tokens/</li>
+<li>Cloudflare AI Gateway: https://developers.cloudflare.com/ai-gateway/ and https://developers.cloudflare.com/ai-gateway/configuration/authentication/</li>
+<li>Worker custom domains: https://developers.cloudflare.com/workers/configuration/routing/custom-domains/</li>
+<li>LiteLLM virtual keys: https://docs.litellm.ai/docs/proxy/virtual_keys</li>
+<li>LiteLLM budgets: https://docs.litellm.ai/docs/proxy/users</li>
+<li>LiteLLM spend tracking: https://docs.litellm.ai/docs/proxy/cost_tracking</li>
+<li>LiteLLM custom pricing: https://docs.litellm.ai/docs/proxy/custom_pricing</li>
+<li>LiteLLM Anthropic format: https://docs.litellm.ai/docs/anthropic_unified/</li>
+<li>LiteLLM Responses API: https://docs.litellm.ai/docs/response_api</li>
+<li>Stripe usage-based billing: https://docs.stripe.com/billing/subscriptions/usage-based</li>
+<li>T3 Code docs: https://github.com/pingdotgg/t3code/tree/main/docs/user</li>
+<li>Codex config: https://developers.openai.com/codex/config-advanced</li>
+<li>Claude Code gateways: https://code.claude.com/docs/en/llm-gateway</li>
+<li>OpenCode providers: https://opencode.ai/docs/providers/</li>
+<li>Cline OpenAI Compatible: https://docs.cline.bot/provider-config/openai-compatible</li>
+<li>Continue OpenAI provider: https://docs.continue.dev/customize/model-providers/top-level/openai</li>
+<li>Aider OpenAI-compatible APIs: https://aider.chat/docs/llms/openai-compat.html</li>
+<li>DeepSeek pricing: https://api-docs.deepseek.com/quick_start/pricing/</li>
+<li>Anthropic pricing: https://docs.claude.com/en/docs/about-claude/pricing</li>
+<li>Claude plans: https://claude.com/pricing</li>
+<li>Claude Code costs: https://code.claude.com/docs/en/costs</li>
+<li>Cursor pricing: https://cursor.com/pricing</li>
+<li>Codex pricing: https://developers.openai.com/codex/pricing</li>
+<li>DeepSeek V4.1 Flash weights: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214</li>
+<li>Quantized builds: https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF and https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1214-oQ2e-mtp</li>
+</ul>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <form class="global-search" role="search" aria-label="Footer site search" action="/ask/">
+        <div class="search-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="Search the entire site" aria-controls="footer-hits" placeholder="Search the entire site" maxlength="300" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Search</button>
+        </div>
+        <div class="global-results" id="footer-hits" hidden>
+          <p role="status"></p><ol></ol><a href="/ask/">See all results</a>
+        </div>
+      </form>
+      <div class="footer-cols">
+        <nav class="footer-col course-links" aria-label="Learn"><p class="footer-h">Learn</p><a href="/ai-tips/">AI Tips</a><a href="/software-engineering-101/">SE 101</a><a href="/software-engineering-201/">SE 201</a><a href="/software-engineering-301/">SE 301</a><a href="/software-engineering-401/">SE 401</a><a href="/software-engineering-501/">SE 501</a><a href="/software-engineering-601/">SE 601</a><a href="/software-engineering-701/">SE 701</a><a href="/my-learning/">My learning</a></nav>
+        <nav class="footer-col project-links" aria-label="This project"><p class="footer-h">This project</p><a href="/about/">About</a><a href="/book/">Book preview</a><a href="/ask/">Site search</a><a href="/contribute/">Contribute</a><a href="/contributors/">Contributors</a><a href="/credits/">Credits</a><a href="/copy-this/">Copy this project</a><a href="/mcp/">MCP server</a><a href="/change-log/">Change Log</a></nav>
+        <nav class="footer-col md-twin" aria-label="For your AI"><p class="footer-h">For your AI</p><a href="index.md">index.md</a><a href="AGENTS.md">AGENTS.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a><a href="/lessons.json">Lesson catalog (JSON)</a><a href="/.well-known/mcp.json">MCP manifest</a></nav>
+        <nav class="footer-col footer-links" aria-label="Elsewhere"><p class="footer-h">Elsewhere</p><a href="https://github.com/clarkhuang">GitHub</a><a href="https://www.linkedin.com/in/clark-huang-technology">LinkedIn</a><a href="https://trulyfree.com/">Truly Free</a><a href="https://trulyfreehome.com/">Truly Free Home</a><a href="https://getecio.com/">eCIO</a><a href="https://evestech.com/">eVestech</a></nav>
+      </div>
+      <div class="footer-fine">
+        <p class="ai-line">This entire site and its content were created by AI processes, directed by Clark Huang.</p>
+        <p>© 2026 Clark Huang. Watched progress and a last-visit time are saved only in first-party cookies in your browser. The site uses Google Analytics 4 with privacy-friendly settings and no ads signals. <a href="/book/editorial-policy/#analytics">Privacy note</a>.</p>
+        <p class="legal-line"><em>Silicon Valley C Players</em> is an embellished fictional dramatization; names, characters, companies, and places in the story are fictitious or used fictitiously. Lessons and tips are the author's opinions, not professional, legal, or financial advice. Content © Clark Huang, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/clarkhuang/clarkhuang.github.io/blob/main/TAKEDOWN.md">Corrections and takedowns</a> or <a href="mailto:clark75-7bw9ct@mail.grokbot.com">clark75-7bw9ct@mail.grokbot.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/global-search.js" defer></script>
+</body>
+</html>

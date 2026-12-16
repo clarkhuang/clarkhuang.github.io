@@ -2304,6 +2304,21 @@
           "format": "written lesson with a video primer",
           "published": "2026-12-12",
           "published_at": "2026-12-12T13:35:11-05:00"
+        },
+        {
+          "id": "se301/04",
+          "number": 4,
+          "title": "Connect coding harnesses to clarkbot.ai: hosting, keys, metering and pricing",
+          "status": "available",
+          "summary": "Written lesson, planned and not live. Records the December 16, 2026 Cloudflare account, domain and DNS decisions, the decision that clarkbot.ai will point at the Mac Studio through Cloudflare Tunnel rather than GitHub Pages, and the plan to run the Mac Studio as a 24/7 home server. Explains how outside coding harnesses such as T3 Code, Codex CLI, Claude Code, OpenCode, Cline, Continue and Aider would connect to a planned OpenAI-compatible address, https://api.clarkbot.ai/v1, with one key each, and compares API key management and metering options, invite-only leasing and usage-based pricing for an automated software-factory pipeline.",
+          "rule": "Give each person, company or pipeline its own revocable key with a budget, a rate limit and an allowed model list. Keep inference on loopback behind the gateway, and let Cloudflare be the only public door. Keep keys in a password manager or secret store, never in a repository, chat or log. Label planned endpoints as planned until a request has actually gone through them.",
+          "page_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/",
+          "markdown_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md",
+          "agents_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/AGENTS.md",
+          "metadata_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/lesson.json",
+          "facts_checked": "2026-12-16",
+          "format": "written lesson, no video",
+          "published": "2026-12-16"
         }
       ]
     },
