@@ -847,6 +847,28 @@ def write_scene_index(site, chapters):
     write(site, "book-source/preview/scene-scripts.md", "\n".join(lines))
 
 
+def independent_excerpts(site):
+    # Retain standalone lessons supplied by the SE 301 and 401 publishers.
+    with open(os.path.join(site, "lessons.json"), encoding="utf-8") as catalog:
+        courses = {course["id"]: course for course in json.load(catalog)["series"]}
+    sources = [
+        "software-engineering-301/index.md",
+        "software-engineering-301/03-trace-a-request-through-t3-code/index.md",
+        "software-engineering-301/computer-use/index.md",
+        "software-engineering-401/index.md",
+    ]
+    for lesson in courses["se401"]["lessons"]:
+        url = lesson["markdown_url"]
+        if not re.fullmatch(re.escape(BASE) + r"/software-engineering-401/[a-z0-9-]+/index\.md", url):
+            raise ValueError(f"Unexpected SE 401 lesson URL: {url}")
+        sources.append(url[len(BASE) + 1:])
+    sources.extend(f"software-engineering-{n}/index.md" for n in (501, 601, 701))
+    sources.append("about/index.md")
+    for source in sources:
+        with open(os.path.join(site, source), encoding="utf-8") as page:
+            yield from (f"Source: {BASE}/{source}", "", excerpt_links(page.read().strip(), source), "")
+
+
 def write_llms_full(site, series, intro, back):
     """A longer, still public, index: cover, intro, transcript, lesson list. Staging is omitted."""
     transcript_path = os.path.join(site, "book-source", "preview", "transcript.md")
@@ -917,9 +939,7 @@ def write_llms_full(site, series, intro, back):
             if l.get("rule"):
                 lines.append(f"  - Rule: {l['rule']}")
         lines.append("")
-    for section in ("software-engineering-301", "software-engineering-401", "software-engineering-501", "software-engineering-601", "software-engineering-701", "about"):
-        with open(os.path.join(site, section, "index.md"), encoding="utf-8") as page:
-            lines += [f"Source: {BASE}/{section}/index.md", "", excerpt_links(page.read().strip(), f"{section}/index.md"), ""]
+    lines.extend(independent_excerpts(site))
     spec_rel = "software-engineering-301/orchestrate-assistant-bots/render-job-spec.md"
     spec_path = os.path.join(site, spec_rel)
     if os.path.isfile(spec_path):

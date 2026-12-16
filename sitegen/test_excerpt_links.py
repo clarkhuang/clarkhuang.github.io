@@ -35,3 +35,24 @@ class ExcerptLinks(unittest.TestCase):
             path = f"book-source/preview/scenes/{chapter['id']}.md"
             self.assertIn(f"({BASE}/{path})", scenes)
             self.assertTrue((ROOT / path).is_file(), path)
+
+    def test_rebuild_retains_independent_lessons(self):
+        from ai_friendly import independent_excerpts
+
+        full = "\n".join(independent_excerpts(ROOT))
+        pages = ["software-engineering-301/03-trace-a-request-through-t3-code/index.md",
+                 "software-engineering-301/computer-use/index.md"]
+        catalog = json.loads((ROOT / "lessons.json").read_text())
+        course = next(s for s in catalog["series"] if s["id"] == "se401")
+        pages.extend(row["markdown_url"].removeprefix(BASE + "/") for row in course["lessons"])
+        for path in pages:
+            with self.subTest(path=path):
+                body = excerpt_links((ROOT / path).read_text().strip(), path)
+                self.assertEqual(full.count(body), 1)
+
+    def test_lab_source_links(self):
+        source = ROOT / "lesson-sources/se601/labs.txt"
+        for label, guide in (("hardware trials", "architecture.md"), ("final exam", "factory.md#final-exam")):
+            link = re.search(r"\[" + re.escape(label) + r"\]\(([^)]+)\)", source.read_text())[1]
+            self.assertEqual(link, "../../software-engineering-601/" + guide)
+            self.assertTrue((source.parent / link.split("#")[0]).is_file())
