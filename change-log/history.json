@@ -2,12 +2,112 @@
   "schema_version": 1,
   "releases": [
     {
+      "sha": "791cccab7fe660a7ccd2f37d4046578df15f0b9f",
+      "sequence": 80,
+      "published_at": "2026-12-16T19:43:22-05:00",
+      "url": "https://github.com/clarkhuang/clarkhuang.github.io/commit/791cccab7fe660a7ccd2f37d4046578df15f0b9f",
+      "summary": "SE 301 Lesson 4 gained a 4:16 narrated video primer, captions, transcript and source files. It walks through the planned clarkbot.ai route from coding harnesses to per-user keys, metering and the ordered Mac Studio. The domain is registered, but the gateway, model endpoints, pricing and shared service are not live or measured.",
+      "editorial": true,
+      "technical_summary": "",
+      "pull_request": 327
+    },
+    {
+      "sha": "b3c92cac9c12804c8d01841cacde866aff10bfc3",
+      "sequence": 79,
+      "published_at": "2026-12-16T18:48:53-05:00",
+      "url": "https://github.com/clarkhuang/clarkhuang.github.io/commit/b3c92cac9c12804c8d01841cacde866aff10bfc3",
+      "summary": "SE 301 Lesson 4 documents a proposed way to connect coding harnesses to an invite-only model gateway at clarkbot.ai, including key isolation, usage records and cost examples. The written guide clearly marks its DNS, gateway, endpoints, prices and Studio-backed hosting as planned rather than operational.",
+      "editorial": true,
+      "technical_summary": "",
+      "pull_request": 325
+    },
+    {
+      "sha": "124f044ce83900afd630290837f4bdacd1632cb8",
+      "sequence": 78,
+      "published_at": "2026-12-16T10:43:58-05:00",
+      "url": "https://github.com/clarkhuang/clarkhuang.github.io/commit/124f044ce83900afd630290837f4bdacd1632cb8",
+      "summary": "AI Tips 25 teaches readers to treat an AI's claim that it searched as something to verify against the linked source. Ask now exposes its full ranked result set and preserves keyboard focus during reranking. Repaired SE 601 and SE 701 links lead to the intended public lab sources, and rebuilds retain the expected lesson excerpts.",
+      "editorial": true,
+      "technical_summary": "",
+      "pull_request": 323
+    },
+    {
+      "sha": "14497c73329db82d80480e4dc92e414f554c647d",
+      "sequence": 77,
+      "published_at": "2026-12-14T21:01:22-05:00",
+      "url": "https://github.com/clarkhuang/clarkhuang.github.io/commit/14497c73329db82d80480e4dc92e414f554c647d",
+      "summary": "SE 701 adds twelve narrated simulations for designing and testing an aware home. Learners can replay a fictional day, limit observations, keep incident evidence separate from inference and test staged outages without hardware. Course navigation and discovery now span ninety-one published lessons. The exercises are not measured safety claims.",
+      "editorial": true,
+      "technical_summary": "",
+      "pull_request": 316
+    },
+    {
+      "sha": "fda89a7ce83311b7ffc90ef4195c761108d6a6cd",
+      "sequence": 76,
+      "published_at": "2026-12-14T18:11:19-05:00",
+      "url": "https://github.com/clarkhuang/clarkhuang.github.io/commit/fda89a7ce83311b7ffc90ef4195c761108d6a6cd",
+      "summary": "SE 601 adds twelve captioned films, six project guides and a household simulator for building a local agent and using its software factory to implement the SE 501 labs. The films illustrate simulations. The household build and Mac Studio trials remain exercises to run and measure.",
+      "editorial": true,
+      "technical_summary": "",
+      "pull_request": 314
+    },
+    {
+      "sha": "5018b5b587e3b9f099b934b2eb08c5f89bb0df1f",
+      "sequence": 75,
+      "published_at": "2026-12-14T15:33:11-05:00",
+      "url": "https://github.com/clarkhuang/clarkhuang.github.io/commit/5018b5b587e3b9f099b934b2eb08c5f89bb0df1f",
+      "summary": "The homepage now gives each course a consistent card with expandable progress and next-lesson details, while the OpenBook keeps its own preview card. Catalog rebuild checks preserve sixty-seven lessons at this release, repair references and add browsable indexes beside frozen book archives.",
+      "editorial": true,
+      "technical_summary": "",
+      "pull_request": 312
+    },
+    {
+      "sha": "4584c088f32a8c22f18456f2de639002df83c6b1",
+      "sequence": 74,
+      "published_at": "2026-12-14T07:36:15-05:00",
+      "url": "https://github.com/clarkhuang/clarkhuang.github.io/commit/4584c088f32a8c22f18456f2de639002df83c6b1",
+      "summary": "Course pages gained clearer transcript panels, keyboard-reachable wide examples and repaired source links. About and the SE 501 project guides became easier for agents to discover, while the book page's warning text gained a more readable line length. The weekly RSI record documents the checks behind these improvements.",
+      "editorial": true,
+      "technical_summary": "",
+      "pull_request": 307
+    },
+    {
+      "sha": "a19ced1168eecb409612efa928859845627d70d3",
+      "sequence": 73,
+      "published_at": "2026-12-13T15:03:47-05:00",
+      "url": "https://github.com/clarkhuang/clarkhuang.github.io/commit/a19ced1168eecb409612efa928859845627d70d3",
+      "summary": "A global search box now combines keyword and browser-local vector ranking in the header and footer. A new SE 201 lab lets learners compare those methods, inspect the evidence and reproduce the ranking. The search works without a database or API key; a database-backed design remains an option for a larger collection.",
+      "editorial": true,
+      "technical_summary": "",
+      "pull_request": 289
+    },
+    {
+      "sha": "e51ec3599db02a5eb4f5bcd1f17f2bd43c347de7",
+      "sequence": 72,
+      "published_at": "2026-12-13T13:59:50-05:00",
+      "url": "https://github.com/clarkhuang/clarkhuang.github.io/commit/e51ec3599db02a5eb4f5bcd1f17f2bd43c347de7",
+      "summary": "People and agents can now discover sixty-seven published lessons through a consolidated catalog, search index, site MCP and machine-readable course guides. The Pages build also avoids copying unnecessary intermediate media into the deployed artifact.",
+      "editorial": true,
+      "technical_summary": "",
+      "pull_request": 285
+    },
+    {
+      "sha": "0495cc9e1648c1c0f57fdf2242e38a3c2441acc4",
+      "sequence": 71,
+      "published_at": "2026-12-13T13:39:31-05:00",
+      "url": "https://github.com/clarkhuang/clarkhuang.github.io/commit/0495cc9e1648c1c0f57fdf2242e38a3c2441acc4",
+      "summary": "SE 501 became a complete ten-video course for building a local home assistant on a laptop with simulated devices before adding optional phone, camera or home hardware. The course includes captions, transcripts, project guides, diagrams, worksheets and a failure-recovery capstone.",
+      "editorial": true,
+      "technical_summary": "",
+      "pull_request": 280
+    },
+    {
       "sha": "f29807fee632654bc8e556ab8f9efd6c8523f8b2",
       "sequence": 70,
       "published_at": "2026-12-13T10:17:57-05:00",
       "url": "https://github.com/clarkhuang/clarkhuang.github.io/commit/f29807fee632654bc8e556ab8f9efd6c8523f8b2",
-      "summary": "This update includes changes to My learning and the courses.",
-      "editorial": false,
+      "summary": "AI Tips 24 teaches learners to treat pasted email, web pages and PDFs as material to read rather than instructions to follow. It shows how hidden prompt-injection text can suggest an action the user never requested and how to trace that suggestion before approving anything.",
+      "editorial": true,
       "technical_summary": "",
       "pull_request": 276
     },
@@ -705,15 +805,45 @@
   "periods": {
     "daily": [
       {
-        "period": "2026-12-13",
-        "title": "Updates to the learning site",
-        "summary": "This update includes changes to My learning and the courses.",
+        "period": "2026-12-16",
+        "title": "Verify the source, then design the gateway",
+        "summary": "AI Tips 25 shows why a search result is not the source: open the link and find the supporting sentence. Ask now shows the full ranked result set and keeps keyboard focus stable, while repaired SE 601 and SE 701 links preserve the public evidence behind their labs. SE 301 Lesson 4 adds a written guide and 4:16 video primer for a planned clarkbot.ai model gateway with isolated keys and metering. The domain is registered; its DNS, endpoints, pricing, Studio performance and shared service are not live or measured. The catalog now exposes ninety-three lessons.",
         "sources": [
-          "https://github.com/clarkhuang/clarkhuang.github.io/commit/f29807fee632654bc8e556ab8f9efd6c8523f8b2"
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/124f044ce83900afd630290837f4bdacd1632cb8",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/b3c92cac9c12804c8d01841cacde866aff10bfc3",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/791cccab7fe660a7ccd2f37d4046578df15f0b9f"
         ],
-        "release_count": 1,
-        "editorial": false,
-        "unreviewed_count": 1
+        "release_count": 3,
+        "editorial": true,
+        "unreviewed_count": 0
+      },
+      {
+        "period": "2026-12-14",
+        "title": "From a home assistant to an aware home",
+        "summary": "Course source links, transcript panels and agent discovery improved first. Consistent homepage cards and catalog rebuild checks then made the learning path easier to follow. SE 601 added twelve films and a simulator for building a local software factory around the SE 501 home project. SE 701 added twelve narrated simulations for observing and testing an aware home through a fictional day. The catalog now exposes ninety-one lessons. The household build, Mac Studio trials and safety outcomes remain exercises or future measurements, not deployed claims.",
+        "sources": [
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/4584c088f32a8c22f18456f2de639002df83c6b1",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/5018b5b587e3b9f099b934b2eb08c5f89bb0df1f",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/fda89a7ce83311b7ffc90ef4195c761108d6a6cd",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/14497c73329db82d80480e4dc92e414f554c647d"
+        ],
+        "release_count": 4,
+        "editorial": true,
+        "unreviewed_count": 0
+      },
+      {
+        "period": "2026-12-13",
+        "title": "Prompt safety, a complete home-assistant course and inspectable search",
+        "summary": "AI Tips 24 shows why pasted text should be treated as content rather than instructions. SE 501 now offers ten captioned video labs and project guides for building a local home assistant with simulated devices first. People and agents can discover sixty-seven lessons, and the site's global hybrid search combines keyword and browser-local vector ranking with an SE 201 lab that exposes the evidence and arithmetic. Optional hardware, external AI providers and a larger database-backed search remain separate choices.",
+        "sources": [
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/f29807fee632654bc8e556ab8f9efd6c8523f8b2",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/0495cc9e1648c1c0f57fdf2242e38a3c2441acc4",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/e51ec3599db02a5eb4f5bcd1f17f2bd43c347de7",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/a19ced1168eecb409612efa928859845627d70d3"
+        ],
+        "release_count": 4,
+        "editorial": true,
+        "unreviewed_count": 0
       },
       {
         "period": "2026-12-12",
@@ -911,9 +1041,26 @@
     ],
     "weekly": [
       {
+        "period": "2026-W51",
+        "title": "Build the builder, test its evidence and design the next gateway",
+        "summary": "Course evidence became easier for people and agents to read, discover and navigate across ninety-three lessons. SE 601 builds a local software factory around the SE 501 home project, and SE 701 tests an aware home with fictional events and staged outages. AI Tips 25 asks learners to open the source behind a search claim. SE 301 Lesson 4 then documents and illustrates a planned clarkbot.ai gateway with isolated keys and metering. The household build, Studio trials, safety outcomes, model endpoints, prices and shared service remain exercises, proposals or future measurements.",
+        "sources": [
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/4584c088f32a8c22f18456f2de639002df83c6b1",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/5018b5b587e3b9f099b934b2eb08c5f89bb0df1f",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/fda89a7ce83311b7ffc90ef4195c761108d6a6cd",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/14497c73329db82d80480e4dc92e414f554c647d",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/124f044ce83900afd630290837f4bdacd1632cb8",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/b3c92cac9c12804c8d01841cacde866aff10bfc3",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/791cccab7fe660a7ccd2f37d4046578df15f0b9f"
+        ],
+        "release_count": 7,
+        "editorial": true,
+        "unreviewed_count": 0
+      },
+      {
         "period": "2026-W50",
-        "title": "From controlled prompts to continuous engineering",
-        "summary": "AI Tips 22 and 23 help learners choose the right model, verify the result and distinguish an answer from an authorized action. SE 301 now has three video lessons, adding a tested T3 Code route alongside the goose and local-endpoint paths. SE 401 is a complete ten-video course about building, operating and handing off a private employee application platform, then improving that system through product ownership, independent verification, reversible releases and measured scheduling changes. My learning exposes durations and transcript links, while the About exercise and weekly analytics review shorten the path from guidance to evidence. The shared member-hosting platform, provider adapters, foundation awards and Studio inference remain proposals or future measurements.",
+        "title": "From controlled agent action to local systems people can inspect",
+        "summary": "AI Tips 22 through 24 cover model choice, the boundary between answers and authorized actions, and prompt injection hidden in pasted material. SE 301 documents three tested paths into agent work. SE 401 is a complete employee-platform course, and SE 501 is a complete ten-video course for building a local home assistant with simulated devices first. Global hybrid search and its SE 201 lab let learners inspect keyword and vector evidence across sixty-seven lessons. The shared member-hosting platform, provider adapters, foundation awards and Studio inference remain proposals or future measurements.",
         "sources": [
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/127b74fad4b2715b697e5503949f86241044224a",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/dd67e11bcb34c9cf7224f6afcfc3b4764068c2d8",
@@ -921,11 +1068,15 @@
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/a1a9358c005dede0226d31072af381f2845341de",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/9784eabaf23fbb7a05797b50811f44de2f4d6945",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/93ecd11ca71fd8ff7c4646b010a10046ba5e5a47",
-          "https://github.com/clarkhuang/clarkhuang.github.io/commit/ca7687659554a7cf8dae367453c195d3e5e7e7d5"
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/ca7687659554a7cf8dae367453c195d3e5e7e7d5",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/f29807fee632654bc8e556ab8f9efd6c8523f8b2",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/0495cc9e1648c1c0f57fdf2242e38a3c2441acc4",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/e51ec3599db02a5eb4f5bcd1f17f2bd43c347de7",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/a19ced1168eecb409612efa928859845627d70d3"
         ],
-        "release_count": 8,
+        "release_count": 11,
         "editorial": true,
-        "unreviewed_count": 1
+        "unreviewed_count": 0
       },
       {
         "period": "2026-W49",
@@ -981,8 +1132,8 @@
     "monthly": [
       {
         "period": "2026-12",
-        "title": "Verification, controlled agent action and an operated platform",
-        "summary": "December’s AI Tips cover independent verification, focused context, model choice and the boundary between an answer and an authorized action. The site added privacy-disclosed insight into signed-in learning, direct duration and transcript discovery, and a third SE 301 lesson that documents tested T3 Code routes alongside the local goose workflow. SE 401 grew from one exercise into a complete ten-video employee-platform course and added written continuous-engineering goals for product ownership, one managed control plane, independent verification, reversible releases and measured process improvement. No material OpenBook chapter change landed. The shared member-hosting platform, provider adapters, foundation awards and Studio inference remain proposed or future work.",
+        "title": "Safer agent work and a local-systems learning path",
+        "summary": "December’s AI Tips cover independent verification, focused context, model choice, authorized action, prompt injection and checking a search claim against its source. SE 301 documents three tested paths into agent work and a fourth, explicitly planned path through clarkbot.ai keys and metering to the ordered Studio. SE 401 is a complete employee-platform course. SE 501 builds a local home assistant with simulated devices, SE 601 builds the agent and software factory around it, and SE 701 tests an aware home with fictional events and staged outages. Global hybrid search, consistent homepage cards and expanded agent indexes make ninety-three lessons easier to find and verify. No material OpenBook chapter change landed. The clarkbot.ai endpoints, shared member-hosting platform, provider adapters, foundation awards, household build and Studio inference remain proposals, exercises or future measurements.",
         "sources": [
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/648c3018deeca146353bb8f97acdcd5d088c2bf6",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/3f5846ab30057a1d1b989fa0d512bc3067780973",
@@ -993,11 +1144,22 @@
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/a1a9358c005dede0226d31072af381f2845341de",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/9784eabaf23fbb7a05797b50811f44de2f4d6945",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/93ecd11ca71fd8ff7c4646b010a10046ba5e5a47",
-          "https://github.com/clarkhuang/clarkhuang.github.io/commit/ca7687659554a7cf8dae367453c195d3e5e7e7d5"
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/ca7687659554a7cf8dae367453c195d3e5e7e7d5",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/f29807fee632654bc8e556ab8f9efd6c8523f8b2",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/0495cc9e1648c1c0f57fdf2242e38a3c2441acc4",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/e51ec3599db02a5eb4f5bcd1f17f2bd43c347de7",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/a19ced1168eecb409612efa928859845627d70d3",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/4584c088f32a8c22f18456f2de639002df83c6b1",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/5018b5b587e3b9f099b934b2eb08c5f89bb0df1f",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/fda89a7ce83311b7ffc90ef4195c761108d6a6cd",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/14497c73329db82d80480e4dc92e414f554c647d",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/124f044ce83900afd630290837f4bdacd1632cb8",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/b3c92cac9c12804c8d01841cacde866aff10bfc3",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/791cccab7fe660a7ccd2f37d4046578df15f0b9f"
         ],
-        "release_count": 11,
+        "release_count": 21,
         "editorial": true,
-        "unreviewed_count": 1
+        "unreviewed_count": 0
       },
       {
         "period": "2026-11",
