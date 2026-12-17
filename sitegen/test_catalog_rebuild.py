@@ -1,4 +1,5 @@
 """Check the public catalog against independently published pages and search."""
+import html
 import json
 from pathlib import Path
 import re
@@ -32,6 +33,23 @@ class CatalogTest(unittest.TestCase):
             # Unnumbered supplemental videos such as se401/baseline are outside the lesson catalog.
             if re.search(r'data-watch-id="se\d+/\d+"', path.read_text()):
                 self.assertIn(path.parent, pages)
+
+    def test_home_video_counts(self):
+        home = (ROOT / "index.html").read_text()
+        for group in json.loads((ROOT / "lessons.json").read_text())["series"]:
+            path = urlsplit(group["page"]).path
+            card = re.search(rf'<a href="{re.escape(path)}"><b>.*?<span>(\d+) videos', home)
+            self.assertIsNotNone(card, path)
+            self.assertEqual(int(card[1]), len(group["lessons"]), path)
+
+    def test_harness_examples_keep_line_breaks(self):
+        lesson = ROOT / "software-engineering-301/04-connect-coding-harnesses-to-clarkbot"
+        md = (lesson / "index.md").read_text()
+        examples = re.findall(r"^```\w+\n(.*?)^```", md, re.M | re.S)
+        page = (lesson / "index.html").read_text()
+        blocks = re.findall(r"<pre[^>]*><code[^>]*>(.*?)</code></pre>", page, re.S)
+        self.assertTrue(examples)
+        self.assertEqual(examples, [html.unescape(block) for block in blocks])
 
     def test_archive_destinations(self):
         archive = ROOT / "book-source/preview/archive"
