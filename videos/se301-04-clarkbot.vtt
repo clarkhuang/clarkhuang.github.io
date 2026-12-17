@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.442
+This lesson walks through a planned system:
+
+00:00:03.442 --> 00:00:07.828
+a Mac Studio at home that serves a website and an invite-only
+
+00:00:07.828 --> 00:00:09.626
+model API at clarkbot.ai.
+
+00:00:09.626 --> 00:00:11.424
+Nothing here is live yet.
+
+00:00:11.424 --> 00:00:15.954
+The goal is to show how outside coding tools would connect, and
+
+00:00:15.954 --> 00:00:18.974
+what keys, metering and pricing look like.
+
+00:00:19.910 --> 00:00:24.554
+clarkbot.ai was registered on Cloudflare Registrar for two years.
+
+00:00:24.554 --> 00:00:29.126
+It sits on Cloudflare DNS on the Free plan, with no records yet.
+
+00:00:29.126 --> 00:00:34.342
+Confirm the registrant verification email so the domain is not suspended.
+
+00:00:34.342 --> 00:00:35.271
+The decision:
+
+00:00:35.271 --> 00:00:41.558
+clarkbot.ai will point at the Mac Studio through Cloudflare Tunnel, not at GitHub Pages.
+
+00:00:42.510 --> 00:00:49.612
+On the Studio, a small program called cloudflared would open outbound-only connections to Cloudflare.
+
+00:00:49.612 --> 00:00:52.354
+No inbound ports, no public IP address.
+
+00:00:52.354 --> 00:00:56.643
+Cloudflare would then route each hostname to a local service:
+
+00:00:56.643 --> 00:01:01.073
+Caddy for the static site, a LiteLLM gateway for the model API,
+
+00:01:01.073 --> 00:01:04.518
+and a handler for Twilio voice and text webhooks.
+
+00:01:05.470 --> 00:01:10.799
+A home server goes down when it sleeps, updates, loses power or loses internet.
+
+00:01:10.799 --> 00:01:15.925
+Plan for a battery backup, automatic restarts, database backups kept off the
+
+00:01:15.925 --> 00:01:18.083
+machine, and Cloudflare caching.
+
+00:01:18.083 --> 00:01:22.063
+Keep GitHub Pages as a fallback for a few weeks, and delete
+
+00:01:22.063 --> 00:01:26.110
+the free Render services only after the cutover is verified.
+
+00:01:27.070 --> 00:01:30.122
+A coding harness runs the agent loop:
+
+00:01:30.122 --> 00:01:32.762
+prompts, tool calls, file edits.
+
+00:01:32.762 --> 00:01:38.454
+Most harnesses can send that traffic to any OpenAI-compatible server.
+
+00:01:38.454 --> 00:01:42.002
+The planned base URL is api.clarkbot.ai/v1.
+
+00:01:42.002 --> 00:01:46.786
+Each person or pipeline would get its own key, and ask for
+
+00:01:46.786 --> 00:01:50.086
+planned model aliases such as code-fast.
+
+00:01:51.030 --> 00:01:53.888
+T3 Code does not call models itself.
+
+00:01:53.888 --> 00:01:58.969
+It runs coding agents such as Codex, Claude Code and OpenCode on
+
+00:01:58.969 --> 00:02:00.319
+the host machine.
+
+00:02:00.319 --> 00:02:04.288
+Its own FAQ says it does not support local models.
+
+00:02:04.288 --> 00:02:09.687
+So to reach clarkbot.ai from T3, you configure the agent underneath.
+
+00:02:09.687 --> 00:02:14.450
+For OpenCode, you then pick it and the model in T3's picker.
+
+00:02:14.450 --> 00:02:17.070
+The Codex path in T3 is untested.
+
+00:02:18.030 --> 00:02:21.714
+OpenCode takes a custom provider with a base URL.
+
+00:02:21.714 --> 00:02:25.323
+Codex CLI defines a provider in its config file.
+
+00:02:25.323 --> 00:02:29.533
+Claude Code uses the gateway's Anthropic-format address.
+
+00:02:29.533 --> 00:02:33.819
+Cline, Continue and Aider each take a base URL, a key and
+
+00:02:33.819 --> 00:02:34.796
+a model name.
+
+00:02:34.796 --> 00:02:39.984
+Keep the key in an environment variable or the tool's secret storage,
+
+00:02:39.984 --> 00:02:42.390
+never in a repository or a chat.
+
+00:02:43.350 --> 00:02:48.677
+LiteLLM issues a virtual key for each client, with its allowed models,
+
+00:02:48.677 --> 00:02:50.655
+a budget and a rate limit.
+
+00:02:50.655 --> 00:02:56.362
+To rotate, issue a replacement, switch the client, then revoke the old key.
+
+00:02:56.362 --> 00:02:57.123
+One catch:
+
+00:02:57.123 --> 00:03:02.982
+budget checks skip models priced at zero, so give self-hosted models a price.
+
+00:03:03.950 --> 00:03:07.713
+LiteLLM's spend tracking is the main meter here:
+
+00:03:07.713 --> 00:03:11.397
+tokens and spend per key, stored in PostgreSQL.
+
+00:03:11.397 --> 00:03:17.434
+Cloudflare AI Gateway adds analytics and caching for hosted providers, but it
+
+00:03:17.434 --> 00:03:20.413
+does not meter per end user by itself.
+
+00:03:20.413 --> 00:03:24.254
+Stripe turns metered usage into monthly invoices.
+
+00:03:25.190 --> 00:03:29.131
+For an automated software-factory pipeline, price by usage.
+
+00:03:29.131 --> 00:03:33.941
+The proposed rates are sixty cents per million input tokens, three cents
+
+00:03:33.941 --> 00:03:38.416
+per million cached input, and two dollars fifty per million output.
+
+00:03:38.416 --> 00:03:44.829
+Assume one billion input tokens a month, ninety percent cached, plus twenty-five million output.
+
+00:03:44.829 --> 00:03:49.038
+That is five hundred forty dollars a month at Claude Sonnet 5.5
+
+00:03:49.038 --> 00:03:53.246
+list prices, and about one hundred fifty at the proposed rates.
+
+00:03:54.190 --> 00:03:59.266
+Add a monthly minimum or prepaid credits, and publish a throughput limit,
+
+00:03:59.266 --> 00:04:02.743
+because one Mac Studio has finite tokens per hour.
+
+00:04:02.743 --> 00:04:05.941
+Never price below hardware, power and support.
+
+00:04:05.941 --> 00:04:09.835
+DeepSeek V4.1 Flash would fit only in a quantized build.
+
+00:04:09.835 --> 00:04:11.991
+None of this has been measured.
+
+00:04:11.991 --> 00:04:14.494
+That waits until the Studio arrives.

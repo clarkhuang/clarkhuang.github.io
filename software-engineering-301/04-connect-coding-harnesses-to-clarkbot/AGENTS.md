@@ -1,6 +1,6 @@
 # AGENTS.md — Software Engineering 301, lesson 4: Connect coding harnesses to clarkbot.ai
 
-This folder is the public written lesson “Connect coding harnesses to clarkbot.ai: hosting, keys, metering and pricing” on Clark Huang’s learning site. It has no video.
+This folder is the public written lesson “Connect coding harnesses to clarkbot.ai: hosting, keys, metering and pricing” on Clark Huang’s learning site. It has a 4:16 narrated, animated video primer: https://clarkhuang.github.io/videos/se301-04-clarkbot.mp4 (captions https://clarkhuang.github.io/videos/se301-04-clarkbot.vtt, chapters and transcript on the page). The video describes a planned system; keep saying “planned” for every clarkbot.ai address.
 
 - HTML: https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/
 - Markdown twin: https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md
