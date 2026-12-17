@@ -1,10 +1,28 @@
 # Connect coding harnesses to clarkbot.ai: hosting, keys, metering and pricing
 
-_Software Engineering 301 · Lesson 4 · written lesson, no video_
+Software Engineering 301 · Lesson 4 · [Video](https://clarkhuang.github.io/videos/se301-04-clarkbot.mp4) · 4:16 · [Captions](https://clarkhuang.github.io/videos/se301-04-clarkbot.vtt) · [Playbook](https://clarkhuang.github.io/software-engineering-301/index.md)
 
 HTML page: https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/
 
 **Status: planned, not live.** As of December 16, 2026, clarkbot.ai is registered but has no DNS records, and none of the services below are running. Every clarkbot.ai address on this page, including \`https://api.clarkbot.ai/v1\`, is a planned name. Nothing here has been measured on the Mac Studio, which is ordered for February 2027. Product facts were checked against vendor documentation on December 16, 2026.
+
+## Video primer
+
+A 4:16 narrated, animated primer covers the four parts of this lesson: Cloudflare and the Mac Studio server, connecting coding harnesses (including T3 Code), API keys and metering, and usage-based pricing. It describes a planned system; nothing at clarkbot.ai is live yet. Narrated in Clark's AI voice. [Download MP4](https://clarkhuang.github.io/videos/se301-04-clarkbot.mp4) · [Captions](https://clarkhuang.github.io/videos/se301-04-clarkbot.vtt) · [Transcript](#transcript)
+
+### Chapters
+
+- [0:00] Connect coding tools to clarkbot.ai
+- [0:19] Cloudflare: domain and DNS
+- [0:42] One public door: Cloudflare Tunnel
+- [1:05] Run a home server like a service
+- [1:26] What a coding harness talks to
+- [1:50] T3 wraps other agents
+- [2:17] Same gateway, many tools
+- [2:43] One key per client
+- [3:03] Three ways to meter
+- [3:24] Price a pipeline by usage
+- [3:53] Capacity is the real limit
 
 The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
 
@@ -336,3 +354,27 @@ Checked December 16, 2026.
 - Codex pricing: https://developers.openai.com/codex/pricing
 - DeepSeek V4.1 Flash weights: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
 - Quantized builds: https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF and https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1214-oQ2e-mtp
+
+## Transcript
+
+**0:00** This lesson walks through a planned system: a Mac Studio at home that serves a website and an invite-only model API at clarkbot.ai. Nothing here is live yet. The goal is to show how outside coding tools would connect, and what keys, metering and pricing look like.
+
+**0:19** clarkbot.ai was registered on Cloudflare Registrar for two years. It sits on Cloudflare DNS on the Free plan, with no records yet. Confirm the registrant verification email so the domain is not suspended. The decision: clarkbot.ai will point at the Mac Studio through Cloudflare Tunnel, not at GitHub Pages.
+
+**0:42** On the Studio, a small program called cloudflared would open outbound-only connections to Cloudflare. No inbound ports, no public IP address. Cloudflare would then route each hostname to a local service: Caddy for the static site, a LiteLLM gateway for the model API, and a handler for Twilio voice and text webhooks.
+
+**1:05** A home server goes down when it sleeps, updates, loses power or loses internet. Plan for a battery backup, automatic restarts, database backups kept off the machine, and Cloudflare caching. Keep GitHub Pages as a fallback for a few weeks, and delete the free Render services only after the cutover is verified.
+
+**1:26** A coding harness runs the agent loop: prompts, tool calls, file edits. Most harnesses can send that traffic to any OpenAI-compatible server. The planned base URL is api.clarkbot.ai/v1. Each person or pipeline would get its own key, and ask for planned model aliases such as code-fast.
+
+**1:50** T3 Code does not call models itself. It runs coding agents such as Codex, Claude Code and OpenCode on the host machine. Its own FAQ says it does not support local models. So to reach clarkbot.ai from T3, you configure the agent underneath. For OpenCode, you then pick it and the model in T3's picker. The Codex path in T3 is untested.
+
+**2:17** OpenCode takes a custom provider with a base URL. Codex CLI defines a provider in its config file. Claude Code uses the gateway's Anthropic-format address. Cline, Continue and Aider each take a base URL, a key and a model name. Keep the key in an environment variable or the tool's secret storage, never in a repository or a chat.
+
+**2:43** LiteLLM issues a virtual key for each client, with its allowed models, a budget and a rate limit. To rotate, issue a replacement, switch the client, then revoke the old key. One catch: budget checks skip models priced at zero, so give self-hosted models a price.
+
+**3:03** LiteLLM's spend tracking is the main meter here: tokens and spend per key, stored in PostgreSQL. Cloudflare AI Gateway adds analytics and caching for hosted providers, but it does not meter per end user by itself. Stripe turns metered usage into monthly invoices.
+
+**3:24** For an automated software-factory pipeline, price by usage. The proposed rates are sixty cents per million input tokens, three cents per million cached input, and two dollars fifty per million output. Assume one billion input tokens a month, ninety percent cached, plus twenty-five million output. That is five hundred forty dollars a month at Claude Sonnet 5.5 list prices, and about one hundred fifty at the proposed rates.
+
+**3:53** Add a monthly minimum or prepaid credits, and publish a throughput limit, because one Mac Studio has finite tokens per hour. Never price below hardware, power and support. DeepSeek V4.1 Flash would fit only in a quantized build. None of this has been measured. That waits until the Studio arrives.

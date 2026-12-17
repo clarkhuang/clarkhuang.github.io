@@ -2310,15 +2310,69 @@
           "number": 4,
           "title": "Connect coding harnesses to clarkbot.ai: hosting, keys, metering and pricing",
           "status": "available",
-          "summary": "Written lesson, planned and not live. Records the December 16, 2026 Cloudflare account, domain and DNS decisions, the decision that clarkbot.ai will point at the Mac Studio through Cloudflare Tunnel rather than GitHub Pages, and the plan to run the Mac Studio as a 24/7 home server. Explains how outside coding harnesses such as T3 Code, Codex CLI, Claude Code, OpenCode, Cline, Continue and Aider would connect to a planned OpenAI-compatible address, https://api.clarkbot.ai/v1, with one key each, and compares API key management and metering options, invite-only leasing and usage-based pricing for an automated software-factory pipeline.",
+          "summary": "Written lesson with a 4:16 video primer, planned and not live. Records the December 16, 2026 Cloudflare account, domain and DNS decisions, the decision that clarkbot.ai will point at the Mac Studio through Cloudflare Tunnel rather than GitHub Pages, and the plan to run the Mac Studio as a 24/7 home server. Explains how outside coding harnesses such as T3 Code, Codex CLI, Claude Code, OpenCode, Cline, Continue and Aider would connect to a planned OpenAI-compatible address, https://api.clarkbot.ai/v1, with one key each, and compares API key management and metering options, invite-only leasing and usage-based pricing for an automated software-factory pipeline.",
           "rule": "Give each person, company or pipeline its own revocable key with a budget, a rate limit and an allowed model list. Keep inference on loopback behind the gateway, and let Cloudflare be the only public door. Keep keys in a password manager or secret store, never in a repository, chat or log. Label planned endpoints as planned until a request has actually gone through them.",
           "page_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/",
+          "video_url": "https://clarkhuang.github.io/videos/se301-04-clarkbot.mp4",
+          "video_version": "604649f6",
+          "watched_key": "se301/04@604649f6",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/se301-04-clarkbot.jpg",
           "markdown_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md",
           "agents_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/AGENTS.md",
           "metadata_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/lesson.json",
           "facts_checked": "2026-12-16",
-          "format": "written lesson, no video",
-          "published": "2026-12-16"
+          "format": "written lesson with a video primer",
+          "published": "2026-12-16",
+          "source_url": "https://github.com/clarkhuang/clarkhuang.github.io/tree/next-revision/lesson-sources/se301-04",
+          "duration_seconds": 256,
+          "chapters": [
+            {
+              "start_seconds": 0.0,
+              "title": "Connect coding tools to clarkbot.ai"
+            },
+            {
+              "start_seconds": 19.56,
+              "title": "Cloudflare: domain and DNS"
+            },
+            {
+              "start_seconds": 42.16,
+              "title": "One public door: Cloudflare Tunnel"
+            },
+            {
+              "start_seconds": 65.12,
+              "title": "Run a home server like a service"
+            },
+            {
+              "start_seconds": 86.72,
+              "title": "What a coding harness talks to"
+            },
+            {
+              "start_seconds": 110.68,
+              "title": "T3 wraps other agents"
+            },
+            {
+              "start_seconds": 137.68,
+              "title": "Same gateway, many tools"
+            },
+            {
+              "start_seconds": 163.0,
+              "title": "One key per client"
+            },
+            {
+              "start_seconds": 183.6,
+              "title": "Three ways to meter"
+            },
+            {
+              "start_seconds": 204.84,
+              "title": "Price a pipeline by usage"
+            },
+            {
+              "start_seconds": 233.84,
+              "title": "Capacity is the real limit"
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/se301-04-clarkbot.vtt",
+          "published_at": "2026-12-16T19:40:00-05:00"
         }
       ]
     },
