@@ -4,7 +4,7 @@ Software Engineering 301 · Lesson 4 · [Video](https://clarkhuang.github.io/vid
 
 HTML page: https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/
 
-**Status: planned, not live.** As of December 16, 2026, clarkbot.ai is registered but has no DNS records, and none of the services below are running. Every clarkbot.ai address on this page, including \`https://api.clarkbot.ai/v1\`, is a planned name. Nothing here has been measured on the Mac Studio, which is ordered for February 2027. Product facts were checked against vendor documentation on December 16, 2026.
+**Status: planned, not live.** As of December 16, 2026, clarkbot.ai is registered but has no DNS records, and none of the services below are running. Every clarkbot.ai address on this page, including `https://api.clarkbot.ai/v1`, is a planned name. Nothing here has been measured on the Mac Studio, which is ordered for February 2027. Product facts were checked against vendor documentation on December 16, 2026.
 
 ## Video primer
 
@@ -60,7 +60,7 @@ This lesson explains one planned system end to end: a Mac Studio at home that se
 
 Clark plans to run his Mac Studio as a 24/7 server behind clarkbot.ai. It would host his site content, Docker databases (MongoDB and PostgreSQL), app infrastructure such as Twilio voice and SMS webhooks, and replace the current Render services. It would also offer an invite-only service that leases lower-cost AI compute to friends, family and companies he consults for.
 
-\`\`\`text
+```text
 coding harness / browser / Twilio webhook
         │  HTTPS
         ▼
@@ -74,7 +74,7 @@ cloudflared on the Mac Studio
         ├── api.clarkbot.ai    → LiteLLM gateway → local model servers on loopback
         └── hooks.clarkbot.ai  → Twilio voice/SMS webhook handler
                                    Docker (OrbStack): MongoDB, PostgreSQL (LiteLLM usage + job state)
-\`\`\`
+```
 
 The hostnames above are examples of the plan, not live addresses.
 
@@ -86,8 +86,8 @@ What happened on December 16, 2026:
 - **Domain.** He registered **clarkbot.ai** on Cloudflare Registrar for two years. It expires December 16, 2028, and auto-renews yearly after that. Cloudflare sells domains at cost, so the price is the registry's price for the extension.
 - **DNS zone.** The domain is on Cloudflare DNS on the Free plan, with **no records yet**.
 - **Registrant verification.** Cloudflare sends a verification email to the registrant. Confirm it from the link in that email so the domain is not suspended.
-- **Workers.** A Worker is a small program that runs on Cloudflare's network. Clark already runs one, \`bland-2fa-relay\`, which forwards verification-code texts to his phone within seconds.
-- **Hosted MCP.** The plan for a hosted, read-only site MCP server is a TypeScript Worker. The current stdio server is described on the [site MCP page](https://clarkhuang.github.io/mcp/index.md). A Worker can start on its free \`workers.dev\` address. A custom hostname such as \`mcp.<domain>\` needs an active Cloudflare zone, so a branded MCP address waits on the domain decision.
+- **Workers.** A Worker is a small program that runs on Cloudflare's network. Clark already runs one, `bland-2fa-relay`, which forwards verification-code texts to his phone within seconds.
+- **Hosted MCP.** The plan for a hosted, read-only site MCP server is a TypeScript Worker. The current stdio server is described on the [site MCP page](https://clarkhuang.github.io/mcp/index.md). A Worker can start on its free `workers.dev` address. A custom hostname such as `mcp.<domain>` needs an active Cloudflare zone, so a branded MCP address waits on the domain decision.
 - **Deploys.** Worker auto-deploy on merge would use GitHub Actions with Wrangler and a scoped Cloudflare API token that Clark creates himself and stores as a GitHub Actions secret. Until that token exists, deploys stay manual.
 
 **Decision: clarkbot.ai will not point at GitHub Pages.** It will point at the Mac Studio through Cloudflare Tunnel once that is set up, so it stays with no DNS records until then. The GitHub Pages site stays at clarkhuang.github.io, and its custom-domain setting is unchanged.
@@ -96,7 +96,7 @@ What happened on December 16, 2026:
 
 | Piece | Job | Notes |
 |---|---|---|
-| Cloudflare Tunnel (\`cloudflared\`) | Publishes local services on clarkbot.ai hostnames | \`cloudflared\` makes outbound-only connections to Cloudflare, so no inbound ports or public IP are needed ([Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/)). |
+| Cloudflare Tunnel (`cloudflared`) | Publishes local services on clarkbot.ai hostnames | `cloudflared` makes outbound-only connections to Cloudflare, so no inbound ports or public IP are needed ([Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/)). |
 | Caddy | Serves the static site files | A small reverse proxy and file server on the Studio. |
 | Docker via OrbStack | Runs MongoDB, PostgreSQL and app containers | PostgreSQL holds LiteLLM keys and usage. MongoDB holds reader-sync data if it moves. |
 | Twilio webhooks | Voice and SMS requests from Twilio | Twilio calls a public HTTPS URL, which the tunnel forwards to the handler on the Studio. Validate Twilio's request signature in the handler. |
@@ -116,16 +116,16 @@ A coding harness is the program that runs the agent loop: it sends prompts, read
 
 | Item | Planned value | Notes |
 |---|---|---|
-| OpenAI-compatible base URL | \`https://api.clarkbot.ai/v1\` (planned) | Chat Completions at \`/v1/chat/completions\`. LiteLLM also serves \`/v1/responses\` and bridges it to chat completions for OpenAI-compatible backends ([LiteLLM /responses](https://docs.litellm.ai/docs/response_api)). |
-| Anthropic-format base URL | \`https://api.clarkbot.ai\` (planned) | LiteLLM serves the Anthropic \`/v1/messages\` format for any supported model ([LiteLLM /v1/messages](https://docs.litellm.ai/docs/anthropic_unified/)). Claude Code uses this one. |
-| API key | One LiteLLM virtual key per person, company or pipeline | Sent as \`Authorization: Bearer <key>\`. The gateway's master key is never given to a client. |
-| Model names | Gateway aliases such as \`code-fast\`, \`code-big\` and \`small\` (planned names) | Lab 3 gives clients stable aliases and maps each alias to a pinned runtime and exact model. The alias list comes from \`GET /v1/models\` with your key once the gateway is live. |
-| Model list | \`GET https://api.clarkbot.ai/v1/models\` (planned) | Shows only the models your key is allowed to call. |
+| OpenAI-compatible base URL | `https://api.clarkbot.ai/v1` (planned) | Chat Completions at `/v1/chat/completions`. LiteLLM also serves `/v1/responses` and bridges it to chat completions for OpenAI-compatible backends ([LiteLLM /responses](https://docs.litellm.ai/docs/response_api)). |
+| Anthropic-format base URL | `https://api.clarkbot.ai` (planned) | LiteLLM serves the Anthropic `/v1/messages` format for any supported model ([LiteLLM /v1/messages](https://docs.litellm.ai/docs/anthropic_unified/)). Claude Code uses this one. |
+| API key | One LiteLLM virtual key per person, company or pipeline | Sent as `Authorization: Bearer <key>`. The gateway's master key is never given to a client. |
+| Model names | Gateway aliases such as `code-fast`, `code-big` and `small` (planned names) | Lab 3 gives clients stable aliases and maps each alias to a pinned runtime and exact model. The alias list comes from `GET /v1/models` with your key once the gateway is live. |
+| Model list | `GET https://api.clarkbot.ai/v1/models` (planned) | Shows only the models your key is allowed to call. |
 
 ### What is in front of the gateway
 
-- **Cloudflare Tunnel** carries \`api.clarkbot.ai\` to the gateway on the Studio. The gateway and model servers listen on loopback only.
-- **Cloudflare Access (optional)** can put a second check in front of the API hostname. Automated clients such as coding harnesses would then send an Access service token, a Client ID and Client Secret pair, in the \`CF-Access-Client-Id\` and \`CF-Access-Client-Secret\` headers ([service tokens](https://developers.cloudflare.com/cloudflare-one/identity/service-tokens/)). Not every harness lets you add custom headers, so test this per harness before requiring it. The LiteLLM key remains the main per-user credential either way.
+- **Cloudflare Tunnel** carries `api.clarkbot.ai` to the gateway on the Studio. The gateway and model servers listen on loopback only.
+- **Cloudflare Access (optional)** can put a second check in front of the API hostname. Automated clients such as coding harnesses would then send an Access service token, a Client ID and Client Secret pair, in the `CF-Access-Client-Id` and `CF-Access-Client-Secret` headers ([service tokens](https://developers.cloudflare.com/cloudflare-one/identity/service-tokens/)). Not every harness lets you add custom headers, so test this per harness before requiring it. The LiteLLM key remains the main per-user credential either way.
 - **Metering per key.** LiteLLM records spend and tokens per virtual key, so each harness, person or pipeline shows up separately ([spend tracking](https://docs.litellm.ai/docs/proxy/cost_tracking)).
 
 ### T3 Code: what it actually supports
@@ -133,17 +133,17 @@ A coding harness is the program that runs the agent loop: it sends prompts, read
 T3 Code does not call models itself. It runs coding-agent CLIs on the host machine and shows their threads: Codex, Claude Code, OpenCode, Grok, and others ([T3 providers](https://github.com/pingdotgg/t3code/blob/main/docs/user/README.md)). Its FAQ says "Does T3 Code support local models? No. T3 Code focuses on frontier coding agents." It does allow extra provider instances "for separate accounts, API keys, or custom endpoints" ([provider setup](https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md#providers)). So to reach clarkbot.ai from T3, configure the underlying CLI:
 
 - **OpenCode in T3.** T3 runs OpenCode, and OpenCode's own provider config decides where inference goes. Point an OpenCode custom provider at the gateway (snippet below), then pick OpenCode and that model in T3's model picker. Lesson 3 describes the same pattern for a local endpoint.
-- **Claude Code in T3.** T3's Claude docs show a separate Claude instance with its own config directory and environment variables \`ANTHROPIC_BASE_URL\` and \`ANTHROPIC_AUTH_TOKEN\`, with \`ANTHROPIC_API_KEY\` set empty, for OpenRouter and local routers ([Claude in T3](https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-claude.md#openrouter-and-local-routers)). The same fields can point at the gateway's Anthropic-format address.
-- **Codex in T3.** T3 uses the Codex CLI's own sign-in or API key. A custom Codex provider is defined in the Codex \`config.toml\` (snippet below). Whether a given T3 Codex instance picks up that provider config has not been tested here.
+- **Claude Code in T3.** T3's Claude docs show a separate Claude instance with its own config directory and environment variables `ANTHROPIC_BASE_URL` and `ANTHROPIC_AUTH_TOKEN`, with `ANTHROPIC_API_KEY` set empty, for OpenRouter and local routers ([Claude in T3](https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-claude.md#openrouter-and-local-routers)). The same fields can point at the gateway's Anthropic-format address.
+- **Codex in T3.** T3 uses the Codex CLI's own sign-in or API key. A custom Codex provider is defined in the Codex `config.toml` (snippet below). Whether a given T3 Codex instance picks up that provider config has not been tested here.
 - **Text generation.** T3 can use a custom OpenAI-compatible base URL for small jobs such as thread titles ([text generation](https://github.com/pingdotgg/t3code/blob/main/docs/user/text-generation.md)). That is not the coding agent.
 
 ### Setup snippets for each harness
 
-Replace \`<your-key>\` with your own virtual key. Keep it in your shell environment or the harness's secret storage. Do not paste it into a repository or a chat.
+Replace `<your-key>` with your own virtual key. Keep it in your shell environment or the harness's secret storage. Do not paste it into a repository or a chat.
 
-**OpenCode** (custom OpenAI-compatible provider in \`opencode.json\`; [OpenCode providers](https://opencode.ai/docs/providers/)):
+**OpenCode** (custom OpenAI-compatible provider in `opencode.json`; [OpenCode providers](https://opencode.ai/docs/providers/)):
 
-\`\`\`json
+```json
 {
   "$schema": "https://opencode.ai/config.json",
   "providers": {
@@ -156,16 +156,16 @@ Replace \`<your-key>\` with your own virtual key. Keep it in your shell environm
     }
   }
 }
-\`\`\`
+```
 
-\`\`\`bash
+```bash
 export CLARKBOT_API_KEY="<your-key>"
 opencode
-\`\`\`
+```
 
-**Codex CLI** (custom provider in \`~/.codex/config.toml\`; [Codex advanced config](https://developers.openai.com/codex/config-advanced)):
+**Codex CLI** (custom provider in `~/.codex/config.toml`; [Codex advanced config](https://developers.openai.com/codex/config-advanced)):
 
-\`\`\`toml
+```toml
 model = "code-fast"
 model_provider = "clarkbot"
 
@@ -174,24 +174,24 @@ name = "clarkbot.ai (planned)"
 base_url = "https://api.clarkbot.ai/v1"
 env_key = "CLARKBOT_API_KEY"
 wire_api = "responses"
-\`\`\`
+```
 
 **Claude Code** (Anthropic format through the gateway; [Claude Code gateways](https://code.claude.com/docs/en/llm-gateway)):
 
-\`\`\`bash
+```bash
 export ANTHROPIC_BASE_URL="https://api.clarkbot.ai"
 export ANTHROPIC_AUTH_TOKEN="<your-key>"
 unset ANTHROPIC_API_KEY
 claude --model code-fast
-\`\`\`
+```
 
-The gateway must map \`code-fast\` to a model that handles Claude Code's tool calls well. Test tool use before relying on it.
+The gateway must map `code-fast` to a model that handles Claude Code's tool calls well. Test tool use before relying on it.
 
-**Cline** (VS Code extension settings; [Cline OpenAI Compatible](https://docs.cline.bot/provider-config/openai-compatible)): API Provider **OpenAI Compatible**, Base URL \`https://api.clarkbot.ai/v1\`, API Key \`<your-key>\`, Model ID \`code-fast\`.
+**Cline** (VS Code extension settings; [Cline OpenAI Compatible](https://docs.cline.bot/provider-config/openai-compatible)): API Provider **OpenAI Compatible**, Base URL `https://api.clarkbot.ai/v1`, API Key `<your-key>`, Model ID `code-fast`.
 
-**Continue** (\`config.yaml\`; [Continue OpenAI provider](https://docs.continue.dev/customize/model-providers/top-level/openai)):
+**Continue** (`config.yaml`; [Continue OpenAI provider](https://docs.continue.dev/customize/model-providers/top-level/openai)):
 
-\`\`\`yaml
+```yaml
 name: clarkbot
 version: 0.0.1
 schema: v1
@@ -201,20 +201,20 @@ models:
     model: code-fast
     apiBase: https://api.clarkbot.ai/v1
     apiKey: <your-key>
-\`\`\`
+```
 
 **Aider** ([Aider OpenAI-compatible APIs](https://aider.chat/docs/llms/openai-compat.html)):
 
-\`\`\`bash
+```bash
 export OPENAI_API_BASE="https://api.clarkbot.ai/v1"
 export OPENAI_API_KEY="<your-key>"
 aider --model openai/code-fast
-\`\`\`
+```
 
 ### Check the connection
 
-1. \`curl -s https://api.clarkbot.ai/v1/models -H "Authorization: Bearer $CLARKBOT_API_KEY"\` lists the aliases your key may use. Until the service is live this fails, which is expected.
-2. Send a marker prompt with no tools, such as \`Reply with only CLARKBOT-TEST-42\`, and confirm the reply.
+1. `curl -s https://api.clarkbot.ai/v1/models -H "Authorization: Bearer $CLARKBOT_API_KEY"` lists the aliases your key may use. Until the service is live this fails, which is expected.
+2. Send a marker prompt with no tools, such as `Reply with only CLARKBOT-TEST-42`, and confirm the reply.
 3. Ask the gateway owner to confirm the request appears in the usage log under your key, not another key.
 4. Try one real tool call, such as reading a file, because a chat reply alone does not prove tool calls work.
 
@@ -222,9 +222,9 @@ aider --model openai/code-fast
 
 | Task | Option | Notes |
 |---|---|---|
-| Issuance | LiteLLM \`/key/generate\` with the master key, or the LiteLLM admin UI | Set \`models\` (allowed aliases), \`max_budget\`, \`budget_duration\`, \`rpm_limit\`, \`tpm_limit\` and optionally \`duration\` (expiry) or \`allowed_ips\`. Virtual keys need PostgreSQL ([virtual keys](https://docs.litellm.ai/docs/proxy/virtual_keys)). |
+| Issuance | LiteLLM `/key/generate` with the master key, or the LiteLLM admin UI | Set `models` (allowed aliases), `max_budget`, `budget_duration`, `rpm_limit`, `tpm_limit` and optionally `duration` (expiry) or `allowed_ips`. Virtual keys need PostgreSQL ([virtual keys](https://docs.litellm.ai/docs/proxy/virtual_keys)). |
 | One key per client | One key per person, company, bot or pipeline | Usage and spend are tracked per key. Revoking one key leaves the others working. |
-| Rotation | Issue a replacement, switch the client, then revoke the old key | LiteLLM's \`/key/regenerate\` endpoint is listed as an Enterprise feature, so the open-source path is issue, switch, revoke. |
+| Rotation | Issue a replacement, switch the client, then revoke the old key | LiteLLM's `/key/regenerate` endpoint is listed as an Enterprise feature, so the open-source path is issue, switch, revoke. |
 | Revocation | Delete or block the key | Takes effect for new requests from that key. |
 | Budgets | USD caps per key, team or whole proxy | A request over budget is refused, by default with HTTP 422. **Calls to models priced at $0 skip budget checks** ([budgets](https://docs.litellm.ai/docs/proxy/users)), so give self-hosted models a price, for example your internal cost or list price, with [custom pricing](https://docs.litellm.ai/docs/proxy/custom_pricing). Otherwise use rate limits. |
 | Rate limits | Requests or tokens per minute per key | Protects the Studio from one busy client. |
@@ -260,7 +260,7 @@ The main case is **usage-based pricing for an automated software-factory pipelin
 |---|---|---|---|---|
 | Claude Sonnet 5.5 | $2.00 | $0.10 | $10.00 | [Anthropic pricing](https://docs.claude.com/en/docs/about-claude/pricing) |
 | GPT-6.2 Sol | $2.00 | $0.10 | $10.00 | [Codex pricing](https://developers.openai.com/codex/pricing) |
-| DeepSeek V4.1 Flash (\`deepseek-flash\`), peak | $0.30 | $0.006 | $1.20 | [DeepSeek pricing](https://api-docs.deepseek.com/quick_start/pricing/) |
+| DeepSeek V4.1 Flash (`deepseek-flash`), peak | $0.30 | $0.006 | $1.20 | [DeepSeek pricing](https://api-docs.deepseek.com/quick_start/pricing/) |
 | DeepSeek V4.1 Flash, off-peak (half) | $0.15 | $0.003 | $0.60 | same |
 | **Suggested clarkbot.ai pipeline rates** | **$0.60** | **$0.03** | **$2.50** | Proposal, not a published price |
 
@@ -300,22 +300,22 @@ Only in quantized form, and it has not been tested here. The official [DeepSeek-
 
 Prompt for someone who received a key:
 
-\`\`\`text
+```text
 Read https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md.
 Help me configure [OpenCode | Codex CLI | Claude Code | Cline | Continue | Aider | T3 Code] to use the planned clarkbot.ai gateway.
 Use the base URL and snippets from that page, and the model alias I give you.
 Tell me first whether the page says the endpoint is live. Do not ask me to paste my API key into chat; tell me which environment variable or secret field to put it in.
 Stop before installing anything or changing config files until I say yes.
-\`\`\`
+```
 
 Prompt for designing the service:
 
-\`\`\`text
+```text
 Read https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md and https://clarkhuang.github.io/software-engineering-301/index.md.
 Draft a design for an invite-only model API on a home Mac Studio: Cloudflare Tunnel, LiteLLM with one virtual key per client, budgets and rate limits, per-key metering exported to Stripe metered billing, and usage-based pipeline pricing.
 Separate what is planned from what is measured. Cite the vendor docs linked on the page for product claims.
 Do not include keys, account IDs or private details. Stop before any DNS change, install or deployment.
-\`\`\`
+```
 
 ## What this lesson does not claim
 
