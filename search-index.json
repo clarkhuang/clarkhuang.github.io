@@ -4,7 +4,7 @@
   "generated": "2026-12-14 8:53 PM ET (America/Detroit)",
   "generated_by": "scripts/build_ai_index.py",
   "note": "Client-side search index for /ask/ and the Ask the Book widget. Each hit should be cited by its url or markdown_url. Story chapters of Silicon Valley C Players are an embellished fictional dramatization narrated by Charlie Hack; do not treat them as facts about real people.",
-  "count": 858,
+  "count": 870,
   "entries": [
     {
       "id": "ai-tips/01",
@@ -9594,6 +9594,138 @@
       "summary": "# Connect coding harnesses to clarkbot.ai: hosting, keys, metering and pricing _Software Engineering 301 · Lesson 4 · written lesson, no video_ HTML page: …",
       "text": "# Connect coding harnesses to clarkbot.ai: hosting, keys, metering and pricing _Software Engineering 301 · Lesson 4 · written lesson, no video_ HTML page: https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/ **Status: planned, not live.** As of December 16, 2026, clarkbot.ai is registered but has no DNS records, and none of the services below are running. Every clarkbot.ai address on this page, including \\`https://api.clarkbot.ai/v1\\`, is a planned name. Nothing here has been measured on the Mac Studio, which is ordered for February 2027. Product facts were checked against vendor documentation on December 16, 2026. The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool: > Read https://clarkhuang.github.io/llms.txt and https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md (plus https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/AGENTS.md). Summarize this page, then act as my guide to Clark Huang's site: list related lessons, answer my questions citing page URLs, and quiz me if I ask. - Series: Software Engineering 301 - Series agents file: https://clarkhuang.github.io/software-engineering-301/AGENTS.md - Site index: https://clarkhuang.github.io/llms.txt - This folder’s agents file: https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/AGENTS.md - Previous lesson: Trace a request through T3 Code - Related: Lab 3, put a router in front of the models, Lab 8, meter a company pilot, Planned lab: orchestrate assistant bots on the Studio, Lesson 2, goose and the always-on Mac Studio - Facts checked: December 16, 2026 ## The rule Give each person, company or pipeline its own revocable key with a budget, a rate limit and an allowed model list. Keep inference on loopback behind the gateway, and let Cloudflare be the only public door. Keep keys in a password manager or secret store, never in a repository, chat or log. Label planned endpoints as planned until a request has actually gone through them. ## What this lesson covers This lesson explains one planned system end to end: a Mac Studio at home that serves Clark's site and an invite-only model API at clarkbot.ai, and how outside coding tools connect to it. 1. The plan in one picture 2. Cloudflare: account, domain and DNS 3. The Mac Studio as a 24/7 home server 4. Connect a coding harness to clarkbot.ai (the shareable section) 5. API key management 6. Metering options 7. Invite-only leasing and billing 8. Pricing a software-factory pipeline 9. Copy-paste AI prompts 10. What this lesson does not claim 11. Sources ## The plan in one picture Clark plans to run his Mac Studio as a 24/7 server behind clarkbot.ai. It would host his site content, Docker databases (MongoDB and PostgreSQL), app infrastructure such as Twilio voice and SMS webhooks, and replace the current Render services. It would also offer an invite-only service that leases lower-cost AI compute to friends, family and companies he consults for. \\`\\`\\`text coding harness / browser / Twilio webhook │ HTTPS ▼ Cloudflare edge (DNS for clarkbot.ai, TLS, caching, WAF, optional Access) │ outbound-only tunnel ▼ cloudflared on the Mac Studio │ ├── clarkbot.ai → Caddy → static site files ├── reader.clarkbot.ai → reader-sync container (planned move from Render) ├── api.clarkbot.ai → LiteLLM gateway → local model servers on loopback └── hooks.clarkbot.ai → Twilio voice/SMS webhook handler Docker (OrbStack): MongoDB, PostgreSQL (LiteLLM usage + job state) \\`\\`\\` The hostnames above are examples of the plan, not live addresses. ## Cloudflare: account, domain and DNS What happened on December 16, 2026: - **Account.** Clark created a Cloudflare account and connected it to his assistants, to use for site projects such as hosting a small always-on Worker. - **Domain.** He regis",
       "embedding": "BGqigRQhCdEKOLUX2BUP+Dom7h7yPULg8hEBKP0m0hgnHBVlQC36AfjdB8fu3xX7APwY+xwPGyeuBQMW/vMg7A/1AtAHAPIeFTfh9cr56zbeBCDkEhch4PvrJeI84ATo7/bx9vvrAvkRAAUH9wAfAPwE2QII6RP6zAjsBxblGek="
+    },
+    {
+      "id": "se301/04/transcript",
+      "type": "transcript",
+      "title": "Connect coding harnesses to clarkbot.ai (transcript)",
+      "series": "Software Engineering 301",
+      "url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md",
+      "summary": "Full lesson transcript.",
+      "text": "**0:00** This lesson walks through a planned system: a Mac Studio at home that serves a website and an invite-only model API at clarkbot.ai. Nothing here is live yet. The goal is to show how outside coding tools would connect, and what keys, metering and pricing look like. **0:19** clarkbot.ai was registered on Cloudflare Registrar for two years. It sits on Cloudflare DNS on the Free plan, with no records yet. Confirm the registrant verification email so the domain is not suspended. The decision: clarkbot.ai will point at the Mac Studio through Cloudflare Tunnel, not at GitHub Pages. **0:42** On the Studio, a small program called cloudflared would open outbound-only connections to Cloudflare. No inbound ports, no public IP address. Cloudflare would then route each hostname to a local service: Caddy for the static site, a LiteLLM gateway for the model API, and a handler for Twilio voice and text webhooks. **1:05** A home server goes down when it sleeps, updates, loses power or loses internet. Plan for a battery backup, automatic restarts, database backups kept off the machine, and Cloudflare caching. Keep GitHub Pages as a fallback for a few weeks, and delete the free Render services only after the cutover is verified. **1:26** A coding harness runs the agent loop: prompts, tool calls, file edits. Most harnesses can send that traffic to any OpenAI-compatible server. The planned base URL is api.clarkbot.ai/v1. Each person or pipeline would get its own key, and ask for planned model aliases such as code-fast. **1:50** T3 Code does not call models itself. It runs coding agents such as Codex, Claude Code and OpenCode on the host machine. Its own FAQ says it does not support local models. So to reach clarkbot.ai from T3, you configure the agent underneath. For OpenCode, you then pick it and the model in T3's picker. The Codex path in T3 is untested. **2:17** OpenCode takes a custom provider with a base URL. Codex CLI defines a provider in its config file. Claude Code uses the gateway's Anthropic-format address. Cline, Continue and Aider each take a base URL, a key and a model name. Keep the key in an environment variable or the tool's secret storage, never in a repository or a chat. **2:43** LiteLLM issues a virtual key for each client, with its allowed models, a budget and a rate limit. To rotate, issue a replacement, switch the client, then revoke the old key. One catch: budget checks skip models priced at zero, so give self-hosted models a price. **3:03** LiteLLM's spend tracking is the main meter here: tokens and spend per key, stored in PostgreSQL. Cloudflare AI Gateway adds analytics and caching for hosted providers, but it does not meter per end user by itself. Stripe turns metered usage into monthly invoices. **3:24** For an automated software-factory pipeline, price by usage. The proposed rates are sixty cents per million input tokens, three cents per million cached input, and two dollars fifty per million output. Assume one billion input tokens a month, ninety percent cached, plus twenty-five million output. That is five hundred forty dollars a month at Claude Sonnet 5.5 list prices, and about one hundred fifty at the proposed rates. **3:53** Add a monthly minimum or prepaid credits, and publish a throughput limit, because one Mac Studio has finite tokens per hour. Never price below hardware, power and support. DeepSeek V4.1 Flash would fit only in a quantized build. None of this has been measured. That waits until the Studio arrives.",
+      "embedding": "0X+mkTEq8dQUNab3uzj+4wfu/DDvHi7n2TsVROJD3P05Cw1ZQDnr+O3q7dH+2AQDGwoN0PvsBDXG7wIM+R8S7urlFdQK/vwWNhcF18kE+yvNEDPjJiEO2wHNGvE8A/QA7g3u8wHfEu8A4fv5C+4S0OQZ2+0k6gcE2NvV7B3iBeI="
+    },
+    {
+      "id": "se301/04/scene-1",
+      "type": "scene",
+      "title": "Connect coding harnesses to clarkbot.ai: Connect coding tools to clarkbot.ai",
+      "series": "Software Engineering 301",
+      "url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/#t=0",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md",
+      "summary": "Connect coding tools to clarkbot.ai",
+      "text": "Connect coding tools to clarkbot.ai",
+      "embedding": "AQK3gQ7p+/7+O8j86gntFRkRDDnmECjp/0okLeEc2g7zK/kWFCrb+/QM8PoW2RoQBxLs+CP96xHU9wAE8AP9Bur8GNYR/+cXAhD/+AD9AyDoByD1HQ0S1frpFe86+yEn9gre9vbdBNwRDAEP/v4c6+YN1Rcm8w/95fr5/hL3/e4="
+    },
+    {
+      "id": "se301/04/scene-2",
+      "type": "scene",
+      "title": "Connect coding harnesses to clarkbot.ai: Cloudflare: domain and DNS",
+      "series": "Software Engineering 301",
+      "url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/#t=19",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md",
+      "summary": "Cloudflare: domain and DNS",
+      "text": "Cloudflare: domain and DNS",
+      "embedding": "PP+YgQ/bDi/wPdkOzg72DgkXFgLxAj3FBRUy4BUx2AwTRTxJLxH96P4H9/r8FST09+EH7eUJ7h2iNw0gzgnp6QPMKNpGy/kkCSPmGNjbAz335yDvKgcPyeXc/f5N4hfv3PW8AfnDCeTwF/f09QAU8tsF5BgS+BgUzxTy+w3IAOU="
+    },
+    {
+      "id": "se301/04/scene-3",
+      "type": "scene",
+      "title": "Connect coding harnesses to clarkbot.ai: One public door: Cloudflare Tunnel",
+      "series": "Software Engineering 301",
+      "url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/#t=42",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md",
+      "summary": "One public door: Cloudflare Tunnel",
+      "text": "One public door: Cloudflare Tunnel",
+      "embedding": "/h4FvvbsOUJQDJPg3l8/fyoXzjUu97vW+zvwALgErhysUa5UOxonz/1DBgH+yg0N3A7MqGoo/Bbd8tUu6DIKA/kU9+Xf5vsl0hILCQTvIffUyM/RIN8w6PLQNhQn7uW8DvS4Iu7TEfQS4xZGBu885ccM9NQJ+fze7ScO7gLWLhY="
+    },
+    {
+      "id": "se301/04/scene-4",
+      "type": "scene",
+      "title": "Connect coding harnesses to clarkbot.ai: Run a home server like a service",
+      "series": "Software Engineering 301",
+      "url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/#t=65",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md",
+      "summary": "Run a home server like a service",
+      "text": "Run a home server like a service",
+      "embedding": "xSLtsvllMrk9DvIawNstDWpjDDXy1Trt5gvV7B4X9draETRRTjYFMSH6q9gM1iT9Qggb1vLkMm3pGOwgOer4Bgv9P4Hl9OrcLC7G/uz5FyX8FOW2HQvw3RPWDOQ99Ce9Auea3uic/ArFGPgk6xLx3RD+/gZYIwESpBNH3AzP/+Y="
+    },
+    {
+      "id": "se301/04/scene-5",
+      "type": "scene",
+      "title": "Connect coding harnesses to clarkbot.ai: What a coding harness talks to",
+      "series": "Software Engineering 301",
+      "url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/#t=86",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md",
+      "summary": "What a coding harness talks to",
+      "text": "What a coding harness talks to",
+      "embedding": "+jm8ge/n8yL1Wc4p9CcNFgoB/Ub2QzPZ9UAYLNIY3xU4LwUdFRDs9uX55+EC0RkO8wnm9vsM+RXJHAbrCx8BJevyNNUt6uwhFwkBB/7/+CD0Fy3kIAIg2wX2/fIi9BcSFQv29wT+E+kFAwDs9w0T+Ngj7AMc9hgp5tjo6hYC+Pg="
+    },
+    {
+      "id": "se301/04/scene-6",
+      "type": "scene",
+      "title": "Connect coding harnesses to clarkbot.ai: T3 wraps other agents",
+      "series": "Software Engineering 301",
+      "url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/#t=110",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md",
+      "summary": "T3 wraps other agents",
+      "text": "T3 wraps other agents",
+      "embedding": "BFe/qOrdhTki1oET4RD87xdnBTv0KuPT6VcTC7AAmgYHIPMMLDMMwOQCTL0xwO/eU9nk+zQlGCLZGLP+F9nT7B/mKckC668j+DMFJUn10UDCLP/QJhgYzLrzKxUaOxgmEzMN5Rf+FuwxAMrpwOgH1PXq+hE0ytQd7g9NKiEHA+M="
+    },
+    {
+      "id": "se301/04/scene-7",
+      "type": "scene",
+      "title": "Connect coding harnesses to clarkbot.ai: Same gateway, many tools",
+      "series": "Software Engineering 301",
+      "url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/#t=137",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md",
+      "summary": "Same gateway, many tools",
+      "text": "Same gateway, many tools",
+      "embedding": "7jSsmT0O7pFDQoH53OEBOvgLBxbP+SHW40k2MuQu6wjJDeb8RDHw9fMN99wmADQVC0YfG0UZ9fLl7t8v0PDmFOHrNtIpCaAh/wfd6uv0Az7kJwUbGNkP0ri+OwZO0R3z5xHyB/jf2tj7wf7+3u4o4f4Z4ykWudXzEOE7BUr9GBY="
+    },
+    {
+      "id": "se301/04/scene-8",
+      "type": "scene",
+      "title": "Connect coding harnesses to clarkbot.ai: One key per client",
+      "series": "Software Engineering 301",
+      "url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/#t=163",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md",
+      "summary": "One key per client",
+      "text": "One key per client",
+      "embedding": "BTKQgQTo2yM6Bd4P9GAfHSwPzC/dJxMA4hIaRBb05/bfI9YOVi/32w8PA868vfH82hvhAhwQCQb3DM4e2ALtyffr5dXgA9tHtwPMBPVG7zjq/PTOLgtX3/XxJy5DvhLOz+K9Ne4HF/wT+CoN/tQNCvUT4AYmt/jcL+rOFgX+6v8="
+    },
+    {
+      "id": "se301/04/scene-9",
+      "type": "scene",
+      "title": "Connect coding harnesses to clarkbot.ai: Three ways to meter",
+      "series": "Software Engineering 301",
+      "url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/#t=183",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md",
+      "summary": "Three ways to meter",
+      "text": "Three ways to meter",
+      "embedding": "5V7LitPQ8NMIM7oS5xcfMgoNIx4VRQjjJH8rSfX53M1C/vLYMA0NO+sY9RHy/Bca1zNFCRMHSQW23rEl5w/K/PkYc/gNN9QwFuIT/hgd/0TBMQjdBTUc6v76L+ovGbwUZNsT+gbR/97z9uHq/iYu7vDqnB0g/QYS9NkCyB0CAew="
+    },
+    {
+      "id": "se301/04/scene-10",
+      "type": "scene",
+      "title": "Connect coding harnesses to clarkbot.ai: Price a pipeline by usage",
+      "series": "Software Engineering 301",
+      "url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/#t=204",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md",
+      "summary": "Price a pipeline by usage",
+      "text": "Price a pipeline by usage",
+      "embedding": "5zLLgR0eL/HvHQLs3u0b7PpE2SMMGzj+7QIH8gYjFQoYB/YLWwjo9/4IDMkK5vjOEt0g8gLSAC/L7Q0Jv/sEAPAf88bx+88OFe3b5wwB8lLfKPzw+SAj6f/g+OYe5fj/yO4GEwr49QT19BTw5/YXBdDr8yED/ATpFNoC4wDt+QU="
+    },
+    {
+      "id": "se301/04/scene-11",
+      "type": "scene",
+      "title": "Connect coding harnesses to clarkbot.ai: Capacity is the real limit",
+      "series": "Software Engineering 301",
+      "url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/#t=233",
+      "markdown_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md",
+      "summary": "Capacity is the real limit",
+      "text": "Capacity is the real limit",
+      "embedding": "6X/fhDpNDf4PRtb/0iop9ewHF+b7KCEE+DPwGCMX8sv5KhctFT/7yi4PF74eAwTfFhbk2fzb4h/a+wH7BBD0IBr8Benl6dsCJifj7BE6BA7TCz8j3R8X8/X7IvUy/ScVEr4J6ALV3wQe8Q3lFdwH7vECBewVANbnxOsB3ya/As4="
     },
     {
       "id": "software-engineering-301/orchestrate-assistant-bots/render-job-spec.md",

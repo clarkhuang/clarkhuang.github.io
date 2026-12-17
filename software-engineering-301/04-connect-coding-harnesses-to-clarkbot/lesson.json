@@ -3,9 +3,61 @@
   "series": "Software Engineering 301",
   "number": 4,
   "title": "Connect coding harnesses to clarkbot.ai: hosting, keys, metering and pricing",
-  "format": "written lesson, no video",
+  "format": "written lesson with a video primer",
   "status": "planned system, lesson available",
   "page_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/",
+  "video_url": "https://clarkhuang.github.io/videos/se301-04-clarkbot.mp4",
+  "video_version": "604649f6",
+  "watched_key": "se301/04@604649f6",
+  "poster_url": "https://clarkhuang.github.io/videos/posters/se301-04-clarkbot.jpg",
+  "captions_url": "https://clarkhuang.github.io/videos/se301-04-clarkbot.vtt",
+  "duration_seconds": 256,
+  "chapters": [
+    {
+      "start_seconds": 0.0,
+      "title": "Connect coding tools to clarkbot.ai"
+    },
+    {
+      "start_seconds": 19.56,
+      "title": "Cloudflare: domain and DNS"
+    },
+    {
+      "start_seconds": 42.16,
+      "title": "One public door: Cloudflare Tunnel"
+    },
+    {
+      "start_seconds": 65.12,
+      "title": "Run a home server like a service"
+    },
+    {
+      "start_seconds": 86.72,
+      "title": "What a coding harness talks to"
+    },
+    {
+      "start_seconds": 110.68,
+      "title": "T3 wraps other agents"
+    },
+    {
+      "start_seconds": 137.68,
+      "title": "Same gateway, many tools"
+    },
+    {
+      "start_seconds": 163.0,
+      "title": "One key per client"
+    },
+    {
+      "start_seconds": 183.6,
+      "title": "Three ways to meter"
+    },
+    {
+      "start_seconds": 204.84,
+      "title": "Price a pipeline by usage"
+    },
+    {
+      "start_seconds": 233.84,
+      "title": "Capacity is the real limit"
+    }
+  ],
   "markdown_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md",
   "agents_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/AGENTS.md",
   "harness_section_url": "https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/#connect-a-coding-harness-to-clarkbotai",

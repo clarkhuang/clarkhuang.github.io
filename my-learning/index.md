@@ -118,6 +118,8 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [3. Trace a request through T3 Code](https://clarkhuang.github.io/software-engineering-301/03-trace-a-request-through-t3-code/index.md) (2:09)
 
+- [4. Connect coding harnesses to clarkbot.ai: hosting, keys, metering and pricing](https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md) (4:16)
+
 ### Software Engineering 401
 
 - [1. Build the platform first](https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/index.md) (2:48)

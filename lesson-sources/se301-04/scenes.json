@@ -1,0 +1,119 @@
+[
+  {
+    "title": "Connect coding tools to clarkbot.ai",
+    "sub": "A planned system, not live yet",
+    "kind": "intro",
+    "tag": "PLANNED   /   NOT LIVE",
+    "say": "This lesson walks through a planned system: a Mac Studio at home that serves a website and an invite-only model API at clarkbot.ai. Nothing here is live yet. The goal is to show how outside coding tools would connect, and what keys, metering and pricing look like.",
+    "tts": "This lesson walks through a planned system: a Mac Studio at home that serves a website and an invite-only model API at clarkbot dot A I. Nothing here is live yet. The goal is to show how outside coding tools would connect, and what keys, metering and pricing look like."
+  },
+  {
+    "title": "Cloudflare: domain and DNS",
+    "sub": "Registered December 16, 2026",
+    "kind": "list",
+    "tag": "NO DNS RECORDS YET",
+    "items": [
+      "Domain registered on Cloudflare Registrar, two years",
+      "DNS on the Free plan, no records yet",
+      "Confirm the registrant verification email",
+      "Will point at the Mac Studio, not GitHub Pages"
+    ],
+    "say": "clarkbot.ai was registered on Cloudflare Registrar for two years. It sits on Cloudflare DNS on the Free plan, with no records yet. Confirm the registrant verification email so the domain is not suspended. The decision: clarkbot.ai will point at the Mac Studio through Cloudflare Tunnel, not at GitHub Pages.",
+    "tts": "clarkbot dot A I was registered on Cloudflare Registrar for two years. It sits on Cloudflare DNS on the Free plan, with no records yet. Confirm the registrant verification email so the domain is not suspended. The decision: clarkbot dot A I will point at the Mac Studio through Cloudflare Tunnel, not at GitHub Pages."
+  },
+  {
+    "title": "One public door: Cloudflare Tunnel",
+    "sub": "Outbound-only, no open ports",
+    "kind": "tunnel",
+    "tag": "OUTBOUND-ONLY TUNNEL",
+    "say": "On the Studio, a small program called cloudflared would open outbound-only connections to Cloudflare. No inbound ports, no public IP address. Cloudflare would then route each hostname to a local service: Caddy for the static site, a LiteLLM gateway for the model API, and a handler for Twilio voice and text webhooks.",
+    "tts": "On the Studio, a small program called cloudflare dee would open outbound-only connections to Cloudflare. No inbound ports, no public IP address. Cloudflare would then route each hostname to a local service: Caddy for the static site, a Lite L L M gateway for the model API, and a handler for Twilio voice and text webhooks."
+  },
+  {
+    "title": "Run a home server like a service",
+    "sub": "Plan for the outage before it happens",
+    "kind": "list",
+    "tag": "KEEP A FALLBACK",
+    "items": [
+      "Battery backup (UPS) for power cuts",
+      "Restart services after every reboot",
+      "Database backups kept off the machine",
+      "Cloudflare caching for static pages",
+      "Delete Render only after a verified cutover"
+    ],
+    "say": "A home server goes down when it sleeps, updates, loses power or loses internet. Plan for a battery backup, automatic restarts, database backups kept off the machine, and Cloudflare caching. Keep GitHub Pages as a fallback for a few weeks, and delete the free Render services only after the cutover is verified."
+  },
+  {
+    "title": "What a coding harness talks to",
+    "sub": "An OpenAI-compatible gateway",
+    "kind": "endpoint",
+    "tag": "PLANNED ENDPOINT",
+    "items": [
+      "Base URL   https://api.clarkbot.ai/v1   (planned)",
+      "Key   one virtual key per person or pipeline",
+      "Models   planned aliases such as code-fast",
+      "Check   GET /v1/models with your key (once live)"
+    ],
+    "say": "A coding harness runs the agent loop: prompts, tool calls, file edits. Most harnesses can send that traffic to any OpenAI-compatible server. The planned base URL is api.clarkbot.ai/v1. Each person or pipeline would get its own key, and ask for planned model aliases such as code-fast.",
+    "tts": "A coding harness runs the agent loop: prompts, tool calls, file edits. Most harnesses can send that traffic to any OpenAI-compatible server. The planned base URL is api dot clarkbot dot A I slash v one. Each person or pipeline would get its own key, and ask for planned model aliases such as code-fast."
+  },
+  {
+    "title": "T3 wraps other agents",
+    "sub": "Configure the CLI underneath",
+    "kind": "t3",
+    "tag": "T3 RUNS CLIs",
+    "say": "T3 Code does not call models itself. It runs coding agents such as Codex, Claude Code and OpenCode on the host machine. Its own FAQ says it does not support local models. So to reach clarkbot.ai from T3, you configure the agent underneath. For OpenCode, you then pick it and the model in T3's picker. The Codex path in T3 is untested.",
+    "tts": "T three Code does not call models itself. It runs coding agents such as Codex, Claude Code and OpenCode on the host machine. Its own FAQ says it does not support local models. So to reach clarkbot dot A I from T three, you configure the agent underneath. For OpenCode, you then pick it and the model in T three's picker. The Codex path in T three is untested."
+  },
+  {
+    "title": "Same gateway, many tools",
+    "sub": "Base URL plus your own key",
+    "kind": "code",
+    "tag": "SETUP SNIPPETS",
+    "items": [
+      "OpenCode     baseURL = https://api.clarkbot.ai/v1 (planned)",
+      "Codex CLI    base_url + env_key in config.toml",
+      "Claude Code  ANTHROPIC_BASE_URL + ANTHROPIC_AUTH_TOKEN",
+      "Cline / Continue / Aider   base URL, key, model"
+    ],
+    "say": "OpenCode takes a custom provider with a base URL. Codex CLI defines a provider in its config file. Claude Code uses the gateway's Anthropic-format address. Cline, Continue and Aider each take a base URL, a key and a model name. Keep the key in an environment variable or the tool's secret storage, never in a repository or a chat."
+  },
+  {
+    "title": "One key per client",
+    "sub": "Issue, cap, rotate, revoke",
+    "kind": "keys",
+    "tag": "PER-KEY CONTROL",
+    "say": "LiteLLM issues a virtual key for each client, with its allowed models, a budget and a rate limit. To rotate, issue a replacement, switch the client, then revoke the old key. One catch: budget checks skip models priced at zero, so give self-hosted models a price.",
+    "tts": "Lite L L M issues a virtual key for each client, with its allowed models, a budget and a rate limit. To rotate, issue a replacement, switch the client, then revoke the old key. One catch: budget checks skip models priced at zero, so give self-hosted models a price."
+  },
+  {
+    "title": "Three ways to meter",
+    "sub": "LiteLLM is the main meter",
+    "kind": "meter",
+    "tag": "METERING OPTIONS",
+    "say": "LiteLLM's spend tracking is the main meter here: tokens and spend per key, stored in PostgreSQL. Cloudflare AI Gateway adds analytics and caching for hosted providers, but it does not meter per end user by itself. Stripe turns metered usage into monthly invoices.",
+    "tts": "Lite L L M's spend tracking is the main meter here: tokens and spend per key, stored in Postgres. Cloudflare AI Gateway adds analytics and caching for hosted providers, but it does not meter per end user by itself. Stripe turns metered usage into monthly invoices."
+  },
+  {
+    "title": "Price a pipeline by usage",
+    "sub": "Proposed rates, per million tokens",
+    "kind": "bars",
+    "tag": "ASSUMPTION, NOT MEASURED",
+    "say": "For an automated software-factory pipeline, price by usage. The proposed rates are sixty cents per million input tokens, three cents per million cached input, and two dollars fifty per million output. Assume one billion input tokens a month, ninety percent cached, plus twenty-five million output. That is five hundred forty dollars a month at Claude Sonnet 5.5 list prices, and about one hundred fifty at the proposed rates.",
+    "tts": "For an automated software-factory pipeline, price by usage. The proposed rates are sixty cents per million input tokens, three cents per million cached input, and two dollars fifty per million output. Assume one billion input tokens a month, ninety percent cached, plus twenty-five million output. That is five hundred forty dollars a month at Claude Sonnet five point five list prices, and about one hundred fifty at the proposed rates."
+  },
+  {
+    "title": "Capacity is the real limit",
+    "sub": "Measure before you promise",
+    "kind": "list",
+    "tag": "TEST AFTER THE HARDWARE ARRIVES",
+    "items": [
+      "Monthly minimum or prepaid credits",
+      "Published throughput limit in tokens per hour",
+      "Never price below hardware, power and support",
+      "DeepSeek V4.1 Flash fits only quantized (untested)"
+    ],
+    "say": "Add a monthly minimum or prepaid credits, and publish a throughput limit, because one Mac Studio has finite tokens per hour. Never price below hardware, power and support. DeepSeek V4.1 Flash would fit only in a quantized build. None of this has been measured. That waits until the Studio arrives.",
+    "tts": "Add a monthly minimum or prepaid credits, and publish a throughput limit, because one Mac Studio has finite tokens per hour. Never price below hardware, power and support. DeepSeek V four point one Flash would fit only in a quantized build. None of this has been measured. That waits until the Studio arrives."
+  }
+]
