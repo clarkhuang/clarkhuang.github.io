@@ -10,13 +10,29 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+Wednesday, December 16, 2026
+
+## Verify the source, then design the gateway
+
+AI Tips 25 shows why a search result is not the source: open the link and find the supporting sentence. Ask now shows the full ranked result set and keeps keyboard focus stable, while repaired SE 601 and SE 701 links preserve the public evidence behind their labs. SE 301 Lesson 4 adds a written guide and 4:16 video primer for a planned clarkbot.ai model gateway with isolated keys and metering. The domain is registered; its DNS, endpoints, pricing, Studio performance and shared service are not live or measured. The catalog now exposes ninety-three lessons.
+
+[Commit 124f044](https://github.com/clarkhuang/clarkhuang.github.io/commit/124f044ce83900afd630290837f4bdacd1632cb8) · [Commit b3c92ca](https://github.com/clarkhuang/clarkhuang.github.io/commit/b3c92cac9c12804c8d01841cacde866aff10bfc3) · [Commit 791ccca](https://github.com/clarkhuang/clarkhuang.github.io/commit/791cccab7fe660a7ccd2f37d4046578df15f0b9f)
+
+Monday, December 14, 2026
+
+## From a home assistant to an aware home
+
+Course source links, transcript panels and agent discovery improved first. Consistent homepage cards and catalog rebuild checks then made the learning path easier to follow. SE 601 added twelve films and a simulator for building a local software factory around the SE 501 home project. SE 701 added twelve narrated simulations for observing and testing an aware home through a fictional day. The catalog now exposes ninety-one lessons. The household build, Mac Studio trials and safety outcomes remain exercises or future measurements, not deployed claims.
+
+[Commit 4584c08](https://github.com/clarkhuang/clarkhuang.github.io/commit/4584c088f32a8c22f18456f2de639002df83c6b1) · [Commit 5018b5b](https://github.com/clarkhuang/clarkhuang.github.io/commit/5018b5b587e3b9f099b934b2eb08c5f89bb0df1f) · [Commit fda89a7](https://github.com/clarkhuang/clarkhuang.github.io/commit/fda89a7ce83311b7ffc90ef4195c761108d6a6cd) · [Commit 14497c7](https://github.com/clarkhuang/clarkhuang.github.io/commit/14497c73329db82d80480e4dc92e414f554c647d)
+
 Sunday, December 13, 2026
 
-## Updates to the learning site
+## Prompt safety, a complete home-assistant course and inspectable search
 
-This update includes changes to My learning and the courses.
+AI Tips 24 shows why pasted text should be treated as content rather than instructions. SE 501 now offers ten captioned video labs and project guides for building a local home assistant with simulated devices first. People and agents can discover sixty-seven lessons, and the site's global hybrid search combines keyword and browser-local vector ranking with an SE 201 lab that exposes the evidence and arithmetic. Optional hardware, external AI providers and a larger database-backed search remain separate choices.
 
-[Commit f29807f](https://github.com/clarkhuang/clarkhuang.github.io/commit/f29807fee632654bc8e556ab8f9efd6c8523f8b2)
+[Commit f29807f](https://github.com/clarkhuang/clarkhuang.github.io/commit/f29807fee632654bc8e556ab8f9efd6c8523f8b2) · [Commit 0495cc9](https://github.com/clarkhuang/clarkhuang.github.io/commit/0495cc9e1648c1c0f57fdf2242e38a3c2441acc4) · [Commit e51ec35](https://github.com/clarkhuang/clarkhuang.github.io/commit/e51ec3599db02a5eb4f5bcd1f17f2bd43c347de7) · [Commit a19ced1](https://github.com/clarkhuang/clarkhuang.github.io/commit/a19ced1168eecb409612efa928859845627d70d3)
 
 Saturday, December 12, 2026
 

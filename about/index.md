@@ -19,9 +19,15 @@ The [OpenBook](/book/) is listed as a preview. Its first complete edition is tar
 
 The [Change Log](/change-log/) records what reached production. Its [full archive](/change-log/archive/) links each update to the public commit.
 
+## Find a lesson and inspect the search
+
+The search box in the header and footer searches the public site in your browser. It combines exact words with a small local vector model, shows the evidence behind each result and falls back to keyword search if the model cannot load. No search question leaves the page unless you separately choose an external AI provider.
+
+The [SE 201 hybrid-search lab](/software-engineering-201/hybrid-search/) lets you compare keyword, vector and combined ranking, inspect the arithmetic and verify a result against its source. This site scans its public index locally. The lab describes a larger database-backed design as an option, not a service the site currently runs.
+
 ## Hands-on training in SE 301
 
-[SE 301](/software-engineering-301/) is the playbook for running this workflow on local compute. [Lesson 1](/software-engineering-301/01-size-the-model-run-the-first-endpoint/) sizes a model, starts a local endpoint and saves a smoke-test baseline on a Mac, Windows PC or Linux machine. [Lesson 2](/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/), a 2:22 video primer plus a written lesson, connects the open-source goose agent and a local model to the site’s read-only MCP server, saves a rerunnable recipe and plans how that recipe moves to an always-on Mac Studio. [Lesson 3](/software-engineering-301/03-trace-a-request-through-t3-code/), a 2:09 video plus a written lab, traces supervised requests through three hosted T3 Code agents and records browser, Chrome-extension and session-approved desktop-control tests on a 48 GB M4 Pro. Its local OpenCode route was not verified. The planned February 2027 Studio build will replay the small tests before adding larger models and measured throughput; the larger machine and shared local inference remain future work. A separate planned lab describes how assistant bots would reach the Studio over a private path, with one gateway key per bot and a queue that protects an interactive slot. Its [sample house walkthrough](/software-engineering-301/orchestrate-assistant-bots/render-job-spec.md) records a CPU-only baseline measured on 2026-11-28 on a separate host. Apple Silicon and Studio figures in that fixture are estimates to measure in February 2027.
+[SE 301](/software-engineering-301/) is the playbook for running this workflow on local compute. [Lesson 1](/software-engineering-301/01-size-the-model-run-the-first-endpoint/) sizes a model, starts a local endpoint and saves a smoke-test baseline on a Mac, Windows PC or Linux machine. [Lesson 2](/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/), a 2:22 video primer plus a written lesson, connects the open-source goose agent and a local model to the site’s read-only MCP server, saves a rerunnable recipe and plans how that recipe moves to an always-on Mac Studio. [Lesson 3](/software-engineering-301/03-trace-a-request-through-t3-code/), a 2:09 video plus a written lab, traces supervised requests through three hosted T3 Code agents and records browser, Chrome-extension and session-approved desktop-control tests on a 48 GB M4 Pro. Its local OpenCode route was not verified. [Lesson 4](/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/), a 4:16 video primer plus a written guide, explains the planned clarkbot.ai path from outside coding harnesses through per-user keys and metering to the ordered Studio. The domain is registered, but its DNS records, gateway, model API, prices and hosting service are not live or measured. The planned February 2027 Studio build will replay the small tests before adding larger models and measured throughput; the larger machine and shared local inference remain future work. A separate planned lab describes how assistant bots would reach the Studio over a private path, with one gateway key per bot and a queue that protects an interactive slot. Its [sample house walkthrough](/software-engineering-301/orchestrate-assistant-bots/render-job-spec.md) records a CPU-only baseline measured on 2026-11-28 on a separate host. Apple Silicon and Studio figures in that fixture are estimates to measure in February 2027.
 
 ## A possible first cohort with a nonprofit
 
@@ -30,6 +36,18 @@ The [Change Log](/change-log/) records what reached production. Its [full archiv
 The [nonprofit programs guide](/about/nonprofit-programs.md) records possible software and infrastructure benefits and the provider terms that must be confirmed before sponsoring an independently run member app. One candidate cohort is work a nonprofit and its advisor could explore with eCIO. Staff would trace a gift from receipt to allocation, count follow-ups on real cases and see whether a second nonprofit can repeat the process with a standard file import.
 
 A nonprofit would help choose the problem and decide which results to share. A possible ending for the book is a first funded cohort showing its work to the staff who use it. That scene depends on what the cohort actually builds.
+
+## A local assistant you can build in SE 501
+
+[Software Engineering 501](/software-engineering-501/) is a complete ten-video course for building a local AI assistant for a home. Start on a laptop with simulated devices, then test a limited specialist, a phone call, one reminder, a local controller, web and mobile clients, voice and camera choices, an internet outage and a repair that does not expand authority.
+
+The course publishes captions, transcripts, architecture diagrams, a project handbook, build and migration guides, equipment worksheets and tests. It is a teaching project. Phone service, cameras and other hardware are optional integrations that a learner chooses and configures.
+
+## Build the builder and test an aware home
+
+[Software Engineering 601](/software-engineering-601/) is a complete twelve-video course about building a local agent, giving it a development workspace and using that software factory to implement the SE 501 labs. Its published films illustrate simulations. The Mac Studio trials and household build remain exercises to run and measure.
+
+[Software Engineering 701](/software-engineering-701/) is a complete twelve-video course about ambient intelligence: deciding when a home should help and when it should stay quiet. Learners can replay one fictional day without hardware, test what still works when AI or the network is unavailable and keep safety claims separate from simulated results.
 <!-- END generated project state -->
 
 ## Eat your own dogfood
