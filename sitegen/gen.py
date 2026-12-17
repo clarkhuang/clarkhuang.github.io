@@ -641,7 +641,9 @@ def build():
         page(f"{skey}/index.html", f"{s['title']}" + (f": {s['subtitle']}" if s.get("subtitle") else "") + " — Clark Huang", s["intro"][:155], body, skey)
         AF.write_series_twins(SITE, skey, s)
 
-    # index
+    # Include independently published courses and newly generated videos.
+    counts = {g["id"]: len(g["lessons"]) for g in published}
+    counts.update({g["id"]: len(g["lessons"]) for g in lessons_json["series"]})
     cards = ""
     for skey, s in SERIES.items():
         avail = [l for l in s["lessons"] if l["video"]]
@@ -684,18 +686,18 @@ def build():
       <section aria-labelledby="series-heading" data-status-scope>
         <div class="section-head"><h2 id="series-heading">Explore the courses</h2><p class="section-note">Start with AI Tips or choose the task you want to tackle. Your progress is remembered on this device. <button type="button" class="reset" data-reset-progress hidden>Reset progress</button><span class="status" role="status" data-status></span></p></div>
         <div class="course-path">
-          <a href="/ai-tips/"><b>AI Tips</b><strong>Check an AI answer</strong><span>24 videos · Prompts, sources and proof</span></a>
-          <a href="/software-engineering-101/"><b>SE 101</b><strong>Make one software change</strong><span>10 videos · Plan, build and test a fix</span></a>
-          <a href="/software-engineering-201/"><b>SE 201</b><strong>Design a whole system</strong><span>10 videos · Data, agents and integration</span></a>
+          <a href="/ai-tips/"><b>AI Tips</b><strong>Check an AI answer</strong><span>{counts['ai-tips']} videos · Prompts, sources and proof</span></a>
+          <a href="/software-engineering-101/"><b>SE 101</b><strong>Make one software change</strong><span>{counts['se101']} videos · Plan, build and test a fix</span></a>
+          <a href="/software-engineering-201/"><b>SE 201</b><strong>Design a whole system</strong><span>{counts['se201']} videos · Data, agents and integration</span></a>
         </div>
         <div class="course-path">
-          <a href="/software-engineering-301/"><b>SE 301</b><strong>Run your own AI studio</strong><span>3 videos · Local models and coding agents</span></a>
-          <a href="/software-engineering-401/"><b>SE 401</b><strong>Build and operate an app</strong><span>10 videos · From prototype to handoff</span></a>
-          <a href="/software-engineering-501/"><b>SE 501</b><strong>Build a personal assistant</strong><span>10 videos · Voice, devices and home automation</span></a>
+          <a href="/software-engineering-301/"><b>SE 301</b><strong>Run your own AI studio</strong><span>{counts['se301']} videos · Local models and coding agents</span></a>
+          <a href="/software-engineering-401/"><b>SE 401</b><strong>Build and operate an app</strong><span>{counts['se401']} videos · From prototype to handoff</span></a>
+          <a href="/software-engineering-501/"><b>SE 501</b><strong>Build a personal assistant</strong><span>{counts['se501']} videos · Voice, devices and home automation</span></a>
         </div>
         <div class="course-path advanced-courses">
-          <a href="/software-engineering-601/"><b>SE 601</b><strong>Build the builder</strong><span>12 videos · Local computer use and a software factory</span></a>
-          <a href="/software-engineering-701/"><b>SE 701</b><strong>Build an aware home</strong><span>12 videos · Sensors, privacy and independent controls</span></a>
+          <a href="/software-engineering-601/"><b>SE 601</b><strong>Build the builder</strong><span>{counts['se601']} videos · Local computer use and a software factory</span></a>
+          <a href="/software-engineering-701/"><b>SE 701</b><strong>Build an aware home</strong><span>{counts['se701']} videos · Sensors, privacy and independent controls</span></a>
         </div>
         <details class="author-note">
           <summary>Progress and next lessons for AI Tips, SE 101 and SE 201</summary>
