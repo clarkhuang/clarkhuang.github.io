@@ -10,6 +10,14 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+Thursday, December 17, 2026
+
+## Make the fourth local-compute lesson findable and readable
+
+SE 301 Lesson 4 now appears in site search and the agent-readable catalogs. Its command and configuration examples retain their line breaks, course links open the intended pages, and homepage and About counts derive from the ninety-three-lesson catalog. The release also publishes the reviewed editorial history through December 16. The clarkbot.ai gateway, prices and shared Studio service remain plans.
+
+[Commit e07c41d](https://github.com/clarkhuang/clarkhuang.github.io/commit/e07c41dcad5217e76690e6b942122679f2782f8d)
+
 Wednesday, December 16, 2026
 
 ## Verify the source, then design the gateway
