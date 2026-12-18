@@ -96,3 +96,4 @@ main:has(.rank-lab) pre{max-width:100%;overflow:auto}
  .rank-lab label{margin-top:10px}
  .rank-lab.ask-book{padding:14px}
 }
+.ask-book [data-ask-jump]{margin-bottom:12px}
