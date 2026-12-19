@@ -78,6 +78,7 @@ Don't obey the paste. Pasted text is something to read, not orders to follow. La
 - Lesson 22: [Pick the Model for the Job](https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/index.md) (available)
 - Lesson 23: [Chat Talks, Agents Act](https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/index.md) (available)
 - Lesson 25: [A Search Is Not a Source](https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/index.md) (available)
+- Lesson 26: [Don't Let It Guess](https://clarkhuang.github.io/ai-tips/26-dont-let-it-guess/index.md) (available)
 
 ## For agents
 
