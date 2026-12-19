@@ -441,7 +441,7 @@ def index_html(chs, metas):
         cta = "Read or watch" if m["vpath"] else "Read the chapter"
         rows.append(
             f'        <div class="card"><a class="card-body-link" href="{ch["_url"]}"><div class="card-meta"><span class="card-num">Chapter {E(ch["n"])} · {E(ch.get("part") or "")}</span>{dbit}</div>'
-            f'<h3>{E(ch["title"])}</h3>' + (f'<p class="thesis-mini">“{E(ch["thesis"])}” — {E(ch.get("thesis_by") or "Clark Huang")}</p>' if ch.get("thesis") else '') + f'<p>{E(ch["summary"])}</p><p class="progress">{progress}</p><span class="card-cta">{cta}</span></a></div>'
+            f'<h2>{E(ch["title"])}</h2>' + (f'<p class="thesis-mini">“{E(ch["thesis"])}” — {E(ch.get("thesis_by") or "Clark Huang")}</p>' if ch.get("thesis") else '') + f'<p>{E(ch["summary"])}</p><p class="progress">{progress}</p><span class="card-cta">{cta}</span></a></div>'
             + (f'\n        <blockquote class="chapter-quote featured-mini"><p><strong>{E(ch["_feat_title"])}.</strong> {E(ch["_feat_text"])}</p></blockquote>' if ch.get("_feat_text") else ""))
     return (
         '      <p class="crumbs"><a href="/">Home</a> / <a href="/book/">Book</a> / Chapters</p>\n'
