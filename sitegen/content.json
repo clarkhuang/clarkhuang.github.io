@@ -291,6 +291,43 @@
     "rule": "A search is not a source. When an AI says it searched, treat that as a claim. Open the link and find the sentence yourself. If there's no link, ask for one. If the page doesn't say what it claimed, the answer is still unverified, even if it searched.",
     "chapters": [[0.0, "It says it searched"], [13.5, "The warranty question"], [27.0, "The tidy table"], [38.0, "Open the pages"], [55.5, "Treat it as a claim"], [70.3, "A search is not a source"]],
     "duration": 84.0
+   },
+   {
+    "n": 26,
+    "slug": "26-dont-let-it-guess",
+    "id": "ai-tips/26",
+    "title": "Don't Let It Guess",
+    "video": "ai-tips-26-dont-let-it-guess.mp4",
+    "captions": "ai-tips-26-dont-let-it-guess.vtt",
+    "summary": "You ask for a packing and travel plan for a short trip. It comes back with a 6 a.m. flight, a hotel check-in, and rain gear, none of which you mentioned. Read the answer against what you actually said, ask what it assumed, and next time tell it to ask you when a missing fact would change the answer.",
+    "rule": "Don't let it guess. Read an AI answer against what you actually said, and ask what it assumed. Next time, tell it up front: if a missing fact would change your answer, ask me instead of guessing. Then still read the answer for anything you never said.",
+    "chapters": [
+     [
+      0.0,
+      "It fills the gaps"
+     ],
+     [
+      11.1,
+      "The short trip"
+     ],
+     [
+      21.5,
+      "The tidy plan"
+     ],
+     [
+      35.3,
+      "Ask what it assumed"
+     ],
+     [
+      49.5,
+      "Ask me instead"
+     ],
+     [
+      69.7,
+      "Don't let it guess"
+     ]
+    ],
+    "duration": 88.3
    }
   ],
   "soon": []

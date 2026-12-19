@@ -8,7 +8,7 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 You can start with a task you already know how to check. For a first exercise, give an assistant a sample volunteer schedule with one shift left open. Ask it to name the gap and point to the row that proves it. No coding experience is needed. Each short lesson teaches a habit you can try again on your own work.
 
-25 of 25 lessons available.
+26 of 26 lessons available.
 
 ## Lessons
 
@@ -211,6 +211,14 @@ You ask which of two fridges has a 10-year compressor warranty. The AI says it s
 Published: Dec 16, 2026
 
 **Rule:** A search is not a source. When an AI says it searched, treat that as a claim. Open the link and find the sentence yourself. If there's no link, ask for one. If the page doesn't say what it claimed, the answer is still unverified, even if it searched.
+
+### 26. [Don't Let It Guess](https://clarkhuang.github.io/ai-tips/26-dont-let-it-guess/index.md) (available)
+
+You ask for a packing and travel plan for a short trip. It comes back with a 6 a.m. flight, a hotel check-in, and rain gear, none of which you mentioned. Read the answer against what you actually said, ask what it assumed, and next time tell it to ask you when a missing fact would change the answer.
+
+Published: Dec 19, 2026
+
+**Rule:** Don't let it guess. Read an AI answer against what you actually said, and ask what it assumed. Next time, tell it up front: if a missing fact would change your answer, ask me instead of guessing. Then still read the answer for anything you never said.
 
 ## For agents
 

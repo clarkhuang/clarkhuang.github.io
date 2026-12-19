@@ -1,0 +1,50 @@
+[
+  [
+    "It fills the gaps",
+    "WHAT YOU SEE",
+    "\"Here's your plan.\"",
+    "A finished answer, with details",
+    "you never gave it.",
+    "Your AI hands you a finished answer, with details filled in that you never gave it. It's easy to trust, because nothing looks missing. But a filled-in gap can be a guess."
+  ],
+  [
+    "The short trip",
+    "YOU ASK",
+    "Plan my packing and travel",
+    "for a short trip.",
+    "You want a plan you can use.",
+    "Say you're getting ready for a short trip. You ask your AI: plan my packing and travel for a short trip. You want a plan that fits your trip, so the details matter."
+  ],
+  [
+    "The tidy plan",
+    "IT ANSWERS",
+    "Leave at 6 a.m. for your flight.",
+    "Check in at your hotel by 3.",
+    "Pack rain gear.",
+    "It might reply with a tidy plan. Leave at 6 a.m. for your flight. Check in at your hotel by 3. Pack rain gear. It sounds specific. But you never mentioned a flight, a hotel, or the weather."
+  ],
+  [
+    "Ask what it assumed",
+    "CHECK THE GAPS",
+    "\"What did you assume?\"",
+    "Flight, hotel, rain gear:",
+    "none of that came from you.",
+    "Read the plan against what you actually typed. The flight, the hotel, and the rain gear aren't there. So ask it: what did you assume? It might list all three. Each one was a guess, written down as if it were a fact."
+  ],
+  [
+    "Ask me instead",
+    "BEFORE IT ANSWERS",
+    "\"If a missing fact would change",
+    "your answer, ask me",
+    "instead of guessing.\"",
+    "Next time, say it up front: if a missing fact would change your answer, ask me instead of guessing. Now it might ask: how are you getting there, where are you staying, and what's the forecast? You answer: driving, a friend's place, sunny. Now the plan fits your trip. Still read it for anything you never said."
+  ],
+  [
+    "Don't let it guess",
+    "THE HABIT",
+    "A finished answer can hide a guess.",
+    "Ask what it assumed.",
+    "Missing fact? It should ask you.",
+    "Don't let it guess. A finished answer can hide a guess. Read it against what you actually said, and ask what it assumed. Next time, tell it up front: if a missing fact would change your answer, ask me instead of guessing. See you in the next tip."
+  ]
+]

@@ -66,6 +66,8 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [25. A Search Is Not a Source](https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/index.md) (1:24)
 
+- [26. Don't Let It Guess](https://clarkhuang.github.io/ai-tips/26-dont-let-it-guess/index.md) (1:28)
+
 ### Software Engineering 101
 
 - [1. Plan, Build, Verify (and When to Skip It)](https://clarkhuang.github.io/software-engineering-101/01-plan-build-verify/index.md) (3:35)
