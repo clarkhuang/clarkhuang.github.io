@@ -18,7 +18,7 @@ Learn AI engineering by building something you can use. These free courses and l
 
 Practice asking an AI for an answer you can check. Start with an everyday task, such as finding an uncovered shift in a sample schedule.
 
-25 of 25 lessons available.
+26 of 26 lessons available.
 
 ### [Software Engineering 101](https://clarkhuang.github.io/software-engineering-101/index.md)
 

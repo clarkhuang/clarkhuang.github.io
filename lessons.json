@@ -1015,6 +1015,51 @@
             }
           ],
           "captions_url": "https://clarkhuang.github.io/videos/ai-tips-25-a-search-is-not-a-source.vtt"
+        },
+        {
+          "id": "ai-tips/26",
+          "number": 26,
+          "title": "Don't Let It Guess",
+          "status": "available",
+          "summary": "You ask for a packing and travel plan for a short trip. It comes back with a 6 a.m. flight, a hotel check-in, and rain gear, none of which you mentioned. Read the answer against what you actually said, ask what it assumed, and next time tell it to ask you when a missing fact would change the answer.",
+          "rule": "Don't let it guess. Read an AI answer against what you actually said, and ask what it assumed. Next time, tell it up front: if a missing fact would change your answer, ask me instead of guessing. Then still read the answer for anything you never said.",
+          "page_url": "https://clarkhuang.github.io/ai-tips/26-dont-let-it-guess/",
+          "video_url": "https://clarkhuang.github.io/videos/ai-tips-26-dont-let-it-guess.mp4",
+          "video_version": "7cfc708d",
+          "watched_key": "ai-tips/26@7cfc708d",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/ai-tips-26-dont-let-it-guess.jpg",
+          "markdown_url": "https://clarkhuang.github.io/ai-tips/26-dont-let-it-guess/index.md",
+          "agents_url": "https://clarkhuang.github.io/ai-tips/26-dont-let-it-guess/AGENTS.md",
+          "duration_seconds": 88.3,
+          "published": "2026-12-19",
+          "published_at": "2026-12-19T10:30:00-05:00",
+          "chapters": [
+            {
+              "start_seconds": 0.0,
+              "title": "It fills the gaps"
+            },
+            {
+              "start_seconds": 11.1,
+              "title": "The short trip"
+            },
+            {
+              "start_seconds": 21.5,
+              "title": "The tidy plan"
+            },
+            {
+              "start_seconds": 35.3,
+              "title": "Ask what it assumed"
+            },
+            {
+              "start_seconds": 49.5,
+              "title": "Ask me instead"
+            },
+            {
+              "start_seconds": 69.7,
+              "title": "Don't let it guess"
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/ai-tips-26-dont-let-it-guess.vtt"
         }
       ]
     },

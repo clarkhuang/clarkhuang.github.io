@@ -98,7 +98,7 @@
 <p>A 4:16 narrated, animated primer covers the four parts of this lesson: Cloudflare and the Mac Studio server, connecting coding harnesses (including T3 Code), API keys and metering, and usage-based pricing. It describes a planned system; nothing at clarkbot.ai is live yet.</p>
 <h3 id="chapters">Chapters</h3>
 <ol class="chapters"><li><a href="/videos/se301-04-clarkbot.mp4#t=0.00" data-seek="0.00" data-target="lesson-video"><span class="ts">0:00</span><span>Connect coding tools to clarkbot.ai</span></a></li><li><a href="/videos/se301-04-clarkbot.mp4#t=19.56" data-seek="19.56" data-target="lesson-video"><span class="ts">0:19</span><span>Cloudflare: domain and DNS</span></a></li><li><a href="/videos/se301-04-clarkbot.mp4#t=42.16" data-seek="42.16" data-target="lesson-video"><span class="ts">0:42</span><span>One public door: Cloudflare Tunnel</span></a></li><li><a href="/videos/se301-04-clarkbot.mp4#t=65.12" data-seek="65.12" data-target="lesson-video"><span class="ts">1:05</span><span>Run a home server like a service</span></a></li><li><a href="/videos/se301-04-clarkbot.mp4#t=86.72" data-seek="86.72" data-target="lesson-video"><span class="ts">1:26</span><span>What a coding harness talks to</span></a></li><li><a href="/videos/se301-04-clarkbot.mp4#t=110.68" data-seek="110.68" data-target="lesson-video"><span class="ts">1:50</span><span>T3 wraps other agents</span></a></li><li><a href="/videos/se301-04-clarkbot.mp4#t=137.68" data-seek="137.68" data-target="lesson-video"><span class="ts">2:17</span><span>Same gateway, many tools</span></a></li><li><a href="/videos/se301-04-clarkbot.mp4#t=163.00" data-seek="163.00" data-target="lesson-video"><span class="ts">2:43</span><span>One key per client</span></a></li><li><a href="/videos/se301-04-clarkbot.mp4#t=183.60" data-seek="183.60" data-target="lesson-video"><span class="ts">3:03</span><span>Three ways to meter</span></a></li><li><a href="/videos/se301-04-clarkbot.mp4#t=204.84" data-seek="204.84" data-target="lesson-video"><span class="ts">3:24</span><span>Price a pipeline by usage</span></a></li><li><a href="/videos/se301-04-clarkbot.mp4#t=233.84" data-seek="233.84" data-target="lesson-video"><span class="ts">3:53</span><span>Capacity is the real limit</span></a></li></ol>
-<article style="max-width:72ch;overflow-wrap:anywhere">
+<article style="max-width:72ch;overflow-wrap:break-word">
 <p><strong>Status: planned, not live.</strong> As of December 16, 2026, clarkbot.ai is registered but has no DNS records, and none of the services below are running. Every clarkbot.ai address on this page, including <code>https://api.clarkbot.ai/v1</code>, is a planned name. Nothing here has been measured on the Mac Studio, which is ordered for February 2027. Product facts were checked against vendor documentation on December 16, 2026.</p>
 <ul>
 <li>Series: <a href="/software-engineering-301/">Software Engineering 301</a></li>
@@ -153,7 +153,7 @@ cloudflared on the Mac Studio
 </ul>
 <p><strong>Decision: clarkbot.ai will not point at GitHub Pages.</strong> It will point at the Mac Studio through Cloudflare Tunnel once that is set up, so it stays with no DNS records until then. The GitHub Pages site stays at clarkhuang.github.io, and its custom-domain setting is unchanged.</p>
 <h2 id="the-mac-studio-as-a-247-home-server">The Mac Studio as a 24/7 home server</h2>
-<div style="overflow-x:auto" tabindex="0"><table>
+<div class="course-table" role="region" aria-labelledby="the-mac-studio-as-a-247-home-server" tabindex="0"><table>
 <thead>
 <tr>
 <th>Piece</th>
@@ -204,7 +204,7 @@ cloudflared on the Mac Studio
 <p>This section is the shareable guide for connecting an outside coding tool to the planned clarkbot.ai model API. <strong>Everything in it is planned. None of these endpoints are live yet.</strong></p>
 <h3 id="what-the-harness-talks-to">What the harness talks to</h3>
 <p>A coding harness is the program that runs the agent loop: it sends prompts, reads tool calls, edits files and runs commands. Most harnesses can send that traffic to any server that speaks the OpenAI API format.</p>
-<div style="overflow-x:auto" tabindex="0"><table>
+<div class="course-table" role="region" aria-labelledby="what-the-harness-talks-to" tabindex="0"><table>
 <thead>
 <tr>
 <th>Item</th>
@@ -257,7 +257,7 @@ cloudflared on the Mac Studio
 <h3 id="setup-snippets-for-each-harness">Setup snippets for each harness</h3>
 <p>Replace <code>&lt;your-key&gt;</code> with your own virtual key. Keep it in your shell environment or the harness's secret storage. Do not paste it into a repository or a chat.</p>
 <p><strong>OpenCode</strong> (custom OpenAI-compatible provider in <code>opencode.json</code>; <a href="https://opencode.ai/docs/providers/">OpenCode providers</a>):</p>
-<pre tabindex="0"><code class="language-json">{
+<div class="prompt-box" data-status-scope><pre id="code-1" tabindex="0"><code class="language-json">{
   "$schema": "https://opencode.ai/config.json",
   "providers": {
     "clarkbot": {
@@ -269,12 +269,12 @@ cloudflared on the Mac Studio
     }
   }
 }
-</code></pre>
-<pre tabindex="0"><code class="language-bash">export CLARKBOT_API_KEY="&lt;your-key&gt;"
+</code></pre><p class="tools"><button type="button" class="btn ghost" data-copy="code-1" hidden>Copy</button><span class="status" role="status" data-status></span></p></div>
+<div class="prompt-box" data-status-scope><pre id="code-2" tabindex="0"><code class="language-bash">export CLARKBOT_API_KEY="&lt;your-key&gt;"
 opencode
-</code></pre>
+</code></pre><p class="tools"><button type="button" class="btn ghost" data-copy="code-2" hidden>Copy</button><span class="status" role="status" data-status></span></p></div>
 <p><strong>Codex CLI</strong> (custom provider in <code>~/.codex/config.toml</code>; <a href="https://developers.openai.com/codex/config-advanced">Codex advanced config</a>):</p>
-<pre tabindex="0"><code class="language-toml">model = "code-fast"
+<div class="prompt-box" data-status-scope><pre id="code-3" tabindex="0"><code class="language-toml">model = "code-fast"
 model_provider = "clarkbot"
 
 [model_providers.clarkbot]
@@ -282,17 +282,17 @@ name = "clarkbot.ai (planned)"
 base_url = "https://api.clarkbot.ai/v1"
 env_key = "CLARKBOT_API_KEY"
 wire_api = "responses"
-</code></pre>
+</code></pre><p class="tools"><button type="button" class="btn ghost" data-copy="code-3" hidden>Copy</button><span class="status" role="status" data-status></span></p></div>
 <p><strong>Claude Code</strong> (Anthropic format through the gateway; <a href="https://code.claude.com/docs/en/llm-gateway">Claude Code gateways</a>):</p>
-<pre tabindex="0"><code class="language-bash">export ANTHROPIC_BASE_URL="https://api.clarkbot.ai"
+<div class="prompt-box" data-status-scope><pre id="code-4" tabindex="0"><code class="language-bash">export ANTHROPIC_BASE_URL="https://api.clarkbot.ai"
 export ANTHROPIC_AUTH_TOKEN="&lt;your-key&gt;"
 unset ANTHROPIC_API_KEY
 claude --model code-fast
-</code></pre>
+</code></pre><p class="tools"><button type="button" class="btn ghost" data-copy="code-4" hidden>Copy</button><span class="status" role="status" data-status></span></p></div>
 <p>The gateway must map <code>code-fast</code> to a model that handles Claude Code's tool calls well. Test tool use before relying on it.</p>
 <p><strong>Cline</strong> (VS Code extension settings; <a href="https://docs.cline.bot/provider-config/openai-compatible">Cline OpenAI Compatible</a>): API Provider <strong>OpenAI Compatible</strong>, Base URL <code>https://api.clarkbot.ai/v1</code>, API Key <code>&lt;your-key&gt;</code>, Model ID <code>code-fast</code>.</p>
 <p><strong>Continue</strong> (<code>config.yaml</code>; <a href="https://docs.continue.dev/customize/model-providers/top-level/openai">Continue OpenAI provider</a>):</p>
-<pre tabindex="0"><code class="language-yaml">name: clarkbot
+<div class="prompt-box" data-status-scope><pre id="code-5" tabindex="0"><code class="language-yaml">name: clarkbot
 version: 0.0.1
 schema: v1
 models:
@@ -301,12 +301,12 @@ models:
     model: code-fast
     apiBase: https://api.clarkbot.ai/v1
     apiKey: &lt;your-key&gt;
-</code></pre>
+</code></pre><p class="tools"><button type="button" class="btn ghost" data-copy="code-5" hidden>Copy</button><span class="status" role="status" data-status></span></p></div>
 <p><strong>Aider</strong> (<a href="https://aider.chat/docs/llms/openai-compat.html">Aider OpenAI-compatible APIs</a>):</p>
-<pre tabindex="0"><code class="language-bash">export OPENAI_API_BASE="https://api.clarkbot.ai/v1"
+<div class="prompt-box" data-status-scope><pre id="code-6" tabindex="0"><code class="language-bash">export OPENAI_API_BASE="https://api.clarkbot.ai/v1"
 export OPENAI_API_KEY="&lt;your-key&gt;"
 aider --model openai/code-fast
-</code></pre>
+</code></pre><p class="tools"><button type="button" class="btn ghost" data-copy="code-6" hidden>Copy</button><span class="status" role="status" data-status></span></p></div>
 <h3 id="check-the-connection">Check the connection</h3>
 <ol>
 <li><code>curl -s https://api.clarkbot.ai/v1/models -H "Authorization: Bearer $CLARKBOT_API_KEY"</code> lists the aliases your key may use. Until the service is live this fails, which is expected.</li>
@@ -315,7 +315,7 @@ aider --model openai/code-fast
 <li>Try one real tool call, such as reading a file, because a chat reply alone does not prove tool calls work.</li>
 </ol>
 <h2 id="api-key-management">API key management</h2>
-<div style="overflow-x:auto" tabindex="0"><table>
+<div class="course-table" role="region" aria-labelledby="api-key-management" tabindex="0"><table>
 <thead>
 <tr>
 <th>Task</th>
@@ -367,7 +367,7 @@ aider --model openai/code-fast
 </tbody>
 </table></div>
 <h2 id="metering-options">Metering options</h2>
-<div style="overflow-x:auto" tabindex="0"><table>
+<div class="course-table" role="region" aria-labelledby="metering-options" tabindex="0"><table>
 <thead>
 <tr>
 <th>Option</th>
@@ -414,7 +414,7 @@ aider --model openai/code-fast
 <h2 id="pricing-a-software-factory-pipeline">Pricing a software-factory pipeline</h2>
 <p>The main case is <strong>usage-based pricing for an automated software-factory pipeline</strong>, not per seat. Prices below were checked on December 16, 2026.</p>
 <h3 id="reference-prices-per-1m-tokens">Reference prices (per 1M tokens)</h3>
-<div style="overflow-x:auto" tabindex="0"><table>
+<div class="course-table" role="region" aria-labelledby="reference-prices-per-1m-tokens" tabindex="0"><table>
 <thead>
 <tr>
 <th>Service</th>
@@ -466,7 +466,7 @@ aider --model openai/code-fast
 <p>The suggested rates are about 70% under Sonnet 5.5 and GPT-6.2 Sol on input and cached input, and 75% under on output. They are about double DeepSeek's peak list price.</p>
 <h3 id="worked-example-assumption-not-measured-usage">Worked example (assumption, not measured usage)</h3>
 <p>Assume a pipeline uses <strong>1 billion input tokens a month, 90% cached, plus 25 million output tokens</strong>.</p>
-<div style="overflow-x:auto" tabindex="0"><table>
+<div class="course-table" role="region" aria-labelledby="worked-example-assumption-not-measured-usage" tabindex="0"><table>
 <thead>
 <tr>
 <th>Priced at</th>
@@ -521,18 +521,18 @@ aider --model openai/code-fast
 <p>Only in quantized form, and it has not been tested here. The official <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">DeepSeek-V4.1-Flash-1214</a> repository holds about 763B parameters, and its weight files total about 510 GB. That leaves no room on a 512 GB Studio for macOS, context and other services. Community quantized builds are smaller: Unsloth's GGUF files range from about 233 GB (1-bit UD-IQ1_S) and 300 GB (UD-IQ2_XXS) to about 507 GB (UD-Q4_K_XL), and MLX builds range from about 313 GB (2-bit) to 432 GB (4-bit). One community MLX build says it runs on a 256 GB M5 Ultra by keeping part of the weights on disk; that is the publisher's claim. Lower-bit builds lose some quality. Smaller coding models such as Qwen3-Coder fit far more comfortably and leave room for other work. Treat DeepSeek V4.1 Flash on the Studio as an experiment to measure after the hardware arrives.</p>
 <h2 id="copy-paste-ai-prompts">Copy-paste AI prompts</h2>
 <p>Prompt for someone who received a key:</p>
-<pre tabindex="0"><code class="language-text">Read https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md.
+<div class="prompt-box" data-status-scope><pre id="code-7" tabindex="0"><code class="language-text">Read https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md.
 Help me configure [OpenCode | Codex CLI | Claude Code | Cline | Continue | Aider | T3 Code] to use the planned clarkbot.ai gateway.
 Use the base URL and snippets from that page, and the model alias I give you.
 Tell me first whether the page says the endpoint is live. Do not ask me to paste my API key into chat; tell me which environment variable or secret field to put it in.
 Stop before installing anything or changing config files until I say yes.
-</code></pre>
+</code></pre><p class="tools"><button type="button" class="btn ghost" data-copy="code-7" hidden>Copy</button><span class="status" role="status" data-status></span></p></div>
 <p>Prompt for designing the service:</p>
-<pre tabindex="0"><code class="language-text">Read https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md and https://clarkhuang.github.io/software-engineering-301/index.md.
+<div class="prompt-box" data-status-scope><pre id="code-8" tabindex="0"><code class="language-text">Read https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md and https://clarkhuang.github.io/software-engineering-301/index.md.
 Draft a design for an invite-only model API on a home Mac Studio: Cloudflare Tunnel, LiteLLM with one virtual key per client, budgets and rate limits, per-key metering exported to Stripe metered billing, and usage-based pipeline pricing.
 Separate what is planned from what is measured. Cite the vendor docs linked on the page for product claims.
 Do not include keys, account IDs or private details. Stop before any DNS change, install or deployment.
-</code></pre>
+</code></pre><p class="tools"><button type="button" class="btn ghost" data-copy="code-8" hidden>Copy</button><span class="status" role="status" data-status></span></p></div>
 <h2 id="what-this-lesson-does-not-claim">What this lesson does not claim</h2>
 <ul>
 <li>No clarkbot.ai service is live, and no harness has been tested against it.</li>

@@ -257,7 +257,7 @@ MOVED_MEDIA_HTML = '\n      <p class="lede" id="moved-media" hidden>This file mo
 
 def write_404():
     body = """      <h1>Page not found</h1>
-      <p class="lede">That address is not on this site. Start from the <a href="/">home page</a>, or browse <a href="/ai-tips/">AI Tips</a>, <a href="/software-engineering-101/">Software Engineering 101</a>, <a href="/software-engineering-201/">Software Engineering 201</a>, or the <a href="/book/">book preview</a>. You can also <a href="/contribute/">contribute with your AI</a> or <a href="/copy-this/">copy this site for yourself</a>.</p>""" + MOVED_MEDIA_HTML
+      <p class="lede">That address is not on this site. Start from the <a href="/">home page</a>, <a href="/ask/">search the site</a>, or browse <a href="/ai-tips/">AI Tips</a>, Software Engineering <a href="/software-engineering-101/">101</a>, <a href="/software-engineering-201/">201</a>, <a href="/software-engineering-301/">301</a>, <a href="/software-engineering-401/">401</a>, <a href="/software-engineering-501/">501</a>, <a href="/software-engineering-601/">601</a> and <a href="/software-engineering-701/">701</a>, or the <a href="/book/">book preview</a>. You can also <a href="/contribute/">contribute with your AI</a> or <a href="/copy-this/">copy this site for yourself</a>.</p>""" + MOVED_MEDIA_HTML
     page("404.html", "Page not found — Clark Huang", "Page not found.", body, "404")
 
 def page_jsonld(title, desc, canon, video=None):

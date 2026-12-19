@@ -86,6 +86,8 @@
     if (!list) return;
     var focused = list.contains(document.activeElement) ? document.activeElement.href : null;
     list.innerHTML = "";
+    var jumps = $$("[data-ask-jump]", box);
+    jumps.forEach(function (button) { button.hidden = !index || !(query || "").trim(); });
     var q = (query || "").trim();
     if (!q) {
       if (status) status.textContent = index
@@ -105,6 +107,7 @@
     var active = state === "ready" ? mode : "keyword";
     var hits = index.search(q,active,chooser ? "software-engineering-201/hybrid-search/index.md" : null);
     var total = hits.length;
+    jumps.forEach(function (button) { button.hidden = !total; });
     if (chooser) hits = hits.slice(0,12);
     else if (!box.hasAttribute("data-ask-book-page")) hits = hits.slice(0,5);
     var label = mode === "keyword" ? "Keyword" : state === "loading" ? "Keyword · loading vectors" :
@@ -172,6 +175,25 @@
   function enhance(box) {
     if (!box || box.getAttribute("data-ask-ready")) return;
     box.setAttribute("data-ask-ready", "true");
+
+    var list = $("[data-ask-results]", box);
+    var sharing = $("#ask-sharing", box);
+    if (box.hasAttribute("data-ask-book-page") && list && sharing) {
+      // Keep the query fragment intact and let readers review sharing before choosing a service.
+      sharing.tabIndex = -1;
+      function jump(label, target) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn ghost";
+        button.hidden = true;
+        button.setAttribute("data-ask-jump", "");
+        button.textContent = label;
+        button.addEventListener("click", function () { target()?.focus(); });
+        return button;
+      }
+      list.before(jump("Skip to AI options", function () { return sharing; }));
+      list.after(jump("Back to first result", function () { return $("a", list); }));
+    }
 
     var q = $("[data-ask-q]", box);
     if (q) {
