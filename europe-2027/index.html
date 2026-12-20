@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Europe Road Trip 2027: Berlin to Frankfurt — Draft Itinerary</title>
+  <meta name="description" content="Draft itinerary for a relaxed 20-day Europe road trip, Thursday, September 16 through Tuesday, October 5, 2027. Open-jaw Berlin in, Frankfurt out. No confirmations, prices, or booking references.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#1c3328">
+  <link rel="canonical" href="https://clarkhuang.github.io/europe-2027/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clark Huang">
+  <meta property="og:title" content="Europe Road Trip 2027: Berlin to Frankfurt — Draft Itinerary">
+  <meta property="og:description" content="A relaxed draft itinerary for two travelers, Thursday, September 16 through Tuesday, October 5, 2027. Berlin in, Frankfurt out.">
+  <meta property="og:url" content="https://clarkhuang.github.io/europe-2027/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Europe Road Trip 2027: Berlin to Frankfurt — Draft Itinerary">
+  <meta name="twitter:description" content="A relaxed draft itinerary for two travelers, Thursday, September 16 through Tuesday, October 5, 2027.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+  <link rel="help" href="AGENTS.md" title="Instructions for AI agents">
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if (location.pathname.indexOf("/staging/") === 0) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-F50XBTM25X";
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    var uid = "";
+    try { uid = localStorage.getItem("reader.ga.uid") || ""; } catch (e) {}
+    var cfg = {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    };
+    if (/^[0-9a-f]{64}$/.test(uid)) {
+      cfg.user_id = uid;
+      gtag("set", "user_properties", {signed_in: "yes"});
+    }
+    gtag("config", "G-F50XBTM25X", cfg);
+  })();
+  </script>
+  <style>
+    @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/ibm-plex-sans-400.woff2") format("woff2")}
+    @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600;font-display:swap;src:url("/assets/fonts/ibm-plex-sans-600.woff2") format("woff2")}
+    @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:700;font-display:swap;src:url("/assets/fonts/ibm-plex-sans-700.woff2") format("woff2")}
+    @font-face{font-family:"Newsreader";font-style:normal;font-weight:500;font-display:swap;src:url("/assets/fonts/newsreader-500.woff2") format("woff2")}
+    @font-face{font-family:"Newsreader";font-style:normal;font-weight:600;font-display:swap;src:url("/assets/fonts/newsreader-600.woff2") format("woff2")}
+    @font-face{font-family:"Newsreader";font-style:normal;font-weight:700;font-display:swap;src:url("/assets/fonts/newsreader-700.woff2") format("woff2")}
+    @font-face{font-family:"Newsreader";font-style:italic;font-weight:500;font-display:swap;src:url("/assets/fonts/newsreader-500-italic.woff2") format("woff2")}
+
+    :root {
+      --bg: #f3efe6;
+      --bg-deep: #ebe6da;
+      --ink: #2a241c;
+      --muted: #6d655a;
+      --line: #d9d1c3;
+      --line-strong: #c9c0b0;
+      --forest: #1c3328;
+      --forest-2: #244433;
+      --cream: #f7f3ea;
+      --early: #b24a2a;
+      --flex: #2c6a4a;
+      --optional: #8a6730;
+      --card: #f7f4ec;
+      --shadow: 0 1px 0 rgba(42, 36, 28, 0.04);
+      --max: 1080px;
+      --pad: 22px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Newsreader, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+      font-size: 1.125rem;
+      line-height: 1.55;
+      font-weight: 500;
+    }
+    img, svg, table { max-width: 100%; }
+    a { color: var(--forest); }
+    a:focus-visible, button:focus-visible, input:focus-visible, label:focus-visible {
+      outline: 2px solid var(--forest);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -40px;
+      background: var(--forest);
+      color: var(--cream);
+      padding: 8px 12px;
+      z-index: 20;
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 0.875rem;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .banner {
+      background: var(--forest);
+      color: #f4efe4;
+      padding: 14px 0;
+    }
+    .banner-inner {
+      width: min(var(--max), calc(100% - 2 * var(--pad)));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px 24px;
+      flex-wrap: wrap;
+    }
+    .banner-kicker, .banner-note {
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin: 0;
+    }
+    .banner-note {
+      letter-spacing: 0.04em;
+      text-transform: none;
+      font-weight: 400;
+      color: #d9c7a4;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 2 * var(--pad)));
+      margin: 0 auto;
+      padding: 28px 0 64px;
+    }
+
+    h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; }
+    h1 {
+      font-size: clamp(2.15rem, 8vw, 4.15rem);
+      margin: 0 0 14px;
+      max-width: 14ch;
+    }
+    h2 {
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      margin: 0 0 18px;
+    }
+    h3 {
+      font-size: clamp(1.55rem, 3.4vw, 2rem);
+      margin: 0 0 6px;
+    }
+
+    .dates {
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 0.98rem;
+      color: #4d463c;
+      margin: 0 0 18px;
+    }
+    .lede {
+      font-size: 1.12rem;
+      line-height: 1.55;
+      margin: 0 0 22px;
+      max-width: 62ch;
+    }
+
+    .rule { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 20px;
+      margin: 0 0 8px;
+    }
+    .stat dt {
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+    .stat dd {
+      margin: 0;
+      font-size: 1.35rem;
+      line-height: 1.2;
+    }
+
+    .section-label {
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      margin: 26px 0 8px;
+    }
+    .hint {
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .route-scroller {
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      margin: 0 -4px 8px;
+      padding: 4px 4px 10px;
+      max-width: 100%;
+    }
+    .route {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      min-width: min-content;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .route li {
+      display: flex;
+      align-items: flex-start;
+      flex: 0 0 auto;
+    }
+    .stop { min-width: 4.8rem; padding-right: 2px; }
+    .stop strong {
+      display: block;
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .stop span {
+      display: block;
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .dash {
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      color: #9a9184;
+      padding: 0 8px;
+      line-height: 1.3;
+    }
+
+    .countries {
+      margin: 18px 0 0;
+      color: #3f392f;
+    }
+    .privacy-note {
+      margin: 6px 0 0;
+      color: #3f392f;
+    }
+
+    .jump {
+      background: var(--bg-deep);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0 16px;
+    }
+    .jump-inner {
+      width: min(var(--max), calc(100% - 2 * var(--pad)));
+      margin: 0 auto;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 10px;
+    }
+    .filters input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+    .filters label {
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border: 1px solid #cfc6b6;
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .filters input:checked + label {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #f6f1e6;
+    }
+    .filters input:focus-visible + label {
+      outline: 2px solid var(--forest);
+      outline-offset: 3px;
+    }
+    .filter-status {
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0;
+      display: none;
+    }
+
+    .callout {
+      background: #f7efe3;
+      border: 1px solid #e0d0b6;
+      border-left: 4px solid var(--early);
+      padding: 14px 16px;
+      margin: 22px 0 8px;
+    }
+    .callout strong { color: var(--early); }
+    .callout p { margin: 0; }
+
+    .table-block { margin: 28px 0 8px; }
+    .table-intro {
+      margin: 0 0 12px;
+      color: #3f392f;
+    }
+    table.plan {
+      width: 100%;
+      border-collapse: collapse;
+      background: transparent;
+    }
+    table.plan caption {
+      text-align: left;
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      margin: 0 0 8px;
+      caption-side: top;
+    }
+    table.plan th, table.plan td {
+      text-align: left;
+      vertical-align: top;
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    table.plan th {
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      background: #efe8d8;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    table.plan td { font-size: 1.02rem; }
+    table.plan td[data-label="Nights"] { white-space: nowrap; }
+    .status-early { color: var(--early); font-weight: 600; }
+    .status-flex { color: var(--flex); font-weight: 600; }
+    .status-optional { color: var(--optional); font-weight: 600; }
+
+    .days { margin-top: 8px; }
+    .day {
+      padding: 26px 0 8px;
+      border-top: 1px solid var(--line);
+    }
+    .day:first-child { border-top: 0; padding-top: 8px; }
+    .day-meta {
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 0.92rem;
+      color: #4f483e;
+      margin: 0 0 16px;
+    }
+    .slot { margin: 0 0 14px; }
+    .slot h4 {
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+    .slot p { margin: 0; }
+
+    .page-foot {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .page-foot p { margin: 0 0 8px; }
+    .ai-links {
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 0.82rem;
+    }
+
+    body:has(#filter-all:checked) .status-all,
+    body:has(#filter-germany:checked) .status-germany,
+    body:has(#filter-central:checked) .status-central,
+    body:has(#filter-croatia:checked) .status-croatia,
+    body:has(#filter-bavaria:checked) .status-bavaria { display: block; }
+
+    body:has(#filter-germany:checked) .day:not([data-leg="germany"]),
+    body:has(#filter-central:checked) .day:not([data-leg="central"]),
+    body:has(#filter-croatia:checked) .day:not([data-leg="croatia"]),
+    body:has(#filter-bavaria:checked) .day:not([data-leg="bavaria"]) { display: none; }
+
+    @media (min-width: 800px) {
+      :root { --pad: 36px; }
+      .stats { grid-template-columns: repeat(4, 1fr); gap: 18px 24px; }
+      .hint.mobile-only { display: none; }
+      .route-scroller { overflow: visible; }
+      .route { flex-wrap: nowrap; justify-content: space-between; width: 100%; }
+      .route li { flex: 1 1 auto; }
+      .route li:last-child { flex: 0 0 auto; }
+      .stop { min-width: 0; }
+      .dash { padding: 0 7px; }
+      h1 { max-width: 16ch; }
+    }
+
+    @media (max-width: 799px) {
+      table.plan caption {
+        display: block;
+        width: 100%;
+      }
+      table.plan thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      table.plan, table.plan tbody, table.plan tr, table.plan td {
+        display: block;
+        width: 100%;
+      }
+      table.plan tr {
+        background: var(--card);
+        border: 1px solid var(--line);
+        margin: 0 0 12px;
+        padding: 10px 12px 8px;
+      }
+      table.plan td {
+        display: block;
+        border: 0;
+        padding: 8px 0;
+        font-size: 1rem;
+      }
+      table.plan td::before {
+        content: attr(data-label);
+        display: block;
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 600;
+        margin-bottom: 3px;
+      }
+    }
+
+    @media print {
+      .jump, .skip-link { display: none; }
+      body { background: white; }
+      .day { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="banner">
+    <div class="banner-inner">
+      <p class="banner-kicker">Draft Itinerary</p>
+      <p class="banner-note">Hotels flexible except Munich Oktoberfest</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <h1>Europe Road Trip 2027: Berlin to Frankfurt</h1>
+      <p class="dates">Thursday, September 16 – Tuesday, October 5, 2027</p>
+      <p class="lede">A relaxed, unhurried pace for two travelers: no bookings before about 11 AM, at most one light anchor per day, sunset walks, great local breakfast spots, lighter lunches plus one proper dinner, and a super-relaxed day before the flight home.</p>
+      <hr class="rule">
+
+      <dl class="stats">
+        <div class="stat"><dt>On the ground</dt><dd>18 nights</dd></div>
+        <div class="stat"><dt>Travelers</dt><dd>2</dd></div>
+        <div class="stat"><dt>Countries</dt><dd>5</dd></div>
+        <div class="stat"><dt>Shape of the trip</dt><dd>Berlin to Frankfurt</dd></div>
+      </dl>
+
+      <p class="section-label" id="route">Route</p>
+      <p class="hint mobile-only">Swipe the route sideways to see every stop through Frankfurt.</p>
+      <div class="route-scroller" tabindex="0" aria-label="Trip route from Berlin to Frankfurt">
+        <ol class="route">
+          <li><div class="stop"><strong>Berlin</strong><span>Germany</span></div><span class="dash" aria-hidden="true">—</span></li>
+          <li><div class="stop"><strong>Leipzig</strong><span>Porsche day</span></div><span class="dash" aria-hidden="true">—</span></li>
+          <li><div class="stop"><strong>Prague</strong><span>Czechia</span></div><span class="dash" aria-hidden="true">—</span></li>
+          <li><div class="stop"><strong>Vienna</strong><span>Austria</span></div><span class="dash" aria-hidden="true">—</span></li>
+          <li><div class="stop"><strong>Croatia</strong><span>Eye of the Earth</span></div><span class="dash" aria-hidden="true">—</span></li>
+          <li><div class="stop"><strong>Lake Bled</strong><span>Slovenia</span></div><span class="dash" aria-hidden="true">—</span></li>
+          <li><div class="stop"><strong>Munich</strong><span>Oktoberfest</span></div><span class="dash" aria-hidden="true">—</span></li>
+          <li><div class="stop"><strong>Black Forest</strong><span>Germany</span></div><span class="dash" aria-hidden="true">—</span></li>
+          <li><div class="stop"><strong>Frankfurt</strong><span>Fly home</span></div></li>
+        </ol>
+      </div>
+
+      <p class="countries">Germany, Czechia, Austria, Croatia, and Slovenia. This page is a draft for sharing.</p>
+      <p class="privacy-note">Nothing here is a confirmation, a price, or a booking reference. Open-jaw flights: Berlin in (<abbr title="Berlin Brandenburg Airport">BER</abbr>) and Frankfurt out (<abbr title="Frankfurt Airport">FRA</abbr>). Twenty travel days, 18 nights on the ground.</p>
+    </div>
+
+    <nav class="jump" aria-label="Jump to a leg">
+      <div class="jump-inner">
+        <p class="section-label" style="margin-top:0">Jump to a leg</p>
+        <div class="filters">
+          <input type="radio" name="leg" id="filter-all" checked>
+          <label for="filter-all">All Days</label>
+          <input type="radio" name="leg" id="filter-germany">
+          <label for="filter-germany">Germany North</label>
+          <input type="radio" name="leg" id="filter-central">
+          <label for="filter-central">Central Europe</label>
+          <input type="radio" name="leg" id="filter-croatia">
+          <label for="filter-croatia">Croatia &amp; Slovenia</label>
+          <input type="radio" name="leg" id="filter-bavaria">
+          <label for="filter-bavaria">Bavaria &amp; Black Forest</label>
+        </div>
+        <p class="filter-status status-all">All days · 20 days</p>
+        <p class="filter-status status-germany">Germany North · 5 days</p>
+        <p class="filter-status status-central">Central Europe · 4 days</p>
+        <p class="filter-status status-croatia">Croatia &amp; Slovenia · 5 days</p>
+        <p class="filter-status status-bavaria">Bavaria &amp; Black Forest · 6 days</p>
+      </div>
+    </nav>
+
+    <div class="wrap">
+      <div class="callout" id="oktoberfest-note">
+        <p><strong>Book early:</strong> the Munich Oktoberfest hotel is the one stay to lock in advance. Oktoberfest 2027 runs September 18 – October 3; this plan uses the quieter mid-week days of Thursday, September 30 and Friday, October 1. The Porsche Experience Center Leipzig weekday slot is the other item to reserve early. Every other hotel stays flexible and can be booked closer to each stop.</p>
+      </div>
+
+      <section class="table-block" id="driving-legs" aria-labelledby="driving-heading">
+        <h2 id="driving-heading">Route &amp; Driving Legs</h2>
+        <p class="table-intro">Overnight bases, nights, approximate drive from the previous stop, and how the day moves. Times are planning estimates, not reservations.</p>
+        <table class="plan">
+          <caption>Driving and arrival legs</caption>
+          <thead>
+            <tr>
+              <th scope="col">Base</th>
+              <th scope="col">Nights</th>
+              <th scope="col">Drive from previous</th>
+              <th scope="col">How the leg works</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Base">Berlin</td>
+              <td data-label="Nights">3 · Sep 17–19</td>
+              <td data-label="Drive from previous">Arrive by air Friday morning after the overnight flight</td>
+              <td data-label="How the leg works">No car needed. Walk, galleries, food, and wine.</td>
+            </tr>
+            <tr>
+              <td data-label="Base">Prague, via Porsche Experience Center Leipzig</td>
+              <td data-label="Nights">3 · Sep 20–22</td>
+              <td data-label="Drive from previous">About 2 hours south to Leipzig, then about 2.5 hours southeast to Prague</td>
+              <td data-label="How the leg works">Pick up the rental in Berlin Monday morning, drive the Leipzig track day, then continue to Prague.</td>
+            </tr>
+            <tr>
+              <td data-label="Base">Vienna</td>
+              <td data-label="Nights">2 · Sep 23–24</td>
+              <td data-label="Drive from previous">About 3.5 hours south</td>
+              <td data-label="How the leg works">Scenic drive, coffeehouses, Naschmarkt, and a Heuriger evening.</td>
+            </tr>
+            <tr>
+              <td data-label="Base">Croatia · coast flexible, Cetina River Spring</td>
+              <td data-label="Nights">4 · Sep 25–28</td>
+              <td data-label="Drive from previous">South into Croatia; exact coastal base stays flexible</td>
+              <td data-label="How the leg works">Highlight the Cetina River Spring, the Eye of the Earth, then keep the coast unhurried. Split, Šibenik, Zadar, or the Dubrovnik-region coast can all fit.</td>
+            </tr>
+            <tr>
+              <td data-label="Base">Lake Bled, Slovenia</td>
+              <td data-label="Nights">1 · Sep 29</td>
+              <td data-label="Drive from previous">Scenic drive north through the Alps</td>
+              <td data-label="How the leg works">A one-night Alpine stopover to break up the return toward Bavaria.</td>
+            </tr>
+            <tr>
+              <td data-label="Base">Munich</td>
+              <td data-label="Nights">2 · Sep 30–Oct 1</td>
+              <td data-label="Drive from previous">About 4 hours north</td>
+              <td data-label="How the leg works">Mid-week Oktoberfest. This is the one hotel stay to book early.</td>
+            </tr>
+            <tr>
+              <td data-label="Base">Black Forest</td>
+              <td data-label="Nights">2 · Oct 2–3</td>
+              <td data-label="Drive from previous">About 3 hours west</td>
+              <td data-label="How the leg works">Baden-Baden, Baiersbronn, or Triberg area for forest, spa quiet, and food.</td>
+            </tr>
+            <tr>
+              <td data-label="Base">Frankfurt area</td>
+              <td data-label="Nights">1 · Oct 4</td>
+              <td data-label="Drive from previous">About 2 hours north</td>
+              <td data-label="How the leg works">Frankfurt, Mainz, or the Rheingau. Early dinner and an early night before the flight home.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="table-block" id="booking-status" aria-labelledby="booking-heading">
+        <h2 id="booking-heading">Booking Status / What to Lock Early</h2>
+        <p class="table-intro">Only two items need an early hold. Everything else can wait until closer to the stop. Flight times and seat details live in the United app.</p>
+        <table class="plan">
+          <caption>What to lock early, and what can wait</caption>
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">When</th>
+              <th scope="col">Status</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Item">Outbound and return flights</td>
+              <td data-label="When">Sep 16 and Oct 5</td>
+              <td data-label="Status"><span class="status-optional">See United app</span></td>
+              <td data-label="Notes">Open-jaw: TVC → EWR → BER, then FRA → ORD → TVC. Keep flight detail in the United app. This page lists no confirmation numbers.</td>
+            </tr>
+            <tr>
+              <td data-label="Item">Berlin hotel</td>
+              <td data-label="When">3 nights · Sep 17–19</td>
+              <td data-label="Status"><span class="status-optional">Optional early refundable room</span></td>
+              <td data-label="Notes">Useful for the landing weekend, still flexible if a refundable rate is easy to hold.</td>
+            </tr>
+            <tr>
+              <td data-label="Item">Rental car, Sixt domestic one-way BER → FRA</td>
+              <td data-label="When">Pickup Mon Sep 20, 9:00–10:00 AM; return Tue Oct 5 at FRA</td>
+              <td data-label="Status"><span class="status-flex">Confirm closer in</span></td>
+              <td data-label="Notes">BMW 3 Series Touring or equivalent, closed trunk for two large suitcases. No car needed in Berlin before pickup.</td>
+            </tr>
+            <tr>
+              <td data-label="Item">Porsche Experience Center Leipzig weekday slot</td>
+              <td data-label="When">Mon Sep 20</td>
+              <td data-label="Status"><span class="status-early">Book Early</span></td>
+              <td data-label="Notes">Track driving experience and factory tour. This is one of the two items to lock early.</td>
+            </tr>
+            <tr>
+              <td data-label="Item">Prague hotel</td>
+              <td data-label="When">3 nights · Sep 20–22</td>
+              <td data-label="Status"><span class="status-flex">Book Closer In / Flexible</span></td>
+              <td data-label="Notes">Old Town, Charles Bridge, castle district, relaxed evenings.</td>
+            </tr>
+            <tr>
+              <td data-label="Item">Vienna hotel</td>
+              <td data-label="When">2 nights · Sep 23–24</td>
+              <td data-label="Status"><span class="status-flex">Book Closer In / Flexible</span></td>
+              <td data-label="Notes">Coffeehouse culture, Naschmarkt, wine taverns.</td>
+            </tr>
+            <tr>
+              <td data-label="Item">Croatia hotel</td>
+              <td data-label="When">4 nights · Sep 25–28</td>
+              <td data-label="Status"><span class="status-flex">Book Closer In / Flexible</span></td>
+              <td data-label="Notes">Coastal routing stays flexible around the Cetina River Spring.</td>
+            </tr>
+            <tr>
+              <td data-label="Item">Lake Bled / Slovenia hotel</td>
+              <td data-label="When">1 night · Sep 29</td>
+              <td data-label="Status"><span class="status-flex">Book Closer In / Flexible</span></td>
+              <td data-label="Notes">Alpine stopover on the way back toward Bavaria.</td>
+            </tr>
+            <tr>
+              <td data-label="Item">Munich Oktoberfest hotel</td>
+              <td data-label="When">2 nights · Sep 30–Oct 1</td>
+              <td data-label="Status"><span class="status-early">Book Early</span></td>
+              <td data-label="Notes">The one stay to book early. Oktoberfest runs Sep 18 – Oct 3, 2027; mid-week beats weekend crowds.</td>
+            </tr>
+            <tr>
+              <td data-label="Item">Black Forest hotel</td>
+              <td data-label="When">2 nights · Oct 2–3</td>
+              <td data-label="Status"><span class="status-flex">Book Closer In / Flexible</span></td>
+              <td data-label="Notes">Quiet spa and forest base in the Baden-Baden / Baiersbronn / Triberg area.</td>
+            </tr>
+            <tr>
+              <td data-label="Item">Frankfurt-area hotel</td>
+              <td data-label="When">1 night · Oct 4</td>
+              <td data-label="Status"><span class="status-flex">Book Closer In / Flexible</span></td>
+              <td data-label="Notes">Super-relaxed pre-departure night near FRA.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="days" id="day-by-day" aria-labelledby="days-heading">
+        <h2 id="days-heading">Day by day</h2>
+
+        <article class="day" id="day-1" data-leg="germany">
+          <h3>Outbound, overnight to Berlin</h3>
+          <p class="day-meta">Day 1 · Thursday, September 16 · Departure day</p>
+          <div class="slot"><h4>Morning</h4><p>Leave home for TVC with an unhurried start. Bags stay simple: two large suitcases for the whole loop.</p></div>
+          <div class="slot"><h4>Afternoon</h4><p>Connect at EWR. Keep the airport hours loose, with a lighter lunch and no extra plans.</p></div>
+          <div class="slot"><h4>Evening</h4><p>Overnight Polaris to BER. Gate, seat, and timing live in the United app. Sleep on the way; Berlin begins tomorrow.</p></div>
+        </article>
+
+        <article class="day" id="day-2" data-leg="germany">
+          <h3>Landing and a first Berlin walk</h3>
+          <p class="day-meta">Day 2 · Friday, September 17 · Berlin, night 1</p>
+          <div class="slot"><h4>Morning</h4><p>Arrive Friday morning. Drop bags, shower, and take a slow coffee. No car is needed in Berlin.</p></div>
+          <div class="slot"><h4>Afternoon</h4><p>Nothing before about 11. Then an easy neighborhood walk to settle in, with no packed sightseeing list.</p></div>
+          <div class="slot"><h4>Evening</h4><p>Sunset walk and one proper dinner. Keep the first night gentle after the overnight flight.</p></div>
+        </article>
+
+        <article class="day" id="day-3" data-leg="germany">
+          <h3>Galleries and a long Berlin table</h3>
+          <p class="day-meta">Day 3 · Saturday, September 18 · Berlin, night 2</p>
+          <div class="slot"><h4>Morning</h4><p>Local breakfast, late enough that the day still feels like a weekend.</p></div>
+          <div class="slot"><h4>Afternoon</h4><p>One light culture anchor: a gallery or museum, then unhurried streets. Lunch stays light.</p></div>
+          <div class="slot"><h4>Evening</h4><p>Wine and a proper dinner. No second ticketed plan.</p></div>
+        </article>
+
+        <article class="day" id="day-4" data-leg="germany">
+          <h3>A slower Berlin Sunday</h3>
+          <p class="day-meta">Day 4 · Sunday, September 19 · Berlin, night 3</p>
+          <div class="slot"><h4>Morning</h4><p>Slow coffee and a late breakfast. The weekend is for settling in, not catching up.</p></div>
+          <div class="slot"><h4>Afternoon</h4><p>Another easy walk or a single gallery, at your own pace.</p></div>
+          <div class="slot"><h4>Evening</h4><p>Quiet dinner. Set bags for Monday’s car pickup, still without rushing the night.</p></div>
+        </article>
+
+        <article class="day" id="day-5" data-leg="germany">
+          <h3>Leipzig track day, then Prague</h3>
+          <p class="day-meta">Day 5 · Monday, September 20 · Prague, night 4</p>
+          <div class="slot"><h4>Morning</h4><p>Pick up the rental car in Berlin between 9:00 and 10:00 AM: Sixt domestic one-way BER → FRA, BMW 3 Series Touring or equivalent, closed trunk for two large suitcases. Drive about two hours south to Leipzig.</p></div>
+          <div class="slot"><h4>Afternoon</h4><p>Porsche Experience Center Leipzig for the track driving experience and factory tour. This weekday slot is one of the two bookings to lock early.</p></div>
+          <div class="slot"><h4>Evening</h4><p>Continue about 2.5 hours southeast to Prague. Easy dinner and an early night after the drive.</p></div>
+        </article>
+
+        <article class="day" id="day-6" data-leg="central">
+          <h3>Old Town and the river</h3>
+          <p class="day-meta">Day 6 · Tuesday, September 21 · Prague, night 5</p>
+          <div class="slot"><h4>Morning</h4><p>Local café breakfast.</p></div>
+          <div class="slot"><h4>Afternoon</h4><p>Unhurried Old Town and Charles Bridge wander.</p></div>
+          <div class="slot"><h4>Evening</h4><p>Sunset walk along the Vltava and a proper dinner.</p></div>
+        </article>
+
+        <article class="day" id="day-7" data-leg="central">
+          <h3>Malá Strana and the castle hill</h3>
+          <p class="day-meta">Day 7 · Wednesday, September 22 · Prague, night 6</p>
+          <div class="slot"><h4>Morning</h4><p>Slow coffee in Malá Strana.</p></div>
+          <div class="slot"><h4>Afternoon</h4><p>Castle hill or a Vinohrady stroll, at your own pace.</p></div>
+          <div class="slot"><h4>Evening</h4><p>Wine bar and dinner.</p></div>
+        </article>
+
+        <article class="day" id="day-8" data-leg="central">
+          <h3>South to Vienna</h3>
+          <p class="day-meta">Day 8 · Thursday, September 23 · Vienna, night 7</p>
+          <div class="slot"><h4>Morning</h4><p>Slow Prague breakfast. Leave after about 11 if you like; the scenic drive south to Vienna is about 3.5 hours.</p></div>
+          <div class="slot"><h4>Afternoon</h4><p>Arrive, settle in, and take a coffeehouse pause. No museum marathon on a travel day.</p></div>
+          <div class="slot"><h4>Evening</h4><p>First Vienna dinner, then an easy walk if the light is still good.</p></div>
+        </article>
+
+        <article class="day" id="day-9" data-leg="central">
+          <h3>Coffeehouses, market, and a wine tavern</h3>
+          <p class="day-meta">Day 9 · Friday, September 24 · Vienna, night 8</p>
+          <div class="slot"><h4>Morning</h4><p>A proper Vienna coffeehouse breakfast, with nowhere to be before late morning.</p></div>
+          <div class="slot"><h4>Afternoon</h4><p>Naschmarkt at an easy pace. One light anchor, then time to sit.</p></div>
+          <div class="slot"><h4>Evening</h4><p>Heuriger wine tavern and a relaxed dinner.</p></div>
+        </article>
+
+        <article class="day" id="day-10" data-leg="croatia">
+          <h3>Into Croatia, toward the Cetina</h3>
+          <p class="day-meta">Day 10 · Saturday, September 25 · Croatia, night 9</p>
+          <div class="slot"><h4>Morning</h4><p>Slow start, then drive south into Croatia. The coastal base stays flexible.</p></div>
+          <div class="slot"><h4>Afternoon</h4><p>If the timing is kind, make the Cetina River Spring — the Eye of the Earth — today’s one light anchor. Otherwise save it for a later Croatia day.</p></div>
+          <div class="slot"><h4>Evening</h4><p>Settle near the coast. Sunset walk and a simple dinner.</p></div>
+        </article>
+
+        <article class="day" id="day-11" data-leg="croatia">
+          <h3>Eye of the Earth, or a slow coastal day</h3>
+          <p class="day-meta">Day 11 · Sunday, September 26 · Croatia, night 10</p>
+          <div class="slot"><h4>Morning</h4><p>Local breakfast by the water. No early start unless you both want one.</p></div>
+          <div class="slot"><h4>Afternoon</h4><p>Cetina River Spring if it was not yesterday’s stop; otherwise a relaxed coastal stretch. Split, Šibenik, Zadar, or the Dubrovnik-region coast can all work.</p></div>
+          <div class="slot"><h4>Evening</h4><p>Sunset walk and one proper dinner.</p></div>
+        </article>
+
+        <article class="day" id="day-12" data-leg="croatia">
+          <h3>A quiet Dalmatian day</h3>
+          <p class="day-meta">Day 12 · Monday, September 27 · Croatia, night 11</p>
+          <div class="slot"><h4>Morning</h4><p>Coffee, a swim or a harbor walk, and a late breakfast.</p></div>
+          <div class="slot"><h4>Afternoon</h4><p>Keep the day open. One light outing is enough; lunch stays light.</p></div>
+          <div class="slot"><h4>Evening</h4><p>Coastal sunset and dinner, with no second plan.</p></div>
+        </article>
+
+        <article class="day" id="day-13" data-leg="croatia">
+          <h3>Last easy day on the coast</h3>
+          <p class="day-meta">Day 13 · Tuesday, September 28 · Croatia, night 12</p>
+          <div class="slot"><h4>Morning</h4><p>Slow breakfast. Stay close to the water.</p></div>
+          <div class="slot"><h4>Afternoon</h4><p>A last unhurried wander, then pack without turning it into a travel day.</p></div>
+          <div class="slot"><h4>Evening</h4><p>Early-enough dinner. Tomorrow is the Alpine drive north.</p></div>
+        </article>
+
+        <article class="day" id="day-14" data-leg="croatia">
+          <h3>Alps and Lake Bled</h3>
+          <p class="day-meta">Day 14 · Wednesday, September 29 · Slovenia, night 13</p>
+          <div class="slot"><h4>Morning</h4><p>Leave Croatia after a calm breakfast. The scenic drive north through the Alps is the day’s main movement.</p></div>
+          <div class="slot"><h4>Afternoon</h4><p>Lake Bled, or another quiet Alpine stopover if the road or the weather asks for it. One lakeside walk is enough.</p></div>
+          <div class="slot"><h4>Evening</h4><p>Sunset by the water and a proper dinner. This night exists to break up the return toward Bavaria.</p></div>
+        </article>
+
+        <article class="day" id="day-15" data-leg="bavaria">
+          <h3>Munich, mid-week Oktoberfest</h3>
+          <p class="day-meta">Day 15 · Thursday, September 30 · Munich, night 14</p>
+          <div class="slot"><h4>Morning</h4><p>Slow Slovenian breakfast, then about four hours north to Munich.</p></div>
+          <div class="slot"><h4>Afternoon</h4><p>Arrive, settle into the hotel that was booked early, and take an easy first look at the city. Oktoberfest 2027 runs September 18 – October 3; mid-week is the point.</p></div>
+          <div class="slot"><h4>Evening</h4><p>Oktoberfest at a relaxed pace, or a quieter Munich dinner if the tents feel like too much after the drive.</p></div>
+        </article>
+
+        <article class="day" id="day-16" data-leg="bavaria">
+          <h3>A full, unhurried Munich day</h3>
+          <p class="day-meta">Day 16 · Friday, October 1 · Munich, night 15</p>
+          <div class="slot"><h4>Morning</h4><p>Late breakfast. Nothing booked before about 11.</p></div>
+          <div class="slot"><h4>Afternoon</h4><p>One light anchor: a wander through the Wiesn, or a city walk if you would rather save the tents for evening.</p></div>
+          <div class="slot"><h4>Evening</h4><p>Oktoberfest or a proper Munich dinner. Keep Friday easier than a weekend crowd would allow.</p></div>
+        </article>
+
+        <article class="day" id="day-17" data-leg="bavaria">
+          <h3>West into the Black Forest</h3>
+          <p class="day-meta">Day 17 · Saturday, October 2 · Black Forest, night 16</p>
+          <div class="slot"><h4>Morning</h4><p>Slow Munich breakfast, then the scenic drive west, about three hours.</p></div>
+          <div class="slot"><h4>Afternoon</h4><p>Settle in the Baden-Baden / Baiersbronn / Triberg area. A forest walk or spa hour is the only anchor.</p></div>
+          <div class="slot"><h4>Evening</h4><p>Quiet dinner. The weekend here is for unwinding, not collecting sights.</p></div>
+        </article>
+
+        <article class="day" id="day-18" data-leg="bavaria">
+          <h3>Forest, spa quiet, and an easy afternoon</h3>
+          <p class="day-meta">Day 18 · Sunday, October 3 · Black Forest, night 17</p>
+          <div class="slot"><h4>Morning</h4><p>Local breakfast and a late start.</p></div>
+          <div class="slot"><h4>Afternoon</h4><p>Scenic drive or a woodland walk, then time to sit. Great food matters more than a checklist.</p></div>
+          <div class="slot"><h4>Evening</h4><p>One proper dinner and an early night.</p></div>
+        </article>
+
+        <article class="day" id="day-19" data-leg="bavaria">
+          <h3>Frankfurt area, super-relaxed</h3>
+          <p class="day-meta">Day 19 · Monday, October 4 · Frankfurt area, night 18</p>
+          <div class="slot"><h4>Morning</h4><p>Unhurried Black Forest breakfast. The easy drive north to Frankfurt, Mainz, or the Rheingau is about two hours.</p></div>
+          <div class="slot"><h4>Afternoon</h4><p>Arrive, settle in, and keep the afternoon almost empty. This is the super-relaxed day before the flight home.</p></div>
+          <div class="slot"><h4>Evening</h4><p>Early dinner and an early night before the morning or midday departure.</p></div>
+        </article>
+
+        <article class="day" id="day-20" data-leg="bavaria">
+          <h3>Home via Frankfurt</h3>
+          <p class="day-meta">Day 20 · Tuesday, October 5 · Return day</p>
+          <div class="slot"><h4>Morning</h4><p>Easy breakfast, then return the rental car at FRA. Leave a buffer; this morning is for the airport, not one last sight.</p></div>
+          <div class="slot"><h4>Afternoon</h4><p>Fly FRA → ORD → TVC. Gate and timing live in the United app.</p></div>
+          <div class="slot"><h4>Evening</h4><p>Connect through ORD and continue home to TVC. The trip ends when you are back, not with one more plan.</p></div>
+        </article>
+      </section>
+
+      <footer class="page-foot">
+        <p>Draft for sharing. Hotels stay flexible except Munich Oktoberfest. No confirmation numbers, prices, or booking references belong on this page.</p>
+        <p class="ai-links">Machine-readable: <a href="index.md">this page in Markdown</a> · <a href="AGENTS.md">AGENTS.md</a></p>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
