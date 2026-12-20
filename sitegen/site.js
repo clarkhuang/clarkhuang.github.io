@@ -116,8 +116,9 @@
         if (last > 0 && now >= last && now - last < 15 * 60 * 1000) return;
         window.localStorage.setItem(key, String(now));
       } catch (_) { return; }
+      // A no-cors request must use redirect "follow". Browsers reject any other value before sending.
       fetch(new URL("/healthz", service), {mode: "no-cors", credentials: "omit",
-        referrerPolicy: "no-referrer", cache: "no-store", redirect: "error"}).catch(function () {});
+        referrerPolicy: "no-referrer", cache: "no-store", redirect: "follow"}).catch(function () {});
     }
     if (doc.readyState === "complete") warm();
     else window.addEventListener("load", warm, {once: true});

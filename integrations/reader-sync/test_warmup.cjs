@@ -28,6 +28,8 @@ async function visit(options = {}) {
   const visits = [];
   const fetch = async (url, init) => {
     if (url.pathname.endsWith("reader-endpoints.json")) return {ok: true, json: async () => config};
+    // Browsers reject a no-cors request whose redirect mode is not "follow" before sending it.
+    if (init.mode === "no-cors" && init.redirect !== "follow") throw new TypeError("Failed to fetch");
     visits.push({url: url.href, ...init});
   };
   const window = Object.assign(new EventTarget(), {localStorage: options.local || storage(), sessionStorage: storage(), fetch});
@@ -43,7 +45,7 @@ test("waits for load, makes a single anonymous GET, and isolates staging from pr
   prod.loaded();
   prod.loaded();
   assert.deepEqual(prod.visits, [{url: config.production + "/healthz", mode: "no-cors", credentials: "omit",
-    referrerPolicy: "no-referrer", cache: "no-store", redirect: "error"}]);
+    referrerPolicy: "no-referrer", cache: "no-store", redirect: "follow"}]);
   const next = await visit({local, readyState: "complete"});
   assert.equal(next.visits.length, 0);
   const stage = await visit({local, page: "/staging/about/index.html", readyState: "complete"});
