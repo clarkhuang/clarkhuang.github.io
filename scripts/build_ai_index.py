@@ -54,7 +54,17 @@ def md_url(rel: Path) -> str:
     return f"{SITE}/{rel.as_posix()}"
 
 
+# Every Markdown twin opens with the same pointer to its HTML page and a prompt to copy.
+# Searchers want the page's own words, so leave that preamble out of snippets and vectors.
+TWIN_PREAMBLE = re.compile(
+    r"^HTML page: \S+[ \t]*\n+"
+    r"(?:The HTML version of this page has a [^\n]*\n+(?:>[^\n]*\n+)*)?",
+    re.M,
+)
+
+
 def strip_md(text: str) -> str:
+    text = TWIN_PREAMBLE.sub("", text, count=1)
     text = re.sub(r"```.*?```", " ", text, flags=re.S)
     text = re.sub(r"`([^`]+)`", r"\1", text)
     text = re.sub(r"!\[[^\]]*\]\([^)]+\)", " ", text)
