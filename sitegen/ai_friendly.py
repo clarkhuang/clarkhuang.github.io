@@ -187,6 +187,39 @@ def transcript_md(script_path):
             lines += [text, ""]
     return "\n".join(lines).rstrip() + "\n"
 
+def lesson_transcript_md(site, skey, lesson):
+    """The "## Transcript" section for a lesson: from its scene script, else its published twin."""
+    tr = transcript_md(lesson.get("script"))
+    if not tr:
+        # Render scripts for early recordings only exist on the build machine.
+        twin = os.path.join(site, skey, lesson["slug"], "index.md")
+        if os.path.isfile(twin):
+            with open(twin, encoding="utf-8") as source:
+                prior = re.search(r"^## Transcript$.*?(?=^## |\Z)", source.read(), re.M | re.S)
+            if prior:
+                tr = prior.group()
+    return tr
+
+def lesson_transcript_html(site, skey, lesson):
+    """The same transcript as a closed disclosure for the lesson page. Words are unchanged."""
+    return transcript_section_html(lesson_transcript_md(site, skey, lesson))
+
+def transcript_section_html(tr):
+    """Render a "## Transcript" Markdown section (paragraphs and ### chapter headings) as a disclosure."""
+    parts = []
+    for block in re.split(r"\n\s*\n", tr or ""):
+        block = " ".join(block.split())
+        if not block or block == "## Transcript":
+            continue
+        if block.startswith("### "):
+            parts.append(f"<h3>{html.escape(block[4:], quote=False)}</h3>")
+        else:
+            parts.append(f"<p>{html.escape(block, quote=False)}</p>")
+    if not parts:
+        return ""
+    return ('<details class="transcript-wrap lesson-transcript"><summary>Read the transcript</summary>'
+            '<div class="transcript-body">' + "".join(parts) + "</div></details>")
+
 def mmss(t):
     try:
         t = int(float(t))
@@ -286,15 +319,7 @@ def write_lesson_twins(site, skey, series, lesson):
         bits += ["", f"## {NOTES_TITLE}", ""] + [f"- {n}" for n in lesson["notes"]]
     if link := lesson.get("further_reading"):
         bits += ["", f'[{link["title"]}]({BASE}{link["path"]})']
-    tr = transcript_md(lesson.get("script"))
-    if not tr:
-        # Render scripts for early recordings only exist on the build machine.
-        twin = os.path.join(site, skey, lesson["slug"], "index.md")
-        if os.path.isfile(twin):
-            with open(twin, encoding="utf-8") as source:
-                prior = re.search(r"^## Transcript$.*?(?=^## |\Z)", source.read(), re.M | re.S)
-            if prior:
-                tr = prior.group()
+    tr = lesson_transcript_md(site, skey, lesson)
     if tr:
         bits += ["", tr.rstrip()]
     rel = _related_lessons({**series, "_skey": skey}, lesson)
