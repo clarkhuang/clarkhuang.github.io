@@ -897,6 +897,7 @@ def independent_excerpts(site):
         "software-engineering-301/index.md",
         "software-engineering-301/03-trace-a-request-through-t3-code/index.md",
         "software-engineering-301/computer-use/index.md",
+        "software-engineering-301/models/index.md",
         "software-engineering-401/index.md",
     ]
     for lesson in courses["se401"]["lessons"]:

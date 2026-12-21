@@ -450,6 +450,7 @@ def extra_pages() -> list[dict]:
         Path("mcp/index.md"),
         Path("software-engineering-301/index.md"),
         Path("software-engineering-301/computer-use/index.md"),
+        Path("software-engineering-301/models/index.md"),
         Path("software-engineering-301/orchestrate-assistant-bots/render-job-spec.md"),
         Path("software-engineering-301/01-size-the-model-run-the-first-endpoint/index.md"),
         Path("AGENTS.md"),

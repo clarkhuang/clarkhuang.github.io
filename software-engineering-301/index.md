@@ -38,6 +38,10 @@ Keep the endpoint from Lesson 1 as a control. Lesson 2 uses goose for a job you 
 
 Jump to a lab: [1](#1-size-the-model-before-downloading-it) · [2](#2-build-the-first-endpoint) · [3](#3-put-a-router-in-front-of-the-models) · [4](#4-choose-how-the-minis-cooperate) · [Planned: assistant bots](#planned-lab-orchestrate-assistant-bots-on-the-studio) · [5](#5-give-the-coding-worker-a-finish-line) · [6](#6-produce-one-lesson-people-can-use) · [7](#7-interview-the-author) · [8](#8-meter-a-company-pilot) · [9](#9-rehearse-the-build-and-test-the-update-loop) · [10](#10-build-the-actual-studio--february-2027-field-report). Lab 10 stays reserved for the Studio’s arrival.
 
+## Which local model can replace a paid one?
+
+The [local model chart](https://clarkhuang.github.io/software-engineering-301/models/index.md) compares open-weight models with Claude, GPT, Gemini and Grok on one independent index, snapshot December 20, 2026. It maps each paid model to the best stand-in for a 512 GB Mac Studio and a 48 GB laptop, picks the best local model for each job, and outlines how to test Skydive-style computer use locally.
+
 ## Already running local AI?
 
 Already running models on your own hardware? Tell us what you tried, what broke, and what you would do differently. [Share your field notes](https://github.com/clarkhuang/clarkhuang.github.io/issues/148). Include your hardware, model, runtime and one reproducible result.

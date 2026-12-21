@@ -1,0 +1,102 @@
+{
+  "title": "Which local model can replace a paid one?",
+  "snapshot": "2026-12-20",
+  "summary": "Open-weight models compared with Claude, GPT, Gemini and Grok on one independent index, with the best local pick for each paid model and job, what fits a 512 GB Mac Studio or a 48 GB laptop, and how to approach Skydive-style computer use locally.",
+  "index": {
+    "name": "Artificial Analysis Intelligence Index",
+    "url": "https://artificialanalysis.ai/leaderboards/models",
+    "open_url": "https://artificialanalysis.ai/models/open-source",
+    "note": "Independent composite score, read on 2026-12-20. Each model at its highest reasoning setting. Vendor posts quote other index versions with higher numbers; do not mix them.",
+    "rows": [
+      {"model": "Claude Fable 5.2", "vendor": "Anthropic", "kind": "paid", "score": 62},
+      {"model": "GPT-6.3 Astra", "vendor": "OpenAI", "kind": "paid", "score": 61},
+      {"model": "Gemini 4 Neon", "vendor": "Google", "kind": "paid", "score": 59},
+      {"model": "Claude Opus 5.5", "vendor": "Anthropic", "kind": "paid", "score": 55},
+      {"model": "Gemini 4 Carbon", "vendor": "Google", "kind": "paid", "score": 55},
+      {"model": "Gemini Helium", "vendor": "Google", "kind": "paid", "score": 55},
+      {"model": "GPT-6.2 Sol", "vendor": "OpenAI", "kind": "paid", "score": 54},
+      {"model": "Claude Sonnet 5.5", "vendor": "Anthropic", "kind": "paid", "score": 52},
+      {"model": "Gemini 4 Hydrogen", "vendor": "Google", "kind": "paid", "score": 50},
+      {"model": "GPT-6.1 Terra", "vendor": "OpenAI", "kind": "paid", "score": 47, "note": "runs Skydive"},
+      {"model": "Kimi K3.1 Pro", "vendor": "Moonshot", "kind": "open", "score": 43, "fits": "neither (about 1.4 TB)"},
+      {"model": "DeepSeek V4.1 Flash", "vendor": "DeepSeek", "kind": "open", "score": 38, "fits": "Studio (432 GB at 4-bit)"},
+      {"model": "Mistral 5 Flash", "vendor": "Mistral", "kind": "open", "score": 37, "fits": "Studio (about 211 GB at 4-bit, computed)"},
+      {"model": "Claude Haiku 5.5", "vendor": "Anthropic", "kind": "paid", "score": 34},
+      {"model": "Grok 4.7", "vendor": "xAI", "kind": "paid", "score": 34},
+      {"model": "Mistral 5 Nano", "vendor": "Mistral", "kind": "open", "score": 33, "fits": "Studio (about 48 GB at 4-bit, computed)"},
+      {"model": "Muse Glimmer 1.5 30B", "vendor": "Meta", "kind": "open", "score": 31, "fits": "laptop (about 15 GB at 4-bit)"},
+      {"model": "GLM-5.3-Flash", "vendor": "Z.ai", "kind": "open", "score": 26, "fits": "Studio (about 160 GB at 4-bit, computed)"},
+      {"model": "Qwen4-35B-A3B", "vendor": "Alibaba", "kind": "open", "score": 24, "fits": "laptop (about 18 GB at 4-bit, computed)"}
+    ]
+  },
+  "dropin": [
+    {"paid": "Claude Fable 5.2 · GPT-6.3 Astra · Gemini 4 Neon", "score": "59–62", "studio": "DeepSeek V4.1 Flash (38)", "laptop": "Muse Glimmer 1.5 30B (31)", "verdict": "No local match", "why": "The best open model, Kimi K3.1 Pro, scores 43 and needs about 1.4 TB. Keep these for the hardest reasoning, long agent runs and final review."},
+    {"paid": "Claude Opus 5.5 · Gemini 4 Carbon · Gemini Helium · GPT-6.2 Sol", "score": "54–55", "studio": "DeepSeek V4.1 Flash for terminal coding; Mistral 5 Flash as a lighter all-rounder", "laptop": "Qwen3.8-27B for coding", "verdict": "Partial", "why": "About 16 points behind overall. DeepSeek reports 90.6 on Terminal-Bench 2.1, above the 89.1 it lists for Opus 5.0 (vendor). Use local for drafts and repeatable jobs; route hard steps to the paid model."},
+    {"paid": "Claude Sonnet 5.5 · Gemini 4 Hydrogen · GPT-6.1 Terra", "score": "47–52", "studio": "DeepSeek V4.1 Flash or Mistral 5 Flash", "laptop": "Qwen3.8-27B", "verdict": "Partial", "why": "9 to 14 points behind overall. Close enough for routine coding, summaries and extraction if you check the output against tests."},
+    {"paid": "Claude Haiku 5.5 · Grok 4.7", "score": "34", "studio": "DeepSeek V4.1 Flash (38) or Mistral 5 Flash (37)", "laptop": "Muse Glimmer 1.5 30B (31)", "verdict": "Replace", "why": "Both Studio picks score higher on the same index. Mistral says Nano 'nearly matches Claude Haiku 5.5' (vendor). Local speed, not quality, is the trade-off."},
+    {"paid": "OpenAI Skydive (computer use, runs GPT-6.1 Terra)", "score": "47", "studio": "Qwen3.8-27B in a local agent such as Agent S or Freefall", "laptop": "Qwen3.8-27B (4-bit, about 17 GB)", "verdict": "To be measured", "why": "Qwen reports 84.3 on OSWorld-Verified (vendor, older benchmark). No open tool has a verified live-video loop like Skydive's. See the Skydive section."}
+  ],
+  "jobs": [
+    {"job": "Hardest reasoning that fits the Studio", "pick": "DeepSeek V4.1 Flash", "fits": "Studio, 432 GB at 4-bit (MLX)", "license": "MIT", "evidence": "Index 38, best open model that fits one Mac. Community test: about 6.5 tokens/s on an M3 Ultra.", "watch": "Leaves little memory for anything else."},
+    {"job": "All-rounder with memory to spare", "pick": "Mistral 5 Flash (preview)", "fits": "Studio, about 211 GB at 4-bit (computed)", "license": "Mistral 5 Ecosystem Open-Weight License; hosting for others or companies over $1B revenue need a separate agreement", "evidence": "Index 37. Text and image input, 1M context.", "watch": "Preview released 2026-12-17; little independent testing yet."},
+    {"job": "Agentic terminal coding", "pick": "DeepSeek V4.1 Flash; GLM-5.3 as a text-only alternative", "fits": "Studio (GLM-5.3 about 377 GB at 4-bit, computed)", "license": "MIT; GLM-5.3 license tag is custom", "evidence": "Terminal-Bench 2.1: 90.6 and 88.2 (vendor).", "watch": "Vendors now report different Terminal-Bench versions. Compare like with like."},
+    {"job": "Coding on the laptop", "pick": "Qwen3.8-27B; Devstral Small 2 for pure code edits", "fits": "Laptop (about 17 GB and 12 GB at 4-bit)", "license": "Apache 2.0 (both)", "evidence": "Qwen3.8-27B SWE-bench Pro 61.7; Devstral Small 2 SWE-bench Verified 68.0 (vendor).", "watch": "Devstral Small 2 scores only 22.5 on Terminal-Bench 2, so it is weak at running tools."},
+    {"job": "Computer use", "pick": "Qwen3.8-27B", "fits": "Laptop or Studio", "license": "Apache 2.0", "evidence": "OSWorld-Verified 84.3 (vendor, unverified). Holo4-27B reports 85.2 but is non-commercial (CC-BY-NC-4.0).", "watch": "No independent OSWorld run of any open model."},
+    {"job": "Screen video and images", "pick": "Qwen4-35B-A3B or Gemma 4 26B-A4B", "fits": "Laptop", "license": "Apache 2.0 (both)", "evidence": "Both accept video input with about 3–4B parameters active, so they respond quickly.", "watch": "Lower overall scores (Qwen4-35B-A3B index 24)."},
+    {"job": "Best overall on the laptop", "pick": "Muse Glimmer 1.5 30B", "fits": "Laptop, about 15 GB at 4-bit", "license": "Apache 2.0", "evidence": "Index 31, highest open laptop-sized score on the index.", "watch": "Dense, so slower per token than the 3B-active models."},
+    {"job": "Speech in and out", "pick": "Parakeet or Qwen3-ASR to listen; Kokoro to speak", "fits": "Laptop", "license": "CC-BY-4.0 (Parakeet), Apache 2.0 (Qwen3-ASR, Kokoro)", "evidence": "One open project reports 436 ms from end of speech to first audio on an M1 Max, including a model reply (single source).", "watch": "Run speech separately from the vision model."}
+  ],
+  "families": [
+    {"name": "DeepSeek", "models": "V4.1 Flash (552B backbone, 8–16B active), V4 Pro (1.6T)", "excels": "Agentic coding and terminal work, 1M context, MIT license", "weak": "Huge: V4.1 Flash barely fits 512 GB and runs slowly; V4 Pro fits neither machine", "fits": "Studio (V4.1 Flash only)"},
+    {"name": "Mistral", "models": "5 Flash and 5 Nano (previews), Large 4 (1T), Small 4, Devstral 2, Ministral 3", "excels": "Efficient mixtures of experts; Large 4 led Artificial Analysis cyber tests; Small 4 combines reasoning, vision and coding", "weak": "Large 4 does not fit one 512 GB Mac at 4-bit; newer licenses restrict hosting for others; no computer-use scores published", "fits": "Studio (5 Flash, 5 Nano, Small 4); laptop (Devstral Small 2, Ministral 3)"},
+    {"name": "Qwen (Alibaba)", "models": "Qwen3.8-27B, Qwen4-35B-A3B, Qwen3-Coder-Next", "excels": "Best laptop-sized coding and computer-use scores; video input; Apache 2.0", "weak": "Mostly self-reported scores; the flagship Qwen4 Max is not open", "fits": "Laptop and Studio"},
+    {"name": "Kimi (Moonshot)", "models": "K3.1 Pro (2.8T)", "excels": "Top open model overall (index 43); web research and tool use", "weak": "About 1.4 TB, so it runs on neither machine; custom license", "fits": "Neither"},
+    {"name": "GLM (Z.ai)", "models": "GLM-5.3 (753B), GLM-5.3-Flash (320B)", "excels": "Coding agents; GLM-5.3-Flash is MIT and multimodal", "weak": "GLM-5.3 is text-only and tight on 512 GB; GLM-5.4 weights not released", "fits": "Studio"},
+    {"name": "MiniMax", "models": "M3, M3.1-Flash (about 428B, 23B active)", "excels": "Long-running agent and automation tasks", "weak": "Trails paid models on Terminal-Bench and OSWorld; reported parameter counts conflict", "fits": "Studio"},
+    {"name": "Meta Muse", "models": "Glimmer 1.5 30B, Spark Open (816B)", "excels": "Glimmer is the strongest open laptop model on the index; official quantized builds and Ollama", "weak": "Spark Open needs about 700 GB; its license limits large hosting businesses", "fits": "Laptop (Glimmer)"},
+    {"name": "Gemma (Google)", "models": "Gemma 4 31B, 26B-A4B, 12B", "excels": "Strong math and science for the size; 12B hears audio; Apache 2.0", "weak": "No agentic coding or computer-use scores published", "fits": "Laptop"},
+    {"name": "gpt-oss (OpenAI)", "models": "120b, 20b (August 2025)", "excels": "Adjustable reasoning effort; native 4-bit; tool calling", "weak": "Older; one independent test measured 26% on SWE-bench Verified against 62.4% published", "fits": "Laptop (20b); Studio (120b)"},
+    {"name": "Nemotron (NVIDIA)", "models": "3 Ultra (550B), 3.5 Bolt (74B)", "excels": "Open license and open training data", "weak": "Lower scores than the Chinese labs; Ultra targets data-center GPUs", "fits": "Studio (Bolt)"}
+  ],
+  "tools": [
+    {"name": "Freefall", "controls": "Whole Mac desktop, voice and screen", "local": "Ollama, LM Studio, vLLM; local speech-to-text", "status": "MIT, v0.3.0 (2026-12-17). Not signed by Apple; no OSWorld result.", "url": "https://freefall.run"},
+    {"name": "open-skydive", "controls": "Mac desktop with live voice and screen video", "local": "Says it supports Ollama and Qwen-VL", "status": "Rust project; claims not yet checked", "url": "https://github.com/rikinshah787/open-skydive"},
+    {"name": "Agent S3 / S4 (Simular)", "controls": "macOS, Windows, Linux", "local": "Ollama or vLLM", "status": "Apache 2.0. S3: 72.6% OSWorld best of several runs (vendor).", "url": "https://github.com/simular-ai/Agent-S"},
+    {"name": "Cua (trycua)", "controls": "Mac apps and macOS or Linux virtual machines", "local": "Bring your own model", "status": "Mostly MIT; Lume 0.7.0 (2026-11-06)", "url": "https://github.com/trycua/cua"},
+    {"name": "goose computer controller", "controls": "Mac desktop through accessibility and screenshots", "local": "Ollama, LM Studio", "status": "Used in SE 301 Lesson 2", "url": "https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/"},
+    {"name": "browser-use", "controls": "Browser only", "local": "Ollama through an OpenAI-compatible endpoint", "status": "MIT", "url": "https://github.com/browser-use/browser-use"}
+  ],
+  "skydive": [
+    {"claim": "Sees a live video feed of the whole desktop; voice goes in as audio", "figure": "Confirmed", "source": "OpenAI", "url": "https://openai.com/index/meet-skydive/"},
+    {"claim": "Time per OSWorld 2.1 task", "figure": "About 2 minutes, against 11 for the earlier Computer Use (vendor)", "source": "MacStories", "url": "https://www.macstories.net/stories/openais-skydive-redefines-computer-use-again/"},
+    {"claim": "Frames sent to OpenAI", "figure": "1–4 per second, H.264 at 900 px tall, depending on screen change (unconfirmed)", "source": "AgentConn", "url": "https://agentconn.com/blog/openai-skydive-agent-architecture/"},
+    {"claim": "Frames the model notices", "figure": "About 3–5 per second in a flashed-digit test (unconfirmed)", "source": "Boris Tseitlin", "url": "https://borisagain.substack.com/p/the-future-is-real-time-action-putting"},
+    {"claim": "Accuracy", "figure": "Not published", "source": "", "url": ""}
+  ],
+  "sources": [
+    ["Artificial Analysis leaderboard", "https://artificialanalysis.ai/leaderboards/models"],
+    ["Artificial Analysis open-weight models", "https://artificialanalysis.ai/models/open-source"],
+    ["Arena text leaderboard (2026-12-17)", "https://arena.ai/leaderboard/text"],
+    ["Arena WebDev leaderboard (2026-12-18)", "https://arena.ai/leaderboard/code/webdev"],
+    ["Anthropic model docs", "https://platform.claude.com/docs/en/models/fable-5-2/overview"],
+    ["OpenAI GPT-6.3 Astra", "https://developers.openai.com/api/docs/models/gpt-6.3-astra"],
+    ["Google Gemini 4 Neon model card", "https://deepmind.google/models/model-cards/gemini-4-neon/"],
+    ["xAI models", "https://docs.grok.com/docs/models"],
+    ["DeepSeek V4.1 Flash", "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"],
+    ["Mistral 5", "https://mistral.ai/news/mistral-5"],
+    ["Mistral 5 Flash preview", "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"],
+    ["Mistral Large 4", "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"],
+    ["Qwen3.8-27B", "https://huggingface.co/Qwen/Qwen3.8-27B"],
+    ["Qwen4-35B-A3B", "https://huggingface.co/Qwen/Qwen4-35B-A3B"],
+    ["Kimi K3.1 Pro", "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"],
+    ["GLM-5.3", "https://huggingface.co/zai-org/GLM-5.3"],
+    ["MiniMax-M3.1-Flash", "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash"],
+    ["Muse Glimmer 1.5 30B", "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"],
+    ["Gemma 4 31B", "https://huggingface.co/google/gemma-4-31B-it"],
+    ["gpt-oss paper", "https://arxiv.org/html/2508.10925v1"],
+    ["Independent local coding test (gpt-oss, Devstral)", "https://arxiv.org/pdf/2604.00362"],
+    ["Holo4-27B", "https://huggingface.co/Hcompany/Holo4-27B"],
+    ["OSWorld-Verified self-reported results", "https://llm-stats.com/benchmarks/osworld-verified"],
+    ["DeepSeek V4.1 Flash on a Mac (community)", "https://mlx.app/learn/run-deepseek-v4-1-flash-on-mac"]
+  ]
+}
