@@ -90,7 +90,7 @@
     jumps.forEach(function (button) { button.hidden = !index || !(query || "").trim(); });
     var q = (query || "").trim();
     if (!q) {
-      if (status) status.textContent = index
+      if (status) status.textContent = index || (!loadPromise && !indexError)
         ? "Type a few words. Results stay on this page and link back to the source."
         : (indexError ? "Could not load the search index. Use “Ask your AI” or copy the prompt instead." : "Loading the search index…");
       return;
@@ -244,11 +244,22 @@
 
     refreshPrompt(box);
     renderResults(box, q ? q.value : "");
-    loadIndex().then(function () {
-      renderResults(box, q ? q.value : "");
-    }, function () {
-      renderResults(box, q ? q.value : "");
-    });
+    function warm() {
+      loadIndex().then(function () {
+        renderResults(box, q ? q.value : "");
+      }, function () {
+        renderResults(box, q ? q.value : "");
+      });
+    }
+    // The search page and the ranking lab load the index at once. The compact box on
+    // other pages waits until a reader reaches its field, so a visit that never
+    // searches does not download the index.
+    if (box.hasAttribute("data-ask-book-page") || !q) {
+      warm();
+    } else {
+      box.addEventListener("focusin", warm, {once: true});
+      q.addEventListener("input", warm, {once: true});
+    }
   }
 
   function widgetHTML(compact) {

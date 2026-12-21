@@ -745,3 +745,13 @@ main.lesson .wrap > details:not([class]) > :not(summary){margin-inline:14px;max-
 main.lesson .wrap > details:not([class]) > :last-child:not(summary){margin-bottom:14px}
 main.lesson .wrap > details:not([class]) > summary + *{margin-top:14px}
 @media (forced-colors:active){main.lesson .wrap > details:not([class]) > summary::before{border-color:transparent;border-left-color:CanvasText}}
+
+/* Transcripts on recorded lesson pages: a closed disclosure under the lesson, set to the reading measure. */
+.lesson-transcript{margin-top:32px}
+.lesson-transcript .transcript-body > :is(p,h3){max-width:var(--measure)}
+.lesson-transcript .transcript-body > p{margin:0 0 12px}
+.lesson-transcript .transcript-body > h3{font-size:1rem;margin:20px 0 6px}
+.lesson-transcript .transcript-body > :first-child{margin-top:6px}
+.lesson-transcript .transcript-body > :last-child{margin-bottom:0}
+/* Lesson summaries in course lists and quotations in lesson text keep the reading measure too. */
+.lessons li.vid .sum,main blockquote{max-width:var(--measure)}

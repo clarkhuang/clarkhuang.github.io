@@ -555,6 +555,7 @@ def build():
         </section>
         <aside>{chh}</aside>
       </div>
+      {AF.lesson_transcript_html(SITE, skey, l)}
       {pager}"""
                 sj["lessons"].append({"id": l["id"], "number": l["n"], "title": l["title"], "status": "available",
                     "summary": l["summary"], "rule": l["rule"], "page_url": BASE + url, "video_url": BASE + vpath,
@@ -630,7 +631,8 @@ def build():
         hybrid_link = '<p class="lab-link"><strong>Practical lab</strong> · <a href="/software-engineering-201/hybrid-search/">Build hybrid search with keywords and vectors</a> · 20 min</p>' if skey == "software-engineering-201" else ""
         total = len(s["lessons"]) + len(s["soon"])
         body = f"""      <p class="crumbs"><a href="/">Home</a> / {E(s['title'])}</p>
-      <h1>{E(s['title'])} {status}</h1>
+      <h1>{E(s['title'])}</h1>
+      <p class="h1-status">{status}</p>
       {('<p class="label">' + E(s['subtitle']) + '</p>') if s.get('subtitle') else ''}
       <p class="lede">{E(s['intro'])}</p>
       <div class="rule-line"></div>
@@ -705,7 +707,7 @@ def build():
         </details>
       </section>
       <section aria-labelledby="book-heading">
-        <div class="section-head"><h2 id="book-heading">Silicon Valley C Players</h2><p class="section-note">Free OpenBook preview · Full edition planned for 2027 {book_date_bit}</p></div>
+        <div class="section-head"><h2 id="book-heading">Silicon Valley C Players</h2><p class="section-note">Free OpenBook preview · Full edition planned for 2027{" · " if book_date_bit else ""}{book_date_bit}</p></div>
         <p>In Silicon Valley C Players, fictional career stories lead into the engineering behind this site. Explore the OpenBook preview, then see how to adapt the site for your own project.</p>
         <div class="course-path">
           <a href="/book/"><b>Preview</b><strong>Silicon Valley C Players</strong><span>Watch the video or listen to the audiobook preview</span></a>
