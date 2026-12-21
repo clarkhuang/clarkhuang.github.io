@@ -31,6 +31,9 @@ for series in catalog["series"]:
 sitemap = (root / "sitemap.xml").read_text()
 assert f"{catalog['site']}/about/index.md" in index, "About missing from llms.txt"
 assert f"<loc>{catalog['site']}/about/</loc>" in sitemap, "About missing from sitemap.xml"
+baseline = f"{catalog['site']}/software-engineering-401/01-build-the-baseline/index.md"
+assert baseline in index, "SE 401 optional earlier exercise missing from llms.txt"
+assert f"{catalog['site']}/software-engineering-401/01-build-the-platform-first/index.md" in index, "SE 401 Lesson 1 missing from llms.txt"
 # Public pages and the SE 701 lab dataset must be reachable from both agent catalogs.
 for catalog_name, text in (("llms.txt", index), ("llms-full.txt", full)):
     for path in (

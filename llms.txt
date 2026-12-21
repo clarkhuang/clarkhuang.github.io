@@ -98,6 +98,7 @@ Optional: start with [https://clarkhuang.github.io/AGENTS.md](https://clarkhuang
 
 - [SE 401 · Employee app platform](https://clarkhuang.github.io/software-engineering-401/index.md) · ten video lessons
 - [SE 401 Lesson 1: Build the platform first](https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/index.md) (2:49). How does an employee turn a request into a private app that respects each viewer’s permissions?
+- [SE 401 optional earlier exercise: Build the Baseline](https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/index.md) (1:55). Optional earlier exercise. Current Lesson 1 is [Build the platform first](https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/index.md).
 - [SE 401 Lesson 2: Rehearse provisioning](https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/index.md) (1:52). How do you retry a build without paying twice?
 - [SE 401 Lesson 3: Organize one repository](https://clarkhuang.github.io/software-engineering-401/03-organize-one-repository/index.md) (1:47). Which apps should a single change put at risk?
 - [SE 401 Lesson 4: Encode the rules](https://clarkhuang.github.io/software-engineering-401/04-encode-the-rules/index.md) (1:53). What survives when an employee switches AI tools?

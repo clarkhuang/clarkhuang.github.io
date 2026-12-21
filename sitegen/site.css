@@ -214,6 +214,8 @@ a.btn:hover{filter:brightness(1.08);text-decoration:none}
 .upnext-after{margin:10px 0 34px;font-size:15px;color:var(--dim)}
 .upnext-after a{font-weight:600}
 .upnext-after a::after{content:""}
+.lesson-notice{margin:0 0 18px;max-width:var(--measure);padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:15px;color:var(--dim)}
+.lesson-notice a{font-weight:600}
 .grid2{display:grid;overflow-wrap:anywhere;grid-template-columns:1.4fr 1fr;gap:36px}
 @media (max-width:820px){.grid2{grid-template-columns:1fr}}
 .rulecard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:8px 0 26px;box-shadow:0 1px 0 var(--accent) inset}
