@@ -197,6 +197,7 @@ for i, lab in enumerate(labs, 1):
         body += "</div>"
     index += f"- [{num} · {title}]({num}/) · {clock(duration)}\n"
     links.append(f"- [{num} · {title}]({path}index.md) — {question}")
+links.append(f"- [Fictional day (CSV)]({base}day.csv): synthetic household events for the SE 701 labs")
 total = clock(sum(item["duration_seconds"] for item in series["lessons"]))
 body = "<section data-status-scope>" + body.replace("TOTAL", total) + "</section>"
 (root / "index.md").write_text(index.replace("TOTAL", total))
@@ -217,7 +218,11 @@ for name in ("llms.txt", "llms-full.txt"):
     old = [
         line
         for line in p.read_text().splitlines()
-        if not (line.startswith(("## [SE 701", "- [")) and base in line)
+        if not (
+            (line.startswith("## [SE 701") and base in line)
+            or (line.startswith("- [") and f"{base}" in line and "/index.md)" in line)
+            or (f"{base}day.csv" in line)
+        )
     ]
     p.write_text("\n".join(old).rstrip() + "\n\n" + "\n".join(links) + "\n")
 p = Path("sitemap.xml")

@@ -12,6 +12,10 @@ Optional: start with [https://clarkhuang.github.io/AGENTS.md](https://clarkhuang
 
 - [My learning](https://clarkhuang.github.io/my-learning/index.md): public directory of lessons and chapters; private profile and saved bookmarks open in the reader service.
 - [Change Log](https://clarkhuang.github.io/change-log/index.md): daily, weekly and monthly editorial summaries; [release history JSON](https://clarkhuang.github.io/change-log/history.json)
+- [Change Log · Daily](https://clarkhuang.github.io/change-log/daily/index.md): daily editorial summaries of production updates
+- [Change Log · Weekly](https://clarkhuang.github.io/change-log/weekly/index.md): weekly editorial summaries of production updates
+- [Change Log · Monthly](https://clarkhuang.github.io/change-log/monthly/index.md): monthly editorial summaries of production updates
+- [Change Log · Full Archive](https://clarkhuang.github.io/change-log/archive/index.md): every production update with its public commit
 - [Home](https://clarkhuang.github.io/index.md): about Clark Huang and the series on this site
 - [About this project](https://clarkhuang.github.io/about/index.md): the mission, who the courses are for, what you can use today, and the proposed nonprofit foundation
 - [AGENTS.md](https://clarkhuang.github.io/AGENTS.md): how to navigate and what not to invent
@@ -181,3 +185,4 @@ Project guides: [Architecture diagrams](https://clarkhuang.github.io/software-en
 - [10 · Make privacy a working control](https://clarkhuang.github.io/software-engineering-701/10/index.md) — A guest asks for microphones to be turned off. The dashboard changes to “private.” How would the guest know whether collection actually stopped?
 - [11 · Take the system offline in stages](https://clarkhuang.github.io/software-engineering-701/11/index.md) — A storm interrupts the internet. Then the Studio stops, a sensor loses power and the home controller reboots. Which services can you still demonstrate?
 - [12 · Capstone · Operate the home for one simulated day](https://clarkhuang.github.io/software-engineering-701/12/index.md) — Can a local software factory build an assistant that knows when to act, when to ask and when it has too little evidence?
+- [Fictional day (CSV)](https://clarkhuang.github.io/software-engineering-701/day.csv): synthetic household events for the SE 701 labs
