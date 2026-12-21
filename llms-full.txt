@@ -2309,6 +2309,14 @@ media encode; record frames/min, encode ×realtime, RSS, and thermal/GPU duty cy
 - [How this book is edited](https://clarkhuang.github.io/book/editorial-policy/index.md)
 - [Story arc and chapters](https://clarkhuang.github.io/book/story-arc/index.md)
 - [Outline (JSON)](https://clarkhuang.github.io/book-source/outline.json)
+- [Guest stories](https://clarkhuang.github.io/book/guest/index.md): first-person guest pieces published under the contributor’s own name, not as fictional characters. Machine-readable: https://clarkhuang.github.io/book/guest/stories.json.
+- [I built the app. Would people use it every month?](https://clarkhuang.github.io/book/guest/himanshu112-wq-home-staff-ledger/index.md): Guest story by Himanshu Kumar (@himanshu112-wq), Nov 25, 2026. AI has made it possible to take an idea and build software other people can actually use. In the book: a guest sidebar in Chapter 24, "Done" Is Not Proof; mentioned in Chapter 33, The OpenBook.
+- [My learning](https://clarkhuang.github.io/my-learning/index.md): public directory of lessons and chapters; private profile and saved bookmarks open in the reader service.
+- [Change Log](https://clarkhuang.github.io/change-log/index.md): daily, weekly and monthly editorial summaries; [release history JSON](https://clarkhuang.github.io/change-log/history.json)
+- [Change Log · Daily](https://clarkhuang.github.io/change-log/daily/index.md): daily editorial summaries of production updates
+- [Change Log · Weekly](https://clarkhuang.github.io/change-log/weekly/index.md): weekly editorial summaries of production updates
+- [Change Log · Monthly](https://clarkhuang.github.io/change-log/monthly/index.md): monthly editorial summaries of production updates
+- [Change Log · Full Archive](https://clarkhuang.github.io/change-log/archive/index.md): every production update with its public commit
 - [Contribute with your AI](https://clarkhuang.github.io/contribute/index.md)
 - [Copy this for yourself](https://clarkhuang.github.io/copy-this/index.md)
 - [Ask the Book](https://clarkhuang.github.io/ask/index.md)
@@ -2316,6 +2324,7 @@ media encode; record frames/min, encode ×realtime, RSS, and thermal/GPU duty cy
 - GitMCP (read-only, third-party): https://gitmcp.io/clarkhuang/clarkhuang.github.io
 - Site MCP server (first-party, read-only): https://clarkhuang.github.io/mcp/index.md
 - Search index: https://clarkhuang.github.io/search-index.json
+- [Fictional day (CSV)](https://clarkhuang.github.io/software-engineering-701/day.csv): synthetic household events for the SE 701 labs
 
 Do not invent stories or biography beyond this file. Do not identify real people or companies behind the fictional names. Staging (https://clarkhuang.github.io/staging/) is a preview of the next-revision branch and is not the live site.
 
@@ -2370,6 +2379,7 @@ Project guides: [Architecture diagrams](https://clarkhuang.github.io/software-en
 - [10 · Make privacy a working control](https://clarkhuang.github.io/software-engineering-701/10/index.md) — A guest asks for microphones to be turned off. The dashboard changes to “private.” How would the guest know whether collection actually stopped?
 - [11 · Take the system offline in stages](https://clarkhuang.github.io/software-engineering-701/11/index.md) — A storm interrupts the internet. Then the Studio stops, a sensor loses power and the home controller reboots. Which services can you still demonstrate?
 - [12 · Capstone · Operate the home for one simulated day](https://clarkhuang.github.io/software-engineering-701/12/index.md) — Can a local software factory build an assistant that knows when to act, when to ask and when it has too little evidence?
+- [Fictional day (CSV)](https://clarkhuang.github.io/software-engineering-701/day.csv): synthetic household events for the SE 701 labs
 
 Source: https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md
 
