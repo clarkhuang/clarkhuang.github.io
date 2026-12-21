@@ -166,8 +166,9 @@ for i, lab in enumerate(labs, 1):
     content = f"""<p class="label"><a href="../">SE 701</a> · Lab {num} of 12 · Simulation</p>
 <h1>{escape(title)}</h1><p>{escape(question)}</p>
 <div class="player"><video id="lesson-video" controls playsinline preload="metadata" width="1280" height="720" poster="{v}.jpg" data-lesson-id="{ident}" data-video-version="{version}" aria-label="{escape(title)}"><source src="{v}.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="{v}.vtt" default></video></div>
-<div class="lesson-meta" data-status-scope data-watch-id="{ident}" data-video-version="{version}"><span>{clock(duration)}</span><span data-published="{d}" data-new-at="{stamp}">{label} <span class="badge" data-new hidden>New</span></span><a href="{v}.vtt">English captions</a><a href="{v}.mp4" download>Download video</a></div>
+<div class="lesson-meta" data-status-scope data-watch-id="{ident}" data-video-version="{version}"><span>{clock(duration)}</span><span data-published="{d}" data-new-at="{stamp}">{label} <span class="badge" data-new hidden>New</span></span><a href="{v}.vtt">English captions</a><a href="{v}.mp4" download>Download video</a><span class="watch-state"><span class="badge dim unwatched-badge">Not watched</span><span class="badge watched-badge"><span class="check" aria-hidden="true">✓</span>Watched</span><button type="button" class="linkish" data-toggle-watched="{ident}" data-video-version="{version}" aria-pressed="false" hidden>Mark as watched</button></span><span class="status" role="status" data-status></span></div>
 <p class="resume" data-resume="lesson-video" hidden><button type="button" class="btn" data-go>Resume</button><button type="button" class="linkish" data-dismiss>Start from the beginning</button></p>
+<nav class="film-links" aria-label="Lessons">{markdown.markdown(footer)}</nav>
 <h2>Jump to a scene</h2><ol class="scene-list">{jumps}</ol>
 <details><summary>Read the full transcript</summary>{markdown.markdown(transcript)}</details>
 <h2>Practice</h2>{markdown.markdown(lab.split("\n\n", 2)[2])}
@@ -196,6 +197,7 @@ for i, lab in enumerate(labs, 1):
         body += "</div>"
     index += f"- [{num} · {title}]({num}/) · {clock(duration)}\n"
     links.append(f"- [{num} · {title}]({path}index.md) — {question}")
+links.append(f"- [Fictional day (CSV)]({base}day.csv): synthetic household events for the SE 701 labs")
 total = clock(sum(item["duration_seconds"] for item in series["lessons"]))
 body = "<section data-status-scope>" + body.replace("TOTAL", total) + "</section>"
 (root / "index.md").write_text(index.replace("TOTAL", total))
@@ -216,7 +218,11 @@ for name in ("llms.txt", "llms-full.txt"):
     old = [
         line
         for line in p.read_text().splitlines()
-        if not (line.startswith(("## [SE 701", "- [")) and base in line)
+        if not (
+            (line.startswith("## [SE 701") and base in line)
+            or (line.startswith("- [") and f"{base}" in line and "/index.md)" in line)
+            or (f"{base}day.csv" in line)
+        )
     ]
     p.write_text("\n".join(old).rstrip() + "\n\n" + "\n".join(links) + "\n")
 p = Path("sitemap.xml")

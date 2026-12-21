@@ -2,6 +2,45 @@
 
 One entry per weekly pass. Newest first.
 
+## 2026-12-21 — guest stories, change-log views, My learning, and the SE 701 dataset in the agent catalogs
+
+### What I looked at
+
+- GA4 (production hostname `clarkhuang.github.io`, `/staging/` excluded, America/Detroit): Dec 14–20 had 348 views, 266 active users and 1733s engagement, against Dec 7–13's 151 views, 79 active users and 1258s engagement. Top pages: `/` (35 views, 23 users), `/ask/` (35, 35), SE 301 Lesson 4 (33, 31), AI Tips 01 (18, 17), `/about/` (15, 15, 97s engagement vs 28s the prior week), `/book/` (15, 13), `/software-engineering-601/06/` (8, 8) and `/software-engineering-601/factory.html` (8, 8). `/software-engineering-401/01-build-the-baseline/` drew 12 views / 11 users over Dec 7–20 (11 direct, 1 Bing organic).
+- Agent: compared the 150 URLs in `sitemap.xml` and public course assets against `llms.txt` and `llms-full.txt`. `llms-full.txt` omitted `/book/guest/` (including `/book/guest/himanshu112-wq-home-staff-ledger/`), `/my-learning/`, `/change-log/daily/`, `/change-log/weekly/`, `/change-log/monthly/`, and `/software-engineering-701/day.csv`. `llms.txt` omitted the four extra change-log views and `day.csv`. `check_discovery.py` checked About and the SE 501/601 guides in `llms.txt` only.
+- Content owner: last week's "look at next time" list. The SE 401 baseline page still drew visits; `#348` asks for a Lesson 1 pointer. SE 501 Lesson 4 duration rounding is still open.
+
+`claude -p --model fable` was not available on this machine, so the patches were done without it.
+
+### Scores
+
+This pass recorded the catalog checks rather than a new Impeccable audit.
+
+| Check | Result |
+|---|---|
+| `python3 sitegen/check_site.py .` | checked 173 HTML files, 12951 references: 0 error(s) |
+| `python3 sitegen/check_discovery.py` | failed before the catalog patch (`/change-log/daily/ missing from llms.txt`); after: Validated 94 lessons and 8 courses across 144 public headers and footers. |
+| `python3 sitegen/test_watched_versions.py` | 29 passed, 0 failed |
+| `python3 sitegen/about_state.py --check` | exit 0 |
+| `python3 sitegen/stamp_versions.py --check` | video versions: 0 error(s) |
+
+### What changed
+
+The three issues filed for this pass:
+
+1. [#347](https://github.com/clarkhuang/clarkhuang.github.io/issues/347) — SE 601/701 watched-state controls and SE 701 top lesson nav.
+2. [#348](https://github.com/clarkhuang/clarkhuang.github.io/issues/348) — SE 401 baseline exercise pointer to Lesson 1, and list that page in `llms.txt`.
+3. [#349](https://github.com/clarkhuang/clarkhuang.github.io/issues/349) — this discovery gap, plus `check_discovery.py` hardening.
+
+This change lists the missing public pages and `/software-engineering-701/day.csv` in `llms.txt` and `llms-full.txt`, keeps `sitegen/ai_friendly.py`, `sitegen/guest_stories.py` and `lesson-sources/se701/publish_page.py` in sync, and asserts those URLs in both catalogs. `gen.py` and `scripts/build_ai_index.py` were not run.
+
+### Look at next time
+
+- Verify SE 401 baseline → Lesson 1 click-through after a full week in production.
+- Audit `/ask/` (now the #2 visited page).
+- Check SE 501 Lesson 4 duration rounding (1:46 vs 1:45).
+- Check whether `/software-engineering-601/01/videos/se601-01.mp4` 404 (1 GA4 hit) came from any external or stale relative link.
+
 ## 2026-12-14 — lesson transcripts, agent discovery gaps, book disclaimer measure
 
 ### What I looked at

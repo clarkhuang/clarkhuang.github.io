@@ -52,6 +52,16 @@ def _chapter_llms_lines(site):
     except Exception:
         return []
 
+def _guest_llms_full_lines(site):
+    """Guest-story catalog lines for llms-full.txt."""
+    try:
+        import importlib
+        return importlib.import_module("guest_stories").llms_book_lines(site)
+    except Exception:
+        return [
+            f"- [Guest stories]({BASE}/book/guest/index.md): first-person guest pieces published under the contributor’s own name, not as fictional characters. Machine-readable: {BASE}/book/guest/stories.json.",
+        ]
+
 def dir_of(path):
     """Return the site-relative directory for a generated page, always ending in / except at root ('')."""
     path = path.replace("\\", "/").lstrip("/")
@@ -790,6 +800,10 @@ def write_llms_txt(site, series, extras=None, book_extra_lines=None):
         f"- [Practical lab · Build hybrid search with keywords and vectors]({BASE}/software-engineering-201/hybrid-search/index.md)",
         f"- [My learning]({BASE}/my-learning/index.md): public directory of lessons and chapters; private profile and saved bookmarks open in the reader service.",
         f"- [Change Log]({BASE}/change-log/index.md): daily, weekly and monthly editorial summaries; [release history JSON]({BASE}/change-log/history.json)",
+        f"- [Change Log · Daily]({BASE}/change-log/daily/index.md): daily editorial summaries of production updates",
+        f"- [Change Log · Weekly]({BASE}/change-log/weekly/index.md): weekly editorial summaries of production updates",
+        f"- [Change Log · Monthly]({BASE}/change-log/monthly/index.md): monthly editorial summaries of production updates",
+        f"- [Change Log · Full Archive]({BASE}/change-log/archive/index.md): every production update with its public commit",
         f"- [Home]({BASE}/index.md): about Clark Huang and the series on this site",
         f"- [About this project]({BASE}/about/index.md): the mission, who the courses are for, what you can use today, and the proposed nonprofit foundation",
         f"- [AGENTS.md]({BASE}/AGENTS.md): how to navigate and what not to invent",
@@ -853,6 +867,9 @@ def write_llms_txt(site, series, extras=None, book_extra_lines=None):
         if not line.startswith("- "):
             lines.append("")
         lines.append(line)
+    day_csv = f"{BASE}/software-engineering-701/day.csv"
+    if day_csv not in "\n".join(lines) and os.path.isfile(os.path.join(site, "software-engineering-701", "day.csv")):
+        lines.append(f"- [Fictional day (CSV)]({day_csv}): synthetic household events for the SE 701 labs")
     write(site, "llms.txt", "\n".join(lines) + "\n")
 
 def excerpt_links(text, source):
@@ -976,6 +993,13 @@ def write_llms_full(site, series, intro, back):
         f"- [How this book is edited]({BASE}/book/editorial-policy/index.md)",
         f"- [Story arc and chapters]({BASE}/book/story-arc/index.md)",
         f"- [Outline (JSON)]({BASE}/book-source/outline.json)",
+        *_guest_llms_full_lines(site),
+        f"- [My learning]({BASE}/my-learning/index.md): public directory of lessons and chapters; private profile and saved bookmarks open in the reader service.",
+        f"- [Change Log]({BASE}/change-log/index.md): daily, weekly and monthly editorial summaries; [release history JSON]({BASE}/change-log/history.json)",
+        f"- [Change Log · Daily]({BASE}/change-log/daily/index.md): daily editorial summaries of production updates",
+        f"- [Change Log · Weekly]({BASE}/change-log/weekly/index.md): weekly editorial summaries of production updates",
+        f"- [Change Log · Monthly]({BASE}/change-log/monthly/index.md): monthly editorial summaries of production updates",
+        f"- [Change Log · Full Archive]({BASE}/change-log/archive/index.md): every production update with its public commit",
         f"- [Contribute with your AI]({BASE}/contribute/index.md)",
         f"- [Copy this for yourself]({BASE}/copy-this/index.md)",
         f"- [Ask the Book]({BASE}/ask/index.md)",
@@ -983,6 +1007,7 @@ def write_llms_full(site, series, intro, back):
         f"- GitMCP (read-only, third-party): https://gitmcp.io/clarkhuang/clarkhuang.github.io",
         f"- Site MCP server (first-party, read-only): {BASE}/mcp/index.md",
         f"- Search index: {BASE}/search-index.json",
+        f"- [Fictional day (CSV)]({BASE}/software-engineering-701/day.csv): synthetic household events for the SE 701 labs",
         "",
         "Do not invent stories or biography beyond this file. Do not identify real people or companies behind the fictional names. Staging (https://clarkhuang.github.io/staging/) is a preview of the next-revision branch and is not the live site.",
         "",

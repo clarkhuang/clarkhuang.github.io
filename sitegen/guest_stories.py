@@ -416,6 +416,19 @@ def patch_llms_txt(site: str, stories: list[dict]) -> None:
     path.write_text(text, encoding="utf-8")
 
 
+def patch_llms_full(site: str, stories: list[dict]) -> None:
+    path = Path(site) / "llms-full.txt"
+    if not path.is_file():
+        return
+    text = path.read_text(encoding="utf-8")
+    if "book/guest/index.md" in text:
+        return
+    block = "\n".join(llms_book_lines(site, stories)) + "\n"
+    needle = f"- [Outline (JSON)]({BASE}/book-source/outline.json)\n"
+    text = _insert_after(text, needle, block)
+    path.write_text(text, encoding="utf-8")
+
+
 def link_book_pages(site: str) -> None:
     """Surgically add guest-story links on the existing book pages (no full gen.py)."""
     html_path = Path(site) / "book" / "index.html"
@@ -478,6 +491,7 @@ def main() -> None:
     stories = build_guest_stories(gen.SITE, gen.page, AF.write_prose_twins)
     patch_sitemap(gen.SITE, stories)
     patch_llms_txt(gen.SITE, stories)
+    patch_llms_full(gen.SITE, stories)
     link_book_pages(gen.SITE)
     print(f"Wrote {len(stories)} guest stor{'y' if len(stories) == 1 else 'ies'} under {PAGE_ROOT}/")
 

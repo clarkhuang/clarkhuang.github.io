@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 root = Path(__file__).resolve().parents[1]
 catalog = json.loads((root / "lessons.json").read_text())
 index = (root / "llms.txt").read_text()
+full = (root / "llms-full.txt").read_text()
 identifiers = set()
 for series in catalog["series"]:
     for lesson in series["lessons"]:
@@ -30,6 +31,24 @@ for series in catalog["series"]:
 sitemap = (root / "sitemap.xml").read_text()
 assert f"{catalog['site']}/about/index.md" in index, "About missing from llms.txt"
 assert f"<loc>{catalog['site']}/about/</loc>" in sitemap, "About missing from sitemap.xml"
+baseline = f"{catalog['site']}/software-engineering-401/01-build-the-baseline/index.md"
+assert baseline in index, "SE 401 optional earlier exercise missing from llms.txt"
+assert f"{catalog['site']}/software-engineering-401/01-build-the-platform-first/index.md" in index, "SE 401 Lesson 1 missing from llms.txt"
+# Public pages and the SE 701 lab dataset must be reachable from both agent catalogs.
+for catalog_name, text in (("llms.txt", index), ("llms-full.txt", full)):
+    for path in (
+        "/book/guest/",
+        "/book/guest/index.md",
+        "/book/guest/himanshu112-wq-home-staff-ledger/",
+        "/my-learning/",
+        "/change-log/",
+        "/change-log/daily/",
+        "/change-log/weekly/",
+        "/change-log/monthly/",
+        "/change-log/archive/",
+        "/software-engineering-701/day.csv",
+    ):
+        assert f"{catalog['site']}{path}" in text, f"{path} missing from {catalog_name}"
 for course in ("software-engineering-501", "software-engineering-601"):
     directory = root / course
     assert directory.is_dir(), course
