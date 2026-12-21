@@ -2,6 +2,8 @@
 
 _Software Engineering 401 · Optional exercise_
 
+This is an earlier optional exercise. Continue with [Lesson 1: Build the platform first](https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/index.md).
+
 HTML page: https://clarkhuang.github.io/software-engineering-401/01-build-the-baseline/
 
 The HTML version of this page has a “Use this page with your AI” box at the top. Copy the prompt below into ChatGPT, Claude, Grok, or any other chat tool:
