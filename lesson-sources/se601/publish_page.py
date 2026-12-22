@@ -143,7 +143,7 @@ for i, lab in enumerate(labs):
     )
     rows.append(f"{num}. [{title}]({num}/) · {clock(duration)}")
     cards.append(
-        f'<a href="{num}/" data-lesson-link="{ident}" data-video-version="{version}"><span>{num}</span><strong>{escape(title)}</strong><time>{clock(duration)}</time></a>'
+        f'<a href="{num}/" data-lesson-link="{ident}" data-watch-id="{ident}" data-video-version="{version}"><span>{num}</span><strong>{escape(title)}</strong><time>{clock(duration)}</time></a>'
     )
     transcript = "\n\n".join("### " + t + "\n\n" + s for t, _, s in scenes)
     nav = " · ".join(
@@ -209,7 +209,14 @@ resources = "## Project guides\n\n" + "\n".join(
     f"- [{title}]({key}.md)" for key, title in guides.items()
 )
 resources += "\n\n[SE 301 computer-use lab](/software-engineering-301/computer-use/) · [SE 501 handbook](/software-engineering-501/handbook.md)\n"
-body = html(intro) + '<p><a class="btn" href="01/">Start lesson 1</a></p>'
+# The meter is hidden until site.js counts this browser's watched lessons.
+watched_meter = (
+    f'<div class="meter" data-progress="{",".join(x["id"] for x in series["lessons"])}"'
+    f' data-video-versions="{",".join(x["video_version"] for x in series["lessons"])}" hidden>'
+    f'<progress max="{len(series["lessons"])}" value="0" aria-label="SE 601 lessons watched">0 of {len(series["lessons"])}</progress>'
+    f'<span class="count">0 of {len(series["lessons"])} watched</span></div>'
+)
+body = html(intro) + '<p><a class="btn" href="01/">Start lesson 1</a></p>' + watched_meter
 md = intro
 for title, a, b in [
     ("Build the local agent", 0, 4),

@@ -31,6 +31,12 @@ def publish_overview(root, films):
     setup = "Start with a laptop and simulated devices. You can complete the first pass without buying hardware."
     heading = f"10 video labs · {duration} total · English captions and transcripts"
     md = [f"# SE 501 · {title}", intro, setup, heading, "## Lessons", "\n".join(films["rows"]), "## Project guides"]
+    lessons = films["series"]["lessons"]
+    # The meter is hidden until site.js counts this browser's watched lessons.
+    meter = (f'<div class="meter" data-progress="{",".join(x["id"] for x in lessons)}"'
+             f' data-video-versions="{",".join(x["video_version"] for x in lessons)}" hidden>'
+             f'<progress max="{len(lessons)}" value="0" aria-label="SE 501 lessons watched">0 of {len(lessons)}</progress>'
+             f'<span class="count">0 of {len(lessons)} watched</span></div>')
     groups = []
     for group, links in GUIDES.items():
         md.append("### " + group)
@@ -54,6 +60,7 @@ def publish_overview(root, films):
 <section class="course-lessons" aria-labelledby="lessons">
   <h2 id="lessons">Lessons</h2>
   <p>{heading}</p>
+  {meter}
   <div class="film-index">{"".join(films["cards"])}</div>
   <p class="course-setup">{setup}</p>
 </section>

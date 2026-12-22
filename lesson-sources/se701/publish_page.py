@@ -69,7 +69,7 @@ Use the [SE 501 home](/software-engineering-501/) as the system under test and t
 """
 body = (
     markdown.markdown(intro)
-    + '<p><a class="btn" href="01/">Start lab 1</a> · <a href="day.csv" download>Download the fictional day (CSV)</a></p>'
+    + '<p><a class="btn" href="01/">Start lab 1</a> · <a href="day.csv" download>Download the fictional day (CSV)</a></p>METER'
 )
 index = intro + "\n[Download the fictional day (CSV)](day.csv)\n"
 links = [f"## [SE 701 · Ambient intelligence]({base}index.md)"]
@@ -192,14 +192,21 @@ for i, lab in enumerate(labs, 1):
         ]
         body += f'<h2>{part}</h2><div class="film-index">'
         index += "\n## " + part + "\n\n"
-    body += f'<a href="{num}/" data-lesson-link="{ident}" data-video-version="{version}"><span>{num}</span><strong>{escape(title)}</strong><time>{clock(duration)}</time></a>'
+    body += f'<a href="{num}/" data-lesson-link="{ident}" data-watch-id="{ident}" data-video-version="{version}"><span>{num}</span><strong>{escape(title)}</strong><time>{clock(duration)}</time></a>'
     if i % 4 == 0:
         body += "</div>"
     index += f"- [{num} · {title}]({num}/) · {clock(duration)}\n"
     links.append(f"- [{num} · {title}]({path}index.md) — {question}")
 links.append(f"- [Fictional day (CSV)]({base}day.csv): synthetic household events for the SE 701 labs")
 total = clock(sum(item["duration_seconds"] for item in series["lessons"]))
-body = "<section data-status-scope>" + body.replace("TOTAL", total) + "</section>"
+# The meter is hidden until site.js counts this browser's watched labs.
+watched_meter = (
+    f'<div class="meter" data-progress="{",".join(x["id"] for x in series["lessons"])}"'
+    f' data-video-versions="{",".join(x["video_version"] for x in series["lessons"])}" hidden>'
+    f'<progress max="{len(series["lessons"])}" value="0" aria-label="SE 701 labs watched">0 of {len(series["lessons"])}</progress>'
+    f'<span class="count">0 of {len(series["lessons"])} watched</span></div>'
+)
+body = "<section data-status-scope>" + body.replace("TOTAL", total).replace("METER", watched_meter) + "</section>"
 (root / "index.md").write_text(index.replace("TOTAL", total))
 gen.page(
     str(root / "index.html"),
