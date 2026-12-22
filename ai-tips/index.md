@@ -8,7 +8,7 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 You can start with a task you already know how to check. For a first exercise, give an assistant a sample volunteer schedule with one shift left open. Ask it to name the gap and point to the row that proves it. No coding experience is needed. Each short lesson teaches a habit you can try again on your own work.
 
-26 of 26 lessons available.
+27 of 27 lessons available.
 
 ## Lessons
 
@@ -219,6 +219,14 @@ You ask for a packing and travel plan for a short trip. It comes back with a 6 a
 Published: Dec 19, 2026
 
 **Rule:** Don't let it guess. Read an AI answer against what you actually said, and ask what it assumed. Next time, tell it up front: if a missing fact would change your answer, ask me instead of guessing. Then still read the answer for anything you never said.
+
+### 27. [Show One Good Example](https://clarkhuang.github.io/ai-tips/27-show-one-good-example/index.md) (available)
+
+You ask for a warm, casual reminder for Saturday's park cleanup and get a stiff form letter. Instead of piling on more style adjectives, paste one short note you already sent that sounds like you and ask the AI to match its tone and length with your new facts.
+
+Published: Dec 22, 2026
+
+**Rule:** Show one good example. When tone, format, or length matters, paste one short example you already like, not the whole folder. Scrub any private details, and tell the AI to match it with your new facts.
 
 ## For agents
 
