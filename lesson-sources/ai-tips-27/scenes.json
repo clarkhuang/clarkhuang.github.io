@@ -1,0 +1,50 @@
+[
+  [
+    "Adjectives are vague",
+    "WHAT YOU SEE",
+    "\"Make it warm and casual.\"",
+    "You get a stiff, generic draft",
+    "that doesn't sound like you.",
+    "You ask your AI to write a short note, and you describe the tone with adjectives. The draft can come back stiff and generic. Adjectives are vague, so the AI falls back on its own default voice."
+  ],
+  [
+    "The adjective prompt",
+    "YOU ASK",
+    "Write a warm, casual reminder:",
+    "park cleanup, Saturday,",
+    "9 a.m., West Gate.",
+    "Say you need a reminder for a neighborhood park cleanup. You type: write a warm, casual reminder. Park cleanup, Saturday, nine a.m., West Gate. Warm and casual can mean ten different things."
+  ],
+  [
+    "The generic draft",
+    "IT ANSWERS",
+    "\"Hello everyone! This is a friendly",
+    "reminder that our park cleanup",
+    "is this Saturday at 9 a.m.\"",
+    "It might reply: hello everyone, this is a friendly reminder that our park cleanup is this Saturday at nine a.m. The facts are right. It still sounds like a form letter, and more adjectives can just trade one cliché for another."
+  ],
+  [
+    "Paste one you like",
+    "SHOW, DON'T DESCRIBE",
+    "Match the tone and length of this:",
+    "\"Hey neighbors, quick one.",
+    "Block party's Sunday at 5. Bring a chair.\"",
+    "Instead, find one short note you already sent that sounds like you. Paste it, and add: match the tone and length of this note. Here's the note: hey neighbors, quick one. Block party's Sunday at five. Bring a chair."
+  ],
+  [
+    "One sample carries it",
+    "NOW YOU GET",
+    "\"Hey neighbors, quick one.",
+    "Park cleanup's Saturday at 9,",
+    "West Gate. See you there.\"",
+    "Now you might get: hey neighbors, quick one. Park cleanup's Saturday at nine, West Gate. See you there. One example carried your greeting, your sentence length, and your short closing line, without you naming a single rule."
+  ],
+  [
+    "Show one good example",
+    "THE HABIT",
+    "Paste one short example you like,",
+    "not the whole folder.",
+    "Say: match this, with new facts.",
+    "Show one good example. When tone, format, or length matters, paste one short example you already like, not the whole folder. Scrub any private details, and tell the AI to match it with your new facts. See you in the next tip."
+  ]
+]

@@ -1,10 +1,10 @@
 {
   "model": "potion-8m-en-128-v1",
   "site": "https://clarkhuang.github.io",
-  "generated": "2026-12-21 9:20 PM ET (America/Detroit)",
+  "generated": "2026-12-22T10:15:00-05:00",
   "generated_by": "scripts/build_ai_index.py",
   "note": "Client-side search index for /ask/ and the Ask the Book widget. Each hit should be cited by its url or markdown_url. Story chapters of Silicon Valley C Players are an embellished fictional dramatization narrated by Charlie Hack; do not treat them as facts about real people.",
-  "count": 878,
+  "count": 886,
   "entries": [
     {
       "id": "ai-tips/01",
@@ -2048,6 +2048,96 @@
       "summary": "Don't let it guess",
       "text": "Don't let it guess",
       "embedding": "gfHZ/Tf3AARC4Kvr/y8e0BLi3rYhJh/k5vtY6OwF8wfe+iU4ANExFuHiGhM1Cv8kHjTYKPH66dXtAQQJ9ARUFh4GB7jlDPzz++sqFP3W7fbyJBMCCe0X/B0CC/oX2hcT/g8q//boCyfJ2evSChYg+ec2IecG+RryA/0OOvrUCvA="
+    },
+    {
+      "id": "ai-tips/27",
+      "type": "lesson",
+      "title": "Show One Good Example",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/27-show-one-good-example/",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/27-show-one-good-example/index.md",
+      "summary": "You ask for a warm, casual reminder for Saturday's park cleanup and get a stiff form letter. Instead of piling on more style adjectives, paste one short note you already sent that sounds like you and ask the AI to match its tone and length with your new facts.",
+      "rule": "Show one good example. When tone, format, or length matters, paste one short example you already like, not the whole folder. Scrub any private details, and tell the AI to match it with your new facts.",
+      "status": "available",
+      "text": "Show One Good Example You ask for a warm, casual reminder for Saturday's park cleanup and get a stiff form letter. Instead of piling on more style adjectives, paste one short note you already sent that sounds like you and ask the AI to match its tone and length with your new facts. Show one good example. When tone, format, or length matters, paste one short example you already like, not the whole folder. Scrub any private details, and tell the AI to match it with your new facts. You ask your AI to write a short note, and you describe the tone with adjectives. The draft can come back stiff and generic. Adjectives are vague, so the AI falls back on its own default voice. Say you need a reminder for a neighborhood park cleanup. You type: write a warm, casual reminder. Park cleanup, Saturday, nine a.m., West Gate. Warm and casual can mean ten different things. It might reply: hello everyone, this is a friendly reminder that our park cleanup is this Saturday at nine a.m. The facts are right. It still sounds like a form letter, and more adjectives can just trade one cliché for another. Instead, find one short note you already sent that sounds like you. Paste it, and add: match the tone and length of this note. Here's the note: hey neighbors, quick one. Block party's Sunday at five. Bring a chair. Now you might get: hey neighbors, quick one. Park cleanup's Saturday at nine, West Gate. See you there. One example carried your greeting, your sentence length, and your short closing line, without you naming a single rule. Show one good example. When tone, format, or length matters, paste one short example you already like, not the whole folder. Scrub any private details, and tell the AI to match it with your new facts. See you in the next tip.",
+      "embedding": "gSWj9Asv0ZdT7O/KDA4Z5iL3//Qc+ibt2iYbAfYj7PsO7uAfAgsW/w7sEgce2zfsAiQr7yH9GgLmDPlDPeQTHPMEJOoMBh7zJ+X0BgUE0Sfh5BjfKSIhLf/TKDIn8vfcMf4NFykAP+vOGsr2/Azw6RQv9wbqE9HQ9/sLAwHZFPA="
+    },
+    {
+      "id": "ai-tips/27/transcript",
+      "type": "transcript",
+      "title": "Show One Good Example (transcript)",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/27-show-one-good-example/",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/27-show-one-good-example/index.md",
+      "summary": "Full lesson transcript.",
+      "text": "You ask your AI to write a short note, and you describe the tone with adjectives. The draft can come back stiff and generic. Adjectives are vague, so the AI falls back on its own default voice. Say you need a reminder for a neighborhood park cleanup. You type: write a warm, casual reminder. Park cleanup, Saturday, nine a.m., West Gate. Warm and casual can mean ten different things. It might reply: hello everyone, this is a friendly reminder that our park cleanup is this Saturday at nine a.m. The facts are right. It still sounds like a form letter, and more adjectives can just trade one cliché for another. Instead, find one short note you already sent that sounds like you. Paste it, and add: match the tone and length of this note. Here's the note: hey neighbors, quick one. Block party's Sunday at five. Bring a chair. Now you might get: hey neighbors, quick one. Park cleanup's Saturday at nine, West Gate. See you there. One example carried your greeting, your sentence length, and your short closing line, without you naming a single rule. Show one good example. When tone, format, or length matters, paste one short example you already like, not the whole folder. Scrub any private details, and tell the AI to match it with your new facts. See you in the next tip.",
+      "embedding": "gVGXBRUxv6wn9uq/5k0G6v2+8wYh8C7xtC8eH+pT7/k1zstUABEhAPrRC/vw7Rn8DThO5AznHxf15gU/MAIFB9HwLvIP9BUAT+ob3dwCz0Ho7BbhNScPQwe3OD4hDdi+CxEREzYIQ+HH6sP7DhLw5iRD+9vyENLm++vzARfiGPI="
+    },
+    {
+      "id": "ai-tips/27/scene-1",
+      "type": "scene",
+      "title": "Show One Good Example: Adjectives are vague",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/27-show-one-good-example/#t=0",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/27-show-one-good-example/index.md",
+      "summary": "Adjectives are vague",
+      "text": "Adjectives are vague",
+      "embedding": "gcy68PPuxa4pABn75NTjAu3z1t9GBywex1ll3PPjASrz9Qoa9AQWzu7VDCYF6uHT5jsjFt8NDRQVBPssONwDDhslGu/i8+zuAt8CEQkT7CQn0xL/IwIXSuEFJ3k7vfDaIPniNiQjH+rhA+IEDgPk+yYB/iT6J+DoIdzXFeHwH+g="
+    },
+    {
+      "id": "ai-tips/27/scene-2",
+      "type": "scene",
+      "title": "Show One Good Example: The adjective prompt",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/27-show-one-good-example/#t=12",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/27-show-one-good-example/index.md",
+      "summary": "The adjective prompt",
+      "text": "The adjective prompt",
+      "embedding": "sdaB8fcJywTZ3wO+Bib5A/m/OusV+REA0iQOBCUi9QL3JrUwBu8V6R3cEQUS8urP7DUy9h3fFesBCysMGt8n4eAWHNoV+vH1APEJMfEm/iT45wfkIiEXRgoGGSwaHRHVDCL2FwwLUOvj4wsBKlf49Rn18RsDCdwHCQf8+RLv+hM="
+    },
+    {
+      "id": "ai-tips/27/scene-3",
+      "type": "scene",
+      "title": "Show One Good Example: The generic draft",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/27-show-one-good-example/#t=26",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/27-show-one-good-example/index.md",
+      "summary": "The generic draft",
+      "text": "The generic draft",
+      "embedding": "G0bwgRzWy9M/6Nby5SYZvta9tZj4v0kGuE7fCy31+O7+Jun44Eoc2Qcz6N8ntQ+u9ypaGBvd+REv9S8wOM//FNUGJSkd5QP+CAb2GyoP6xYi+Avn2PwPPBTPKEcE3dK5A/vfNC8NJ+/TCtgH694h4AhE8E7DAqoSGSA57u7j9BQ="
+    },
+    {
+      "id": "ai-tips/27/scene-4",
+      "type": "scene",
+      "title": "Show One Good Example: Paste one you like",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/27-show-one-good-example/#t=41",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/27-show-one-good-example/index.md",
+      "summary": "Paste one you like",
+      "text": "Paste one you like",
+      "embedding": "gZvT/dYSssdQ0BrFCyEi+N8L1wMMxvsc0hIl3igf3RHpBsz5BxwP6gv+JjEK5jfy8Bsg5Qb2A+/oDQg5IPvCMu0pHdfhHhUc//bjHA4Y/Tcb5hHYJNgnNezVG1gJ5AatCN3DLRECIuj08NwYB+fJ+y4p7/8B77LaDvkMCADrCPU="
+    },
+    {
+      "id": "ai-tips/27/scene-5",
+      "type": "scene",
+      "title": "Show One Good Example: One sample carries it",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/27-show-one-good-example/#t=55",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/27-show-one-good-example/index.md",
+      "summary": "One sample carries it",
+      "text": "One sample carries it",
+      "embedding": "0BDxC/wptMkzzubZHv9lGtvSydAK2u4GkxBS8RQPFQzSBKUBNwz+9fU6Pij8wyn631Es/BEMIuQ+9DlvEeX2HOZF+fOz38kfAPIPEiZS2kEg8OHeLA8iWQPYLFMp3s6BAuC4JvseCOfi6uwZ/dgAJlozBdDw/MK+Ph8ONB71+f8="
+    },
+    {
+      "id": "ai-tips/27/scene-6",
+      "type": "scene",
+      "title": "Show One Good Example: Show one good example",
+      "series": "AI Tips",
+      "url": "https://clarkhuang.github.io/ai-tips/27-show-one-good-example/#t=70",
+      "markdown_url": "https://clarkhuang.github.io/ai-tips/27-show-one-good-example/index.md",
+      "summary": "Show one good example",
+      "text": "Show one good example",
+      "embedding": "xACqCAodg9I19d+/BxgeLND0zK0g2zLhuhdG3xEv3xDT5bIc9uMV+isEST397/nezmlO+xcYMv0b2hBhNtDJHM0tRdbT+/AB8PrjFQ8Q4H8t5QLRVyg+ewrGLXgX0+aKAbfTIy4UN+XMH9D88w/5FHBl9gISCLjZWhEQIP7r+Qw="
     },
     {
       "id": "se101/01",
