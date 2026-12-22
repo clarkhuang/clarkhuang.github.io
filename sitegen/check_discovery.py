@@ -82,4 +82,19 @@ for page in root.rglob("*.html"):
 home = (root / "index.html").read_text().split('aria-labelledby="series-heading"',1)[1].split('</section>',1)[0]
 for course in courses:
     assert f'href="{course}"' in home, course
-print(f"Validated {len(identifiers)} lessons and {len(courses)} courses across {checked} public headers and footers.")
+legal = (
+    '<a href="/book/editorial-policy/#analytics">Privacy note</a> · '
+    '<a href="https://clarkbot.ai/privacy">Privacy Policy</a> · '
+    '<a href="https://clarkbot.ai/terms">Terms &amp; Conditions</a>.'
+)
+footers = 0
+for page in root.rglob("*.html"):
+    if page.relative_to(root).parts[0] in {"admin", "integrations", "lesson-sources", ".git", "node_modules"}:
+        continue
+    text = page.read_text()
+    if '<footer class="site-footer">' not in text:
+        continue
+    footers += 1
+    fine = text.split('<div class="footer-fine">', 1)[1].split("</div>", 1)[0]
+    assert legal in fine, page
+print(f"Validated {len(identifiers)} lessons and {len(courses)} courses across {checked} public headers and {footers} footers.")
