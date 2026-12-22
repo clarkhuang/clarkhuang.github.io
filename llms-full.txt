@@ -638,6 +638,8 @@ Index: https://clarkhuang.github.io/ai-tips/index.md
   - Rule: A search is not a source. When an AI says it searched, treat that as a claim. Open the link and find the sentence yourself. If there's no link, ask for one. If the page doesn't say what it claimed, the answer is still unverified, even if it searched.
 - Lesson 26: [Don't Let It Guess](https://clarkhuang.github.io/ai-tips/26-dont-let-it-guess/index.md) (published Dec 19, 2026) — You ask for a packing and travel plan for a short trip. It comes back with a 6 a.m. flight, a hotel check-in, and rain gear, none of which you mentioned. Read the answer against what you actually said, ask what it assumed, and next time tell it to ask you when a missing fact would change the answer.
   - Rule: Don't let it guess. Read an AI answer against what you actually said, and ask what it assumed. Next time, tell it up front: if a missing fact would change your answer, ask me instead of guessing. Then still read the answer for anything you never said.
+- Lesson 27: [Show One Good Example](https://clarkhuang.github.io/ai-tips/27-show-one-good-example/index.md) (published Dec 22, 2026) — You ask for a warm, casual reminder for Saturday's park cleanup and get a stiff form letter. Instead of piling on more style adjectives, paste one short note you already sent that sounds like you and ask the AI to match its tone and length with your new facts.
+  - Rule: Show one good example. When tone, format, or length matters, paste one short example you already like, not the whole folder. Scrub any private details, and tell the AI to match it with your new facts.
 
 ### Software Engineering 101
 
