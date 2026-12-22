@@ -87,7 +87,8 @@
           <label for="ask-book-q">Your question</label>
           <input type="search" id="ask-book-q" name="q" data-ask-q placeholder="Try “How do I run AI offline?”" autocomplete="off" enterkeyhint="search">
         </form>
-        <p class="ask-book-status" data-ask-status role="status">Loading the search index…</p>
+        <p class="ask-book-status" data-ask-status role="status"></p>
+        <noscript><p class="ask-book-status">Search runs in your browser and needs JavaScript. Without it, browse the <a href="/">courses</a> or read the <a href="/llms-full.txt">full site text</a>.</p></noscript>
         <ul class="ask-book-results" data-ask-results></ul>
         <p class="label">Ask your AI</p>
         <p class="ask-book-note" id="ask-sharing">Choosing a service shares your question and the prompt with it. The service may run the prompt immediately. To edit it first, copy the prompt and paste it into your AI tool.</p>

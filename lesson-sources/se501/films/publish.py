@@ -35,7 +35,7 @@ for num,lesson in films.items():
     rule=lesson['scenes'][-1][-1]
     series['lessons'].append(dict(id=ident,number=n,title=title,status='available',summary=question,rule=rule,page_url=base+num+'/',video_url=gen.BASE+v+'.mp4',video_version=version,watched_key=ident+'@'+version,poster_url=gen.BASE+v+'.jpg',markdown_url=base+num+'/index.md',agents_url=base+num+'/AGENTS.md',duration_seconds=round(duration,2),published=d,chapters=chapters,captions_url=gen.BASE+v+'.vtt',source_url='https://github.com/clarkhuang/clarkhuang.github.io/tree/main/lesson-sources/se501/films'))
     rows.append(f'{num}. [{title}]({num}/) · {clock(duration)}')
-    cards.append(f'<a href="{num}/" data-lesson-link="{ident}" data-video-version="{version}"><span>{num}</span><strong>{escape(title)}</strong><time>{clock(duration)}</time></a>')
+    cards.append(f'<a href="{num}/" data-lesson-link="{ident}" data-watch-id="{ident}" data-video-version="{version}"><span>{num}</span><strong>{escape(title)}</strong><time>{clock(duration)}</time></a>')
     transcript='\n\n'.join('### '+t+'\n\n'+s for t,_,_,s in lesson['scenes'])
     practice=labs[n-1][1].strip().replace('](network-lab.md)','](../network-lab.md)').replace('](phone.md)','](../phone.md)').replace('](architecture.md','](../architecture.md')
     nav=' · '.join(([f'[Previous lesson](../{n-1:02}/)'] if n>1 else [])+['[Course](../)']+([f'[Next lesson](../{n+1:02}/)'] if n<10 else ['[Architecture](../architecture.md)']))
@@ -49,7 +49,7 @@ for num,lesson in films.items():
     body=f"""<p class="label"><a href="../">Software Engineering 501</a> / Lesson {num} of 10</p>
 <h1>{escape(title)}</h1><p>{escape(question)}</p>
 <div class="player"><video id="lesson-video" controls playsinline preload="metadata" width="1280" height="720" poster="{v}.jpg" data-lesson-id="{ident}" data-video-version="{version}" aria-label="{escape(title)}"><source src="{v}.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="{v}.vtt" default></video></div>
-<div class="lesson-meta" data-status-scope data-watch-id="{ident}" data-video-version="{version}"><span>{clock(duration)}</span><span data-published="{d}" data-new-at="{stamp}">Published December 13, 2026 <span class="badge" data-new hidden>New</span></span><a href="{v}.vtt">English captions</a></div>
+<div class="lesson-meta" data-status-scope data-watch-id="{ident}" data-video-version="{version}"><span>{clock(duration)}</span><span data-published="{d}" data-new-at="{stamp}">Published December 13, 2026 <span class="badge" data-new hidden>New</span></span><a href="{v}.vtt">English captions</a><span class="watch-state"><span class="badge dim unwatched-badge">Not watched</span><span class="badge watched-badge"><span class="check" aria-hidden="true">✓</span>Watched</span><button type="button" class="linkish" data-toggle-watched="{ident}" data-video-version="{version}" aria-pressed="false" hidden>Mark as watched</button></span><span class="status" role="status" data-status></span></div>
 <p class="resume" data-resume="lesson-video" hidden><button type="button" class="btn" data-go>Resume</button><button type="button" class="linkish" data-dismiss>Start from the beginning</button></p>
 <nav class="film-links" aria-label="Lessons">{html(nav)}</nav>
 <h2>Jump to a scene</h2><ol class="scene-list">{links}</ol>

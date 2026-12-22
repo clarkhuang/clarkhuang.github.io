@@ -392,6 +392,7 @@ main code{overflow-wrap:anywhere}
 main pre{max-width:100%;overflow-x:auto}
 main pre code{overflow-wrap:normal}
 .reset,.linkish{min-height:24px;padding:2px 0}
+@media(max-width:760px){.watch-state .linkish,.panel .reset{min-height:44px;display:inline-flex;align-items:center}}
 .lesson-meta a{display:inline-block;padding:2px 0}
 
 /* footer: link columns on top, fine print below */
@@ -598,6 +599,13 @@ main > article.container > :is(p,ul,ol),
 .film-index a{display:grid;grid-template-columns:2ch 1fr auto;align-items:center;gap:14px;min-height:64px;padding:12px 4px;border-block-start:1px solid var(--line);color:var(--text);line-height:1.35}
 .film-index time{font-variant-numeric:tabular-nums}
 .film-index a:hover,.course-path a:hover{background:var(--hover);color:var(--accent)}
+/* A lesson marked watched on its own page keeps that mark in the course list. */
+.film-index a.is-watched strong::after{content:"Watched";display:block;margin-top:4px;font:700 12px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.learning-count{margin-inline-start:10px;font:400 13px var(--sans);color:var(--dimmer)}
+.learning-count.done{color:var(--accent)}
+li.is-watched[data-watch-id]>.muted::after{content:" · Watched";color:var(--accent);font-weight:600}
+.course-lessons .meter{margin:14px 0 6px}
+.lesson .container>.meter,.lesson section>.meter{margin:16px 0 24px}
 .film-links{display:flex;align-items:center;min-height:48px}
 .scene-list{columns:2;column-gap:36px}
 .scene-list li{break-inside:avoid}
