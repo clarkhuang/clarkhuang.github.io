@@ -593,6 +593,12 @@
       if (count) count.textContent = (n && n === ids.length) ? "All " + n + " watched ✓" : n + " of " + ids.length + " watched";
       el.classList.toggle("done", n > 0 && n === ids.length);
       el.hidden = false;
+      // A course card that says "Start watching" follows the count beside it.
+      var cta = el.parentNode ? el.parentNode.querySelector(".card-cta") : null;
+      if (cta && !cta.hasAttribute("data-cta")) cta.setAttribute("data-cta", cta.textContent);
+      if (cta && cta.getAttribute("data-cta") === "Start watching") {
+        cta.textContent = !n ? "Start watching" : n === ids.length ? "Watch again" : "Continue watching";
+      }
     });
     // "Up next": reveal the first lesson link in the list that has not been watched yet.
     $$("[data-next]").forEach(function (el) {
@@ -745,10 +751,13 @@
     var lesson = /\/(ai-tips|software-engineering-\d+)\/[0-9]/.test(path);
     if (!lesson) return;
     if (doc.querySelector("script[src$='ask-book.js']")) return;
-    var link = doc.createElement("link");
-    link.rel = "stylesheet";
-    link.href = "/assets/ask-book.css";
-    doc.head.appendChild(link);
+    // Generated lesson pages already link the widget's stylesheet.
+    if (!doc.querySelector("link[href$='ask-book.css']")) {
+      var link = doc.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "/assets/ask-book.css";
+      doc.head.appendChild(link);
+    }
     var s = doc.createElement("script");
     s.src = "/assets/ask-book.js";
     s.defer = true;

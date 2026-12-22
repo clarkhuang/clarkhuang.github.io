@@ -43,14 +43,21 @@ def render():
           'Sign-ins are counted in Google Analytics with an anonymous ID, never your GitHub handle.',
           '## Browse courses and book chapters']
     def group(title, entries):
-        html.append(f'<details><summary>{escape(title)} ({len(entries)})</summary><ul>')
+        # Videos carry "<lesson id>@<version>" keys. site.js marks the watched ones and counts them per course.
+        keys = [key.split("@") for *_, key, _ in entries if key]
+        count = (f' <span class="learning-count" data-progress="{escape(",".join(k[0] for k in keys), quote=True)}"'
+                 f' data-video-versions="{escape(",".join(k[1] for k in keys), quote=True)}" hidden>'
+                 f'<span class="count">0 of {len(keys)} watched</span></span>') if keys else ""
+        html.append(f'<details><summary>{escape(title)} ({len(entries)}){count}</summary><ul>')
         md.append("### " + title)
         for label, url, markdown_url, key, duration in entries:
             href = path(url)
             attr = f' data-local-key="{escape(key, quote=True)}"' if key else ""
+            watch = (f' data-watch-id="{escape(key.split("@")[0], quote=True)}"'
+                     f' data-video-version="{escape(key.split("@")[1], quote=True)}"') if key else ""
             timing = gen.mmss(duration) if duration is not None else ""
             suffix = f' <span class="muted">({timing})</span>' if timing else ""
-            html.append(f'<li><a href="{escape(href, quote=True)}"{attr}>{escape(label)}</a>{suffix}</li>')
+            html.append(f'<li{watch}><a href="{escape(href, quote=True)}"{attr}>{escape(label)}</a>{suffix}</li>')
             md.append(f'- [{label}]({markdown_url})' + (f' ({timing})' if timing else ""))
         html.append('</ul></details>')
     for series in catalog("lessons.json")["series"]:

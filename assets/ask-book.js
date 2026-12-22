@@ -115,7 +115,8 @@
     if (status) {
       status.textContent = label + " · " + (hits.length
         ? (hits.length < total ? hits.length + " of " : "") + total + (total === 1 ? " result" : " results") + " on this site."
-        : "No matches. Try a product name or a shorter phrase.");
+        : (q.length < 3 ? "No matches yet. Type a few more letters."
+          : "No matches. Try a product name or a shorter phrase."));
     }
     var terms = api.terms(q);
     hits.forEach(function (hit) {
