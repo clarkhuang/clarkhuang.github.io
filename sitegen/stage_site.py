@@ -17,7 +17,7 @@ from pathlib import Path
 PREFIX = "/staging"
 PROD = "https://clarkhuang.github.io"
 BANNER_STYLE = (
-    "position:sticky;top:0;z-index:9999;background:#3b1d08;color:#fff7e8;"
+    "position:sticky;top:0;z-index:9999;box-sizing:border-box;min-height:42px;background:#3b1d08;color:#fff7e8;"
     "text-align:center;padding:10px 16px;font:600 14px/1.4 IBM Plex Sans,system-ui,sans-serif;"
     "border-bottom:2px solid #d6944e"
 )
@@ -28,6 +28,8 @@ BANNER = (
     "</div>"
 )
 NOINDEX = '<meta name="robots" content="noindex, nofollow">'
+# The desktop site header is sticky too. Park it under the one-line banner so the banner does not cover it.
+HEADER_OFFSET = '<style id="staging-header-offset">@media (min-width:1025px){.site-header{top:42px}main [id]{scroll-margin-top:calc(7rem + 42px)}}</style>'
 
 # href="/foo", src='/foo', poster="/foo", action="/foo", content="/foo" (but not //)
 ATTR_RE = re.compile(
@@ -60,7 +62,8 @@ def rewrite_text(text: str, is_css: bool = False) -> str:
         text = CSS_URL_RE.sub(css, text)
 
     def absurl(m):
-        path = m.group(1) or "/"
+        # A bare origin stays bare, so script code that appends "/llms.txt" gets one slash.
+        path = m.group(1) or ""
         if path.startswith("/staging"):
             return PROD + path
         return PROD + PREFIX + path
@@ -80,6 +83,8 @@ def inject_html(html: str) -> str:
             html = re.sub(r"(<head[^>]*>)", r"\1\n    " + NOINDEX, html, count=1, flags=re.I)
         else:
             html = NOINDEX + html
+    if "staging-header-offset" not in html and 'class="site-header"' in html:
+        html = re.sub(r"(</head>)", HEADER_OFFSET + r"\n\1", html, count=1, flags=re.I)
     return html
 
 

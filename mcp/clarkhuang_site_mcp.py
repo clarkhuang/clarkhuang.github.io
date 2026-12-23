@@ -30,7 +30,7 @@ import json, os, re, sys, urllib.request, urllib.parse, urllib.error
 PROD = "https://clarkhuang.github.io"
 REPO = "clarkhuang/clarkhuang.github.io"
 BASE = os.environ.get("CLARKHUANG_SITE", PROD).rstrip("/")
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"]
 UA = "clarkhuang-site-mcp/" + VERSION
 _cache = {}
@@ -221,15 +221,28 @@ def t_check_lesson_media(a):
 
 
 def t_get_page(a):
-    p = a["url_or_path"].strip()
+    p = a["url_or_path"].strip().split("#", 1)[0].split("?", 1)[0]
     if p.startswith(PROD):
         p = p[len(PROD):]
     if not p.startswith("/"):
         p = "/" + p
-    if p.endswith(".html"):
-        p = p[:-len("index.html")] if p.endswith("index.html") else p
+    if p.endswith("index.html"):
+        p = p[:-len("index.html")]
     if p.endswith("/"):
-        p += "index.md"
+        return fetch(PROD + p + "index.md")
+    name = p.rsplit("/", 1)[-1]
+    if "." not in name:
+        # '/about' names the same page as '/about/'.
+        try:
+            return fetch(PROD + p + "/index.md")
+        except Exception:
+            return fetch(PROD + p)
+    if name.endswith(".html"):
+        # Pages such as /software-engineering-501/build.html keep a twin at build.md.
+        try:
+            return fetch(PROD + p[:-len(".html")] + ".md")
+        except Exception:
+            return fetch(PROD + p)
     return fetch(PROD + p)
 
 
