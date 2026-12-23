@@ -34,7 +34,7 @@ Trace one feature across a whole system. Decide who sets the rule, how the parts
 
 ### [Software Engineering 301: Run Your Own AI Studio](https://clarkhuang.github.io/software-engineering-301/index.md)
 
-Three videos cover local inference, Goose and supervised agent routing.
+Four videos cover local inference, Goose, supervised agent routing and connecting coding harnesses.
 
 ### [Software Engineering 401: Build it, run it, hand it off](https://clarkhuang.github.io/software-engineering-401/index.md)
 
