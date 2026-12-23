@@ -7,7 +7,7 @@
       "title": "clarkhuang.github.io site MCP server",
       "firstParty": true,
       "readOnly": true,
-      "version": "1.1.1",
+      "version": "1.1.2",
       "description": "Read-only tools over the site's public files: lessons, transcripts, chapters, captions, media checks, watched-progress keys, hybrid search, and contributor-style issue drafts (never files anything).",
       "transport": "stdio",
       "command": "uv",

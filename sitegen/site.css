@@ -429,6 +429,12 @@ main pre code{overflow-wrap:normal}
 .chapter-list .ch-hook{color:var(--dim)}
 .chapter-list .ch-lessons{white-space:nowrap;color:var(--dimmer);font-size:13px}
 .chapter-list .ch-status{white-space:nowrap}
+/* On a phone the description column keeps a readable measure and the table scrolls sideways. */
+@media (max-width:640px){
+  .chapter-list .ch-hook{min-width:16rem}
+  .table-wrap:has(> .chapter-list .ch-hook)::before{content:"Swipe sideways for the rest of this table.";display:block;position:sticky;left:0;margin:0 0 8px;color:var(--dim);font:600 13px var(--sans)}
+  .table-wrap:has(> .chapter-list .ch-hook){box-shadow:inset -18px 0 14px -16px var(--shadow)}
+}
 .arc-half{margin-top:36px}
 .arc-notes{margin-top:36px}
 
@@ -601,7 +607,8 @@ main > article.container > :is(p,ul,ol),
 .film-index a:hover,.course-path a:hover{background:var(--hover);color:var(--accent)}
 /* A lesson marked watched on its own page keeps that mark in the course list. */
 .film-index a.is-watched strong::after{content:"Watched";display:block;margin-top:4px;font:700 12px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
-.learning-count{margin-inline-start:10px;font:400 13px var(--sans);color:var(--dimmer)}
+.learning-count{margin-inline-start:10px;font:400 13px var(--sans);color:var(--dimmer);white-space:nowrap}
+@media(max-width:760px){summary:has(> .learning-count){min-height:44px;align-content:center}}
 .learning-count.done{color:var(--accent)}
 li.is-watched[data-watch-id]>.muted::after{content:" · Watched";color:var(--accent);font-weight:600}
 .course-lessons .meter{margin:14px 0 6px}
