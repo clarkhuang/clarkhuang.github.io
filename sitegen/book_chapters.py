@@ -434,6 +434,7 @@ def chapter_md(site, ch, m):
 def index_html(chs, metas):
     import media_dates
     rows = []
+    quotes = []  # shown under the card grid, so a quote never takes a card's column
     for ch, m in zip(chs, metas):
         dates = m["dates"]
         dbit = (f'<span class="dates" {media_dates.attrs(dates)}>{media_dates.label_html(dates)}</span>' if dates else "")
@@ -442,13 +443,16 @@ def index_html(chs, metas):
         rows.append(
             f'        <div class="card"><a class="card-body-link" href="{ch["_url"]}"><div class="card-meta"><span class="card-num">Chapter {E(ch["n"])} · {E(ch.get("part") or "")}</span>{dbit}</div>'
             f'<h2>{E(ch["title"])}</h2>' + (f'<p class="thesis-mini">“{E(ch["thesis"])}” — {E(ch.get("thesis_by") or "Clark Huang")}</p>' if ch.get("thesis") else '') + f'<p>{E(ch["summary"])}</p><p class="progress">{progress}</p><span class="card-cta">{cta}</span></a></div>'
-            + (f'\n        <blockquote class="chapter-quote featured-mini"><p><strong>{E(ch["_feat_title"])}.</strong> {E(ch["_feat_text"])}</p></blockquote>' if ch.get("_feat_text") else ""))
+        )
+        if ch.get("_feat_text"):
+            quotes.append(f'      <blockquote class="chapter-quote featured-mini"><p><strong>{E(ch["_feat_title"])}.</strong> {E(ch["_feat_text"])}</p></blockquote>')
     return (
         '      <p class="crumbs"><a href="/">Home</a> / <a href="/book/">Book</a> / Chapters</p>\n'
         '      <h1>Chapters you can read now</h1>\n'
         '      <p class="lede">Silicon Valley C Players is coming in 2027. A few chapters are finished early, as v0 drafts, each with the full text. Some also have a videobook of the whole chapter, and an audio track.</p>\n'
         '      <p>Drafts can change before version one. The full chapter list, with what is drafted, outlined and planned, is on the <a href="/book/story-arc/">story arc</a> page.</p>\n'
         '      <div class="cards">\n' + "\n".join(rows) + '\n      </div>\n'
+        + "".join(q + "\n" for q in quotes) +
         '      <p class="muted"><a href="/book/">Back to the book</a> · <a href="/book/story-arc/">Story arc and chapters</a> · <a href="/contribute/">Contribute with your AI</a></p>\n')
 
 

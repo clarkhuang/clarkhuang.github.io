@@ -69,7 +69,7 @@
   overflow:auto;
 }
 .ask-book-note{color:var(--dimmer);font-size:13px;margin:8px 0 0}
-code.config{display:block;white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:13px/1.5 var(--mono, ui-monospace, Menlo, Consolas, monospace);overflow:auto}
+:is(code,pre).config{margin:0 0 10px;display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:13px/1.5 var(--mono, ui-monospace, Menlo, Consolas, monospace);overflow:auto}
 .mcp-block h3{font-size:18px;margin:22px 0 8px}
 .credit-list{padding-left:1.2em}
 .credit-list li{margin:0 0 6px}
