@@ -514,6 +514,8 @@ main > .wrap table:not([class]) :is(td, tbody th) { border-top: 1px solid var(--
   main > article.container :is(th, td),
   main > .wrap table:not([class]) :is(th, td) { padding: .55rem .45rem; }
 }
+/* A link inside a table cell is underlined, as in a paragraph, so it does not depend on colour alone. */
+main > .wrap table:not([class]) :is(th, td) a:not([class]) { text-decoration: underline; text-decoration-color: var(--accent-line); }
 
 .hero-cta + .bio { margin-top: 1.4rem; }
 .lab-index { max-width: 70ch; margin-block: 1.5rem; border-block: 1px solid var(--line); }
