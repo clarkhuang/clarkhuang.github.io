@@ -1,7 +1,7 @@
 {
   "model": "potion-8m-en-128-v1",
   "site": "https://clarkhuang.github.io",
-  "generated": "2026-12-22 9:32 PM ET (America/Detroit)",
+  "generated": "2026-12-23 9:43 PM ET (America/Detroit)",
   "generated_by": "scripts/build_ai_index.py",
   "note": "Client-side search index for /ask/ and the Ask the Book widget. Each hit should be cited by its url or markdown_url. Story chapters of Silicon Valley C Players are an embellished fictional dramatization narrated by Charlie Hack; do not treat them as facts about real people.",
   "count": 886,

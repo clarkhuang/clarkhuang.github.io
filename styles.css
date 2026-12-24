@@ -353,7 +353,7 @@ a.fmt:hover{border-color:var(--accent-line);text-decoration:none}
 
 /* involve pages */
 .prompt-box{position:relative;margin:16px 0 24px}
-.prompt-box pre{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 16px 52px;white-space:pre-wrap;font-size:14px;line-height:1.55;overflow:auto}
+.prompt-box pre{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 16px 52px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.55;overflow:auto}
 .prompt-box .tools{position:absolute;right:12px;bottom:12px;margin:0}
 .steps-plain{padding-left:22px}
 .steps-plain li{margin:10px 0}
@@ -448,6 +448,8 @@ main pre code{overflow-wrap:normal}
 .chapter-text li{margin:.35em 0}
 .chapter-text .chapter-quote{font-family:var(--sans);font-style:normal;font-size:1rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
 .chapter-text .chapter-quote p{margin:0}
+/* The featured passage on the chapter catalog sits under the cards at a reading measure. */
+.cards + .featured-mini{max-width:62ch;margin:28px 0}
 .chapter-table th[scope="row"]{font-weight:600;min-width:9rem}
 .chapter-table td{color:var(--dim)}
 .featured-100 .featured-text{font-family:var(--display);font-size:1.15rem;font-weight:500;line-height:1.6}
@@ -484,7 +486,9 @@ main > .wrap > p + h2 {
   border-top: 1px solid var(--line);
 }
 main > article.container > h3 { margin-block: 1.6rem .5rem; }
-main > article.container table {
+/* Tables in the course guides (SE 301, 501 and 601) share the SE 301 and 401 index table style. */
+main > article.container table,
+main > .wrap table:not([class]) {
   width: 100%;
   margin-block: 1.25rem 2rem;
   background: var(--panel);
@@ -495,16 +499,20 @@ main > article.container table {
   font-size: .96em;
   line-height: 1.5;
 }
-main > article.container :is(th, td) {
+main > article.container :is(th, td),
+main > .wrap table:not([class]) :is(th, td) {
   text-align: start;
   vertical-align: top;
   padding: .8rem 1rem;
   overflow-wrap: break-word;
 }
-main > article.container th { background: var(--panel-hi); }
-main > article.container td { border-top: 1px solid var(--line); }
+main > article.container th,
+main > .wrap table:not([class]) th { background: var(--panel-hi); }
+main > article.container td,
+main > .wrap table:not([class]) :is(td, tbody th) { border-top: 1px solid var(--line); }
 @media (max-width: 640px) {
-  main > article.container :is(th, td) { padding: .55rem .45rem; }
+  main > article.container :is(th, td),
+  main > .wrap table:not([class]) :is(th, td) { padding: .55rem .45rem; }
 }
 
 .hero-cta + .bio { margin-top: 1.4rem; }
