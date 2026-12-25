@@ -45,7 +45,12 @@
         list.replaceChildren();
         return;
       }
-      const hits = engine.search(q).slice(0,5);
+      // One page can live at two addresses (the Change Log opens on its daily view). List it once.
+      const listed = new Set();
+      const hits = engine.search(q).filter(({entry})=>{
+        const same = entry.title + '\n' + (entry.summary || entry.rule || entry.text || '');
+        return !listed.has(same) && listed.add(same);
+      }).slice(0,5);
       const state = vectorState === 'loading' ? 'Loading vectors · keyword results' :
         vectorState === 'offline' ? 'Keyword search · vectors unavailable' : 'Hybrid search';
       status.textContent = hits.length ? state : vectorState === 'loading' ? 'Searching…' : 'No matches. Try a shorter phrase.';
