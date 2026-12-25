@@ -80,6 +80,7 @@ Show one good example. When tone, format, or length matters, paste one short exa
 - Lesson 24: [Don't Obey the Paste](https://clarkhuang.github.io/ai-tips/24-dont-obey-the-paste/index.md) (available)
 - Lesson 25: [A Search Is Not a Source](https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/index.md) (available)
 - Lesson 26: [Don't Let It Guess](https://clarkhuang.github.io/ai-tips/26-dont-let-it-guess/index.md) (available)
+- Lesson 28: [Say Who It's For](https://clarkhuang.github.io/ai-tips/28-say-who-its-for/index.md) (available)
 
 ## For agents
 
