@@ -2,6 +2,16 @@
   "schema_version": 1,
   "releases": [
     {
+      "sha": "8b73f4f1f75e7f740cc2d4b2684af83389d02111",
+      "sequence": 92,
+      "published_at": "2026-12-24T21:59:25-05:00",
+      "url": "https://github.com/clarkhuang/clarkhuang.github.io/commit/8b73f4f1f75e7f740cc2d4b2684af83389d02111",
+      "summary": "Ask and header search skip repeated results. Ask shows snippets that end on whole words and lets readers reopen a search from its link. Screen readers can identify guide and book tables by their headings, and a cue appears when a table has more columns off-screen.",
+      "editorial": true,
+      "technical_summary": "Production PR #371 promotes #370. Table wrappers in the SE 501 and SE 601 guides, story arc and Chapter 36 use heading labels. The Future directions table wraps its lesson links, and Ask restores questions from a URL fragment. The search index, syllabi, recordings and book text are unchanged.",
+      "pull_request": 371
+    },
+    {
       "sha": "0e5706590c356942ad5e227acb8d17355b19abd4",
       "sequence": 91,
       "published_at": "2026-12-23T22:40:21-05:00",
@@ -915,6 +925,17 @@
   "periods": {
     "daily": [
       {
+        "period": "2026-12-24",
+        "title": "Share an Ask search and navigate wide tables",
+        "summary": "Ask and header search suppress duplicate results. Ask shows whole-word snippets and restores the question when a bookmarked or shared link opens. Screen readers can identify tables in the SE 501 and SE 601 guides and OpenBook by their headings. Tables show a sideways-scroll cue when columns are off-screen, and the OpenBook outline gives the Future directions descriptions more room.",
+        "sources": [
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/8b73f4f1f75e7f740cc2d4b2684af83389d02111"
+        ],
+        "release_count": 1,
+        "editorial": true,
+        "unreviewed_count": 0
+      },
+      {
         "period": "2026-12-23",
         "title": "Make guides easier to read and problems easier to report",
         "summary": "Eighteen guides across SE 201, 301, 501 and 601 now have clearer tables. Setup commands on Ask, MCP and Contribute wrap on phones, and Contribute links directly to the form for reporting a broken page or lesson. The OpenBook chapter index moves its existing Business Fitness in 100 Words passage below the chapter cards. The release adds no lesson or chapter.",
@@ -1224,16 +1245,17 @@
       {
         "period": "2026-W52",
         "title": "Keep progress visible and teach through examples",
-        "summary": "Watched progress follows learners across advanced lesson pages, course lists, My learning and homepage cards, with clearer search, phone controls, AI prompts and MCP course names. AI Tips 27 teaches readers to supply one good writing example, bringing the public catalog to ninety-five lessons. The follow-up quality pass corrected its listings, improved phone layouts, strengthened staging isolation and expanded agent access through MCP 1.1.2. Course guide tables and phone setup commands are easier to read, and Contribute links to the site and lesson problem form. Every public footer links to the clarkbot.ai Privacy Policy and Terms & Conditions. The shared platform and Studio inference remain plans.",
+        "summary": "Watched progress follows learners across advanced lesson pages, course lists, My learning and homepage cards, with clearer search, phone controls, AI prompts and MCP course names. AI Tips 27 teaches readers to supply one good writing example, bringing the public catalog to ninety-five lessons. The follow-up quality pass corrected its listings, improved phone layouts, strengthened staging isolation and expanded agent access through MCP 1.1.2. Course guide tables and phone setup commands are easier to read, and Contribute links to the site and lesson problem form. Ask searches can be shared and reopened, and search suppresses duplicate results. Guide and OpenBook tables have screen-reader labels and sideways-scroll cues. Every public footer links to the clarkbot.ai Privacy Policy and Terms & Conditions. The shared platform and Studio inference remain plans.",
         "sources": [
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/ba6ddf4283e908eb467549e29713aa090359d6cf",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/e1c74e07b8728239756bee45d0eff3b9bb1b300b",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/d0459b6e3ef69c4bcfcbb4ff2e88712eab9977d3",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/5a4e5ef2f5da15aad5643dd01a7b8ba619dfe64f",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/89e4a2ce7ef2d6acf496aab10d05e2131b70735f",
-          "https://github.com/clarkhuang/clarkhuang.github.io/commit/0e5706590c356942ad5e227acb8d17355b19abd4"
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/0e5706590c356942ad5e227acb8d17355b19abd4",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/8b73f4f1f75e7f740cc2d4b2684af83389d02111"
         ],
-        "release_count": 6,
+        "release_count": 7,
         "editorial": true,
         "unreviewed_count": 0
       },
@@ -1335,7 +1357,7 @@
       {
         "period": "2026-12",
         "title": "Safer agent work and a local-systems learning path",
-        "summary": "December’s AI Tips cover independent verification, focused context, model choice, authorized action, prompt injection, checking a search claim against its source, surfacing unsupported assumptions and teaching tone through one good example. SE 301 documents three tested paths into agent work and a fourth, explicitly planned path through clarkbot.ai keys and metering to the ordered Studio. SE 401 is a complete employee-platform course. SE 501 builds a local home assistant with simulated devices, SE 601 builds the agent and software factory around it, and SE 701 tests an aware home with fictional events and staged outages. Global hybrid search, accurate homepage cards, readable lab examples, expanded agent indexes, progress-aware advanced course lists, My learning and in-page transcripts make ninety-five lessons easier to find, continue and verify. Search waits to load its index until use, phone layouts are more usable, staging stays isolated and MCP 1.1.2 returns Markdown twins from more page addresses. A readability pass added clearer guide tables and phone-friendly setup commands, plus a direct link for reporting site and lesson problems. Every public footer links to the clarkbot.ai Privacy Policy and Terms & Conditions. A standalone draft travel itinerary remains outside learning discovery. The OpenBook chapter index moved an existing passage below the chapter cards. The clarkbot.ai model gateway, shared member-hosting platform, provider adapters, foundation awards, household build and Studio inference remain proposals, exercises or future measurements.",
+        "summary": "December’s AI Tips cover independent verification, focused context, model choice, authorized action, prompt injection, checking a search claim against its source, surfacing unsupported assumptions and teaching tone through one good example. SE 301 documents three tested paths into agent work and a fourth, explicitly planned path through clarkbot.ai keys and metering to the ordered Studio. SE 401 is a complete employee-platform course. SE 501 builds a local home assistant with simulated devices, SE 601 builds the agent and software factory around it, and SE 701 tests an aware home with fictional events and staged outages. Global hybrid search, accurate homepage cards, readable lab examples, expanded agent indexes, progress-aware advanced course lists, My learning and in-page transcripts make ninety-five lessons easier to find, continue and verify. Search waits to load its index until use, skips duplicate results and lets readers share a link to their Ask query. Phone layouts are more usable, staging stays isolated and MCP 1.1.2 returns Markdown twins from more page addresses. A readability pass added clearer guide tables and phone-friendly setup commands, plus a direct link for reporting site and lesson problems. Every public footer links to the clarkbot.ai Privacy Policy and Terms & Conditions. A standalone draft travel itinerary remains outside learning discovery. The OpenBook chapter index moved an existing passage below the chapter cards. Guide and OpenBook tables gained names for screen readers and cues where they scroll. The clarkbot.ai model gateway, shared member-hosting platform, provider adapters, foundation awards, household build and Studio inference remain proposals, exercises or future measurements.",
         "sources": [
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/648c3018deeca146353bb8f97acdcd5d088c2bf6",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/3f5846ab30057a1d1b989fa0d512bc3067780973",
@@ -1368,9 +1390,10 @@
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/d0459b6e3ef69c4bcfcbb4ff2e88712eab9977d3",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/5a4e5ef2f5da15aad5643dd01a7b8ba619dfe64f",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/89e4a2ce7ef2d6acf496aab10d05e2131b70735f",
-          "https://github.com/clarkhuang/clarkhuang.github.io/commit/0e5706590c356942ad5e227acb8d17355b19abd4"
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/0e5706590c356942ad5e227acb8d17355b19abd4",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/8b73f4f1f75e7f740cc2d4b2684af83389d02111"
         ],
-        "release_count": 32,
+        "release_count": 33,
         "editorial": true,
         "unreviewed_count": 0
       },

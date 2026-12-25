@@ -10,6 +10,14 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+Thursday, December 24, 2026
+
+## Share an Ask search and navigate wide tables
+
+Ask and header search suppress duplicate results. Ask shows whole-word snippets and restores the question when a bookmarked or shared link opens. Screen readers can identify tables in the SE 501 and SE 601 guides and OpenBook by their headings. Tables show a sideways-scroll cue when columns are off-screen, and the OpenBook outline gives the Future directions descriptions more room.
+
+[Commit 8b73f4f](https://github.com/clarkhuang/clarkhuang.github.io/commit/8b73f4f1f75e7f740cc2d4b2684af83389d02111)
+
 Wednesday, December 23, 2026
 
 ## Make guides easier to read and problems easier to report
