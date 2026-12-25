@@ -80,6 +80,7 @@ Asking the same chat if it's sure is like asking someone to grade their own test
 - Lesson 25: [A Search Is Not a Source](https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/index.md) (available)
 - Lesson 26: [Don't Let It Guess](https://clarkhuang.github.io/ai-tips/26-dont-let-it-guess/index.md) (available)
 - Lesson 27: [Show One Good Example](https://clarkhuang.github.io/ai-tips/27-show-one-good-example/index.md) (available)
+- Lesson 28: [Say Who It's For](https://clarkhuang.github.io/ai-tips/28-say-who-its-for/index.md) (available)
 
 ## For agents
 
