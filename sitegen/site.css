@@ -427,7 +427,8 @@ main pre code{overflow-wrap:normal}
 .chapter-list .ch{white-space:nowrap;color:var(--dim);font-variant-numeric:tabular-nums;font-weight:600}
 .chapter-list .ch-title{font-weight:600;min-width:10rem}
 .chapter-list .ch-hook{color:var(--dim)}
-.chapter-list .ch-lessons{white-space:nowrap;color:var(--dimmer);font-size:13px}
+/* A long list of lessons wraps, so it cannot squeeze the description column. */
+.chapter-list .ch-lessons{min-width:9rem;color:var(--dimmer);font-size:13px}
 .chapter-list .ch-status{white-space:nowrap}
 /* On a phone the description column keeps a readable measure and the table scrolls sideways. */
 @media (max-width:640px){
@@ -539,6 +540,23 @@ main [id] { scroll-margin-top: 7rem; }
     font-weight: 600;
   }
   .course-table { box-shadow: inset -18px 0 14px -16px var(--shadow); }
+}
+/* A guide table wider than its column scrolls inside a named region. */
+.table-scroll { max-width: 100%; overflow-x: auto; }
+:is(.table-scroll, .table-wrap):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* site.js adds .can-scroll while a table region holds more than it shows, at any width. */
+:is(.table-scroll, .course-table, .table-wrap).can-scroll::before {
+  content: "Scroll sideways for the rest of this table.";
+  display: block;
+  position: sticky;
+  left: 0;
+  margin: 0 0 8px;
+  color: var(--dim);
+  font: 600 13px var(--sans);
+}
+:is(.table-scroll, .course-table, .table-wrap).can-scroll { box-shadow: inset -18px 0 14px -16px var(--shadow); }
+@media (max-width: 640px) {
+  :is(.table-scroll, .course-table, .table-wrap).can-scroll::before { content: "Swipe sideways for the rest of this table."; }
 }
 .reader-changes{border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0;background:var(--panel)}
 .reader-changes h2{font-size:1.2rem;margin:0 0 .5rem}

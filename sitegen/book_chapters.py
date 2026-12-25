@@ -77,6 +77,7 @@ def slugify(s):
 
 def md_to_html(md, indent="      "):
     out, para, i = [], [], 0
+    heading = ""
     lines = md.splitlines()
 
     def flush():
@@ -93,7 +94,8 @@ def md_to_html(md, indent="      "):
         if m:
             flush()
             lvl = len(m.group(1))
-            out.append(f'{indent}<h{lvl} id="{slugify(m.group(2))}">{_inline(m.group(2))}</h{lvl}>')
+            heading = slugify(m.group(2))
+            out.append(f'{indent}<h{lvl} id="{heading}">{_inline(m.group(2))}</h{lvl}>')
             i += 1; continue
         if st.startswith("|") and i + 1 < len(lines) and re.match(r"^\|[\s:|-]+\|$", lines[i + 1].strip()):
             flush()
@@ -103,7 +105,8 @@ def md_to_html(md, indent="      "):
             while i < len(lines) and lines[i].strip().startswith("|"):
                 rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
                 i += 1
-            t = [f'{indent}<div class="table-wrap" tabindex="0"><table class="chapter-list chapter-table">',
+            name = f'aria-labelledby="{heading}"' if heading else 'aria-label="Table"'
+            t = [f'{indent}<div class="table-wrap" role="region" {name} tabindex="0"><table class="chapter-list chapter-table">',
                  f'{indent}  <thead><tr>' + "".join(f'<th scope="col">{_inline(h)}</th>' for h in head) + "</tr></thead>",
                  f"{indent}  <tbody>"]
             for r in rows:

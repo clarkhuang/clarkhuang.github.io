@@ -35,6 +35,9 @@
     if (at < 0) at = 0;
     var start = Math.max(0, at - 40);
     var end = Math.min(hay.length, start + width);
+    /* Begin and end on whole words. */
+    while (start > 0 && start < at && /\S/.test(hay.charAt(start - 1))) start++;
+    while (end < hay.length && end > at && /\S/.test(hay.charAt(end))) end--;
     var out = hay.slice(start, end).trim();
     if (start > 0) out = "…" + out;
     if (end < hay.length) out += "…";
@@ -106,6 +109,14 @@
     if (mode !== "keyword") startVectors();
     var active = state === "ready" ? mode : "keyword";
     var hits = index.search(q,active,chooser ? "software-engineering-201/hybrid-search/index.md" : null);
+    /* One page can live at two addresses (the Change Log opens on its daily view). List it once. */
+    var listed = {};
+    hits = hits.filter(function (hit) {
+      var same = hit.entry.title + "\n" + (hit.entry.summary || hit.entry.rule || hit.entry.text || "");
+      if (listed[same]) return false;
+      listed[same] = true;
+      return true;
+    });
     var total = hits.length;
     jumps.forEach(function (button) { button.hidden = !total; });
     if (chooser) hits = hits.slice(0,12);
@@ -212,10 +223,21 @@
         renderResults(box,q.value);
       });
       var t = null;
+      var addressTimer = null;
       q.addEventListener("input", function () {
         refreshPrompt(box);
         window.clearTimeout(t);
         t = window.setTimeout(function () { renderResults(box, q.value); }, 60);
+        /* On the full page, keep the address in step with the question so the search can be bookmarked or shared. */
+        if (!box.hasAttribute("data-ask-book-page") || !window.history || !history.replaceState) return;
+        window.clearTimeout(addressTimer);
+        addressTimer = window.setTimeout(function () {
+          var asked = q.value.trim();
+          var kept = new URLSearchParams(location.search);
+          kept.delete("q");
+          kept = kept.toString();
+          history.replaceState(null, "", location.pathname + (kept ? "?" + kept : "") + (asked ? "#q=" + encodeURIComponent(asked) : ""));
+        }, 500);
       });
       q.addEventListener("search", function () { renderResults(box, q.value); });
     }
