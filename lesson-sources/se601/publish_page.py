@@ -16,6 +16,7 @@ os.chdir(repo)
 os.environ["SITE"] = str(repo)
 sys.path.insert(0, str(repo / "sitegen"))
 import gen
+from table_regions import wrap_tables
 
 root = Path("software-engineering-601")
 root.mkdir(exist_ok=True)
@@ -59,9 +60,7 @@ def html(text):
             "](" + name + ".md", "](" + name + ".html"
         )
     body = markdown.markdown(text, extensions=["tables", "toc"])
-    return body.replace(
-        "<table>", '<div tabindex="0" style="overflow-x:auto"><table>'
-    ).replace("</table>", "</table></div>")
+    return wrap_tables(body)
 
 
 def chapters_for(path, scenes):

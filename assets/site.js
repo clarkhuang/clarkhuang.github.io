@@ -745,6 +745,19 @@
   }
 
 
+  /* A table region that holds more than it shows gets .can-scroll, so the page can say so at any width. */
+  (function markTableRegions() {
+    var boxes = $$(".table-scroll, .course-table, .table-wrap");
+    if (!boxes.length) return;
+    function check() {
+      boxes.forEach(function (box) { box.classList.toggle("can-scroll", box.scrollWidth - box.clientWidth > 4); });
+    }
+    check();
+    window.addEventListener("resize", check);
+    window.addEventListener("load", check);
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(check);
+  })();
+
   /* Ask the Book compact widget on lesson pages (book page includes the script itself). */
   (function loadAskBook() {
     var path = location.pathname || "";
