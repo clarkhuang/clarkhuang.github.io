@@ -610,6 +610,29 @@
       });
       el.hidden = !shown;
     });
+    // A course list teaches in order, so its newest lesson is the last row. For two weeks after that
+    // lesson is published, link it from the panel unless it is watched or already the "Up next" link.
+    $$(".panel [data-next]").forEach(function (el) {
+      var links = $$("a[data-lesson-link]", el), last = links[links.length - 1];
+      if (!last) return;
+      var id = last.getAttribute("data-lesson-link");
+      var row = doc.querySelector('[data-watch-id="' + id + '"] [data-published-at]');
+      var age = row ? Date.now() - Date.parse(row.getAttribute("data-published-at")) : NaN;
+      var show = age >= 0 && age < 14 * 864e5 && last.hidden && !has(id, ver(last));
+      var p = el.parentNode.querySelector("[data-newest]");
+      if (show && !p) {
+        p = doc.createElement("p");
+        p.className = "upnext";
+        p.setAttribute("data-newest", "");
+        var a = doc.createElement("a");
+        a.href = last.getAttribute("href");
+        a.textContent = last.textContent;
+        p.appendChild(doc.createTextNode("Newest: "));
+        p.appendChild(a);
+        el.parentNode.insertBefore(p, el.nextSibling);
+      }
+      if (p) p.hidden = !show;
+    });
     paintNew();
   }
   doc.addEventListener("click", function (e) {
