@@ -8,7 +8,7 @@ The proposed foundation would support two kinds of work. It would help produce a
 
 An individual learning AI engineering can ask an agent to fix one bug and prove the fix works. A nonprofit with a small staff might tackle a weekly delivery list. A sole proprietor might turn a customer request into a draft estimate they can check. A small business might help its team catch duplicate orders before they ship. Each builder brings a problem they know firsthand and a way to tell whether the software helped.
 
-Pick one case to work through. If a customer submits the same order twice, what should staff see? Write that down, give the example to your agent and test the result. New to agents? In [Chat Talks, Agents Act](/ai-tips/23-chat-talks-agents-act/), a potluck example shows when to ask for advice and when to ask the agent to act. The proposed SE 401 platform would help when you want someone else to use what you built.
+Pick one case to work through. If a customer submits the same order twice, what should staff see? Write that down, give the example to your agent and test the result. New to agents? In [Chat Talks, Agents Act](/ai-tips/23-chat-talks-agents-act/), a potluck example shows when to ask for advice and when to ask the agent to act. Try [Say Who It’s For](/ai-tips/28-say-who-its-for/) when an answer is accurate but too technical for the person who needs it. The proposed SE 401 platform would help when you want someone else to use what you built.
 
 <!-- BEGIN generated project state -->
 ## What you can use today
@@ -21,7 +21,7 @@ The [Change Log](/change-log/) records what reached production. Its [full archiv
 
 ## Find a lesson and inspect the search
 
-The search box in the header and footer searches the public site in your browser. It combines exact words with a small local vector model, shows the evidence behind each result and falls back to keyword search if the model cannot load. No search question leaves the page unless you separately choose an external AI provider.
+The search box in the header and footer searches the public site in your browser. It combines exact words with a small local vector model, shows the evidence behind each result and falls back to keyword search if the model cannot load. On [Ask](/ask/), you can bookmark a search or share its link so another reader can open the same question. When you share a search link or choose an external AI provider, you also share the question.
 
 The [SE 201 hybrid-search lab](/software-engineering-201/hybrid-search/) lets you compare keyword, vector and combined ranking, inspect the arithmetic and verify a result against its source. This site scans its public index locally. The lab describes a larger database-backed design as an option, not a service the site currently runs.
 

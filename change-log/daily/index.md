@@ -10,6 +10,70 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+Friday, December 25, 2026
+
+## Write for the person who will read it
+
+AI Tips 28 shows how to ask for a library-hold explanation a nine-year-old can follow and check the answer from their point of view. The public catalog now has ninety-six lessons. A follow-up adds a shortcut to a recent unwatched lesson, makes prompts readable in full on phones, standardizes the copy controls in SE 401 and SE 301 Lesson 3, and clarifies when the Change Log archive shows every entry.
+
+[Commit 54bc6fe](https://github.com/clarkhuang/clarkhuang.github.io/commit/54bc6fe8c1738a304a57a9cb598ebb9f2e0b8846) · [Commit 084b259](https://github.com/clarkhuang/clarkhuang.github.io/commit/084b25972a393b7210fc00cac935f2b40fab80b5)
+
+Thursday, December 24, 2026
+
+## Share an Ask search and navigate wide tables
+
+Ask and header search suppress duplicate results. Ask shows whole-word snippets and restores the question when a bookmarked or shared link opens. Screen readers can identify tables in the SE 501 and SE 601 guides and OpenBook by their headings. Tables show a sideways-scroll cue when columns are off-screen, and the OpenBook outline gives the Future directions descriptions more room.
+
+[Commit 8b73f4f](https://github.com/clarkhuang/clarkhuang.github.io/commit/8b73f4f1f75e7f740cc2d4b2684af83389d02111)
+
+Wednesday, December 23, 2026
+
+## Make guides easier to read and problems easier to report
+
+Eighteen guides across SE 201, 301, 501 and 601 now have clearer tables. Setup commands on Ask, MCP and Contribute wrap on phones, and Contribute links directly to the form for reporting a broken page or lesson. The OpenBook chapter index moves its existing Business Fitness in 100 Words passage below the chapter cards. The release adds no lesson or chapter.
+
+[Commit 0e57065](https://github.com/clarkhuang/clarkhuang.github.io/commit/0e5706590c356942ad5e227acb8d17355b19abd4)
+
+Tuesday, December 22, 2026
+
+## Teach by example and keep the new lesson accurate
+
+Every public page footer now links to the clarkbot.ai Privacy Policy and Terms & Conditions beside the site's existing analytics privacy note. AI Tips 27 teaches readers to show an assistant one short example when tone and length matter, bringing the catalog to twenty-seven tips and ninety-five lessons. A follow-up release corrected the lesson summary, duration and homepage counts, improved phone layouts, kept staging links and analytics isolated, refreshed agent-readable indexes and updated the site MCP. No OpenBook chapter changed, and the proposed clarkbot.ai gateway, shared hosting service and Studio inference remain future work.
+
+[Commit d0459b6](https://github.com/clarkhuang/clarkhuang.github.io/commit/d0459b6e3ef69c4bcfcbb4ff2e88712eab9977d3) · [Commit 5a4e5ef](https://github.com/clarkhuang/clarkhuang.github.io/commit/5a4e5ef2f5da15aad5643dd01a7b8ba619dfe64f) · [Commit 89e4a2c](https://github.com/clarkhuang/clarkhuang.github.io/commit/89e4a2ce7ef2d6acf496aab10d05e2131b70735f)
+
+Monday, December 21, 2026
+
+## Carry learning progress through the advanced courses
+
+SE 601 and SE 701 lesson pages show watched state and nearby navigation, while SE 501, SE 601 and SE 701 course lists, My learning and homepage cards now reflect what a learner has completed. All ten SE 501 lessons expose the manual watched control. The older SE 401 baseline exercise links to the current Lesson 1, the SE 401 course page gains its AI-use prompt, and search, phone controls, MCP names and agent catalogs are clearer. No new lesson, recording or OpenBook chapter landed; shared infrastructure and Studio inference remain future work.
+
+[Commit ba6ddf4](https://github.com/clarkhuang/clarkhuang.github.io/commit/ba6ddf4283e908eb467549e29713aa090359d6cf) · [Commit e1c74e0](https://github.com/clarkhuang/clarkhuang.github.io/commit/e1c74e07b8728239756bee45d0eff3b9bb1b300b)
+
+Sunday, December 20, 2026
+
+## Read transcripts in place and share one standalone draft
+
+AI Tips, SE 101 and SE 201 now let readers open existing transcripts directly on forty-six lesson pages. Search defers its 1.5 MB index until first use, and reading-width, course-status and separator fixes improve long pages. A separate, unlisted page publishes Clark’s draft Europe 2027 itinerary. No lesson recording, transcript text, catalog entry or OpenBook chapter changed. The itinerary is outside the learning navigation and AI indexes; clarkbot.ai and shared Studio services remain plans.
+
+[Commit 7c43424](https://github.com/clarkhuang/clarkhuang.github.io/commit/7c43424115ff19edeb80ce12f18c070bdfa81360) · [Commit b12bf57](https://github.com/clarkhuang/clarkhuang.github.io/commit/b12bf5784525576d41797d4797d1b99583aa471e)
+
+Saturday, December 19, 2026
+
+## Surface assumptions and remove friction around the lessons
+
+AI Tips 26 teaches readers to ask what an AI assumed when a missing fact could change the answer. Phone and keyboard paths improved across SE 301 Lesson 4, Ask, course tables and the chapter catalog. Every AI Tips Markdown twin now lists the complete twenty-six-lesson series, the homepage and search use accurate catalog content, and the Reader warm-up request can leave the browser. The catalog contains ninety-four lessons. No material OpenBook chapter change landed, and the clarkbot.ai gateway and shared Studio service remain plans.
+
+[Commit 0312ac7](https://github.com/clarkhuang/clarkhuang.github.io/commit/0312ac7f1df7e39dda347a3b1f61b303cd776e41) · [Commit 18dad70](https://github.com/clarkhuang/clarkhuang.github.io/commit/18dad70172b70df2c01f76a6436649ebe3999c92)
+
+Thursday, December 17, 2026
+
+## Make the fourth local-compute lesson findable and readable
+
+SE 301 Lesson 4 now appears in site search and the agent-readable catalogs. Its command and configuration examples retain their line breaks, course links open the intended pages, and homepage and About counts derive from the ninety-three-lesson catalog. The release also publishes the reviewed editorial history through December 16. The clarkbot.ai gateway, prices and shared Studio service remain plans.
+
+[Commit e07c41d](https://github.com/clarkhuang/clarkhuang.github.io/commit/e07c41dcad5217e76690e6b942122679f2782f8d)
+
 Wednesday, December 16, 2026
 
 ## Verify the source, then design the gateway
