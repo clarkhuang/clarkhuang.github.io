@@ -80,6 +80,7 @@ A search is not a source. "I searched" is a claim, and the page is the source. B
 - Lesson 24: [Don't Obey the Paste](https://clarkhuang.github.io/ai-tips/24-dont-obey-the-paste/index.md) (available)
 - Lesson 26: [Don't Let It Guess](https://clarkhuang.github.io/ai-tips/26-dont-let-it-guess/index.md) (available)
 - Lesson 27: [Show One Good Example](https://clarkhuang.github.io/ai-tips/27-show-one-good-example/index.md) (available)
+- Lesson 28: [Say Who It's For](https://clarkhuang.github.io/ai-tips/28-say-who-its-for/index.md) (available)
 
 ## For agents
 

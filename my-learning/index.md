@@ -70,6 +70,8 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [27. Show One Good Example](https://clarkhuang.github.io/ai-tips/27-show-one-good-example/index.md) (1:27)
 
+- [28. Say Who It's For](https://clarkhuang.github.io/ai-tips/28-say-who-its-for/index.md) (1:22)
+
 ### Software Engineering 101
 
 - [1. Plan, Build, Verify (and When to Skip It)](https://clarkhuang.github.io/software-engineering-101/01-plan-build-verify/index.md) (3:35)

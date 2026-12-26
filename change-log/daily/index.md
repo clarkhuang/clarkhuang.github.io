@@ -10,6 +10,14 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+Friday, December 25, 2026
+
+## Write for the person who will read it
+
+AI Tips 28 shows how to ask for a library-hold explanation a nine-year-old can follow and check the answer from their point of view. The public catalog now has ninety-six lessons. A follow-up adds a shortcut to a recent unwatched lesson, makes prompts readable in full on phones, standardizes the copy controls in SE 401 and SE 301 Lesson 3, and clarifies when the Change Log archive shows every entry.
+
+[Commit 54bc6fe](https://github.com/clarkhuang/clarkhuang.github.io/commit/54bc6fe8c1738a304a57a9cb598ebb9f2e0b8846) · [Commit 084b259](https://github.com/clarkhuang/clarkhuang.github.io/commit/084b25972a393b7210fc00cac935f2b40fab80b5)
+
 Thursday, December 24, 2026
 
 ## Share an Ask search and navigate wide tables

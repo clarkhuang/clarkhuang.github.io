@@ -1,0 +1,50 @@
+[
+  [
+    "Right answer, wrong reader",
+    "THE PROBLEM",
+    "You ask for an explanation.",
+    "The answer is careful and correct,",
+    "but written for an expert.",
+    "You ask your AI to explain something, and the answer comes back careful and correct. But it reads like it was written for an expert, and the person who needs it can't follow it. The AI didn't know who the reader was."
+  ],
+  [
+    "The bare question",
+    "YOU ASK",
+    "Explain how a library hold works.",
+    "No reader named,",
+    "so it picks its own level.",
+    "Say your nine-year-old wants to know how a library hold works. You type: explain how a library hold works. You never said who it's for, so the AI picks a level on its own."
+  ],
+  [
+    "The expert answer",
+    "IT ANSWERS",
+    "\"A hold places a request in a queue",
+    "ordered by request date. When a copy",
+    "is checked in, the next patron is notified.\"",
+    "It might reply: a hold places a request in a queue ordered by request date. When a copy is checked in, the next patron is notified. Nothing there is wrong. It's just written for a librarian, not a kid."
+  ],
+  [
+    "Name the reader",
+    "ADD THE READER",
+    "Explain how a library hold works",
+    "to a nine-year-old who has never",
+    "put a book on hold.",
+    "Next time, name the reader in the same request. Add: to a nine-year-old who has never put a book on hold. That one addition tells the AI how simple to be, and which words to skip."
+  ],
+  [
+    "Now it fits",
+    "NOW YOU GET",
+    "\"A hold is like saving your spot",
+    "in line for a book. When it's your",
+    "turn, the library tells you it's ready.\"",
+    "Now you might get: a hold is like saving your spot in line for a book. When it's your turn, the library tells you it's ready. Same idea, told for the person who will read it."
+  ],
+  [
+    "Say who it's for",
+    "THE HABIT",
+    "Name the reader: age, job, or",
+    "what they already know.",
+    "Then check it fits that reader.",
+    "Say who it's for. Whenever you ask for an explanation, a summary, or a draft, name the reader: their age, their job, or what they already know. Then read the answer as that reader would, and ask for changes if it doesn't fit. See you in the next tip."
+  ]
+]

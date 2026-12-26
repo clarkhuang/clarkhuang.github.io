@@ -1105,6 +1105,51 @@
             }
           ],
           "captions_url": "https://clarkhuang.github.io/videos/ai-tips-27-show-one-good-example.vtt"
+        },
+        {
+          "id": "ai-tips/28",
+          "number": 28,
+          "title": "Say Who It's For",
+          "status": "available",
+          "summary": "Your nine-year-old wants to know how a library hold works. You ask, and get a correct answer written for a librarian. Name the reader, such as a nine-year-old who has never put a book on hold, so the explanation fits the person who will read it.",
+          "rule": "Say who it's for. When you ask for an explanation, a summary, or a draft, name the reader: their age, their job, or what they already know. Then read the answer as that reader would, and ask for changes if it doesn't fit.",
+          "page_url": "https://clarkhuang.github.io/ai-tips/28-say-who-its-for/",
+          "video_url": "https://clarkhuang.github.io/videos/ai-tips-28-say-who-its-for.mp4",
+          "video_version": "36e3de87",
+          "watched_key": "ai-tips/28@36e3de87",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/ai-tips-28-say-who-its-for.jpg",
+          "markdown_url": "https://clarkhuang.github.io/ai-tips/28-say-who-its-for/index.md",
+          "agents_url": "https://clarkhuang.github.io/ai-tips/28-say-who-its-for/AGENTS.md",
+          "duration_seconds": 82.3,
+          "published": "2026-12-25",
+          "published_at": "2026-12-25T10:00:00-05:00",
+          "chapters": [
+            {
+              "start_seconds": 0.0,
+              "title": "Right answer, wrong reader"
+            },
+            {
+              "start_seconds": 13.8,
+              "title": "The bare question"
+            },
+            {
+              "start_seconds": 25.2,
+              "title": "The expert answer"
+            },
+            {
+              "start_seconds": 39.0,
+              "title": "Name the reader"
+            },
+            {
+              "start_seconds": 52.2,
+              "title": "Now it fits"
+            },
+            {
+              "start_seconds": 63.3,
+              "title": "Say who it's for"
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/ai-tips-28-say-who-its-for.vtt"
         }
       ]
     },

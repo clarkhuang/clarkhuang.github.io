@@ -2,6 +2,26 @@
   "schema_version": 1,
   "releases": [
     {
+      "sha": "084b25972a393b7210fc00cac935f2b40fab80b5",
+      "sequence": 94,
+      "published_at": "2026-12-25T21:38:28-05:00",
+      "url": "https://github.com/clarkhuang/clarkhuang.github.io/commit/084b25972a393b7210fc00cac935f2b40fab80b5",
+      "summary": "AI Tips can link straight to a recent unwatched lesson, prompts are readable in full on phones, SE 401 and SE 301 Lesson 3 use the standard copy controls, and the archive clarifies when it shows all entries.",
+      "editorial": true,
+      "technical_summary": "PR #377 promotes #375. The Newest link appears within 14 days only when the lesson is unwatched and is not already Up next. The SE 401 starting prompt and SE 301 Lesson 3 Copy rule control use shared styles, and the footer and archive display were refined.",
+      "pull_request": 377
+    },
+    {
+      "sha": "54bc6fe8c1738a304a57a9cb598ebb9f2e0b8846",
+      "sequence": 93,
+      "published_at": "2026-12-25T14:25:58-05:00",
+      "url": "https://github.com/clarkhuang/clarkhuang.github.io/commit/54bc6fe8c1738a304a57a9cb598ebb9f2e0b8846",
+      "summary": "AI Tips 28 teaches you to name who will read an AI-generated explanation and check whether it fits what they know, using a library hold explained to a nine-year-old.",
+      "editorial": true,
+      "technical_summary": "PR #373 promotes #372. The 1:22 video has captions, a transcript, an agent rule, a Markdown twin and an AGENTS.md. The public catalog now lists 28 AI Tips and 96 lessons.",
+      "pull_request": 373
+    },
+    {
       "sha": "8b73f4f1f75e7f740cc2d4b2684af83389d02111",
       "sequence": 92,
       "published_at": "2026-12-24T21:59:25-05:00",
@@ -925,6 +945,18 @@
   "periods": {
     "daily": [
       {
+        "period": "2026-12-25",
+        "title": "Write for the person who will read it",
+        "summary": "AI Tips 28 shows how to ask for a library-hold explanation a nine-year-old can follow and check the answer from their point of view. The public catalog now has ninety-six lessons. A follow-up adds a shortcut to a recent unwatched lesson, makes prompts readable in full on phones, standardizes the copy controls in SE 401 and SE 301 Lesson 3, and clarifies when the Change Log archive shows every entry.",
+        "sources": [
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/54bc6fe8c1738a304a57a9cb598ebb9f2e0b8846",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/084b25972a393b7210fc00cac935f2b40fab80b5"
+        ],
+        "release_count": 2,
+        "editorial": true,
+        "unreviewed_count": 0
+      },
+      {
         "period": "2026-12-24",
         "title": "Share an Ask search and navigate wide tables",
         "summary": "Ask and header search suppress duplicate results. Ask shows whole-word snippets and restores the question when a bookmarked or shared link opens. Screen readers can identify tables in the SE 501 and SE 601 guides and OpenBook by their headings. Tables show a sideways-scroll cue when columns are off-screen, and the OpenBook outline gives the Future directions descriptions more room.",
@@ -1245,7 +1277,7 @@
       {
         "period": "2026-W52",
         "title": "Keep progress visible and teach through examples",
-        "summary": "Watched progress follows learners across advanced lesson pages, course lists, My learning and homepage cards, with clearer search, phone controls, AI prompts and MCP course names. AI Tips 27 teaches readers to supply one good writing example, bringing the public catalog to ninety-five lessons. The follow-up quality pass corrected its listings, improved phone layouts, strengthened staging isolation and expanded agent access through MCP 1.1.2. Course guide tables and phone setup commands are easier to read, and Contribute links to the site and lesson problem form. Ask searches can be shared and reopened, and search suppresses duplicate results. Guide and OpenBook tables have screen-reader labels and sideways-scroll cues. Every public footer links to the clarkbot.ai Privacy Policy and Terms & Conditions. The shared platform and Studio inference remain plans.",
+        "summary": "Watched progress follows learners across advanced lesson pages, course lists, My learning and homepage cards, with clearer search, phone controls, AI prompts and MCP course names. AI Tips 27 teaches readers to supply one good writing example, and Tip 28 shows how to name the reader and check whether an explanation fits. The public catalog now has ninety-six lessons. The follow-up quality pass corrected its listings, improved phone layouts, strengthened staging isolation and expanded agent access through MCP 1.1.2. Course guide tables and phone setup commands are easier to read, and Contribute links to the site and lesson problem form. Ask searches can be shared and reopened, and search suppresses duplicate results. Guide and OpenBook tables have screen-reader labels and sideways-scroll cues. A shortcut helps learners find a new unwatched tip, and prompts are easier to read and copy. Every public footer links to the clarkbot.ai Privacy Policy and Terms & Conditions. The shared platform and Studio inference remain plans.",
         "sources": [
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/ba6ddf4283e908eb467549e29713aa090359d6cf",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/e1c74e07b8728239756bee45d0eff3b9bb1b300b",
@@ -1253,9 +1285,11 @@
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/5a4e5ef2f5da15aad5643dd01a7b8ba619dfe64f",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/89e4a2ce7ef2d6acf496aab10d05e2131b70735f",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/0e5706590c356942ad5e227acb8d17355b19abd4",
-          "https://github.com/clarkhuang/clarkhuang.github.io/commit/8b73f4f1f75e7f740cc2d4b2684af83389d02111"
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/8b73f4f1f75e7f740cc2d4b2684af83389d02111",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/54bc6fe8c1738a304a57a9cb598ebb9f2e0b8846",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/084b25972a393b7210fc00cac935f2b40fab80b5"
         ],
-        "release_count": 7,
+        "release_count": 9,
         "editorial": true,
         "unreviewed_count": 0
       },
@@ -1357,7 +1391,7 @@
       {
         "period": "2026-12",
         "title": "Safer agent work and a local-systems learning path",
-        "summary": "December’s AI Tips cover independent verification, focused context, model choice, authorized action, prompt injection, checking a search claim against its source, surfacing unsupported assumptions and teaching tone through one good example. SE 301 documents three tested paths into agent work and a fourth, explicitly planned path through clarkbot.ai keys and metering to the ordered Studio. SE 401 is a complete employee-platform course. SE 501 builds a local home assistant with simulated devices, SE 601 builds the agent and software factory around it, and SE 701 tests an aware home with fictional events and staged outages. Global hybrid search, accurate homepage cards, readable lab examples, expanded agent indexes, progress-aware advanced course lists, My learning and in-page transcripts make ninety-five lessons easier to find, continue and verify. Search waits to load its index until use, skips duplicate results and lets readers share a link to their Ask query. Phone layouts are more usable, staging stays isolated and MCP 1.1.2 returns Markdown twins from more page addresses. A readability pass added clearer guide tables and phone-friendly setup commands, plus a direct link for reporting site and lesson problems. Every public footer links to the clarkbot.ai Privacy Policy and Terms & Conditions. A standalone draft travel itinerary remains outside learning discovery. The OpenBook chapter index moved an existing passage below the chapter cards. Guide and OpenBook tables gained names for screen readers and cues where they scroll. The clarkbot.ai model gateway, shared member-hosting platform, provider adapters, foundation awards, household build and Studio inference remain proposals, exercises or future measurements.",
+        "summary": "December’s AI Tips cover independent verification, focused context, model choice, authorized action, prompt injection, checking a search claim against its source, surfacing unsupported assumptions, teaching tone through one good example and writing an explanation for a specific reader. SE 301 documents three tested paths into agent work and a fourth, explicitly planned path through clarkbot.ai keys and metering to the ordered Studio. SE 401 is a complete employee-platform course. SE 501 builds a local home assistant with simulated devices, SE 601 builds the agent and software factory around it, and SE 701 tests an aware home with fictional events and staged outages. Global hybrid search, accurate homepage cards, readable lab examples, expanded agent indexes, progress-aware advanced course lists, My learning and in-page transcripts make ninety-six lessons easier to find, continue and verify. Search waits to load its index until use, skips duplicate results and lets readers share a link to their Ask query. Phone layouts are more usable, staging stays isolated and MCP 1.1.2 returns Markdown twins from more page addresses. Readability improvements include clearer guide tables, phone-friendly commands and prompts, and a direct link for reporting site and lesson problems. Every public footer links to the clarkbot.ai Privacy Policy and Terms & Conditions. A standalone draft travel itinerary remains outside learning discovery. The OpenBook chapter index moved an existing passage below the chapter cards. Guide and OpenBook tables gained names for screen readers and cues where they scroll. The clarkbot.ai model gateway, shared member-hosting platform, provider adapters, foundation awards, household build and Studio inference remain proposals, exercises or future measurements.",
         "sources": [
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/648c3018deeca146353bb8f97acdcd5d088c2bf6",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/3f5846ab30057a1d1b989fa0d512bc3067780973",
@@ -1391,9 +1425,11 @@
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/5a4e5ef2f5da15aad5643dd01a7b8ba619dfe64f",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/89e4a2ce7ef2d6acf496aab10d05e2131b70735f",
           "https://github.com/clarkhuang/clarkhuang.github.io/commit/0e5706590c356942ad5e227acb8d17355b19abd4",
-          "https://github.com/clarkhuang/clarkhuang.github.io/commit/8b73f4f1f75e7f740cc2d4b2684af83389d02111"
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/8b73f4f1f75e7f740cc2d4b2684af83389d02111",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/54bc6fe8c1738a304a57a9cb598ebb9f2e0b8846",
+          "https://github.com/clarkhuang/clarkhuang.github.io/commit/084b25972a393b7210fc00cac935f2b40fab80b5"
         ],
-        "release_count": 33,
+        "release_count": 35,
         "editorial": true,
         "unreviewed_count": 0
       },

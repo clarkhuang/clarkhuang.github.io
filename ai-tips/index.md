@@ -8,7 +8,7 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 You can start with a task you already know how to check. For a first exercise, give an assistant a sample volunteer schedule with one shift left open. Ask it to name the gap and point to the row that proves it. No coding experience is needed. Each short lesson teaches a habit you can try again on your own work.
 
-27 of 27 lessons available.
+28 of 28 lessons available.
 
 ## Lessons
 
@@ -227,6 +227,14 @@ You ask for a warm, casual reminder for Saturday's park cleanup and get a stiff 
 Published: Dec 22, 2026
 
 **Rule:** Show one good example. When tone, format, or length matters, paste one short example you already like, not the whole folder. Scrub any private details, and tell the AI to match it with your new facts.
+
+### 28. [Say Who It's For](https://clarkhuang.github.io/ai-tips/28-say-who-its-for/index.md) (available)
+
+Your nine-year-old wants to know how a library hold works. You ask, and get a correct answer written for a librarian. Name the reader, such as a nine-year-old who has never put a book on hold, so the explanation fits the person who will read it.
+
+Published: Dec 25, 2026
+
+**Rule:** Say who it's for. When you ask for an explanation, a summary, or a draft, name the reader: their age, their job, or what they already know. Then read the answer as that reader would, and ask for changes if it doesn't fit.
 
 ## For agents
 
