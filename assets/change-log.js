@@ -22,7 +22,7 @@ for (const form of document.querySelectorAll('[data-history-filter]')) {
       if (!row.hidden) visible++;
     }
     status.textContent = visible === 0 ? 'No production updates in this window.'
-      : 'Showing ' + visible + (visible === 1 ? ' entry.' : ' entries.');
+      : 'Showing ' + (all && visible > 1 ? 'all ' : '') + visible + (visible === 1 ? ' entry.' : ' entries.');
   }
   form.addEventListener('submit', event => {
     event.preventDefault();

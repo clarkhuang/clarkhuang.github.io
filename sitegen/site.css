@@ -285,7 +285,7 @@ a.fmt:hover{border-color:var(--accent-line);text-decoration:none}
 .ai-use > summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .ai-use-body{padding:10px 14px 12px}
 .ai-use-body > p{margin:0 0 10px;font-size:14px;color:var(--dim)}
-.ai-prompt pre{margin:0 0 8px;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 var(--mono);color:var(--text);max-height:11em;overflow:auto}
+.ai-prompt pre{margin:0 0 8px;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 var(--mono);color:var(--text);overflow:auto}
 .ai-prompt .tools{display:flex;align-items:center;gap:10px;margin:0 0 4px;flex-wrap:wrap}
 .ai-use-links{margin:8px 0 0;font-size:13px;color:var(--dimmer)}
 .ai-use-links a{font-weight:600}
@@ -400,8 +400,9 @@ main pre code{overflow-wrap:normal}
 .footer-col{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:0;font-size:14px}
 .footer-col a{padding:3px 0}
 .footer-h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dimmer);margin:0 0 6px}
-.footer-fine{display:flex;flex-direction:column;gap:8px;max-width:52rem}
+.footer-fine{display:flex;flex-direction:column;gap:8px;max-width:70ch}
 .footer-fine .legal-line{font-size:13px}
+.footer-fine nav a{display:inline-block;padding:4px 0}
 .footer-fine a{text-decoration:underline}
 @media (max-width:640px){
   main section + section{margin-top:40px}
