@@ -52,7 +52,9 @@ def render():
         md.append("### " + title)
         for label, url, markdown_url, key, duration in entries:
             href = path(url)
-            attr = f' data-local-key="{escape(key, quote=True)}"' if key else ""
+            # The "Continue on this device" row names the course: eight courses each have a lesson 3.
+            attr = (f' data-local-key="{escape(key, quote=True)}"'
+                    f' data-local-label="{escape(title + " · " + label, quote=True)}"') if key else ""
             watch = (f' data-watch-id="{escape(key.split("@")[0], quote=True)}"'
                      f' data-video-version="{escape(key.split("@")[1], quote=True)}"') if key else ""
             timing = gen.mmss(duration) if duration is not None else ""

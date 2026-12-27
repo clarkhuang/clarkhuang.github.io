@@ -127,7 +127,7 @@
       status.textContent = label + " · " + (hits.length
         ? (hits.length < total ? hits.length + " of " : "") + total + (total === 1 ? " result" : " results") + " on this site."
         : (q.length < 3 ? "No matches yet. Type a few more letters."
-          : "No matches. Try a product name or a shorter phrase."));
+          : "No matches. Try a lesson name, a topic or a shorter phrase."));
     }
     var terms = api.terms(q);
     hits.forEach(function (hit) {
@@ -169,6 +169,8 @@
     var pre = $("[data-ask-prompt]", box);
     if (pre) pre.textContent = buildPrompt(currentQuestion(box));
     var q = currentQuestion(box).trim();
+    var hint = $("[data-ask-hint]", box);
+    if (hint) hint.hidden = !!q;
     $$("[data-ask-provider]", box).forEach(function (a) {
       var provider = PROVIDERS.filter(function (p) { return p.id === a.getAttribute("data-ask-provider"); })[0];
       if (!provider) return;
@@ -205,6 +207,16 @@
       }
       list.before(jump("Skip to AI options", function () { return sharing; }));
       list.after(jump("Back to first result", function () { return $("a", list); }));
+    }
+
+    /* The service buttons stay off until there is a question. Say so, so they do not look broken. */
+    var aiRow = $(".ask-ai-row", box);
+    if (aiRow && !$("[data-ask-hint]", box)) {
+      var aiHint = document.createElement("p");
+      aiHint.className = "ask-book-note";
+      aiHint.setAttribute("data-ask-hint", "");
+      aiHint.textContent = "Type a question above to turn these buttons on.";
+      aiRow.before(aiHint);
     }
 
     var q = $("[data-ask-q]", box);
@@ -295,7 +307,7 @@
         : "") +
       '<form class="ask-book-form" action="/ask/" method="get" role="search">' +
         '<label for="ask-book-q">Your question</label>' +
-        '<input type="search" id="ask-book-q" name="q" data-ask-q placeholder="For example: What is the rule in Paste First, Ask Second?" autocomplete="off" enterkeyhint="search">' +
+        '<input type="search" id="ask-book-q" name="q" data-ask-q placeholder="Try “How do I run AI offline?”" autocomplete="off" enterkeyhint="search">' +
       "</form>" +
       '<p class="ask-book-status" data-ask-status role="status">Loading the search index…</p>' +
       '<ul class="ask-book-results" data-ask-results></ul>' +
