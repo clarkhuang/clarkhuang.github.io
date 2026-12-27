@@ -10,6 +10,14 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+Saturday, December 26, 2026
+
+## Find and resume the right lesson
+
+My learning shows the course alongside each lesson you can resume on this device and aligns the course rows on phones. Search suggests a lesson name, topic or shorter phrase when there are no matches and explains how to activate the AI service buttons. The homepage and Change Log archive have larger tap targets for key controls.
+
+[Commit dbba957](https://github.com/clarkhuang/clarkhuang.github.io/commit/dbba9575677935b929d53c1feb1fef5a41fa75fe)
+
 Friday, December 25, 2026
 
 ## Write for the person who will read it
