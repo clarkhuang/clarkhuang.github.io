@@ -392,7 +392,7 @@ main code{overflow-wrap:anywhere}
 main pre{max-width:100%;overflow-x:auto}
 main pre code{overflow-wrap:normal}
 .reset,.linkish{min-height:24px;padding:2px 0}
-@media(max-width:760px){.watch-state .linkish,.panel .reset{min-height:44px;display:inline-flex;align-items:center}}
+@media(max-width:760px){.watch-state .linkish,.panel .reset,.section-note .reset{min-height:44px;display:inline-flex;align-items:center}}
 .lesson-meta a{display:inline-block;padding:2px 0}
 
 /* footer: link columns on top, fine print below */
@@ -598,6 +598,8 @@ main [id] { scroll-margin-top: 7rem; }
 .history-page .history-releases{margin:0;padding:0;list-style:none}
 .history-details summary{color:var(--accent);cursor:pointer;width:fit-content;padding:.3rem 0}
 .history-details p{margin:.45em 0}
+.history-release > p{max-width:72ch}
+@media(max-width:760px){.history-details summary{min-height:44px;align-content:center}}
 .history-feed{margin-top:1.25rem}
 
 /* Meta-row separators: a dot shows only between two items on the same line.
@@ -637,7 +639,9 @@ main > article.container > :is(p,ul,ol),
 /* A lesson marked watched on its own page keeps that mark in the course list. */
 .film-index a.is-watched strong::after{content:"Watched";display:block;margin-top:4px;font:700 12px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .learning-count{margin-inline-start:10px;font:400 13px var(--sans);color:var(--dimmer);white-space:nowrap}
-@media(max-width:760px){summary:has(> .learning-count){min-height:44px;align-content:center}}
+/* On phones every course row is the same height and its count sits on its own line. */
+@media(max-width:760px){summary:has(> .learning-count),details:has(.learning-count) ~ details > summary{min-height:44px;align-content:center}.learning-count:not([hidden]){display:block;margin-inline-start:18px}}
+details:has(.learning-count) ~ p{margin-top:16px}
 .learning-count.done{color:var(--accent)}
 li.is-watched[data-watch-id]>.muted::after{content:" · Watched";color:var(--accent);font-weight:600}
 .course-lessons .meter{margin:14px 0 6px}
