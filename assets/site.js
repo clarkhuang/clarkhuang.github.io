@@ -576,6 +576,8 @@
   }
   function paint() {
     var w = watched();
+    /* Reset is offered once there is something to reset. It stays in place after a reset so focus is kept. */
+    if (w.length || getCookie(C_VPOS)) $$("[data-reset-progress]").forEach(function (b) { b.hidden = false; });
 
     function has(id, v) { var k = vkey(id, v); return !!k && w.indexOf(k) !== -1; }
     $$("[data-watch-id]").forEach(function (el) { el.classList.toggle("is-watched", has(el.getAttribute("data-watch-id"), ver(el))); });
@@ -645,7 +647,6 @@
     say(b, on ? "Marked as watched." : "Marked as not watched.");
   });
   $$("[data-reset-progress]").forEach(function (btn) {
-    btn.hidden = false;
     btn.addEventListener("click", function () {
       if (!window.confirm("Reset your watched lessons and saved video positions on this site?")) return;
       clearCookie(C_WATCHED); clearCookie(C_VPOS); paint();

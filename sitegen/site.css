@@ -145,6 +145,8 @@ a.card-body-link:hover{text-decoration:none}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:0 0 26px}
 .panel .meter{margin:0}
 .upnext{font-size:14px;color:var(--dim);margin:6px 0 0}
+/* The Reset line takes no room until there is something to reset. */
+.upnext:has(> [data-reset-progress][hidden]){display:none}
 .upnext a{font-weight:600}
 .upnext a::after{content:""}
 .status{font-size:13px;color:var(--accent);margin-left:8px}
@@ -186,7 +188,7 @@ a.btn:hover{filter:brightness(1.08);text-decoration:none}
 .lessons .s{display:block;color:var(--dim);font-size:14px;font-weight:400}
 .lessons .row{color:var(--dimmer)}
 .lessons .row .t{font-weight:500}
-.lessons li.vid{position:relative;display:grid;grid-template-columns:176px 1fr;gap:18px;align-items:center;padding:14px 6px}
+.lessons li.vid{position:relative;display:grid;grid-template-columns:176px minmax(0,1fr);gap:18px;align-items:center;padding:14px 6px}
 .lessons li.vid:hover,.lessons li.vid:focus-within{background:var(--hover)}
 .lessons .thumb{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line)}
 .lessons .thumb img{width:100%;height:100%;object-fit:cover}
@@ -334,7 +336,9 @@ a.fmt:hover{border-color:var(--accent-line);text-decoration:none}
   .hero-art{display:none}
 }
 @media (max-width:620px){
-  .lessons li.vid{grid-template-columns:104px 1fr;gap:12px;align-items:start}
+  .lessons li.vid{grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:start}
+  .lessons li.vid h3,.lessons li.vid .sum{overflow-wrap:break-word}
+  .lessons li.vid :is(.pub-date,.upd-date){white-space:normal}
   .lessons .thumb{max-width:none;border-radius:8px}
   .lessons li.vid .sum{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
 }
@@ -390,19 +394,24 @@ main section + section{margin-top:56px}
 main :is(.wrap,section) > :is(p,ul,ol):not(.lede,.section-note,.lessons,.chapters){max-width:72ch}
 main code{overflow-wrap:anywhere}
 main pre{max-width:100%;overflow-x:auto}
+/* A code block in guide prose sits in a panel at code size, like the prompt boxes. */
+main :where(pre:not([class]):not(.prompt-box pre,.ai-prompt pre,.ai-use pre)){margin:1rem 0 1.5rem;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font:14px/1.6 var(--mono);tab-size:2}
+main :where(pre:not([class]):not(.prompt-box pre,.ai-prompt pre,.ai-use pre)) code{font:inherit}
 main pre code{overflow-wrap:normal}
 .reset,.linkish{min-height:24px;padding:2px 0}
-@media(max-width:760px){.watch-state .linkish,.panel .reset,.section-note .reset{min-height:44px;display:inline-flex;align-items:center}}
+@media(max-width:760px){.watch-state .linkish,.resume .linkish,.panel .reset,.section-note .reset,.hero-cta a:not(.btn),.course-actions a:not(.btn){min-height:44px;display:inline-flex;align-items:center}}
 .lesson-meta a{display:inline-block;padding:2px 0}
+@media(max-width:760px){.lesson-meta a{padding-block:11px}}
 
 /* footer: link columns on top, fine print below */
 .footer-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:26px 32px;padding-bottom:24px;margin-bottom:22px;border-bottom:1px solid var(--line)}
 .footer-col{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:0;font-size:14px}
 .footer-col a{padding:3px 0}
 .footer-h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dimmer);margin:0 0 6px}
-.footer-fine{display:flex;flex-direction:column;gap:8px;max-width:70ch}
+.footer-fine{display:flex;flex-direction:column;gap:8px;max-width:52ch}
 .footer-fine .legal-line{font-size:13px}
 .footer-fine nav a{display:inline-block;padding:4px 0}
+@media(max-width:760px){.footer-fine nav a{padding-block:8px;min-height:44px}}
 .footer-fine a{text-decoration:underline}
 @media (max-width:640px){
   main section + section{margin-top:40px}
@@ -428,6 +437,10 @@ main pre code{overflow-wrap:normal}
 .chapter-list .ch{white-space:nowrap;color:var(--dim);font-variant-numeric:tabular-nums;font-weight:600}
 .chapter-list .ch-title{font-weight:600;min-width:10rem}
 .chapter-list .ch-hook{color:var(--dim)}
+/* On a desktop the description column stays at a readable measure. */
+@media (min-width:641px){
+  .chapter-list td.ch-hook{max-width:30em;width:30em}
+}
 /* A long list of lessons wraps, so it cannot squeeze the description column. */
 .chapter-list .ch-lessons{min-width:9rem;color:var(--dimmer);font-size:13px}
 .chapter-list .ch-status{white-space:nowrap}
@@ -544,6 +557,8 @@ main [id] { scroll-margin-top: 7rem; }
 }
 /* A guide table wider than its column scrolls inside a named region. */
 .table-scroll { max-width: 100%; overflow-x: auto; }
+/* Four or more columns do not fit a phone: keep the columns readable and let the region scroll. */
+@media (max-width: 640px) { .table-scroll table:has(tr > :nth-child(4)) { min-width: 34rem; } }
 :is(.table-scroll, .table-wrap):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 /* site.js adds .can-scroll while a table region holds more than it shows, at any width. */
 :is(.table-scroll, .course-table, .table-wrap).can-scroll::before {
@@ -579,7 +594,7 @@ main [id] { scroll-margin-top: 7rem; }
 }
 
 /* Production history */
-.history-page{max-width:52rem;margin:0 auto 3rem}
+.history-page{max-width:52rem;margin:0 0 3rem}
 .history-page h1{margin-bottom:1rem}
 .history-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,32rem);padding:4px;gap:3px;border:1px solid var(--line);border-radius:12px;background:var(--panel-lo);margin-block-end:1rem}
 .history-tabs a{display:grid;place-items:center;text-align:center;min-height:44px;padding:.4em .25em;border-radius:8px;color:var(--dim);font-weight:600;line-height:1.12}
@@ -704,7 +719,7 @@ main :where(p,li){text-wrap:pretty}
 .global-search{margin:0;position:relative;min-width:0;width:100%;color:var(--text);font:1rem/1.4 var(--sans)}
 .search-line{display:flex;gap:10px;align-items:center;border:1px solid var(--dimmer);padding:3px 3px 3px 12px;background:var(--panel);border-radius:10px}
 .search-line svg{flex:none;color:var(--dim)}
-.search-line input{border:0;min-width:0;flex:auto;padding:5px 0;font:inherit;background:transparent;color:inherit;caret-color:var(--accent)}
+.search-line input{border:0;min-width:0;flex:auto;min-height:38px;padding:5px 0;font:inherit;background:transparent;color:inherit;caret-color:var(--accent)}
 .search-line input::placeholder{color:var(--dimmer);opacity:1}
 .search-line input:focus{outline:none}
 .search-line:focus-within{outline:2px solid var(--accent);outline-offset:2px}
@@ -736,6 +751,7 @@ main :where(p,li){text-wrap:pretty}
  .site-header .global-search{grid-row:2;grid-column:1/-1;max-width:none;margin:6px 0}
  .search-line{gap:6px;padding-left:9px}
  .search-line button{min-height:42px;padding-inline:11px}
+ .search-line input{min-height:42px}
  .global-results span{display:block}
  .global-results{max-height:55dvh}
 }

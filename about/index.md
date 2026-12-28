@@ -62,7 +62,7 @@ This site hosts its courses, book and videos on GitHub Pages. Its optional reade
 
 ## How the project will improve itself
 
-Our technical goal is recursive self-improvement (RSI). The first system we want to improve is this one. For example, when three learners get stuck on the same lab step, an agent could replay the exercise, propose a clearer instruction and test it with a fresh checkout. After review, we would publish the change and check whether learners can finish that step. The next round starts with that evidence.
+Our technical goal is recursive self-improvement (RSI). The first system we want to improve is this one. For example, when three learners get stuck on the same lab step, an agent could replay the exercise, propose a clearer instruction and test it with a fresh checkout. After review, we would publish the change and check whether learners can finish that step. The next round starts with that evidence. The [December 28 site review](/rsi/LOG.md) gives one example: the team checked how the OpenBook outline read on desktop, removed an old redirect from search results and recorded what passed on staging.
 
 SE 301 starts this work on a laptop. The planned 512 GB Mac Studio would run the project’s inference locally and let members use the same models in SE 401 applications. Smaller models could handle routine tasks while more capable open-weight models handle harder ones. The February build will measure which models and workloads the hardware can actually support.
 

@@ -10,6 +10,22 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+Monday, December 28, 2026
+
+## Make search results and long pages easier to read
+
+Search omits the old Credits redirect. Desktop readers get shorter lines in the OpenBook outline and footer. The homepage drops the extra space when there is nothing to reset. The public site review records the checks behind those changes.
+
+[Commit 44baa62](https://github.com/clarkhuang/clarkhuang.github.io/commit/44baa62581c2bc8afe9f1bdf1006e414150925c6) · [Commit c2ff777](https://github.com/clarkhuang/clarkhuang.github.io/commit/c2ff777ee99068c7a99f8daf2d5c5ee8e01b9108)
+
+Sunday, December 27, 2026
+
+## Make guides and lesson controls easier to use on a phone
+
+Guide code examples are easier to spot. Wide SE 501 tables scroll within their own area, lesson lists fit at larger text sizes, and key links are easier to tap. Reset progress appears once a lesson is watched or a position is saved.
+
+[Commit db68ae1](https://github.com/clarkhuang/clarkhuang.github.io/commit/db68ae10403f984ea8bbe0381e525fa74978bb4a) · [Commit cea32a8](https://github.com/clarkhuang/clarkhuang.github.io/commit/cea32a8a1b3c000e9c46351f788e12dcd1169519)
+
 Saturday, December 26, 2026
 
 ## Find and resume the right lesson

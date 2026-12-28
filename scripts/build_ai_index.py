@@ -444,7 +444,7 @@ def extra_pages() -> list[dict]:
           if page.name != "index.html"),
         Path("about/index.md"),
         Path("ask/index.md"),
-        Path("credits/index.md"),
+        # credits/index.md is the redirect stub for /contributors/ and stays out of search.
         Path("contribute/index.md"),
         Path("copy-this/index.md"),
         Path("mcp/index.md"),
