@@ -64,6 +64,16 @@ for course in ("software-engineering-501", "software-engineering-601"):
         assert guide.with_suffix(".html").is_file(), guide
 
 
+# Search results must not send readers or agents to a redirect page.
+search_entries = json.loads((root / "search-index.json").read_text())["entries"]
+for entry in search_entries:
+    path = urlsplit(entry["url"]).path.lstrip("/")
+    page = root / path
+    if path.endswith("/") or path == "":
+        page = page / "index.html"
+    if page.suffix == ".html" and page.is_file():
+        assert 'http-equiv="refresh"' not in page.read_text(), f"{entry['url']} is a redirect page but is listed in search-index.json"
+
 # Check every public page with the shared navigation, including independently built pages.
 checked = 0
 courses = [urlsplit(s["page"]).path for s in catalog["series"]]
