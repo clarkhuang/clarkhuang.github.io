@@ -642,6 +642,8 @@ Index: https://clarkhuang.github.io/ai-tips/index.md
   - Rule: Show one good example. When tone, format, or length matters, paste one short example you already like, not the whole folder. Scrub any private details, and tell the AI to match it with your new facts.
 - Lesson 28: [Say Who It's For](https://clarkhuang.github.io/ai-tips/28-say-who-its-for/index.md) (published Dec 25, 2026) — Your nine-year-old wants to know how a library hold works. You ask, and get a correct answer written for a librarian. Name the reader, such as a nine-year-old who has never put a book on hold, so the explanation fits the person who will read it.
   - Rule: Say who it's for. When you ask for an explanation, a summary, or a draft, name the reader: their age, their job, or what they already know. Then read the answer as that reader would, and ask for changes if it doesn't fit.
+- Lesson 29: [Ask for Three Options](https://clarkhuang.github.io/ai-tips/29-ask-for-three-options/index.md) (published Dec 28, 2026) — You need to tell a neighbor you can't watch their dog this weekend, so you ask for a text and get one polite, safe draft. Instead, ask for three distinct options — direct, warm, or offering other help — with one line on when each fits, then pick one or blend the parts you like.
+  - Rule: Ask for three options. Whenever there is more than one good way to write, plan, or decide something, ask for three distinct options, tell the AI how they should differ, and ask for one line on when each fits. Pick the one that fits, or blend the parts you like.
 
 ### Software Engineering 101
 

@@ -1150,6 +1150,51 @@
             }
           ],
           "captions_url": "https://clarkhuang.github.io/videos/ai-tips-28-say-who-its-for.vtt"
+        },
+        {
+          "id": "ai-tips/29",
+          "number": 29,
+          "title": "Ask for Three Options",
+          "status": "available",
+          "summary": "You need to tell a neighbor you can't watch their dog this weekend, so you ask for a text and get one polite, safe draft. Instead, ask for three distinct options — direct, warm, or offering other help — with one line on when each fits, then pick one or blend the parts you like.",
+          "rule": "Ask for three options. Whenever there is more than one good way to write, plan, or decide something, ask for three distinct options, tell the AI how they should differ, and ask for one line on when each fits. Pick the one that fits, or blend the parts you like.",
+          "page_url": "https://clarkhuang.github.io/ai-tips/29-ask-for-three-options/",
+          "video_url": "https://clarkhuang.github.io/videos/ai-tips-29-ask-for-three-options.mp4",
+          "video_version": "a3e75feb",
+          "watched_key": "ai-tips/29@a3e75feb",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/ai-tips-29-ask-for-three-options.jpg",
+          "markdown_url": "https://clarkhuang.github.io/ai-tips/29-ask-for-three-options/index.md",
+          "agents_url": "https://clarkhuang.github.io/ai-tips/29-ask-for-three-options/AGENTS.md",
+          "duration_seconds": 66.8,
+          "published": "2026-12-28",
+          "published_at": "2026-12-28T10:15:00-05:00",
+          "chapters": [
+            {
+              "start_seconds": 0.0,
+              "title": "One answer hides the rest"
+            },
+            {
+              "start_seconds": 9.4,
+              "title": "The single-answer prompt"
+            },
+            {
+              "start_seconds": 16.1,
+              "title": "One safe draft"
+            },
+            {
+              "start_seconds": 22.8,
+              "title": "Ask for three distinct takes"
+            },
+            {
+              "start_seconds": 34.6,
+              "title": "Now you can choose"
+            },
+            {
+              "start_seconds": 49.4,
+              "title": "Ask for three options"
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/ai-tips-29-ask-for-three-options.vtt"
         }
       ]
     },

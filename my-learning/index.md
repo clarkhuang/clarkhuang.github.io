@@ -72,6 +72,8 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [28. Say Who It's For](https://clarkhuang.github.io/ai-tips/28-say-who-its-for/index.md) (1:22)
 
+- [29. Ask for Three Options](https://clarkhuang.github.io/ai-tips/29-ask-for-three-options/index.md) (1:07)
+
 ### Software Engineering 101
 
 - [1. Plan, Build, Verify (and When to Skip It)](https://clarkhuang.github.io/software-engineering-101/01-plan-build-verify/index.md) (3:35)
