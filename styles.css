@@ -145,6 +145,8 @@ a.card-body-link:hover{text-decoration:none}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:0 0 26px}
 .panel .meter{margin:0}
 .upnext{font-size:14px;color:var(--dim);margin:6px 0 0}
+/* The Reset line takes no room until there is something to reset. */
+.upnext:has(> [data-reset-progress][hidden]){display:none}
 .upnext a{font-weight:600}
 .upnext a::after{content:""}
 .status{font-size:13px;color:var(--accent);margin-left:8px}
