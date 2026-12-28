@@ -437,6 +437,10 @@ main pre code{overflow-wrap:normal}
 .chapter-list .ch{white-space:nowrap;color:var(--dim);font-variant-numeric:tabular-nums;font-weight:600}
 .chapter-list .ch-title{font-weight:600;min-width:10rem}
 .chapter-list .ch-hook{color:var(--dim)}
+/* On a desktop the description column stays at a readable measure. */
+@media (min-width:641px){
+  .chapter-list td.ch-hook{max-width:30em;width:30em}
+}
 /* A long list of lessons wraps, so it cannot squeeze the description column. */
 .chapter-list .ch-lessons{min-width:9rem;color:var(--dimmer);font-size:13px}
 .chapter-list .ch-status{white-space:nowrap}
