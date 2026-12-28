@@ -408,7 +408,7 @@ main pre code{overflow-wrap:normal}
 .footer-col{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:0;font-size:14px}
 .footer-col a{padding:3px 0}
 .footer-h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dimmer);margin:0 0 6px}
-.footer-fine{display:flex;flex-direction:column;gap:8px;max-width:70ch}
+.footer-fine{display:flex;flex-direction:column;gap:8px;max-width:52ch}
 .footer-fine .legal-line{font-size:13px}
 .footer-fine nav a{display:inline-block;padding:4px 0}
 @media(max-width:760px){.footer-fine nav a{padding-block:8px;min-height:44px}}
