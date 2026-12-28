@@ -601,6 +601,43 @@
      ]
     ],
     "duration": 82.3
+   },
+   {
+    "n": 29,
+    "slug": "29-ask-for-three-options",
+    "id": "ai-tips/29",
+    "title": "Ask for Three Options",
+    "video": "ai-tips-29-ask-for-three-options.mp4",
+    "captions": "ai-tips-29-ask-for-three-options.vtt",
+    "summary": "You need to tell a neighbor you can't watch their dog this weekend, so you ask for a text and get one polite, safe draft. Instead, ask for three distinct options — direct, warm, or offering other help — with one line on when each fits, then pick one or blend the parts you like.",
+    "rule": "Ask for three options. Whenever there is more than one good way to write, plan, or decide something, ask for three distinct options, tell the AI how they should differ, and ask for one line on when each fits. Pick the one that fits, or blend the parts you like.",
+    "chapters": [
+     [
+      0.0,
+      "One answer hides the rest"
+     ],
+     [
+      9.4,
+      "The single-answer prompt"
+     ],
+     [
+      16.1,
+      "One safe draft"
+     ],
+     [
+      22.8,
+      "Ask for three distinct takes"
+     ],
+     [
+      34.6,
+      "Now you can choose"
+     ],
+     [
+      49.4,
+      "Ask for three options"
+     ]
+    ],
+    "duration": 66.8
    }
   ],
   "soon": []
