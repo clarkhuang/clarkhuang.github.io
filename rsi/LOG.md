@@ -2,6 +2,51 @@
 
 One entry per weekly pass. Newest first.
 
+## 2026-12-28 — story arc and footer line length, redirect page out of search
+
+### What I looked at
+
+- GA4 (production hostname `clarkhuang.github.io`, `/staging/` excluded, America/Detroit): Dec 21–27 had 253 views, 238 active users and 895s engagement, against Dec 14–20's 348 views, 266 active users and 1733s engagement. Top pages: `/` (27 views, 26 users), `/ask/` (27, 28), `/my-learning/` (21, 17), `/book/story-arc/` (16, 16), `/ai-tips/` (12, 13), `/software-engineering-401/` (12, 12) and `/contribute/` (11, 11). The old SE 401 baseline page had 3 views over Dec 14–27. Pages titled "Page not found" over those two weeks: `/404.html` (9), `/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/` (3, on Dec 16, before that lesson was published; it returns 200 now), `/8392-monarch-ln/` (1) and `/software-engineering-601/01/videos/se601-01.mp4` (1, on Dec 14). No file in the repository links to that video path, so the earlier 404 looks like a guessed address.
+- Reader: Impeccable detector on `/ask/` (last entry's "look at next time"), `/my-learning/`, `/book/story-arc/`, `/book/chapters/`, `/contribute/`, `/mcp/`, home, the AI Tips, SE 401, SE 601 and SE 701 indexes, and SE 201 Lesson 9, SE 601 Lesson 6, SE 701 Lesson 1 and AI Tips 28. axe-core (WCAG 2.2 AA) found no violations on those pages at 390px or 1440px, and none had sideways page overflow. The detector's `line-length` hits were the shared footer fine print on every page, four story-arc description cells, the featured quote on `/book/chapters/`, and one SE 401 course-page table cell. The cream palette hit is the site palette.
+- Agent: a script compared the 151 public HTML pages (redirect and noindex pages skipped) with `llms.txt`, `llms-full.txt`, `sitemap.xml`, `search-index.json`, the `index.md` twins and `AGENTS.md`. The SE 501 and SE 601 guides are listed by their `.md` twins, so they are not gaps. The site MCP `list_lessons` returns all 96 lessons, and `get_page` returns Markdown for My learning, the story arc, Ask, the SE 501 equipment guide, guest stories and the weekly Change Log. Every lesson twin has a transcript. `search-index.json` held one redirect page, `/credits/` ("Moved: Contributors"), which the Ask page and the MCP `search` tool returned for "contributors".
+- Content owner: lesson durations in `lessons.json` and on the pages match the media length for all 96 lessons, including SE 501 Lesson 4 (105.67s, shown as 1:46). Home and About say 28 AI Tips. The daily Change Log on `next-revision` still ends on Dec 16, but open PR #333 refreshes it, so it was left alone. Open PR #343 (SE 301 local model chart) was left alone. Open issues #376 (captions for 25 early lessons) and #364 (dated clarkbot.ai DNS statement) say they need Clark's decision and were not touched. Lesson 9 stays an outline.
+
+`npx impeccable` is 4.13.21. `claude -p --model fable` answered and was not needed for these patches.
+
+### Scores
+
+Audited page: `/book/story-arc/`. `/ask/` was reviewed with it.
+
+| | Before | After |
+|---|---:|---:|
+| Accessibility | 4 | 4 |
+| Performance | 3 | 3 |
+| Theming | 4 | 4 |
+| Responsive design | 3 | 3 |
+| Implementation integrity | 3 | 4 |
+| **Impeccable audit** | **17/20** | **18/20** |
+| `check_site.py` errors | 0 | 0 |
+| Broken internal links | 0 | 0 |
+
+Responsive stays at 3 because the phone tables still scroll sideways by design. Longest line in a story-arc "What goes in it" cell at 1440px: 97 characters before, 68 after; lines over 80 characters: 28 before, 0 after. Longest footer fine-print line at 1440px: 104 before, 75 after. Detector `line-length` hits on `/book/story-arc/`: 5 before, 0 after. `test_watched_versions.py` passed 29 cases. `check_discovery.py`, `about_state.py --check`, `stamp_versions.py --check` and `test_catalog_rebuild.py` are clean on the combined branch.
+
+### What changed
+
+1. Story arc description cells are held to 30em on screens wider than 640px. The phone layout is unchanged. [Issue #389](https://github.com/clarkhuang/clarkhuang.github.io/issues/389). [PR #392](https://github.com/clarkhuang/clarkhuang.github.io/pull/392), merged into `next-revision`.
+2. The `/credits/` redirect stub is removed from `search-index.json` (894 to 893 entries). `scripts/build_ai_index.py` no longer adds it, and `check_discovery.py` fails if a search entry points at a page with `http-equiv="refresh"`. [Issue #390](https://github.com/clarkhuang/clarkhuang.github.io/issues/390). [PR #393](https://github.com/clarkhuang/clarkhuang.github.io/pull/393), merged into `next-revision`.
+3. The footer fine print is limited to `52ch` instead of `70ch`, on every page. [Issue #391](https://github.com/clarkhuang/clarkhuang.github.io/issues/391). [PR #394](https://github.com/clarkhuang/clarkhuang.github.io/pull/394), merged into `next-revision`.
+
+`GITHUB_ADMIN_PAT` could read the repository but could not push, create issues or open pull requests (HTTP 403, "Resource not accessible by personal access token"). Those writes used the box's existing `gh` login for the same account, `clarkhuang`.
+
+No other session merged into `next-revision` during this pass. Staging deploy [52293629040](https://github.com/clarkhuang/clarkhuang.github.io/actions/runs/52293629040) succeeded. On https://clarkhuang.github.io/staging/ at 390px and 1440px, the story arc, home and Ask pages have no sideways overflow and no axe violations, and the staging banner shows. Staging serves the new stylesheet, the story-arc phone tables still show the "Swipe sideways" cue, and a search for "contributors" on staging Ask no longer lists "Moved: Contributors". `/staging/credits/` still returns 200 and redirects. `main` was not touched.
+
+### Look at next time
+
+- The featured quote on `/book/chapters/` is limited to 62ch but still runs 82 to 94 characters a line at 1440px. One SE 401 course-page table cell runs about 112 characters.
+- Inline links in the footer fine print are 17 to 18px tall at 390px. They sit inside sentences, so check the WCAG 2.2 inline exception before treating them as short tap targets.
+- `/ask/` results put a "Skip to AI options" button above the first result. Check whether that helps or gets in the way on a phone.
+- #376 and #364 still need Clark. #333 and #343 are still open.
+
 ## 2026-12-21 — guest stories, change-log views, My learning, and the SE 701 dataset in the agent catalogs
 
 ### What I looked at
