@@ -8,7 +8,7 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 You can start with a task you already know how to check. For a first exercise, give an assistant a sample volunteer schedule with one shift left open. Ask it to name the gap and point to the row that proves it. No coding experience is needed. Each short lesson teaches a habit you can try again on your own work.
 
-28 of 28 lessons available.
+29 of 29 lessons available.
 
 ## Lessons
 
@@ -235,6 +235,14 @@ Your nine-year-old wants to know how a library hold works. You ask, and get a co
 Published: Dec 25, 2026
 
 **Rule:** Say who it's for. When you ask for an explanation, a summary, or a draft, name the reader: their age, their job, or what they already know. Then read the answer as that reader would, and ask for changes if it doesn't fit.
+
+### 29. [Ask for Three Options](https://clarkhuang.github.io/ai-tips/29-ask-for-three-options/index.md) (available)
+
+You need to tell a neighbor you can't watch their dog this weekend, so you ask for a text and get one polite, safe draft. Instead, ask for three distinct options — direct, warm, or offering other help — with one line on when each fits, then pick one or blend the parts you like.
+
+Published: Dec 28, 2026
+
+**Rule:** Ask for three options. Whenever there is more than one good way to write, plan, or decide something, ask for three distinct options, tell the AI how they should differ, and ask for one line on when each fits. Pick the one that fits, or blend the parts you like.
 
 ## For agents
 
