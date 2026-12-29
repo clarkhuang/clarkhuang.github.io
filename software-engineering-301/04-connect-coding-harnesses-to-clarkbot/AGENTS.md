@@ -18,6 +18,7 @@ Read `index.md` in this folder for the lesson. Do not invent stories, quotes, nu
 ## Status rules
 
 - Everything about clarkbot.ai on this page is **planned, not live** as of December 16, 2026. clarkbot.ai is registered with no DNS records. Say “planned” whenever you give `https://api.clarkbot.ai/v1` or any other clarkbot.ai address.
+- Update, December 29, 2026: clarkbot.ai now has DNS records and serves a Privacy Policy and Terms page. The site, tunnel and API on this page are still planned, not live.
 - clarkbot.ai will point at Clark’s Mac Studio through Cloudflare Tunnel once that is set up. It will not point at GitHub Pages.
 - No Mac Studio throughput, latency or capacity has been measured. The Studio is ordered for February 2027.
 - Suggested prices are proposals, not offers. Vendor prices were checked on December 16, 2026; recheck the linked sources before quoting them as current.

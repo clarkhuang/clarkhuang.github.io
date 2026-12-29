@@ -6,6 +6,8 @@ HTML page: https://clarkhuang.github.io/software-engineering-301/04-connect-codi
 
 **Status: planned, not live.** As of December 16, 2026, clarkbot.ai is registered but has no DNS records, and none of the services below are running. Every clarkbot.ai address on this page, including `https://api.clarkbot.ai/v1`, is a planned name. Nothing here has been measured on the Mac Studio, which is ordered for February 2027. Product facts were checked against vendor documentation on December 16, 2026.
 
+**Update, December 29, 2026:** clarkbot.ai now has DNS records and serves a Privacy Policy and Terms page. The site, tunnel and API on this page are still planned, not live.
+
 ## Video primer
 
 A 4:16 narrated, animated primer covers the four parts of this lesson: Cloudflare and the Mac Studio server, connecting coding harnesses (including T3 Code), API keys and metering, and usage-based pricing. It describes a planned system; nothing at clarkbot.ai is live yet. Narrated in Clark's AI voice. [Download MP4](https://clarkhuang.github.io/videos/se301-04-clarkbot.mp4) · [Captions](https://clarkhuang.github.io/videos/se301-04-clarkbot.vtt) · [Transcript](#transcript)
@@ -90,7 +92,7 @@ What happened on December 16, 2026:
 - **Hosted MCP.** The plan for a hosted, read-only site MCP server is a TypeScript Worker. The current stdio server is described on the [site MCP page](https://clarkhuang.github.io/mcp/index.md). A Worker can start on its free `workers.dev` address. A custom hostname such as `mcp.<domain>` needs an active Cloudflare zone, so a branded MCP address waits on the domain decision.
 - **Deploys.** Worker auto-deploy on merge would use GitHub Actions with Wrangler and a scoped Cloudflare API token that Clark creates himself and stores as a GitHub Actions secret. Until that token exists, deploys stay manual.
 
-**Decision: clarkbot.ai will not point at GitHub Pages.** It will point at the Mac Studio through Cloudflare Tunnel once that is set up, so it stays with no DNS records until then. The GitHub Pages site stays at clarkhuang.github.io, and its custom-domain setting is unchanged.
+**Decision: clarkbot.ai will not point at GitHub Pages.** It will point at the Mac Studio through Cloudflare Tunnel once that is set up. Until then, the domain will not point at GitHub Pages. The GitHub Pages site stays at clarkhuang.github.io, and its custom-domain setting is unchanged.
 
 ## The Mac Studio as a 24/7 home server
 

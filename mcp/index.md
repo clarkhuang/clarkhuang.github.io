@@ -57,6 +57,8 @@ A third-party remote option is GitMCP (https://clarkhuang.github.io/contribute/#
 
 ## Hosting plan and clarkbot.ai (December 16, 2026)
 
-Planned, not live. Clark registered clarkbot.ai on Cloudflare Registrar. It is on Cloudflare DNS (Free plan) with no records yet. **Decision:** clarkbot.ai will not point at GitHub Pages. It will point at Clark's Mac Studio through Cloudflare Tunnel once that is set up, and it stays with no DNS records until then. This site stays at clarkhuang.github.io.
+Planned, not live. Clark registered clarkbot.ai on Cloudflare Registrar. As of December 16, 2026, it was on Cloudflare DNS (Free plan) with no records yet. **Decision:** clarkbot.ai will not point at GitHub Pages. It will point at Clark's Mac Studio through Cloudflare Tunnel once that is set up. Until then, the domain will not point at GitHub Pages. This site stays at clarkhuang.github.io.
+
+Update, December 29, 2026: clarkbot.ai now has DNS records and serves a Privacy Policy and Terms page. The site, tunnel and API described in SE 301 Lesson 4 are still planned, not live.
 
 A hosted remote version of this MCP server is planned as a TypeScript Cloudflare Worker. It can start on a workers.dev address. A custom hostname such as mcp.<domain> needs an active Cloudflare zone. Automatic Worker deploys on merge would use GitHub Actions with a scoped Cloudflare API token that Clark creates. The background, keys, metering and harness setup are in [SE 301 Lesson 4](https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md).
