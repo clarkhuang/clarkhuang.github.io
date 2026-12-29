@@ -8,7 +8,7 @@ The proposed foundation would support two kinds of work. It would help produce a
 
 An individual learning AI engineering can ask an agent to fix one bug and prove the fix works. A nonprofit with a small staff might tackle a weekly delivery list. A sole proprietor might turn a customer request into a draft estimate they can check. A small business might help its team catch duplicate orders before they ship. Each builder brings a problem they know firsthand and a way to tell whether the software helped.
 
-Pick one case to work through. If a customer submits the same order twice, what should staff see? Write that down, give the example to your agent and test the result. New to agents? In [Chat Talks, Agents Act](/ai-tips/23-chat-talks-agents-act/), a potluck example shows when to ask for advice and when to ask the agent to act. The proposed SE 401 platform would help when you want someone else to use what you built.
+Pick one case to work through. If a customer submits the same order twice, what should staff see? Write that down, give the example to your agent and test the result. New to agents? In [Chat Talks, Agents Act](/ai-tips/23-chat-talks-agents-act/), a potluck example shows when to ask for advice and when to ask the agent to act. Try [Say Who It’s For](/ai-tips/28-say-who-its-for/) when an answer is accurate but too technical for the person who needs it. The proposed SE 401 platform would help when you want someone else to use what you built.
 
 <!-- BEGIN generated project state -->
 ## What you can use today
@@ -21,7 +21,7 @@ The [Change Log](/change-log/) records what reached production. Its [full archiv
 
 ## Find a lesson and inspect the search
 
-The search box in the header and footer searches the public site in your browser. It combines exact words with a small local vector model, shows the evidence behind each result and falls back to keyword search if the model cannot load. No search question leaves the page unless you separately choose an external AI provider.
+The search box in the header and footer searches the public site in your browser. It combines exact words with a small local vector model, shows the evidence behind each result and falls back to keyword search if the model cannot load. On [Ask](/ask/), you can bookmark a search or share its link so another reader can open the same question. When you share a search link or choose an external AI provider, you also share the question.
 
 The [SE 201 hybrid-search lab](/software-engineering-201/hybrid-search/) lets you compare keyword, vector and combined ranking, inspect the arithmetic and verify a result against its source. This site scans its public index locally. The lab describes a larger database-backed design as an option, not a service the site currently runs.
 
@@ -62,7 +62,7 @@ This site hosts its courses, book and videos on GitHub Pages. Its optional reade
 
 ## How the project will improve itself
 
-Our technical goal is recursive self-improvement (RSI). The first system we want to improve is this one. For example, when three learners get stuck on the same lab step, an agent could replay the exercise, propose a clearer instruction and test it with a fresh checkout. After review, we would publish the change and check whether learners can finish that step. The next round starts with that evidence.
+Our technical goal is recursive self-improvement (RSI). The first system we want to improve is this one. For example, when three learners get stuck on the same lab step, an agent could replay the exercise, propose a clearer instruction and test it with a fresh checkout. After review, we would publish the change and check whether learners can finish that step. The next round starts with that evidence. The [December 28 site review](/rsi/LOG.md) gives one example: the team checked how the OpenBook outline read on desktop, removed an old redirect from search results and recorded what passed on staging.
 
 SE 301 starts this work on a laptop. The planned 512 GB Mac Studio would run the project’s inference locally and let members use the same models in SE 401 applications. Smaller models could handle routine tasks while more capable open-weight models handle harder ones. The February build will measure which models and workloads the hardware can actually support.
 

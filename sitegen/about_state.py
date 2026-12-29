@@ -52,7 +52,7 @@ def current_state():
             'The [Change Log](/change-log/) records what reached production. Its [full archive](/change-log/archive/) links each update to the public commit.'
         ]),
         ("Find a lesson and inspect the search", [
-            'The search box in the header and footer searches the public site in your browser. It combines exact words with a small local vector model, shows the evidence behind each result and falls back to keyword search if the model cannot load. No search question leaves the page unless you separately choose an external AI provider.',
+            'The search box in the header and footer searches the public site in your browser. It combines exact words with a small local vector model, shows the evidence behind each result and falls back to keyword search if the model cannot load. On [Ask](/ask/), you can bookmark a search or share its link so another reader can open the same question. When you share a search link or choose an external AI provider, you also share the question.',
             'The [SE 201 hybrid-search lab](/software-engineering-201/hybrid-search/) lets you compare keyword, vector and combined ranking, inspect the arithmetic and verify a result against its source. This site scans its public index locally. The lab describes a larger database-backed design as an option, not a service the site currently runs.'
         ]),
         ("Hands-on training in SE 301", [
