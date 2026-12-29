@@ -152,7 +152,7 @@ cloudflared on the Mac Studio
 <li><strong>Hosted MCP.</strong> The plan for a hosted, read-only site MCP server is a TypeScript Worker. The current stdio server is described on the <a href="https://clarkhuang.github.io/mcp/index.md">site MCP page</a>. A Worker can start on its free <code>workers.dev</code> address. A custom hostname such as <code>mcp.&lt;domain&gt;</code> needs an active Cloudflare zone, so a branded MCP address waits on the domain decision.</li>
 <li><strong>Deploys.</strong> Worker auto-deploy on merge would use GitHub Actions with Wrangler and a scoped Cloudflare API token that Clark creates himself and stores as a GitHub Actions secret. Until that token exists, deploys stay manual.</li>
 </ul>
-<p><strong>Decision: clarkbot.ai will not point at GitHub Pages.</strong> It will point at the Mac Studio through Cloudflare Tunnel once that is set up. Until then, the domain will not point at GitHub Pages. The GitHub Pages site stays at clarkhuang.github.io, and its custom-domain setting is unchanged.</p>
+<p><strong>Decision: clarkbot.ai will not point at GitHub Pages.</strong> It will point at the Mac Studio through Cloudflare Tunnel once that is set up. The GitHub Pages site stays at clarkhuang.github.io, and its custom-domain setting is unchanged.</p>
 <h2 id="the-mac-studio-as-a-247-home-server">The Mac Studio as a 24/7 home server</h2>
 <div class="course-table" role="region" aria-labelledby="the-mac-studio-as-a-247-home-server" tabindex="0"><table>
 <thead>
