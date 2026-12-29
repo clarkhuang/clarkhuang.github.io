@@ -316,7 +316,7 @@ a.fmt:hover{border-color:var(--accent-line);text-decoration:none}
 /* --- UX polish pass (H2, H3, M3, M4, M7, M9, L1, L5–L7) --- */
 .lesson h1{font-size:clamp(1.8rem,4.5vw,3rem)}
 .lesson .player{max-width:min(100%, calc((100svh - 260px) * 16 / 9));margin-inline:auto}
-.h1-status{margin:-8px 0 18px}
+.h1-status{margin:-8px 0 18px;display:flex;flex-wrap:wrap;gap:8px}
 .card-upnext{margin:8px 18px 0}
 .card-extra{margin:8px 18px 14px;font-size:.95rem;color:var(--dim)}
 .dl.is-later{opacity:1;border-style:dashed;color:var(--dimmer);pointer-events:none;cursor:default}
@@ -537,8 +537,9 @@ main > .wrap table:not([class]) :is(th, td) a:not([class]) { text-decoration: un
 .lab-index summary { cursor: pointer; font-weight: 600; padding-block: .75rem; }
 .lab-index li { padding-block: .2rem; }
 main :is(p,li) > a:not([class]) { text-decoration: underline; text-decoration-color: var(--accent-line); }
-main [id] { scroll-margin-top: 7rem; }
-@media (max-width:640px) { main [id] { scroll-margin-top: 1rem; } }
+/* main[id] is the skip link target, so it clears the sticky header like any other anchor. */
+main[id], main [id] { scroll-margin-top: 7rem; }
+@media (max-width:640px) { main[id], main [id] { scroll-margin-top: 1rem; } }
 .course-table { max-width: 100%; overflow-x: auto; margin-block: 1rem 2rem; }
 .course-table:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 /* Size table columns to whole code words. A word splits only when the column cannot hold it. */
@@ -586,11 +587,11 @@ main [id] { scroll-margin-top: 7rem; }
 @media (min-width:641px) and (max-width:1024px){
   .site-header{position:static}
   .site-header nav a{min-height:44px;display:inline-flex;align-items:center}
-  main [id]{scroll-margin-top:1rem}
+  main[id],main [id]{scroll-margin-top:1rem}
 }
 @media (min-width:1025px){
   /* The signed-in profile and optional update link can wrap to an additional row. */
-  body:has(.reader-sign-in[aria-label]) main [id]{scroll-margin-top:10rem}
+  body:has(.reader-sign-in[aria-label]) main[id],body:has(.reader-sign-in[aria-label]) main [id]{scroll-margin-top:10rem}
 }
 
 /* Production history */
@@ -744,8 +745,12 @@ main :where(p,li){text-wrap:pretty}
  .site-header .global-search{margin-left:auto}
 }
 @media(min-width:1025px){
- main [id]{scroll-margin-top:9rem}
+ main[id],main [id]{scroll-margin-top:9rem}
  .book > div:first-child{top:136px}
+}
+/* Between 1025px and about 1120px the navigation wraps to a second row and the sticky header is 159px tall. */
+@media(min-width:1025px) and (max-width:1139px){
+ main[id],main [id]{scroll-margin-top:10.5rem}
 }
 @media(max-width:760px){
  .site-header .global-search{grid-row:2;grid-column:1/-1;max-width:none;margin:6px 0}
