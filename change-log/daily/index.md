@@ -10,13 +10,21 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+Tuesday, December 29, 2026
+
+## Update the project overview and clarify the clarkbot.ai rollout
+
+About now explains how to share an Ask search and points to the December 28 site review. The SE 301 written guide records that clarkbot.ai has DNS and serves privacy and terms pages. The model gateway and shared inference are still planned.
+
+[Commit 2357697](https://github.com/clarkhuang/clarkhuang.github.io/commit/2357697ae708204e2ed429f919ba3315a4d70fb7)
+
 Monday, December 28, 2026
 
-## Make search results and long pages easier to read
+## Compare three options and move through lessons more easily
 
-Search omits the old Credits redirect. Desktop readers get shorter lines in the OpenBook outline and footer. The homepage drops the extra space when there is nothing to reset. The public site review records the checks behind those changes.
+AI Tips 29 shows how to ask for three distinct options and decide when each fits. Lessons 27 through 29 link in order, and the new lesson’s chapter links match its video. The keyboard skip link clears the desktop header. The OpenBook outline and footer use shorter lines on desktop, Chapter 17b’s labels have more room, and search leaves out the old Credits redirect. The progress panel drops the empty space when there is nothing to reset.
 
-[Commit 44baa62](https://github.com/clarkhuang/clarkhuang.github.io/commit/44baa62581c2bc8afe9f1bdf1006e414150925c6) · [Commit c2ff777](https://github.com/clarkhuang/clarkhuang.github.io/commit/c2ff777ee99068c7a99f8daf2d5c5ee8e01b9108)
+[Commit 44baa62](https://github.com/clarkhuang/clarkhuang.github.io/commit/44baa62581c2bc8afe9f1bdf1006e414150925c6) · [Commit c2ff777](https://github.com/clarkhuang/clarkhuang.github.io/commit/c2ff777ee99068c7a99f8daf2d5c5ee8e01b9108) · [Commit 4aa81ef](https://github.com/clarkhuang/clarkhuang.github.io/commit/4aa81ef3d6a7c1284b030df15bd8c442f641da40) · [Commit 58efd48](https://github.com/clarkhuang/clarkhuang.github.io/commit/58efd480a9a556e914b3c5c33f09ed0e245f159a)
 
 Sunday, December 27, 2026
 

@@ -12,11 +12,11 @@ Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
 Week of December 28, 2026
 
-## Improve the reading experience and record the checks
+## More ways to practice and clearer guidance on what is live
 
-The OpenBook outline and footer are easier to scan on desktop, search leaves out the old Credits redirect, and the homepage progress panel fits its visible controls. The public site review records what the team checked for readers and agents.
+AI Tips 29 teaches learners to compare three options. Chapter links, lesson navigation and the keyboard skip link make the material easier to reach. The December 28 review documents improvements to the OpenBook outline, search and footer. SE 301 now distinguishes the clarkbot.ai legal pages from the planned model gateway and Studio-backed inference.
 
-[Commit 44baa62](https://github.com/clarkhuang/clarkhuang.github.io/commit/44baa62581c2bc8afe9f1bdf1006e414150925c6) · [Commit c2ff777](https://github.com/clarkhuang/clarkhuang.github.io/commit/c2ff777ee99068c7a99f8daf2d5c5ee8e01b9108)
+[Commit 44baa62](https://github.com/clarkhuang/clarkhuang.github.io/commit/44baa62581c2bc8afe9f1bdf1006e414150925c6) · [Commit c2ff777](https://github.com/clarkhuang/clarkhuang.github.io/commit/c2ff777ee99068c7a99f8daf2d5c5ee8e01b9108) · [Commit 4aa81ef](https://github.com/clarkhuang/clarkhuang.github.io/commit/4aa81ef3d6a7c1284b030df15bd8c442f641da40) · [Commit 58efd48](https://github.com/clarkhuang/clarkhuang.github.io/commit/58efd480a9a556e914b3c5c33f09ed0e245f159a) · [Commit 2357697](https://github.com/clarkhuang/clarkhuang.github.io/commit/2357697ae708204e2ed429f919ba3315a4d70fb7)
 
 Week of December 21, 2026
 
