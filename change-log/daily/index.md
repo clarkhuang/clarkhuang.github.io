@@ -12,11 +12,11 @@ Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
 Tuesday, December 29, 2026
 
-## Update the project overview and clarify the clarkbot.ai rollout
+## Clarify the rollout and make courses easier to navigate
 
-About now explains how to share an Ask search and points to the December 28 site review. The SE 301 written guide records that clarkbot.ai has DNS and serves privacy and terms pages. The model gateway and shared inference are still planned.
+About now explains how to share an Ask search and points to the December 28 site review. The SE 301 written guide records that clarkbot.ai has DNS and serves privacy and terms pages. The model gateway and shared inference are still planned. SE 301 and SE 401 have clearer breadcrumbs. Headings after lists and the account-sync link below lesson videos have more space, and Search and Contributors gain preview images for sharing.
 
-[Commit 2357697](https://github.com/clarkhuang/clarkhuang.github.io/commit/2357697ae708204e2ed429f919ba3315a4d70fb7)
+[Commit 2357697](https://github.com/clarkhuang/clarkhuang.github.io/commit/2357697ae708204e2ed429f919ba3315a4d70fb7) · [Commit a472bf8](https://github.com/clarkhuang/clarkhuang.github.io/commit/a472bf8212671aebbc0242315c80472ee848051f)
 
 Monday, December 28, 2026
 

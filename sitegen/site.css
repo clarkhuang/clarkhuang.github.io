@@ -210,6 +210,11 @@ a.btn:hover{filter:brightness(1.08);text-decoration:none}
 .crumbs a{color:var(--dim)}
 .player{background:#000;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 60px var(--shadow);aspect-ratio:16/9}
 .player video{width:100%;height:100%;display:block;background:#000}
+/* The account sync link is added under the player by site.js. */
+.account-sync{margin:12px 0 0;font-size:14px}
+.account-sync a{display:inline-block;padding:2px 0}
+.account-sync + .lesson-meta{margin-top:6px}
+@media(max-width:760px){.account-sync{margin-top:2px}.account-sync a{padding-block:13px}.account-sync + .lesson-meta{margin-top:0}}
 .lesson-meta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:16px 0 10px;color:var(--dimmer);font-size:14px}
 .lesson-meta a{font-weight:600}
 .resume{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--dimmer);margin:8px 0 6px;min-height:0}
@@ -495,7 +500,7 @@ main > article.container > h1 {
 main > article.container > :is(p, ul, ol, h2, h3) { max-width: 70ch; }
 main > article.container > :is(p, ul, ol) { overflow-wrap: anywhere; }
 main > article.container > h2,
-main > .wrap > p + h2 {
+main > .wrap > :is(p, ul, ol) + h2 {
   margin-block: clamp(2rem, 4vw, 3.25rem) .65rem;
   padding-top: 1.15rem;
   border-top: 1px solid var(--line);
