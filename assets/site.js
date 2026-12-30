@@ -86,6 +86,7 @@
         var key = vkey(media.dataset.lessonId || media.dataset.chapter, ver(media));
         if (!key) return;
         var paragraph = doc.createElement("p");
+        paragraph.className = "account-sync";
         var container = media.closest(".player") || media;
         container.parentNode.insertBefore(paragraph, container.nextSibling);
         addLink(paragraph, key, media.tagName === "AUDIO" ? "Listen with account sync" : "Watch with account sync");
