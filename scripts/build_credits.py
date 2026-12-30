@@ -724,6 +724,12 @@ def render_html(data: dict) -> str:
   <meta property="og:title" content="Contributors — Clark Huang">
   <meta property="og:description" content="People whose contributions have landed on Clark Huang's learning site and the OpenBook Silicon Valley C Players.">
   <meta property="og:url" content="https://clarkhuang.github.io/contributors/">
+  <meta property="og:image" content="https://clarkhuang.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Clark Huang — AI-native software learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contributors — Clark Huang">
+  <meta name="twitter:description" content="People whose contributions have landed on Clark Huang's learning site and the OpenBook Silicon Valley C Players.">
+  <meta name="twitter:image" content="https://clarkhuang.github.io/assets/share.jpg">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css?v=c83e66cba4">
   <link rel="stylesheet" href="/assets/ask-book.css">
