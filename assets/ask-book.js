@@ -1,4 +1,4 @@
-/* Ask the Book — instant local search + "Ask your AI" prefill buttons.
+/* Site search — instant local search + "Ask your AI" prefill buttons.
    No external libraries. Reads /search-index.json. */
 (function () {
   "use strict";
