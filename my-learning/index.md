@@ -32,11 +32,11 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [8. Stop Re-Explaining Yourself](https://clarkhuang.github.io/ai-tips/08-stop-re-explaining-yourself/index.md) (2:18)
 
-- [9. Claude Code Isn't Just for Developers](https://clarkhuang.github.io/ai-tips/09-claude-code-isnt-just-for-developers/index.md) (2:13)
+- [9. Claude Code Isn't Just for Developers](https://clarkhuang.github.io/ai-tips/09-claude-code-isnt-just-for-developers/index.md) (2:12)
 
 - [10. The Label Is Not the Definition](https://clarkhuang.github.io/ai-tips/10-the-label-is-not-the-definition/index.md) (1:55)
 
-- [11. Your Bot in the Meeting](https://clarkhuang.github.io/ai-tips/11-your-bot-in-the-meeting/index.md) (2:18)
+- [11. Your Bot in the Meeting](https://clarkhuang.github.io/ai-tips/11-your-bot-in-the-meeting/index.md) (2:17)
 
 - [12. Brief the Next Chat](https://clarkhuang.github.io/ai-tips/12-brief-the-next-chat/index.md) (1:38)
 
@@ -56,13 +56,13 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [20. Don't Let It Grade Itself](https://clarkhuang.github.io/ai-tips/20-dont-let-it-grade-itself/index.md) (1:26)
 
-- [21. Don't Write a Novel](https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/index.md) (1:21)
+- [21. Don't Write a Novel](https://clarkhuang.github.io/ai-tips/21-dont-write-a-novel/index.md) (1:22)
 
 - [22. Pick the Model for the Job](https://clarkhuang.github.io/ai-tips/22-pick-the-model-for-the-job/index.md) (1:30)
 
 - [23. Chat Talks, Agents Act](https://clarkhuang.github.io/ai-tips/23-chat-talks-agents-act/index.md) (1:27)
 
-- [24. Don't Obey the Paste](https://clarkhuang.github.io/ai-tips/24-dont-obey-the-paste/index.md) (1:26)
+- [24. Don't Obey the Paste](https://clarkhuang.github.io/ai-tips/24-dont-obey-the-paste/index.md) (1:27)
 
 - [25. A Search Is Not a Source](https://clarkhuang.github.io/ai-tips/25-a-search-is-not-a-source/index.md) (1:24)
 
@@ -82,7 +82,7 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [3. Principles Over Languages](https://clarkhuang.github.io/software-engineering-101/03-principles-over-languages/index.md) (2:20)
 
-- [4. The Abstraction Ladder](https://clarkhuang.github.io/software-engineering-101/04-abstraction-ladder/index.md) (2:53)
+- [4. The Abstraction Ladder](https://clarkhuang.github.io/software-engineering-101/04-abstraction-ladder/index.md) (2:52)
 
 - [5. Understand Before You Change](https://clarkhuang.github.io/software-engineering-101/05-understand-before-you-change/index.md) (2:14)
 
@@ -130,7 +130,7 @@ Public lesson playback saves progress on this device. Use the account player for
 
 ### Software Engineering 401
 
-- [1. Build the platform first](https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/index.md) (2:48)
+- [1. Build the platform first](https://clarkhuang.github.io/software-engineering-401/01-build-the-platform-first/index.md) (2:49)
 
 - [2. Rehearse provisioning](https://clarkhuang.github.io/software-engineering-401/02-rehearse-provisioning/index.md) (1:52)
 
@@ -142,47 +142,47 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [6. Build the employee console](https://clarkhuang.github.io/software-engineering-401/06-build-the-employee-console/index.md) (1:56)
 
-- [7. Connect a data source](https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/index.md) (2:01)
+- [7. Connect a data source](https://clarkhuang.github.io/software-engineering-401/07-connect-a-data-source/index.md) (2:02)
 
 - [8. Verify a release](https://clarkhuang.github.io/software-engineering-401/08-verify-a-release/index.md) (1:50)
 
-- [9. Operate by exception](https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/index.md) (2:01)
+- [9. Operate by exception](https://clarkhuang.github.io/software-engineering-401/09-operate-by-exception/index.md) (2:02)
 
 - [10. Hand it to another team](https://clarkhuang.github.io/software-engineering-401/10-hand-it-to-another-team/index.md) (2:03)
 
 ### Software Engineering 501
 
-- [1. Prove the model is local](https://clarkhuang.github.io/software-engineering-501/01/index.md) (1:52)
+- [1. Prove the model is local](https://clarkhuang.github.io/software-engineering-501/01/index.md) (1:53)
 
 - [2. Give each specialist a limited job](https://clarkhuang.github.io/software-engineering-501/02/index.md) (1:54)
 
 - [3. Answer a call without moving a number](https://clarkhuang.github.io/software-engineering-501/03/index.md) (1:59)
 
-- [4. Turn a message into one task](https://clarkhuang.github.io/software-engineering-501/04/index.md) (1:45)
+- [4. Turn a message into one task](https://clarkhuang.github.io/software-engineering-501/04/index.md) (1:46)
 
 - [5. Build the local controller](https://clarkhuang.github.io/software-engineering-501/05/index.md) (1:48)
 
 - [6. Connect the web console and mobile app](https://clarkhuang.github.io/software-engineering-501/06/index.md) (1:49)
 
-- [7. Build a voice-first interface](https://clarkhuang.github.io/software-engineering-501/07/index.md) (1:51)
+- [7. Build a voice-first interface](https://clarkhuang.github.io/software-engineering-501/07/index.md) (1:52)
 
 - [8. Choose the right camera view](https://clarkhuang.github.io/software-engineering-501/08/index.md) (1:55)
 
-- [9. Rehearse an internet outage](https://clarkhuang.github.io/software-engineering-501/09/index.md) (1:57)
+- [9. Rehearse an internet outage](https://clarkhuang.github.io/software-engineering-501/09/index.md) (1:58)
 
-- [10. Repair a failure without expanding authority](https://clarkhuang.github.io/software-engineering-501/10/index.md) (2:02)
+- [10. Repair a failure without expanding authority](https://clarkhuang.github.io/software-engineering-501/10/index.md) (2:03)
 
 ### Software Engineering 601
 
 - [1. Build the builder first](https://clarkhuang.github.io/software-engineering-601/01/index.md) (1:03)
 
-- [2. Run the first model offline](https://clarkhuang.github.io/software-engineering-601/02/index.md) (1:04)
+- [2. Run the first model offline](https://clarkhuang.github.io/software-engineering-601/02/index.md) (1:05)
 
 - [3. Give the agent eyes and hands](https://clarkhuang.github.io/software-engineering-601/03/index.md) (1:03)
 
 - [4. Prove each action worked](https://clarkhuang.github.io/software-engineering-601/04/index.md) (1:01)
 
-- [5. Turn a task into a software factory](https://clarkhuang.github.io/software-engineering-601/05/index.md) (1:05)
+- [5. Turn a task into a software factory](https://clarkhuang.github.io/software-engineering-601/05/index.md) (1:06)
 
 - [6. Scale to the Mac Studio](https://clarkhuang.github.io/software-engineering-601/06/index.md) (1:08)
 
@@ -190,11 +190,11 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [8. Turn a call into one task](https://clarkhuang.github.io/software-engineering-601/08/index.md) (1:11)
 
-- [9. Build the controller and clients](https://clarkhuang.github.io/software-engineering-601/09/index.md) (1:08)
+- [9. Build the controller and clients](https://clarkhuang.github.io/software-engineering-601/09/index.md) (1:09)
 
 - [10. Add speech and camera events](https://clarkhuang.github.io/software-engineering-601/10/index.md) (1:13)
 
-- [11. Repair the system under failure](https://clarkhuang.github.io/software-engineering-601/11/index.md) (1:13)
+- [11. Repair the system under failure](https://clarkhuang.github.io/software-engineering-601/11/index.md) (1:14)
 
 - [12. Stop the builder and test the home](https://clarkhuang.github.io/software-engineering-601/12/index.md) (1:16)
 
@@ -206,21 +206,21 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [3. Listen for an event without keeping a conversation](https://clarkhuang.github.io/software-engineering-701/03/index.md) (1:28)
 
-- [4. Give the house a limited view](https://clarkhuang.github.io/software-engineering-701/04/index.md) (1:15)
+- [4. Give the house a limited view](https://clarkhuang.github.io/software-engineering-701/04/index.md) (1:16)
 
-- [5. Detect presence without identifying people](https://clarkhuang.github.io/software-engineering-701/05/index.md) (1:19)
+- [5. Detect presence without identifying people](https://clarkhuang.github.io/software-engineering-701/05/index.md) (1:20)
 
-- [6. Remember incidents without inventing a story](https://clarkhuang.github.io/software-engineering-701/06/index.md) (1:24)
+- [6. Remember incidents without inventing a story](https://clarkhuang.github.io/software-engineering-701/06/index.md) (1:25)
 
-- [7. Respond to a possible emergency](https://clarkhuang.github.io/software-engineering-701/07/index.md) (1:37)
+- [7. Respond to a possible emergency](https://clarkhuang.github.io/software-engineering-701/07/index.md) (1:38)
 
-- [8. Choose when and where to speak](https://clarkhuang.github.io/software-engineering-701/08/index.md) (1:25)
+- [8. Choose when and where to speak](https://clarkhuang.github.io/software-engineering-701/08/index.md) (1:26)
 
 - [9. Coordinate devices without conflicting commands](https://clarkhuang.github.io/software-engineering-701/09/index.md) (1:24)
 
 - [10. Make privacy a working control](https://clarkhuang.github.io/software-engineering-701/10/index.md) (1:26)
 
-- [11. Take the system offline in stages](https://clarkhuang.github.io/software-engineering-701/11/index.md) (1:26)
+- [11. Take the system offline in stages](https://clarkhuang.github.io/software-engineering-701/11/index.md) (1:27)
 
 - [12. Capstone · Operate the home for one simulated day](https://clarkhuang.github.io/software-engineering-701/12/index.md) (1:50)
 

@@ -500,7 +500,7 @@ main > article.container > h1 {
 main > article.container > :is(p, ul, ol, h2, h3) { max-width: 70ch; }
 main > article.container > :is(p, ul, ol) { overflow-wrap: anywhere; }
 main > article.container > h2,
-main > .wrap > :is(p, ul, ol) + h2 {
+main > .wrap > :is(p, ul, ol, details, section) + h2 {
   margin-block: clamp(2rem, 4vw, 3.25rem) .65rem;
   padding-top: 1.15rem;
   border-top: 1px solid var(--line);
@@ -831,3 +831,11 @@ main.lesson .wrap > details:not([class]) > summary + *{margin-top:14px}
 .lesson-transcript .transcript-body > :last-child{margin-bottom:0}
 /* Lesson summaries in course lists and quotations in lesson text keep the reading measure too. */
 .lessons li.vid .sum,main blockquote{max-width:var(--measure)}
+/* A lesson section that follows the lesson and chapters grid, and a heading inside a section, keep the same air as other headings. */
+main > .wrap > .grid2 + section{margin-top:clamp(2rem,4vw,3.25rem)}
+main > .wrap > section > :is(p, ul, ol) + h2{margin-top:clamp(2rem,4vw,3.25rem)}
+/* Code is set in the site's code face, a little smaller inline so it sits level with the sans text around it. */
+main :is(code, kbd, samp),.prompt-box pre{font-family:var(--mono)}
+main :not(pre) > code{font-size:.92em}
+/* The featured book quote is set large, so it gets a shorter line. */
+.cards + .featured-mini{max-width:34rem}
