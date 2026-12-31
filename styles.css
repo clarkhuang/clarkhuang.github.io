@@ -838,4 +838,4 @@ main > .wrap > section > :is(p, ul, ol) + h2{margin-top:clamp(2rem,4vw,3.25rem)}
 main :is(code, kbd, samp),.prompt-box pre{font-family:var(--mono)}
 main :not(pre) > code{font-size:.92em}
 /* The featured book quote is set large, so it gets a shorter line. */
-main blockquote.featured-mini{max-width:34rem}
+.cards + .featured-mini{max-width:34rem}
