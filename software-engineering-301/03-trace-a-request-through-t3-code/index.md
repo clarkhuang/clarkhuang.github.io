@@ -114,3 +114,8 @@ The phone controls the T3 environment on the Mac. The agent runs on that Mac, an
 **1:39** Send a fresh marker. Match the request to the local server log. Then stop just the test server and try again. Expect a visible error. If you get another answer, investigate the route before trusting it with private work. Restart the server.
 
 **1:53** On the Studio, repeat the same small test before trying a larger model. Remember, loopback points to the machine running the agent. Your assignment is to trace one request. Record the host, agent, model, permissions, and the evidence for your result.
+
+## Lesson navigation
+
+- Previous: [Lesson 2: Run goose on a MacBook Pro, then scale it to a Mac Studio](https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/index.md)
+- Next: [Lesson 4: Connect coding harnesses to clarkbot.ai](https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md)
