@@ -644,6 +644,8 @@ Index: https://clarkhuang.github.io/ai-tips/index.md
   - Rule: Say who it's for. When you ask for an explanation, a summary, or a draft, name the reader: their age, their job, or what they already know. Then read the answer as that reader would, and ask for changes if it doesn't fit.
 - Lesson 29: [Ask for Three Options](https://clarkhuang.github.io/ai-tips/29-ask-for-three-options/index.md) (published Dec 28, 2026) — You need to tell a neighbor you can't watch their dog this weekend, so you ask for a text and get one polite, safe draft. Instead, ask for three distinct options — direct, warm, or offering other help — with one line on when each fits, then pick one or blend the parts you like.
   - Rule: Ask for three options. Whenever there is more than one good way to write, plan, or decide something, ask for three distinct options, tell the AI how they should differ, and ask for one line on when each fits. Pick the one that fits, or blend the parts you like.
+- Lesson 30: [Ask It to Restate the Task](https://clarkhuang.github.io/ai-tips/30-ask-it-to-restate-the-task/index.md) (published Dec 31, 2026) — You ask for a checklist for a move next month and get a long list built for a big house move. Instead, before a long answer, ask the AI to restate in a sentence or two what it thinks you're asking for, and to stop and wait. Correct the restatement while it's short, then let it write.
+  - Rule: Ask it to restate the task. Before a long answer, ask the AI to say back, in its own words, what it thinks you want, and to wait. If the restatement is off, fix it while it's short. Then let it write.
 
 ### Software Engineering 101
 
@@ -2330,7 +2332,7 @@ media encode; record frames/min, encode ×realtime, RSS, and thermal/GPU duty cy
 - [Change Log · Full Archive](https://clarkhuang.github.io/change-log/archive/index.md): every production update with its public commit
 - [Contribute with your AI](https://clarkhuang.github.io/contribute/index.md)
 - [Copy this for yourself](https://clarkhuang.github.io/copy-this/index.md)
-- [Ask the Book](https://clarkhuang.github.io/ask/index.md)
+- [Site search](https://clarkhuang.github.io/ask/index.md)
 - [Contributors](https://clarkhuang.github.io/contributors/index.md)
 - GitMCP (read-only, third-party): https://gitmcp.io/clarkhuang/clarkhuang.github.io
 - Site MCP server (first-party, read-only): https://clarkhuang.github.io/mcp/index.md

@@ -18,7 +18,7 @@ Learn AI engineering by building something you can use. These free courses and l
 
 Practice asking an AI for an answer you can check. Start with an everyday task, such as finding an uncovered shift in a sample schedule.
 
-29 of 29 lessons available.
+30 of 30 lessons available.
 
 ### [Software Engineering 101](https://clarkhuang.github.io/software-engineering-101/index.md)
 
@@ -62,7 +62,7 @@ Chapter 17b, [Building Blocks](https://clarkhuang.github.io/book/chapters/17b-bu
 
 Search the lessons and the book preview, or hook your own AI to this site.
 
-- [Ask the Book](https://clarkhuang.github.io/ask/index.md): Search lessons, chapters, and transcripts in your browser, or send a cited prompt to ChatGPT, Claude, Grok, or Perplexity.
+- [Site search](https://clarkhuang.github.io/ask/index.md): Search lessons, chapters, and transcripts in your browser, or send a cited prompt to ChatGPT, Claude, Grok, or Perplexity.
 - [Connect your AI](https://clarkhuang.github.io/contribute/index.md): A public, read-only GitMCP endpoint at gitmcp.io/clarkhuang/clarkhuang.github.io. Contributions still go through GitHub issues.
 - [Site MCP server](https://clarkhuang.github.io/mcp/index.md): A first-party, read-only MCP server (stdio) for lessons, transcripts, captions, media checks, search, and contributor-style issue drafts.
 - [Contributors](https://clarkhuang.github.io/contributors/index.md): People whose contributions have landed on the site, listed by public GitHub display name or handle. You can choose how, or whether, you are credited.

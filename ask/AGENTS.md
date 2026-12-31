@@ -1,6 +1,6 @@
-# AGENTS.md — Ask the Book
+# AGENTS.md — Site search
 
-This folder is the public “Ask the Book” page for Clark Huang's learning site and the OpenBook *Silicon Valley C Players*.
+This folder is the public “Site search” page for Clark Huang's learning site and the OpenBook *Silicon Valley C Players*.
 
 - HTML: https://clarkhuang.github.io/ask/
 - Markdown: https://clarkhuang.github.io/ask/index.md

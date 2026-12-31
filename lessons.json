@@ -1195,6 +1195,51 @@
             }
           ],
           "captions_url": "https://clarkhuang.github.io/videos/ai-tips-29-ask-for-three-options.vtt"
+        },
+        {
+          "id": "ai-tips/30",
+          "number": 30,
+          "title": "Ask It to Restate the Task",
+          "status": "available",
+          "summary": "You ask for a checklist for a move next month and get a long list built for a big house move. Instead, before a long answer, ask the AI to restate in a sentence or two what it thinks you're asking for, and to stop and wait. Correct the restatement while it's short, then let it write.",
+          "rule": "Ask it to restate the task. Before a long answer, ask the AI to say back, in its own words, what it thinks you want, and to wait. If the restatement is off, fix it while it's short. Then let it write.",
+          "page_url": "https://clarkhuang.github.io/ai-tips/30-ask-it-to-restate-the-task/",
+          "video_url": "https://clarkhuang.github.io/videos/ai-tips-30-ask-it-to-restate-the-task.mp4",
+          "video_version": "3914aa4f",
+          "watched_key": "ai-tips/30@3914aa4f",
+          "poster_url": "https://clarkhuang.github.io/videos/posters/ai-tips-30-ask-it-to-restate-the-task.jpg",
+          "markdown_url": "https://clarkhuang.github.io/ai-tips/30-ask-it-to-restate-the-task/index.md",
+          "agents_url": "https://clarkhuang.github.io/ai-tips/30-ask-it-to-restate-the-task/AGENTS.md",
+          "duration_seconds": 74.2,
+          "published": "2026-12-31",
+          "published_at": "2026-12-31T10:10:00-05:00",
+          "chapters": [
+            {
+              "start_seconds": 0.0,
+              "title": "It answers the wrong question"
+            },
+            {
+              "start_seconds": 13.5,
+              "title": "The plain request"
+            },
+            {
+              "start_seconds": 21.2,
+              "title": "A list for a different move"
+            },
+            {
+              "start_seconds": 33.6,
+              "title": "Ask for a restatement first"
+            },
+            {
+              "start_seconds": 43.1,
+              "title": "Catch it while it's short"
+            },
+            {
+              "start_seconds": 56.5,
+              "title": "Ask it to restate the task"
+            }
+          ],
+          "captions_url": "https://clarkhuang.github.io/videos/ai-tips-30-ask-it-to-restate-the-task.vtt"
         }
       ]
     },

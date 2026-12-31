@@ -839,3 +839,27 @@ main :is(code, kbd, samp),.prompt-box pre{font-family:var(--mono)}
 main :not(pre) > code{font-size:.92em}
 /* The featured book quote is set large, so it gets a shorter line. */
 .cards + .featured-mini{max-width:34rem}
+
+/* On phones the course links open from a Menu button, so the header leaves the page title on the first screen. Without scripts every link stays visible. */
+.nav-toggle{display:none}
+@media(max-width:760px){
+ .site-header .brand{min-height:44px;justify-content:center}
+ html.js .site-header .wrap{grid-template-columns:minmax(112px,1fr) minmax(0,auto) auto;column-gap:8px}
+ html.js .site-header .brand{grid-column:1}
+ html.js .site-header nav a.reader-sign-in{grid-area:1/2;justify-self:end;padding-inline:12px;white-space:nowrap}
+ html.js .site-header nav a.reader-sign-in[aria-label]{display:block;padding-inline:10px;line-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .reader-sign-rest{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .reader-signed-prefix{display:none}
+ html.js .nav-toggle{display:inline-flex;align-items:center;gap:7px;grid-area:1/3;min-height:44px;padding:0 12px;border:1px solid var(--dimmer);border-radius:999px;background:transparent;color:var(--text);font:600 14px var(--sans);cursor:pointer}
+ html.js .nav-toggle::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+ html.js .nav-toggle[aria-expanded="true"]{background:var(--panel)}
+ html.js .nav-toggle[aria-expanded="true"]::after{transform:translateY(2px) rotate(225deg)}
+ html.js .site-header .wrap .nav-scroll{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-column:1/-1;grid-row:3;gap:0}
+ html.js .nav-toggle[aria-expanded="false"] + .nav-scroll{display:none}
+}
+/* On narrow phones the brand line always wraps, so the header keeps its height when the sign-in link arrives or changes to a handle. */
+@media(max-width:389px){html.js .site-header .brand{max-width:112px}}
+/* Before the script has run, hold the closed layout so the page does not jump. */
+@media(max-width:760px) and (scripting:enabled){
+ .site-header nav[aria-label="Primary"]:not(:has(.nav-toggle)) > a{display:none}
+}

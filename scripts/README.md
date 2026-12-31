@@ -1,6 +1,6 @@
 # Site feature scripts
 
-Small generators used by the Ask the Book page and the contributor credits page. They need no API keys.
+Small generators used by the Site search page and the contributor credits page. They need no API keys.
 
 Run from the repository root:
 
