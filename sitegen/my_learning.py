@@ -1,5 +1,6 @@
 """Render a public Pages learning directory from this checkout's published catalogs."""
 import json
+import re
 import sys
 from html import escape
 from pathlib import Path
@@ -22,6 +23,17 @@ def path(url):
     if parsed.scheme != "https" or parsed.netloc != "clarkhuang.github.io":
         raise ValueError(f"Unexpected public catalog URL: {url}")
     return parsed.path
+
+
+def shown_length(page_url, seconds):
+    """Return the length the lesson page shows, so this list never differs from it by a second."""
+    if seconds is None:
+        return ""
+    page = ROOT / path(page_url).strip("/") / "index.html"
+    found = re.search(r'"duration":\s*"PT(\d+)M(\d+)S"', page.read_text(encoding="utf-8")) if page.is_file() else None
+    if found:
+        return f"{int(found[1])}:{int(found[2]):02d}"
+    return gen.mmss(seconds)
 
 
 def render():
@@ -57,7 +69,7 @@ def render():
                     f' data-local-label="{escape(title + " · " + label, quote=True)}"') if key else ""
             watch = (f' data-watch-id="{escape(key.split("@")[0], quote=True)}"'
                      f' data-video-version="{escape(key.split("@")[1], quote=True)}"') if key else ""
-            timing = gen.mmss(duration) if duration is not None else ""
+            timing = shown_length(url, duration)
             suffix = f' <span class="muted">({timing})</span>' if timing else ""
             html.append(f'<li{watch}><a href="{escape(href, quote=True)}"{attr}>{escape(label)}</a>{suffix}</li>')
             md.append(f'- [{label}]({markdown_url})' + (f' ({timing})' if timing else ""))

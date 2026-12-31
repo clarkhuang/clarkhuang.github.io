@@ -45,12 +45,12 @@ body=f"""<p class="crumbs"><a href="/">Home</a> / <a href="/software-engineering
 </video></div>
 <div class="lesson-meta" data-watch-id="se301/03" data-status-scope><span>{gen.mmss(dur)}</span><span class="dates" {media_dates.attrs(dates)}>{media_dates.label_html(dates)}</span><span>Narrated in Clark's AI voice</span><a href="{video}" download>Download MP4</a><a href="{captions}">Captions</a><a href="#transcript">Transcript</a>{gen.watch_state('se301/03')}<span class="status" role="status" data-status></span></div>
 <p class="resume" data-resume="lesson-video" hidden><button type="button" class="btn" data-go>Resume</button><button type="button" class="linkish" data-dismiss>Start from the beginning</button></p>
-<div class="grid2"><section><h2>The lesson</h2><p>{summary}</p><div class="rulecard" data-status-scope><p class="label">The rule · for your agents</p><p id="rule-se301-03">{rule}</p><button type="button" class="btn ghost" data-copy="rule-se301-03" hidden>Copy rule</button><span data-status role="status"></span></div><p><a href="#t3-mobile">Connect your phone</a></p></section>
+<div class="grid2"><section><h2 class="label">The lesson</h2><p>{summary}</p><div class="rulecard" data-status-scope><p class="label">The rule · for your agents</p><p id="rule-se301-03">{rule}</p><p class="tools"><button type="button" class="btn ghost" data-copy="rule-se301-03" hidden>Copy rule</button><span class="status" role="status" data-status></span></p></div><p><a href="#t3-mobile">Connect your phone</a></p></section>
 <aside><h2 class="label">Chapters</h2><ol class="chapters">{links}</ol></aside></div>
 <p><a href="/software-engineering-301/computer-use/">Lesson 3 lab · Test T3 preview, native Chrome and session approvals</a></p>
 <h2>Choose a coding agent</h2>{text}
 <h2 id="transcript">Transcript</h2>{transcript}
-<nav class="pager"><a class="prev" href="/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/">Previous · Run goose</a><a class="next" href="/software-engineering-301/">Back to SE 301</a></nav>"""
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/"><small>Previous</small>Lesson 2: Run goose on a MacBook Pro, then scale it to a Mac Studio</a><a class="next" href="/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/"><small>Next</small>Lesson 4: Connect coding harnesses to clarkbot.ai</a></nav>"""
 gen.page(page,title+' — Software Engineering 301 — Clark Huang',summary,body,'software-engineering-301',main_class='lesson',video=vld)
 (dest/'index.md').write_text(f"""# {title}
 
@@ -75,6 +75,11 @@ Software Engineering 301 · Lesson 3 · [Video]({base+video}) · {gen.mmss(dur)}
 ## Transcript
 
 {mdtrans.rstrip()}
+
+## Lesson navigation
+
+- Previous: [Lesson 2: Run goose on a MacBook Pro, then scale it to a Mac Studio](https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/index.md)
+- Next: [Lesson 4: Connect coding harnesses to clarkbot.ai](https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md)
 """)
 (dest/'AGENTS.md').write_text(f'# {title}\n\nRead {url}index.md and {base}/software-engineering-301/AGENTS.md. {rule}\n\nDistinguish the verified hosted routes and iPhone viewing from the pending local inference and Android tests. Never publish private connection links or credentials.\n')
 path=root/'lessons.json'
