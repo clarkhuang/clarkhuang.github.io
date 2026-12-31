@@ -1,4 +1,4 @@
-/* Ask the Book: local search + "Ask your AI" buttons.
+/* Site search: local search + "Ask your AI" buttons.
    Uses the same color tokens as styles.css so it follows dark/light themes.
    Loaded only on /ask/, /book/, and lesson pages (and any page that includes it). */
 

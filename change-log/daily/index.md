@@ -10,6 +10,14 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+Wednesday, December 30, 2026
+
+## Keep the learning library in sync
+
+Home now counts all 29 AI Tips, and lesson lengths in My learning match the lesson pages. SE 301 Lessons 3 and 4 link to each other by title. Search entries for AI Tips 29 follow the same format as other lessons, and guide headings, inline code and the book chapter index quote are easier to read.
+
+[Commit 55062b0](https://github.com/clarkhuang/clarkhuang.github.io/commit/55062b0b8367be697cc5e03bf5381afaecde8ca1)
+
 Tuesday, December 29, 2026
 
 ## Clarify the rollout and make courses easier to navigate

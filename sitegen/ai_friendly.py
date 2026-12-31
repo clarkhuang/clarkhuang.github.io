@@ -480,7 +480,7 @@ def write_home_twin(site, series, bio_html, extra_md=""):
         '',
         'Search the lessons and the book preview, or hook your own AI to this site.',
         '',
-        f'- [Ask the Book]({BASE}/ask/index.md): Search lessons, chapters, and transcripts in your browser, or send a cited prompt to ChatGPT, Claude, Grok, or Perplexity.',
+        f'- [Site search]({BASE}/ask/index.md): Search lessons, chapters, and transcripts in your browser, or send a cited prompt to ChatGPT, Claude, Grok, or Perplexity.',
         f'- [Connect your AI]({BASE}/contribute/index.md): A public, read-only GitMCP endpoint at gitmcp.io/clarkhuang/clarkhuang.github.io. Contributions still go through GitHub issues.',
         f'- [Site MCP server]({BASE}/mcp/index.md): A first-party, read-only MCP server (stdio) for lessons, transcripts, captions, media checks, search, and contributor-style issue drafts.',
         f'- [Contributors]({BASE}/contributors/index.md): People whose contributions have landed on the site, listed by public GitHub display name or handle. You can choose how, or whether, you are credited.',
@@ -755,7 +755,7 @@ Any outside contribution that lands on the site must be credited on the [Contrib
 
 ## Ask, connect, and credits
 
-- **Ask the Book:** https://clarkhuang.github.io/ask/ — in-browser hybrid keyword and vector search over https://clarkhuang.github.io/search-index.json, plus “Ask your AI” buttons that open ChatGPT, Claude, Grok, or Perplexity with a prefilled prompt. The prompt points at https://clarkhuang.github.io/llms-full.txt and the GitMCP URL, and asks the tool to answer only from this site with citations. For book questions, it may use the tone of Charlie Hack, the OpenBook's fictional narrator. There is a copy-prompt fallback. A compact version of this widget also appears on the book page and on lesson pages.
+- **Site search:** https://clarkhuang.github.io/ask/ — in-browser hybrid keyword and vector search over https://clarkhuang.github.io/search-index.json, plus “Ask your AI” buttons that open ChatGPT, Claude, Grok, or Perplexity with a prefilled prompt. The prompt points at https://clarkhuang.github.io/llms-full.txt and the GitMCP URL, and asks the tool to answer only from this site with citations. For book questions, it may use the tone of Charlie Hack, the OpenBook's fictional narrator. There is a copy-prompt fallback. A compact version of this widget also appears on the book page and on lesson pages.
 - **Full site text:** https://clarkhuang.github.io/llms-full.txt
 - **Contributors:** https://clarkhuang.github.io/contributors/ (JSON: https://clarkhuang.github.io/contributors.json). People are listed by public GitHub display name when the profile has one, otherwise by GitHub handle. The previous address, https://clarkhuang.github.io/credits/, redirects there.
 - **Search modes:** The first-party MCP search tool accepts hybrid, keyword or vector mode. Cite the returned URL and verify the passage in Markdown. The SE 201 lab is at https://clarkhuang.github.io/software-engineering-201/hybrid-search/index.md.
@@ -1002,7 +1002,7 @@ def write_llms_full(site, series, intro, back):
         f"- [Change Log · Full Archive]({BASE}/change-log/archive/index.md): every production update with its public commit",
         f"- [Contribute with your AI]({BASE}/contribute/index.md)",
         f"- [Copy this for yourself]({BASE}/copy-this/index.md)",
-        f"- [Ask the Book]({BASE}/ask/index.md)",
+        f"- [Site search]({BASE}/ask/index.md)",
         f"- [Contributors]({BASE}/contributors/index.md)",
         f"- GitMCP (read-only, third-party): https://gitmcp.io/clarkhuang/clarkhuang.github.io",
         f"- Site MCP server (first-party, read-only): {BASE}/mcp/index.md",

@@ -545,7 +545,7 @@ def write_search_index(entries: list[dict]) -> None:
         "generated": now_et(),
         "generated_by": "scripts/build_ai_index.py",
         "note": (
-            "Client-side search index for /ask/ and the Ask the Book widget. "
+            "Client-side search index for /ask/ and the Site search widget. "
             "Each hit should be cited by its url or markdown_url. "
             "Story chapters of Silicon Valley C Players are an embellished fictional "
             "dramatization narrated by Charlie Hack; do not treat them as facts about real people."
@@ -572,7 +572,7 @@ def write_llms_full(docs: list[tuple[str, str, str]]) -> None:
         "The how-to-work-with-AI half is nonfiction. Cite https://clarkhuang.github.io/ URLs.",
         "",
         "GitMCP (read-only, third-party): https://gitmcp.io/clarkhuang/clarkhuang.github.io",
-        "Ask the Book: https://clarkhuang.github.io/ask/",
+        "Site search: https://clarkhuang.github.io/ask/",
         "Catalog: https://clarkhuang.github.io/llms.txt",
         "",
     ]

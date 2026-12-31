@@ -1138,6 +1138,11 @@ The phone controls the T3 environment on the Mac. The agent runs on that Mac, an
 
 **1:53** On the Studio, repeat the same small test before trying a larger model. Remember, loopback points to the machine running the agent. Your assignment is to trace one request. Record the host, agent, model, permissions, and the evidence for your result.
 
+## Lesson navigation
+
+- Previous: [Lesson 2: Run goose on a MacBook Pro, then scale it to a Mac Studio](https://clarkhuang.github.io/software-engineering-301/02-goose-from-macbook-pro-to-mac-studio/index.md)
+- Next: [Lesson 4: Connect coding harnesses to clarkbot.ai](https://clarkhuang.github.io/software-engineering-301/04-connect-coding-harnesses-to-clarkbot/index.md)
+
 Source: https://clarkhuang.github.io/software-engineering-301/computer-use/index.md
 
 # Can your agent actually use the computer?
@@ -2325,7 +2330,7 @@ media encode; record frames/min, encode ×realtime, RSS, and thermal/GPU duty cy
 - [Change Log · Full Archive](https://clarkhuang.github.io/change-log/archive/index.md): every production update with its public commit
 - [Contribute with your AI](https://clarkhuang.github.io/contribute/index.md)
 - [Copy this for yourself](https://clarkhuang.github.io/copy-this/index.md)
-- [Ask the Book](https://clarkhuang.github.io/ask/index.md)
+- [Site search](https://clarkhuang.github.io/ask/index.md)
 - [Contributors](https://clarkhuang.github.io/contributors/index.md)
 - GitMCP (read-only, third-party): https://gitmcp.io/clarkhuang/clarkhuang.github.io
 - Site MCP server (first-party, read-only): https://clarkhuang.github.io/mcp/index.md

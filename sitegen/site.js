@@ -37,6 +37,18 @@
     }
     if (nav) {
       var links = courseLinks(nav);
+      // On a phone the links open from a Menu button, so the header leaves the page title on the first screen.
+      links.id = links.id || "primary-links";
+      var toggle = doc.createElement("button");
+      toggle.type = "button";
+      toggle.className = "nav-toggle";
+      toggle.textContent = "Menu";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-controls", links.id);
+      nav.prepend(toggle);
+      toggle.addEventListener("click", function () {
+        toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+      });
       [["About", "about/"]].forEach(function (entry) {
         var url = new URL("../" + entry[1], script.src);
         if (Array.from(nav.links || nav.querySelectorAll("a")).some(function (a) { return a.href === url.href; })) return;
@@ -78,8 +90,9 @@
         privateLinks.hidden = false;
       }
       if (nav) {
-        var account = addLink(nav, "", "Sign in with GitHub");
+        var account = addLink(nav, "", "");
         account.className = "reader-sign-in";
+        signInLabel(account);
         setupReaderAccount(account, service);
       }
       doc.querySelectorAll("video[data-lesson-id],video[data-chapter],audio[data-chapter]").forEach(function (media) {
@@ -159,6 +172,15 @@
       if (delay > 0 && attempt < 11) await new Promise(function (resolve) { setTimeout(resolve, delay); });
     }
     throw new Error("Reader startup timed out");
+  }
+
+  // A phone shows "Sign in"; the rest of the name stays in the link for wider screens and screen readers.
+  function signInLabel(link) {
+    link.textContent = "Sign in";
+    var rest = doc.createElement("span");
+    rest.className = "reader-sign-rest";
+    rest.textContent = " with GitHub";
+    link.appendChild(rest);
   }
 
   function setupReaderAccount(link, service) {
@@ -300,7 +322,7 @@
     }
     function show(login, verifier) {
       signedIn = Boolean(login);
-      link.textContent = signedIn ? "@" + login : "Sign in with GitHub";
+      if (signedIn) link.textContent = "@" + login; else signInLabel(link);
       link.href = signedIn ? new URL("../my-learning/", script.src).href : new URL("/learn", service).href;
       var identity = doc.querySelector("[data-learning-identity]");
       if (identity) identity.textContent = signedIn ? "Signed in as @" + login + "." :
@@ -783,7 +805,7 @@
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(check);
   })();
 
-  /* Ask the Book compact widget on lesson pages (book page includes the script itself). */
+  /* Site search compact widget on lesson pages (book page includes the script itself). */
   (function loadAskBook() {
     var path = location.pathname || "";
     var lesson = /\/(ai-tips|software-engineering-\d+)\/[0-9]/.test(path);
