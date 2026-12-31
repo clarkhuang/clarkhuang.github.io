@@ -82,6 +82,7 @@ Ask for three options. Whenever there's more than one good way to write, plan, o
 - Lesson 26: [Don't Let It Guess](https://clarkhuang.github.io/ai-tips/26-dont-let-it-guess/index.md) (available)
 - Lesson 27: [Show One Good Example](https://clarkhuang.github.io/ai-tips/27-show-one-good-example/index.md) (available)
 - Lesson 28: [Say Who It's For](https://clarkhuang.github.io/ai-tips/28-say-who-its-for/index.md) (available)
+- Lesson 30: [Ask It to Restate the Task](https://clarkhuang.github.io/ai-tips/30-ask-it-to-restate-the-task/index.md) (available)
 
 ## For agents
 

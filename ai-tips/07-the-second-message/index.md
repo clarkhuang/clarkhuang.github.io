@@ -94,6 +94,7 @@ So go send the second message. It's the cheapest thing you'll do all day.
 - Lesson 27: [Show One Good Example](https://clarkhuang.github.io/ai-tips/27-show-one-good-example/index.md) (available)
 - Lesson 28: [Say Who It's For](https://clarkhuang.github.io/ai-tips/28-say-who-its-for/index.md) (available)
 - Lesson 29: [Ask for Three Options](https://clarkhuang.github.io/ai-tips/29-ask-for-three-options/index.md) (available)
+- Lesson 30: [Ask It to Restate the Task](https://clarkhuang.github.io/ai-tips/30-ask-it-to-restate-the-task/index.md) (available)
 
 ## For agents
 
