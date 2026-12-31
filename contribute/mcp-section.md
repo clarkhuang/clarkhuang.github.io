@@ -62,4 +62,4 @@ Paste this as the connector / MCP server URL (Streamable HTTP):
 - “Search the docs for the standing rule in AI Tips lesson 1 and quote it, with a link to the Markdown twin.”
 - “Fetch the documentation, then list the Software Engineering 101 lessons and their rules.”
 
-More: [Ask the Book](https://clarkhuang.github.io/ask/) · [llms.txt](https://clarkhuang.github.io/llms.txt) · [llms-full.txt](https://clarkhuang.github.io/llms-full.txt) · [AGENTS.md](https://clarkhuang.github.io/AGENTS.md)
+More: [Site search](https://clarkhuang.github.io/ask/) · [llms.txt](https://clarkhuang.github.io/llms.txt) · [llms-full.txt](https://clarkhuang.github.io/llms-full.txt) · [AGENTS.md](https://clarkhuang.github.io/AGENTS.md)

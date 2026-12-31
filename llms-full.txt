@@ -2330,7 +2330,7 @@ media encode; record frames/min, encode ×realtime, RSS, and thermal/GPU duty cy
 - [Change Log · Full Archive](https://clarkhuang.github.io/change-log/archive/index.md): every production update with its public commit
 - [Contribute with your AI](https://clarkhuang.github.io/contribute/index.md)
 - [Copy this for yourself](https://clarkhuang.github.io/copy-this/index.md)
-- [Ask the Book](https://clarkhuang.github.io/ask/index.md)
+- [Site search](https://clarkhuang.github.io/ask/index.md)
 - [Contributors](https://clarkhuang.github.io/contributors/index.md)
 - GitMCP (read-only, third-party): https://gitmcp.io/clarkhuang/clarkhuang.github.io
 - Site MCP server (first-party, read-only): https://clarkhuang.github.io/mcp/index.md
