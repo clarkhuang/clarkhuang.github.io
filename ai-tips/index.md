@@ -8,7 +8,7 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 You can start with a task you already know how to check. For a first exercise, give an assistant a sample volunteer schedule with one shift left open. Ask it to name the gap and point to the row that proves it. No coding experience is needed. Each short lesson teaches a habit you can try again on your own work.
 
-29 of 29 lessons available.
+30 of 30 lessons available.
 
 ## Lessons
 
@@ -243,6 +243,14 @@ You need to tell a neighbor you can't watch their dog this weekend, so you ask f
 Published: Dec 28, 2026
 
 **Rule:** Ask for three options. Whenever there is more than one good way to write, plan, or decide something, ask for three distinct options, tell the AI how they should differ, and ask for one line on when each fits. Pick the one that fits, or blend the parts you like.
+
+### 30. [Ask It to Restate the Task](https://clarkhuang.github.io/ai-tips/30-ask-it-to-restate-the-task/index.md) (available)
+
+You ask for a checklist for a move next month and get a long list built for a big house move. Instead, before a long answer, ask the AI to restate in a sentence or two what it thinks you're asking for, and to stop and wait. Correct the restatement while it's short, then let it write.
+
+Published: Dec 31, 2026
+
+**Rule:** Ask it to restate the task. Before a long answer, ask the AI to say back, in its own words, what it thinks you want, and to wait. If the restatement is off, fix it while it's short. Then let it write.
 
 ## For agents
 

@@ -10,6 +10,14 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+Thursday, December 31, 2026
+
+## Check what the assistant understood and make phone lessons easier to use
+
+AI Tips 30 shows how to catch a mistaken assumption by asking for a short restatement before the assistant writes a long answer. A compact phone Menu keeps course links within reach. Site search has one name across the site and offers clearer next steps when nothing matches. Phone search targets are larger. Keyboard focus is visible on video players, and choosing a chapter brings an off-screen player into view. Home and the book catalog now agree that the preview was updated November 25.
+
+[Commit cb4c3f1](https://github.com/clarkhuang/clarkhuang.github.io/commit/cb4c3f1cd514f67f24fd0b013786b6ddfa95cf0b) · [Commit 6c5d6f0](https://github.com/clarkhuang/clarkhuang.github.io/commit/6c5d6f0fd383d55622fba6dfc315f52dd73b46ac)
+
 Wednesday, December 30, 2026
 
 ## Keep the learning library in sync

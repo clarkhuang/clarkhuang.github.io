@@ -1,0 +1,50 @@
+[
+  [
+    "It answers the wrong question",
+    "THE PROBLEM",
+    "You ask for a long answer.",
+    "The AI reads it its own way.",
+    "It may not know it misread you.",
+    "When you ask an AI for a long answer, like a plan, a checklist, or a draft, it quietly decides what you meant. It may not know it misread you, so you often find out only after reading the whole answer."
+  ],
+  [
+    "The plain request",
+    "WHAT YOU ASKED",
+    "\"Make a checklist for our",
+    "move next month.\"",
+    "One request. One finished list.",
+    "Say you're moving next month, and you type: make a checklist for our move. One request, one finished list."
+  ],
+  [
+    "A list for a different move",
+    "WHAT YOU GET",
+    "Long-distance movers, selling your house,",
+    "and changing the kids' schools.",
+    "You meant a small apartment move.",
+    "You get a long list built for a big house move: long-distance movers, selling your house, and changing the kids' schools. But that's not what you meant. You're only moving to a smaller apartment across town."
+  ],
+  [
+    "Ask for a restatement first",
+    "THE BETTER ASK",
+    "\"Before you make the list, tell me",
+    "a sentence or two what you think",
+    "I'm asking for. Then stop and wait.\"",
+    "Instead, add one line: before you make the list, tell me in a sentence or two what you think I'm asking for. Then stop and wait."
+  ],
+  [
+    "Catch it while it's short",
+    "NOW YOU GET",
+    "\"You want a checklist for moving",
+    "your household to a new house.\"",
+    "Reply: \"Not quite. A smaller apartment.\"",
+    "It says: you want a checklist for moving your household to a new house. That's easy to correct while it's still short. You reply: not quite, we're moving to a smaller apartment. Then it makes the list."
+  ],
+  [
+    "Ask it to restate the task",
+    "THE HABIT",
+    "Before a long answer, ask it to restate",
+    "the task in its own words, then wait.",
+    "If it's off, fix it. Then let it write.",
+    "Ask it to restate the task. Before a long answer, ask the AI to say back, in its own words, what it thinks you want, and to wait. If the restatement is off, fix it while it's short. Then let it write. See you in the next tip."
+  ]
+]

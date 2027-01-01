@@ -53,7 +53,9 @@
       }).slice(0,5);
       const state = vectorState === 'loading' ? 'Loading vectors · keyword results' :
         vectorState === 'offline' ? 'Keyword search · vectors unavailable' : 'Hybrid search';
-      status.textContent = hits.length ? state : vectorState === 'loading' ? 'Searching…' : 'No matches. Try a shorter phrase.';
+      status.textContent = hits.length ? state : vectorState === 'loading' ? 'Searching…' : 'No matches. Try a lesson name, a topic or a shorter phrase.';
+      // With nothing to list there is no fuller list to open.
+      more.hidden = !hits.length && vectorState !== 'loading';
       const focused = list.contains(document.activeElement) ? document.activeElement.href : null;
       const items = hits.map(({entry})=>{
         const link = document.createElement('a');

@@ -74,6 +74,8 @@ Public lesson playback saves progress on this device. Use the account player for
 
 - [29. Ask for Three Options](https://clarkhuang.github.io/ai-tips/29-ask-for-three-options/index.md) (1:07)
 
+- [30. Ask It to Restate the Task](https://clarkhuang.github.io/ai-tips/30-ask-it-to-restate-the-task/index.md) (1:14)
+
 ### Software Engineering 101
 
 - [1. Plan, Build, Verify (and When to Skip It)](https://clarkhuang.github.io/software-engineering-101/01-plan-build-verify/index.md) (3:35)

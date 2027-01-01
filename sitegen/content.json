@@ -638,6 +638,43 @@
      ]
     ],
     "duration": 66.8
+   },
+   {
+    "n": 30,
+    "slug": "30-ask-it-to-restate-the-task",
+    "id": "ai-tips/30",
+    "title": "Ask It to Restate the Task",
+    "video": "ai-tips-30-ask-it-to-restate-the-task.mp4",
+    "captions": "ai-tips-30-ask-it-to-restate-the-task.vtt",
+    "summary": "You ask for a checklist for a move next month and get a long list built for a big house move. Instead, before a long answer, ask the AI to restate in a sentence or two what it thinks you're asking for, and to stop and wait. Correct the restatement while it's short, then let it write.",
+    "rule": "Ask it to restate the task. Before a long answer, ask the AI to say back, in its own words, what it thinks you want, and to wait. If the restatement is off, fix it while it's short. Then let it write.",
+    "chapters": [
+     [
+      0.0,
+      "It answers the wrong question"
+     ],
+     [
+      13.5,
+      "The plain request"
+     ],
+     [
+      21.2,
+      "A list for a different move"
+     ],
+     [
+      33.6,
+      "Ask for a restatement first"
+     ],
+     [
+      43.1,
+      "Catch it while it's short"
+     ],
+     [
+      56.5,
+      "Ask it to restate the task"
+     ]
+    ],
+    "duration": 74.2
    }
   ],
   "soon": []

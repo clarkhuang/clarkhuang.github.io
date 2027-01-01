@@ -49,6 +49,12 @@
       toggle.addEventListener("click", function () {
         toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
       });
+      // Escape closes the open menu and hands focus back to the button.
+      nav.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape" || toggle.getAttribute("aria-expanded") !== "true") return;
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+      });
       [["About", "about/"]].forEach(function (entry) {
         var url = new URL("../" + entry[1], script.src);
         if (Array.from(nav.links || nav.querySelectorAll("a")).some(function (a) { return a.href === url.href; })) return;
@@ -749,6 +755,16 @@
 
   /* ---------- chapter links: real "file#t=" links, upgraded to in-page seeking; current one highlighted */
   var lists = {};
+  // A chapter link can sit a screen below its player. Bring the player back under the header when it is out of view.
+  function reveal(m) {
+    if (!m.getBoundingClientRect) return;
+    var box = m.closest(".player") || m, r = box.getBoundingClientRect();
+    var head = doc.querySelector(".site-header"), top = 0;
+    if (head && /sticky|fixed/.test(getComputedStyle(head).position)) top = Math.max(0, head.getBoundingClientRect().bottom);
+    var view = window.innerHeight || doc.documentElement.clientHeight;
+    if (r.top >= top && r.bottom <= view) return;
+    window.scrollBy(0, r.top - top - 8);
+  }
   $$("a[data-seek][data-target]").forEach(function (a) {
     var id = a.getAttribute("data-target");
     (lists[id] = lists[id] || []).push(a);
@@ -758,6 +774,7 @@
       e.preventDefault();
       var t = parseFloat(a.getAttribute("data-seek"));
       function seek() { m.currentTime = t; play(m); }
+      reveal(m);
       if (m.readyState >= 1) seek(); else { m.addEventListener("loadedmetadata", seek, { once: true }); m.load(); }
       var r = doc.querySelector('[data-resume="' + id + '"]'); if (r) r.hidden = true;
     });
