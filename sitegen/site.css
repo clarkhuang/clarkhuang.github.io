@@ -44,7 +44,10 @@ body{margin:0;background:radial-gradient(1100px 520px at 8% -8%,var(--glow) 0%,v
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px;text-decoration:none}
 a:hover{text-decoration:underline}
-a:focus-visible,button:focus-visible,video:focus-visible,audio:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+a:focus-visible,button:focus-visible,video:focus-visible,audio:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* The ring follows the element's own corners: a pill button stays a pill. Plain links and summaries get a 6px corner. */
+:where(a,button,video,audio,summary):focus-visible{border-radius:6px}
+summary{cursor:pointer}
 img{max-width:100%;display:block}
 [hidden]{display:none!important}
 .wrap,main > article.container{max-width:var(--max);margin:0 auto;padding:0 28px}
@@ -210,6 +213,9 @@ a.btn:hover{filter:brightness(1.08);text-decoration:none}
 .crumbs a{color:var(--dim)}
 .player{background:#000;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 60px var(--shadow);aspect-ratio:16/9}
 .player video{width:100%;height:100%;display:block;background:#000}
+/* The player clips its overflow, so a ring outside the video would be cut off. Draw it inside, or on the player where :has() is supported. */
+.player video:focus-visible{outline-offset:-2px;border-radius:0}
+@supports selector(:has(a)){.player:has(video:focus-visible){outline:2px solid var(--accent);outline-offset:3px}.player video:focus-visible{outline:none}}
 /* The account sync link is added under the player by site.js. */
 .account-sync{margin:12px 0 0;font-size:14px}
 .account-sync a{display:inline-block;padding:2px 0}
@@ -489,6 +495,7 @@ main pre code{overflow-wrap:normal}
 .chapter-preview p:not(.label){font-weight:400;font-family:var(--sans);font-size:1.02rem;line-height:1.6;max-width:72ch}
 
 .site-header nav a.reader-sign-in{color:var(--text);box-shadow:inset 0 0 0 1px currentColor;white-space:nowrap}
+.reader-sign-rest{white-space:pre}
 
 /* Long-form course guides share the header gutter and a narrower reading measure. */
 main > article.container > h1 {
@@ -759,9 +766,9 @@ main :where(p,li){text-wrap:pretty}
 }
 @media(max-width:760px){
  .site-header .global-search{grid-row:2;grid-column:1/-1;max-width:none;margin:6px 0}
- .search-line{gap:6px;padding-left:9px}
- .search-line button{min-height:42px;padding-inline:11px}
- .search-line input{min-height:42px}
+ .search-line{gap:6px;padding:2px 2px 2px 9px}
+ .search-line button{min-height:44px;padding-inline:11px}
+ .search-line input{min-height:44px}
  .global-results span{display:block}
  .global-results{max-height:55dvh}
 }
