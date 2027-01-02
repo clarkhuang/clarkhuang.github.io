@@ -32,7 +32,7 @@
     --accent:#0f7a3b; --accent-d:#8ecaa4; --accent-line:#7fb893; --on-accent:#ffffff; --amber:#8a4f00;
     --badge-bg:#e3f3e9; --badge-line:#a9d4b8; --soon-bg:#f8eedc; --soon-line:#e4c792;
     --new-bg:#e4f3fb; --new-line:#a8cce3; --new-text:#0b4f75;
-    --header-bg:#f4f1ea; --glow:#fffdf8; --hover:rgba(15,122,59,.06); --shadow:rgba(22,28,32,.14);
+    --header-bg:#f4f1ea; --glow:#fffdf8; --hover:rgba(15,122,59,.04); --shadow:rgba(22,28,32,.14);
   }
 }
 
@@ -313,6 +313,7 @@ a.fmt:hover{border-color:var(--accent-line);text-decoration:none}
 
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
+  .meter progress::-webkit-progress-value{transition:none}
   .card:hover{transform:none}
 }
 
@@ -410,9 +411,9 @@ main :where(pre:not([class]):not(.prompt-box pre,.ai-prompt pre,.ai-use pre)){ma
 main :where(pre:not([class]):not(.prompt-box pre,.ai-prompt pre,.ai-use pre)) code{font:inherit}
 main pre code{overflow-wrap:normal}
 .reset,.linkish{min-height:24px;padding:2px 0}
-@media(max-width:760px){.watch-state .linkish,.resume .linkish,.panel .reset,.section-note .reset,.hero-cta a:not(.btn),.course-actions a:not(.btn){min-height:44px;display:inline-flex;align-items:center}}
+@media(max-width:760px),(pointer:coarse){.watch-state .linkish,.resume .linkish,.panel .reset,.section-note .reset,.hero-cta a:not(.btn),.course-actions a:not(.btn){min-height:44px;display:inline-flex;align-items:center}}
 .lesson-meta a{display:inline-block;padding:2px 0}
-@media(max-width:760px){.lesson-meta a{padding-block:11px}}
+@media(max-width:760px),(pointer:coarse){.lesson-meta a{padding-block:11px}}
 
 /* footer: link columns on top, fine print below */
 .footer-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:26px 32px;padding-bottom:24px;margin-bottom:22px;border-bottom:1px solid var(--line)}
@@ -603,7 +604,7 @@ main[id], main [id] { scroll-margin-top: 7rem; }
 }
 @media (min-width:1025px){
   /* The signed-in profile and optional update link can wrap to an additional row. */
-  body:has(.reader-sign-in[aria-label]) main[id],body:has(.reader-sign-in[aria-label]) main [id]{scroll-margin-top:10rem}
+  body:has(.reader-sign-in[aria-label]) main[id],body:has(.reader-sign-in[aria-label]) main [id],body:has(.reader-sign-in[aria-label]) :is(main,footer) :focus-visible{scroll-margin-top:10rem}
 }
 
 /* Production history */
@@ -611,13 +612,14 @@ main[id], main [id] { scroll-margin-top: 7rem; }
 .history-page h1{margin-bottom:1rem}
 .history-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,32rem);padding:4px;gap:3px;border:1px solid var(--line);border-radius:12px;background:var(--panel-lo);margin-block-end:1rem}
 .history-tabs a{display:grid;place-items:center;text-align:center;min-height:44px;padding:.4em .25em;border-radius:8px;color:var(--dim);font-weight:600;line-height:1.12}
+@media(max-width:360px){.history-tabs a{padding-inline:0}}
 .history-tabs a:hover{background:var(--hover);color:var(--text)}
 .history-tabs a[aria-current=page]{background:var(--panel-hi);color:var(--text);box-shadow:inset 0 -2px 0 var(--accent)}
 .history-filter{padding:1rem 0 .8rem;margin:1rem 0 0;border-block:1px solid var(--line)}
 .history-filter-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
 .history-filter-controls button,.history-quantity input{min-height:44px}
 .history-quantity{display:inline-flex;align-items:center;gap:.45rem}
-.history-quantity input{width:5.4rem;border:1px solid var(--line-hi);border-radius:8px;padding:.35em .6em;color:var(--text);background:var(--panel);font:inherit}
+.history-quantity input{width:5.4rem;border:1px solid var(--dimmer);border-radius:8px;padding:.35em .6em;color:var(--text);background:var(--panel);font:inherit}
 .history-filter p{margin:.4rem 0 0}
 .history-period,.history-release{padding:1.25rem 0 1.4rem;border-bottom:1px solid var(--line);scroll-margin-top:var(--site-header-offset,12rem)}
 .history-page .history-period,.history-page .history-release{margin:0}
@@ -627,7 +629,7 @@ main[id], main [id] { scroll-margin-top: 7rem; }
 .history-details summary{color:var(--accent);cursor:pointer;width:fit-content;padding:.3rem 0}
 .history-details p{margin:.45em 0}
 .history-release > p{max-width:72ch}
-@media(max-width:760px){.history-details summary{min-height:44px;align-content:center}}
+@media(max-width:760px),(pointer:coarse){.history-details summary{min-height:44px;align-content:center}}
 .history-feed{margin-top:1.25rem}
 
 /* Meta-row separators: a dot shows only between two items on the same line.
@@ -668,7 +670,10 @@ main > article.container > :is(p,ul,ol),
 .film-index a.is-watched strong::after{content:"Watched";display:block;margin-top:4px;font:700 12px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .learning-count{margin-inline-start:10px;font:400 13px var(--sans);color:var(--dimmer);white-space:nowrap}
 /* On phones every course row is the same height and its count sits on its own line. */
-@media(max-width:760px){summary:has(> .learning-count),details:has(.learning-count) ~ details > summary{min-height:44px;align-content:center}.learning-count:not([hidden]){display:block;margin-inline-start:18px}}
+@media(max-width:760px),(pointer:coarse){summary:has(> .learning-count),details:has(.learning-count) ~ details > summary{min-height:44px;align-content:center}}
+@media(max-width:760px){.learning-count:not([hidden]){display:block;margin-inline-start:18px}}
+/* Touch screens wider than a phone get the same 44px targets. */
+@media(pointer:coarse){.ai-use > summary{min-height:44px}.account-sync a{padding-block:13px}}
 details:has(.learning-count) ~ p{margin-top:16px}
 .learning-count.done{color:var(--accent)}
 li.is-watched[data-watch-id]>.muted::after{content:" · Watched";color:var(--accent);font-weight:600}
@@ -694,8 +699,9 @@ li.is-watched[data-watch-id]>.muted::after{content:" · Watched";color:var(--acc
 .course-path,.course-path.advanced-courses,.film-index{grid-template-columns:1fr}
 .course-path a{padding:15px 4px}
 .course-path a+a{border-left:0;border-top:1px solid var(--line)}
+.course-path:has(+ .course-path){margin-bottom:0;border-bottom:0}
 .scene-list{columns:1}
-.footer-col a{display:inline-flex;align-items:center;min-height:40px}
+.footer-col a{display:inline-flex;align-items:center;min-height:44px}
 }
 
 /* Course guide and local catalog search */
@@ -757,12 +763,13 @@ main :where(p,li){text-wrap:pretty}
  .site-header .global-search{margin-left:auto}
 }
 @media(min-width:1025px){
- main[id],main [id]{scroll-margin-top:9rem}
+ /* Keyboard focus moving up the page stops below the sticky header, like an anchor. */
+ main[id],main [id],:is(main,footer) :focus-visible{scroll-margin-top:9rem}
  .book > div:first-child{top:136px}
 }
 /* Between 1025px and about 1120px the navigation wraps to a second row and the sticky header is 159px tall. */
 @media(min-width:1025px) and (max-width:1139px){
- main[id],main [id]{scroll-margin-top:10.5rem}
+ main[id],main [id],:is(main,footer) :focus-visible{scroll-margin-top:10.5rem}
 }
 @media(max-width:760px){
  .site-header .global-search{grid-row:2;grid-column:1/-1;max-width:none;margin:6px 0}
@@ -870,3 +877,5 @@ main :not(pre) > code{font-size:.92em}
 @media(max-width:760px) and (scripting:enabled){
  .site-header nav[aria-label="Primary"]:not(:has(.nav-toggle)) > a{display:none}
 }
+/* Touch screens wider than a phone get the 44px search field too. */
+@media(pointer:coarse){.search-line button,.search-line input{min-height:44px}}
