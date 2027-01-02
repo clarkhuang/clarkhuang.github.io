@@ -29,7 +29,7 @@ BANNER = (
 )
 NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 # The desktop site header is sticky too. Park it under the one-line banner so the banner does not cover it.
-HEADER_OFFSET = '<style id="staging-header-offset">@media (min-width:1025px){.site-header{top:42px}main [id]{scroll-margin-top:calc(7rem + 42px)}}</style>'
+HEADER_OFFSET = '<style id="staging-header-offset">@media (min-width:1025px){.site-header{top:42px}main [id]{scroll-margin-top:calc(7rem + 42px)}:is(main,footer) :focus-visible{scroll-margin-top:calc(9rem + 42px)}}@media (min-width:1025px) and (max-width:1139px){:is(main,footer) :focus-visible{scroll-margin-top:calc(10.5rem + 42px)}}.staging-banner a:focus-visible{outline-color:#fff}</style>'
 
 # href="/foo", src='/foo', poster="/foo", action="/foo", content="/foo" (but not //)
 ATTR_RE = re.compile(
