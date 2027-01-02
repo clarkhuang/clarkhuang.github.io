@@ -43,7 +43,7 @@ def load_outline(site):
 def hook_text(ch):
     hook = ch.get("hook") or ""
     if ch.get("needs_story") and "needs a story" not in hook.lower():
-        if hook.endswith("."):
+        if hook.rstrip('"”').endswith("."):
             hook = hook + " Needs a story."
         else:
             hook = hook + ". Needs a story."
