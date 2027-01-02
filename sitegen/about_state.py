@@ -44,6 +44,8 @@ def current_state():
         book_text += f' Its first complete edition is targeted for {book["release"]}.'
     if chapters:
         book_text += f' The chapter catalog links to {chapters}.'
+        if all(chapter.get("video") and chapter.get("audio") for chapter in book["chapters"]):
+            book_text += ' You can read, watch or listen to each of those chapters.'
     book_text += ' The [story arc](/book/story-arc/) follows the career stories into the engineering lessons and the making of this site.'
     entries = [
         ("What you can use today", [
@@ -52,7 +54,7 @@ def current_state():
             'The [Change Log](/change-log/) records what reached production. Its [full archive](/change-log/archive/) links each update to the public commit.'
         ]),
         ("Find a lesson and inspect the search", [
-            'The search box in the header and footer searches the public site in your browser. It combines exact words with a small local vector model, shows the evidence behind each result and falls back to keyword search if the model cannot load. On [Ask](/ask/), you can bookmark a search or share its link so another reader can open the same question. When you share a search link or choose an external AI provider, you also share the question.',
+            'The search box in the header and footer searches the public site in your browser. It combines exact words with a small local vector model, shows the evidence behind each result and falls back to keyword search if the model cannot load. On phones, open Menu for the course links. On [Site search](/ask/), you can bookmark a search or share its link so another reader can open the same question. When you share a search link or choose an external AI provider, you also share the question.',
             'The [SE 201 hybrid-search lab](/software-engineering-201/hybrid-search/) lets you compare keyword, vector and combined ranking, inspect the arithmetic and verify a result against its source. This site scans its public index locally. The lab describes a larger database-backed design as an option, not a service the site currently runs.'
         ]),
         ("Hands-on training in SE 301", [

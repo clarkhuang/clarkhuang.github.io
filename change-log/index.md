@@ -10,13 +10,45 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+Friday, January 1, 2027
+
+## Make the book and lessons easier to reach
+
+Keyboard focus stays below the sticky header when readers Tab backward on desktop. Several search and lesson controls are easier to tap on tablets, and footer links are easier to tap on phones. The Book page points readers to the existing Building Blocks video, the story arc corrects two punctuation errors, and all ten SE 501 lessons use the same Download video label. The Change Log filters are clearer on narrow screens.
+
+[Commit 71d93d5](https://github.com/clarkhuang/clarkhuang.github.io/commit/71d93d5b2bad4f967409b81170b7054c258f98f3)
+
+Thursday, December 31, 2026
+
+## Check what the assistant understood and make phone lessons easier to use
+
+AI Tips 30 shows how to catch a mistaken assumption by asking for a short restatement before the assistant writes a long answer. A compact phone Menu keeps course links within reach. Site search has one name across the site and offers clearer next steps when nothing matches. Phone search targets are larger. Keyboard focus is visible on video players, and choosing a chapter brings an off-screen player into view. Home and the book catalog now agree that the preview was updated November 25.
+
+[Commit cb4c3f1](https://github.com/clarkhuang/clarkhuang.github.io/commit/cb4c3f1cd514f67f24fd0b013786b6ddfa95cf0b) · [Commit 6c5d6f0](https://github.com/clarkhuang/clarkhuang.github.io/commit/6c5d6f0fd383d55622fba6dfc315f52dd73b46ac)
+
+Wednesday, December 30, 2026
+
+## Keep the learning library in sync
+
+Home now counts all 29 AI Tips, and lesson lengths in My learning match the lesson pages. SE 301 Lessons 3 and 4 link to each other by title. Search entries for AI Tips 29 follow the same format as other lessons, and guide headings, inline code and the book chapter index quote are easier to read.
+
+[Commit 55062b0](https://github.com/clarkhuang/clarkhuang.github.io/commit/55062b0b8367be697cc5e03bf5381afaecde8ca1)
+
+Tuesday, December 29, 2026
+
+## Clarify the rollout and make courses easier to navigate
+
+About now explains how to share an Ask search and points to the December 28 site review. The SE 301 written guide records that clarkbot.ai has DNS and serves privacy and terms pages. The model gateway and shared inference are still planned. SE 301 and SE 401 have clearer breadcrumbs. Headings after lists and the account-sync link below lesson videos have more space, and Search and Contributors gain preview images for sharing.
+
+[Commit 2357697](https://github.com/clarkhuang/clarkhuang.github.io/commit/2357697ae708204e2ed429f919ba3315a4d70fb7) · [Commit a472bf8](https://github.com/clarkhuang/clarkhuang.github.io/commit/a472bf8212671aebbc0242315c80472ee848051f)
+
 Monday, December 28, 2026
 
-## Make search results and long pages easier to read
+## Compare three options and move through lessons more easily
 
-Search omits the old Credits redirect. Desktop readers get shorter lines in the OpenBook outline and footer. The homepage drops the extra space when there is nothing to reset. The public site review records the checks behind those changes.
+AI Tips 29 shows how to ask for three distinct options and decide when each fits. Lessons 27 through 29 link in order, and the new lesson’s chapter links match its video. The keyboard skip link clears the desktop header. The OpenBook outline and footer use shorter lines on desktop, Chapter 17b’s labels have more room, and search leaves out the old Credits redirect. The progress panel drops the empty space when there is nothing to reset.
 
-[Commit 44baa62](https://github.com/clarkhuang/clarkhuang.github.io/commit/44baa62581c2bc8afe9f1bdf1006e414150925c6) · [Commit c2ff777](https://github.com/clarkhuang/clarkhuang.github.io/commit/c2ff777ee99068c7a99f8daf2d5c5ee8e01b9108)
+[Commit 44baa62](https://github.com/clarkhuang/clarkhuang.github.io/commit/44baa62581c2bc8afe9f1bdf1006e414150925c6) · [Commit c2ff777](https://github.com/clarkhuang/clarkhuang.github.io/commit/c2ff777ee99068c7a99f8daf2d5c5ee8e01b9108) · [Commit 4aa81ef](https://github.com/clarkhuang/clarkhuang.github.io/commit/4aa81ef3d6a7c1284b030df15bd8c442f641da40) · [Commit 58efd48](https://github.com/clarkhuang/clarkhuang.github.io/commit/58efd480a9a556e914b3c5c33f09ed0e245f159a)
 
 Sunday, December 27, 2026
 
