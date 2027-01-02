@@ -10,6 +10,14 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+Friday, January 1, 2027
+
+## Make the book and lessons easier to reach
+
+Keyboard focus stays below the sticky header when readers Tab backward on desktop. Several search and lesson controls are easier to tap on tablets, and footer links are easier to tap on phones. The Book page points readers to the existing Building Blocks video, the story arc corrects two punctuation errors, and all ten SE 501 lessons use the same Download video label. The Change Log filters are clearer on narrow screens.
+
+[Commit 71d93d5](https://github.com/clarkhuang/clarkhuang.github.io/commit/71d93d5b2bad4f967409b81170b7054c258f98f3)
+
 Thursday, December 31, 2026
 
 ## Check what the assistant understood and make phone lessons easier to use

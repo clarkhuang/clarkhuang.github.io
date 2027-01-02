@@ -1008,7 +1008,7 @@ def build_book():
                           f'<p><a class="btn" href="{c["_url"]}">{"Read or watch the chapter" if _m["vpath"] else "Read the chapter"}</a></p></div></div>\n')
         _banners = []
         for _cb in _chs:
-            _cta = "Read or watch it" if _cb.get("video") else "Read it"
+            _cta = "Read or watch it" if BC.media(SITE, _cb, sys.modules[__name__])["vpath"] else "Read it"
             _banners.append(f'          <p class="new-chapter-banner"><span class="badge">New</span> Chapter {E(_cb["n"])}, <a href="{_cb["_url"]}">{E(_cb["title"])}</a>, is finished: '
                             f'{E(_cb.get("subtitle") or "")}. <a href="#chapters-now">{_cta}</a>.</p>\n')
         new_banner = "".join(_banners)

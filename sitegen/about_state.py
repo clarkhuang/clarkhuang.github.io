@@ -44,6 +44,8 @@ def current_state():
         book_text += f' Its first complete edition is targeted for {book["release"]}.'
     if chapters:
         book_text += f' The chapter catalog links to {chapters}.'
+        if all(chapter.get("video") and chapter.get("audio") for chapter in book["chapters"]):
+            book_text += ' You can read, watch or listen to each of those chapters.'
     book_text += ' The [story arc](/book/story-arc/) follows the career stories into the engineering lessons and the making of this site.'
     entries = [
         ("What you can use today", [

@@ -15,7 +15,7 @@ Pick one case to work through. If a customer submits the same order twice, what 
 
 Study the public courses in the format that works for you. Watch a video, follow the captions in SE 201, read a lesson transcript, or give the Markdown page to your assistant. The published courses are [AI Tips](/ai-tips/) (30 available), [Software Engineering 101](/software-engineering-101/) (10 available), [Software Engineering 201](/software-engineering-201/) (10 available), [Software Engineering 301](/software-engineering-301/) (4 available), [Software Engineering 401](/software-engineering-401/) (10 available), [Software Engineering 501](/software-engineering-501/) (10 available), [Software Engineering 601](/software-engineering-601/) (12 available), [Software Engineering 701](/software-engineering-701/) (12 available).
 
-The [OpenBook](/book/) is listed as a preview. Its first complete edition is targeted for 2027. The chapter catalog links to [Building Blocks](/book/chapters/17b-building-blocks/), [Sick, Well, Fit](/book/chapters/36-sick-well-fit/). The [story arc](/book/story-arc/) follows the career stories into the engineering lessons and the making of this site.
+The [OpenBook](/book/) is listed as a preview. Its first complete edition is targeted for 2027. The chapter catalog links to [Building Blocks](/book/chapters/17b-building-blocks/), [Sick, Well, Fit](/book/chapters/36-sick-well-fit/). You can read, watch or listen to each of those chapters. The [story arc](/book/story-arc/) follows the career stories into the engineering lessons and the making of this site.
 
 The [Change Log](/change-log/) records what reached production. Its [full archive](/change-log/archive/) links each update to the public commit.
 

@@ -10,6 +10,14 @@ The HTML version of this page has a “Use this page with your AI” box at the 
 
 Browse updates to the courses, book and learning tools. Dates use Detroit time.
 
+January 2027
+
+## Improve access to the published courses and book
+
+The first January release makes the existing library easier to navigate by keyboard and touch. Desktop focus clears the sticky header, selected tablet controls are easier to tap, and readers can find the existing Chapter 17b video and download SE 501 lessons through clearer labels. The catalog still has 98 lessons, and the OpenBook remains a preview.
+
+[Commit 71d93d5](https://github.com/clarkhuang/clarkhuang.github.io/commit/71d93d5b2bad4f967409b81170b7054c258f98f3)
+
 December 2026
 
 ## Safer agent work and a local-systems learning path
